@@ -27,7 +27,7 @@ v1.5.0), the PostgreSQL extension for each major version of PostgreSQL and each 
 Android and for iOS (<code>qnative-android.zip</code>, <code>qnative-ios.zip</code>, from v1.7.0), the container image <code>ghcr.io/quantag/qarm</code>, and QEMU's
 source (<code>qemu-10.2.4.tar.xz</code>, for the GPL). Published ISA versions are tagged <code>isa-v*</code>. Install instructions:
 <a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a>.</p>
-<h2 id="unreleased-main">Unreleased (main)</h2>
+<h2 id="v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</h2>
 <ul>
 <li><strong>ISA 1.5, table oracles:</strong> <code>ORACLE</code> and <code>PHASE</code> gates in circuits, the classical function given by a table of
   its values (<code>qarm_table</code>, <code>qarm_table_gate</code>), the Table profile. On the state vectors (libqarm, the QEMU plugin,
@@ -40,7 +40,13 @@ source (<code>qemu-10.2.4.tar.xz</code>, for the GPL). Published ISA versions ar
 <li><strong>Break RSA</strong>, a new sheet of the Fundamentals workbook: Alice locks a 4-letter message with a 13-bit RSA key
   (4369 = 17 x 257), one <code>QCOUNTS</code> formula with an oracle runs Shor's algorithm on 21 qubits, and the sheet finds
   the primes, the private key and the message. Also on <a href="https://docs.qnative.site/excel-web/#rsa" target="_blank" rel="noopener">Quantum in Excel</a>.</li>
+<li><strong>QNative for AI agents:</strong> <code>qnative-mcp.zip</code>, an MCP server whose tools are the QNative functions, for Claude,
+  ChatGPT, Cursor and other agents. See <a href="../runtimes/mcp.html">AI agents (MCP)</a>.</li>
+<li><strong><a href="https://docs.qnative.site/postgres/" target="_blank" rel="noopener">Quantum in SQL</a></strong>, a page for PostgreSQL users, and six files of SQL
+  examples and algorithms in <code>examples/postgres</code> and in each PostgreSQL package.</li>
+<li><strong>The documentation moves to <a href="https://docs.qnative.site/" target="_blank" rel="noopener">docs.qnative.site</a></strong>, with the Excel web add-in.</li>
 </ul>
+<p>The QNative functions are version 1.2; the PostgreSQL extension 1.2.</p>
 <h2 id="v190-2026-12-12">v1.9.0 (2026-12-12)</h2>
 <ul>
 <li><strong>QNative for Excel on the web and on Mac:</strong> an Office add-in with the same functions, on libqarm compiled to
@@ -229,7 +235,7 @@ the exact sparse simulator.</p></article>
     <footer>Copyright 2026 Quantag IT Solutions GmbH · Apache License 2.0 ·
       <a href="https://github.com/quantag/cpu-qpu/blob/main/docs/site/reference/releases.md" target="_blank" rel="noopener">Source of this page</a></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#unreleased-main">Unreleased (main)</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
