@@ -199,7 +199,7 @@
        install it with one click from Excel's Add-ins button.</p>
     <h3>Excel on Windows</h3>
     <p>Excel installed on a Windows computer can also use the desktop add-in, which runs on that computer and works
-       offline. Download <a href="https://github.com/quantag/cpu-qpu/releases/latest/download/qnative-excel.zip">qnative-excel.zip</a> (the latest release; it also holds all the ready-made
+       offline. Download <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-excel.zip">qnative-excel.zip</a> (the latest release; it also holds all the ready-made
        workbooks). Unzip it into a folder of your own, right-click <code>qnative.xll</code>, choose
        <b>Properties</b>, tick <b>Unblock</b> and press <b>OK</b>. Then, in Excel, go to <b>File › Options ›
        Add-ins › Manage: Excel Add-ins › Go › Browse</b> and choose <code>qnative.xll</code>. Type
@@ -287,7 +287,7 @@
       <h2>Ready-made workbooks</h2>
       <p>Open them in Excel with the add-in installed (in Excel on the web, upload them to OneDrive first). The
          yellow cells are yours to change; everything else follows.</p>
-      <h3><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/QNative-usecases.xlsx">Business questions</a></h3>
+      <h3><a href="https://docs.qnative.site/examples/excel/QNative-usecases.xlsx">Business questions</a></h3>
       <table class="plain">
         <tr><td>Portfolio</td><td>which three of eight assets to hold, from two years of monthly returns</td></tr>
         <tr><td>Route</td><td>the shortest round from a depot through four stops</td></tr>
@@ -299,7 +299,7 @@
       </table>
       <p>Each sheet also checks QNative's answer against every possible choice, so you can see that it found the
          best one.</p>
-      <h3><a href="https://github.com/quantag/cpu-qpu/raw/main/bindings/excel/QNative-demo.xlsx">Science</a></h3>
+      <h3><a href="https://docs.qnative.site/examples/excel/QNative-demo.xlsx">Science</a></h3>
       <table class="plain">
         <tr><td>Random</td><td>random numbers from qubits</td></tr>
         <tr><td>Molecule</td><td>the energy of the hydrogen molecule, and its lowest value, −1.137, as chemistry textbooks give it</td></tr>
@@ -309,15 +309,15 @@
       <h3 id="algorithms">Quantum algorithms</h3>
       <p>Six workbooks for learning the well-known quantum algorithms by running them. Each algorithm has a sheet that
          reads like a lesson: what it is for, the idea in plain words, inputs to change, and the answer next to the
-         classical one. Download them all at once in <a href="https://github.com/quantag/cpu-qpu/releases/latest/download/qnative-excel.zip">qnative-excel.zip</a> (folder
+         classical one. Download them all at once in <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-excel.zip">qnative-excel.zip</a> (folder
          <code>algorithms</code>), or one at a time:</p>
       <table class="plain">
-        <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-fundamental-algorithms.xlsx">Fundamentals</a></td><td>Grover's search, Shor's factoring of 15, breaking a tiny RSA key, the quantum Fourier transform and the other textbook algorithms</td></tr>
-        <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-optimization-algorithms.xlsx">Optimization</a></td><td>QAOA, VQE, annealing and other ways to find the best choice</td></tr>
-        <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-simulation-and-chemistry.xlsx">Chemistry and simulation</a></td><td>the energy curve of the hydrogen molecule, and how quantum systems change over time</td></tr>
-        <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-quantum-machine-learning.xlsx">Machine learning</a></td><td>classifiers, clustering and neural networks on qubits</td></tr>
-        <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-numerical-algorithms.xlsx">Numerical methods</a></td><td>solving equations, Monte Carlo and counting</td></tr>
-        <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-finance.xlsx">Finance</a></td><td>option pricing, portfolio choice and risk measures (VaR, CVaR)</td></tr>
+        <tr><td><a href="https://docs.qnative.site/examples/excel/algorithms/QNative-fundamental-algorithms.xlsx">Fundamentals</a></td><td>Grover's search, Shor's factoring of 15, breaking a tiny RSA key, the quantum Fourier transform and the other textbook algorithms</td></tr>
+        <tr><td><a href="https://docs.qnative.site/examples/excel/algorithms/QNative-optimization-algorithms.xlsx">Optimization</a></td><td>QAOA, VQE, annealing and other ways to find the best choice</td></tr>
+        <tr><td><a href="https://docs.qnative.site/examples/excel/algorithms/QNative-simulation-and-chemistry.xlsx">Chemistry and simulation</a></td><td>the energy curve of the hydrogen molecule, and how quantum systems change over time</td></tr>
+        <tr><td><a href="https://docs.qnative.site/examples/excel/algorithms/QNative-quantum-machine-learning.xlsx">Machine learning</a></td><td>classifiers, clustering and neural networks on qubits</td></tr>
+        <tr><td><a href="https://docs.qnative.site/examples/excel/algorithms/QNative-numerical-algorithms.xlsx">Numerical methods</a></td><td>solving equations, Monte Carlo and counting</td></tr>
+        <tr><td><a href="https://docs.qnative.site/examples/excel/algorithms/QNative-finance.xlsx">Finance</a></td><td>option pricing, portfolio choice and risk measures (VaR, CVaR)</td></tr>
       </table>
     </div>
     <figure><img src="shot-portfolio.png" alt="The Portfolio sheet: a cost table on the left, and the chosen assets on the right" width="1366" height="768" loading="lazy">
@@ -400,7 +400,7 @@
       <tr><td><code>#SPILL!</code></td><td>The answer needs more empty cells. Clear the cells to the right and below.</td></tr>
     </table>
     <p>For help, write to <a href="mailto:sergii.salata@quantag-it.com">sergii.salata@quantag-it.com</a> or open an
-       issue on <a href="https://github.com/quantag/cpu-qpu/issues">GitHub</a>. Every function, with all its options,
+       issue on <a href="https://github.com/quantag/qnative-releases/issues">GitHub</a>. Every function, with all its options,
        is described in the <a href="../functions/overview.html">QNative documentation</a>.</p>
   </div>
 </section>
@@ -408,7 +408,7 @@
 
 <footer>
   <div class="wrap">
-    <span>QNative for Excel by Quantag IT Solutions GmbH, München. Free and open source (Apache-2.0).</span>
+    <span>QNative for Excel by Quantag IT Solutions GmbH, München. Free of charge.</span>
     <nav aria-label="About"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="../index.html">QNative</a><button type="button" id="consent-open">Cookie settings</button></nav>
   </div>
 </footer>

@@ -170,7 +170,7 @@
     <p>For a PostgreSQL server you run yourself, version 15 to 19, on Linux or Windows. The packages for every
        version are in the <a href="../runtimes/postgres.html#download-and-install">documentation</a>; this is
        PostgreSQL 16 on Linux:</p>
-<pre class="sh">curl -fsSLO https://github.com/quantag/cpu-qpu/releases/latest/download/qnative-postgres-pg16-linux-$(uname -m).tar.gz
+<pre class="sh">curl -fsSLO https://github.com/quantag/qnative-releases/releases/latest/download/qnative-postgres-pg16-linux-$(uname -m).tar.gz
 tar xzf qnative-postgres-pg16-linux-$(uname -m).tar.gz
 sudo qnative-postgres-pg16-linux-$(uname -m)/install.sh
 sudo -u postgres psql -c "CREATE EXTENSION qnative"</pre>
@@ -247,7 +247,7 @@ sudo -u postgres psql -c "CREATE EXTENSION qnative"</pre>
     </table>
     <p><b>P</b> is a penalty, the cost of breaking a rule. Make it larger than anything breaking the rule could earn.
        In the example, P = 10 and k = 2 give the rows −value − 30 and 20. The file
-       <a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/03_optimization.sql">03_optimization.sql</a>
+       <a href="https://docs.qnative.site/examples/postgres/03_optimization.sql">03_optimization.sql</a>
        has these recipes as SQL functions (<code>exactly</code>, <code>not_both</code>, <code>implies</code>), and
        a function that tries every choice, to check the answer on small problems.</p>
   </div>
@@ -321,35 +321,35 @@ sudo -u postgres psql -c "CREATE EXTENSION qnative"</pre>
       <div class="card"><span class="file">01_first_steps.sql</span><h3>First steps</h3>
         <ul><li>one qubit, superposition, interference</li><li>entanglement: Bell pairs, n qubits from a query</li>
             <li>a circuit in a table: teleportation</li><li>quantum random numbers: dice, a random sample of rows, π</li></ul>
-        <div class="links"><a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/01_first_steps.sql">Read</a>
-          <a href="https://github.com/quantag/cpu-qpu/raw/main/examples/postgres/01_first_steps.sql">Download</a></div></div>
+        <div class="links"><a href="https://docs.qnative.site/examples/postgres/01_first_steps.sql">Read</a>
+          <a href="https://docs.qnative.site/examples/postgres/01_first_steps.sql">Download</a></div></div>
       <div class="card"><span class="file">02_algorithms.sql</span><h3>The textbook algorithms</h3>
         <ul><li>Deutsch–Jozsa, Bernstein–Vazirani, Simon</li><li>Grover's search over a table</li>
             <li>the quantum Fourier transform and phase estimation</li><li>Shor's factoring of 15, and of 4369 with an oracle</li>
             <li>quantum counting, a quantum walk</li></ul>
-        <div class="links"><a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/02_algorithms.sql">Read</a>
-          <a href="https://github.com/quantag/cpu-qpu/raw/main/examples/postgres/02_algorithms.sql">Download</a></div></div>
+        <div class="links"><a href="https://docs.qnative.site/examples/postgres/02_algorithms.sql">Read</a>
+          <a href="https://docs.qnative.site/examples/postgres/02_algorithms.sql">Download</a></div></div>
       <div class="card"><span class="file">03_optimization.sql</span><h3>Optimization</h3>
         <ul><li>which projects, with rules</li><li>seating guests: the largest cut of a graph</li>
             <li>a portfolio for each appetite for risk, with GROUP BY</li><li>a knapsack; two vans with equal loads</li></ul>
-        <div class="links"><a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/03_optimization.sql">Read</a>
-          <a href="https://github.com/quantag/cpu-qpu/raw/main/examples/postgres/03_optimization.sql">Download</a></div></div>
+        <div class="links"><a href="https://docs.qnative.site/examples/postgres/03_optimization.sql">Read</a>
+          <a href="https://docs.qnative.site/examples/postgres/03_optimization.sql">Download</a></div></div>
       <div class="card"><span class="file">04_chemistry.sql</span><h3>Molecules and dynamics</h3>
         <ul><li>the hydrogen molecule as a table; VQE</li><li>its energy curve as the atoms move apart</li>
             <li>spins after a field is switched on</li><li>Trotter–Suzuki steps; cooling in imaginary time with a recursive query</li></ul>
-        <div class="links"><a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/04_chemistry.sql">Read</a>
-          <a href="https://github.com/quantag/cpu-qpu/raw/main/examples/postgres/04_chemistry.sql">Download</a></div></div>
+        <div class="links"><a href="https://docs.qnative.site/examples/postgres/04_chemistry.sql">Read</a>
+          <a href="https://docs.qnative.site/examples/postgres/04_chemistry.sql">Download</a></div></div>
       <div class="card"><span class="file">05_finance.sql</span><h3>Finance</h3>
         <ul><li>an option priced by Monte Carlo with quantum random numbers</li>
             <li>the losses of a loan book: VaR and CVaR with window functions</li>
             <li>amplitude estimation</li><li>Bayesian inference with amplified sampling</li></ul>
-        <div class="links"><a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/05_finance.sql">Read</a>
-          <a href="https://github.com/quantag/cpu-qpu/raw/main/examples/postgres/05_finance.sql">Download</a></div></div>
+        <div class="links"><a href="https://docs.qnative.site/examples/postgres/05_finance.sql">Read</a>
+          <a href="https://docs.qnative.site/examples/postgres/05_finance.sql">Download</a></div></div>
       <div class="card"><span class="file">06_machine_learning.sql</span><h3>Machine learning</h3>
         <ul><li>a quantum kernel between the rows of a table</li><li>a nearest-neighbour classifier on it</li>
             <li>clustering without labels, with QAOA</li></ul>
-        <div class="links"><a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/06_machine_learning.sql">Read</a>
-          <a href="https://github.com/quantag/cpu-qpu/raw/main/examples/postgres/06_machine_learning.sql">Download</a></div></div>
+        <div class="links"><a href="https://docs.qnative.site/examples/postgres/06_machine_learning.sql">Read</a>
+          <a href="https://docs.qnative.site/examples/postgres/06_machine_learning.sql">Download</a></div></div>
     </div>
     <p>A taste of the second file: Grover's algorithm finds a row of a table of 16 in 3 rounds, where checking row by
        row takes 8 on average, and the answer joins back to the table.</p>
@@ -404,7 +404,7 @@ sudo -u postgres psql -c "CREATE EXTENSION qnative"</pre>
       <tr><td><code>the backend ibm is not enabled on this server</code></td><td>A superuser has to allow quantum hardware first; see above.</td></tr>
     </table>
     <p>For help, write to <a href="mailto:sergii.salata@quantag-it.com">sergii.salata@quantag-it.com</a> or open an
-       issue on <a href="https://github.com/quantag/cpu-qpu/issues">GitHub</a>. Every function, with all its
+       issue on <a href="https://github.com/quantag/qnative-releases/issues">GitHub</a>. Every function, with all its
        options, is described in the <a href="../functions/overview.html">QNative documentation</a>, and the
        extension itself in <a href="../runtimes/postgres.html">PostgreSQL extension</a>.</p>
   </div>
@@ -413,8 +413,8 @@ sudo -u postgres psql -c "CREATE EXTENSION qnative"</pre>
 
 <footer>
   <div class="wrap">
-    <span>QNative for PostgreSQL by Quantag IT Solutions GmbH, München. Free and open source (Apache-2.0).</span>
-    <nav aria-label="About"><a href="../runtimes/postgres.html">Documentation</a><a href="../excel-web/">Quantum in Excel</a><a href="https://github.com/quantag/cpu-qpu">GitHub</a><a href="../index.html">QNative</a></nav>
+    <span>QNative for PostgreSQL by Quantag IT Solutions GmbH, München. Free of charge.</span>
+    <nav aria-label="About"><a href="../runtimes/postgres.html">Documentation</a><a href="../excel-web/">Quantum in Excel</a><a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a><a href="../index.html">QNative</a></nav>
   </div>
 </footer>
 
