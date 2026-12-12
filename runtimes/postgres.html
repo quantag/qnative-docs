@@ -113,7 +113,7 @@ image. On other systems, <a href="#build-it">build it</a>.</p>
 </ol>
 <p><code>sql
    SELECT qnative();
-   -- QNative for PostgreSQL 1.1 (libqarm 1.0.0, QISA 1.4); backend exact: exact results on this computer; config: none
+   -- QNative for PostgreSQL 1.2 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
    SELECT * FROM qcounts('h 0; cx 0 1', 1000);
    --  outcome | count
    --  00      |   507
@@ -206,7 +206,7 @@ functions can send one. <a href="#backends-and-settings">Backends and settings</
 <td><code>n</code> numbers, as rows, from one call of the backend</td>
 </tr>
 <tr>
-<td><code>qcounts(circuit, [shots], [backend], [outcomes])</code></td>
+<td><code>qcounts(circuit, [shots], [backend], [outcomes], [oracle])</code></td>
 <td>rows <code>(outcome text, count bigint)</code>; <code>shots</code> is 1000</td>
 </tr>
 <tr>
@@ -250,6 +250,14 @@ statement ends at a semicolon or a new line. The last character of a Pauli strin
 SELECT qenergy('II -1.0524; IZ 0.3979; ZI -0.3979; ZZ -0.0113; XX 0.1809; II 0.7200',   -- H2
                'ry 0 p0; x 1; cx 0 1', ARRAY[-2.9184]);
 </code></pre>
+<p>A circuit's <code>oracle</code> and <code>phase</code> lines take their function from <code>qcounts</code>' fifth argument, <code>oracle</code>: the values
+f(0), f(1), ... as an array, which a query can make (a two-dimensional array has a column for each oracle). See
+<a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a>.</p>
+<pre><code class="language-sql">SELECT * FROM qcounts('h 0-2; oracle 0-2 3-4', 1000,
+                      oracle =&gt; ARRAY(SELECT x % 3 FROM generate_series(0, 7) AS x)::float8[]);
+</code></pre>
+<p>The extension's version 1.2 has this argument; a database made with an earlier version gets it with
+<code>ALTER EXTENSION qnative UPDATE;</code>.</p>
 <p>A Hamiltonian that is a table becomes that text with <code>string_agg</code>, which is plain SQL:</p>
 <pre><code class="language-sql">CREATE TABLE h2 (pauli text, coeff float8);              -- one term in each row
 SELECT * FROM qvqe((SELECT string_agg(pauli || ' ' || coeff, '; ') FROM h2), 'ry 0 p0; x 1; cx 0 1');
@@ -321,7 +329,7 @@ and in the folder <code>examples</code> of each package after v1.9.0. Each examp
 </tr>
 <tr>
 <td><a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/02_algorithms.sql" target="_blank" rel="noopener"><code>02_algorithms.sql</code></a></td>
-<td>Deutsch-Jozsa, Bernstein-Vazirani, Simon, Grover's search over a table, phase estimation, Shor's factoring of 15, quantum counting, a quantum walk</td>
+<td>Deutsch-Jozsa, Bernstein-Vazirani, Simon, Grover's search over a table, phase estimation, Shor's factoring of 15, and of 4369 = 17 x 257 with an oracle, quantum counting, a quantum walk</td>
 </tr>
 <tr>
 <td><a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/03_optimization.sql" target="_blank" rel="noopener"><code>03_optimization.sql</code></a></td>

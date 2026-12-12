@@ -66,7 +66,7 @@ you can also build the add-in yourself (<a href="#build-it">Build it</a>).</p>
 <p><code>#NAME?</code> in a cell means Excel did not know the function when it read the formula. If the add-in was loaded after
 the workbook was opened, close the workbook and open it again.</p>
 <p><strong>Which version is installed.</strong> From the release after v1.7.0 on, the add-in names its release in three places:
-<code>=QNATIVE()</code> (<code>QNative for Excel 1.1, release 1.8.0 (...</code>), the Add-ins dialog, and the file's <strong>Properties &gt;
+<code>=QNATIVE()</code> (<code>QNative for Excel 1.2, release ...</code>), the Add-ins dialog, and the file's <strong>Properties &gt;
 Details</strong> (File version and Product version). Earlier add-ins do not; tell them apart by <code>=QNATIVE()</code>:</p>
 <div class="table"><table>
 <thead>
@@ -77,8 +77,12 @@ Details</strong> (File version and Product version). Earlier add-ins do not; tel
 </thead>
 <tbody>
 <tr>
-<td><code>QNative for Excel 1.1 (</code></td>
-<td>v1.7.0: has <code>QAOA</code></td>
+<td><code>QNative for Excel 1.2</code></td>
+<td>after v1.9.0: <code>QCOUNTS</code> has <code>oracle</code>, circuits have <code>oracle</code>, <code>phase</code>, <code>qft</code> and ranges</td>
+</tr>
+<tr>
+<td><code>QNative for Excel 1.1</code></td>
+<td>v1.7.0 to v1.9.0: has <code>QAOA</code></td>
 </tr>
 <tr>
 <td><code>QNative for Excel 1.0 (</code></td>
@@ -133,7 +137,7 @@ admin center (<strong>Settings &gt; Integrated apps &gt; Upload custom apps</str
 <tr>
 <td>functions, arguments, results, messages</td>
 <td></td>
-<td>the same: both are adapters of the same core</td>
+<td>the same: both are adapters of the same core, except <code>QCOUNTS</code>' <code>oracle</code> argument (QNative 1.2), which the web add-in gets once its Microsoft Marketplace listing is through</td>
 </tr>
 <tr>
 <td>backends</td>
@@ -147,8 +151,8 @@ admin center (<strong>Settings &gt; Integrated apps &gt; Upload custom apps</str
 </tr>
 <tr>
 <td><code>=QNATIVE()</code></td>
-<td><code>QNative for Excel 1.1, release ...</code></td>
-<td><code>QNative for Excel (JavaScript) 1.1 (...</code></td>
+<td><code>QNative for Excel 1.2, release ...</code></td>
+<td><code>QNative for Excel (JavaScript) 1.2 (...</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -305,7 +309,7 @@ the add-in's zip after v1.8.0, in its folder <code>algorithms</code>: <strong><a
 <tbody>
 <tr>
 <td><code>QNative-fundamental-algorithms.xlsx</code></td>
-<td>QFT, phase estimation, Shor (15 = 3 x 5), Deutsch-Jozsa, Bernstein-Vazirani, Simon, Grover, amplitude amplification, amplitude estimation, quantum walk</td>
+<td>QFT, phase estimation, Shor (15 = 3 x 5), breaking a tiny RSA key (Shor with an oracle: 4369 = 17 x 257, 21 qubits), Deutsch-Jozsa, Bernstein-Vazirani, Simon, Grover, amplitude amplification, amplitude estimation, quantum walk</td>
 </tr>
 <tr>
 <td><code>QNative-optimization-algorithms.xlsx</code></td>
@@ -353,7 +357,7 @@ too: the same circuit then runs on a quantum computer, and the results show its 
 <td>numbers from 0 to 1: one, or a table</td>
 </tr>
 <tr>
-<td><code>QCOUNTS(circuit, [shots], [backend], [outcomes])</code></td>
+<td><code>QCOUNTS(circuit, [shots], [backend], [outcomes], [oracle])</code></td>
 <td>a table of outcome and count. With <code>outcomes</code> (cells such as <code>00</code> and <code>11</code>), the counts of those, in the same shape</td>
 </tr>
 <tr>
@@ -382,7 +386,7 @@ too: the same circuit then runs on a quantum computer, and the results show its 
 select the cells first and enter the formula with <strong>Ctrl+Shift+Enter</strong>. An array formula is edited the same way: change
 it, then press Ctrl+Shift+Enter, or Excel says "You can't change part of an array".</p>
 <p>When a call cannot run, the cell shows the reason as text, for example
-<code>#QNATIVE! circuit: unknown gate "hh" (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx)</code>.</p>
+<code>#QNATIVE! circuit: unknown gate "hh" (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)</code>.</p>
 <h2 id="writing-circuits-and-hamiltonians">Writing circuits and Hamiltonians</h2>
 <p><strong>A circuit</strong> is text, or a range of cells with one gate in each row:</p>
 <div class="table"><table>
@@ -423,8 +427,28 @@ it, then press Ctrl+Shift+Enter, or Excel says "You can't change part of an arra
 <td><code>ccx</code> (<code>toffoli</code>)</td>
 <td>three qubits: two controls, then the target</td>
 </tr>
+<tr>
+<td><code>h 0-7</code></td>
+<td>a one-qubit gate on each qubit of a range</td>
+</tr>
+<tr>
+<td><code>qft 0-7</code>, <code>iqft 0-7</code></td>
+<td>the quantum Fourier transform of a range of qubits, and its inverse</td>
+</tr>
+<tr>
+<td><code>oracle 0-7 8-11</code></td>
+<td>adds f(x) to qubits 8-11, x on qubits 0-7; f is <code>QCOUNTS</code>' fifth argument, a column of cells: f(0), f(1), ...</td>
+</tr>
+<tr>
+<td><code>phase 0-4</code></td>
+<td>flips the sign where f(x) = 1: Grover's marking oracle</td>
+</tr>
 </tbody>
 </table></div>
+<p><code>=QCOUNTS("h 0-7; oracle 0-7 8-11; iqft 0-7", 1000, , , B2:B257)</code> is Shor's period finding for 15 when B2:B257 hold
+7^x mod 15 for x = 0 to 255 (<code>=MOD(B1*7, 15)</code> filled down from <code>1</code> in B2). See
+<a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a>. The web add-in gets the fifth
+argument after its Marketplace listing.</p>
 <p>Qubits are numbered from 0, and every qubit is measured at the end. Empty rows and a heading row are skipped. On
 <code>exact</code> and <code>simulator</code> a circuit has up to 24 qubits.</p>
 <p><strong>An outcome</strong> is written with qubit 0 last, as Qiskit writes it: <code>011</code> means qubits 0 and 1 gave 1 and qubit 2

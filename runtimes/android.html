@@ -118,7 +118,7 @@ in C with <code>qn_call</code>:</p>
 <td><a href="../functions/qrand.html">QRAND</a></td>
 </tr>
 <tr>
-<td><code>QCOUNTS(circuit, [shots], [backend], [outcomes])</code></td>
+<td><code>QCOUNTS(circuit, [shots], [backend], [outcomes], [oracle])</code></td>
 <td><code>QN_F_COUNTS</code></td>
 <td><a href="../functions/qcounts.html">QCOUNTS</a></td>
 </tr>
@@ -169,16 +169,17 @@ push the library and the program of the device's ABI, and run it:</p>
 <pre><code>adb push jniLibs/arm64-v8a/libqarm.so check/arm64-v8a/qnative_check /data/local/tmp/
 adb shell &quot;cd /data/local/tmp &amp;&amp; chmod 755 qnative_check &amp;&amp; LD_LIBRARY_PATH=. ./qnative_check&quot;
 </code></pre>
-<pre><code>ok   the library: libqarm 1.0.0, QISA 1.4, 64-bit, backend exact
-ok   QNATIVE: QNative for Android 1.1 (libqarm 1.0.0, QISA 1.4); backend exact: exact results on this computer; config: none
+<pre><code>ok   the library: libqarm 1.0.0, QISA 1.5, 64-bit, backend exact
+ok   QNATIVE: QNative for Android 1.2 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
 ok   QRAND: 2 x 3 numbers from 0 to 1
 ok   QCOUNTS: a Bell pair: 00 512, 11 488
 ok   QCOUNTS on the simulator: GHZ on 18 qubits: all 0 212, all 1 188
+ok   QCOUNTS with an oracle: Shor for 15: 16 outcomes, every one on a peak
 ok   QENERGY: H2: -1.137306 Ha
 ok   QVQE: -1.414214 at (1.5708, -2.3562)
 ok   QEVOLVE: &lt;Z&gt; = 1.0000, 0.8776, 0.5403
 ok   QAOA: the cut 1010, cost -4, in 51% of the shots
-ok   a wrong circuit is refused: circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx)
+ok   a wrong circuit is refused: circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)
 ok   the ibm backend is refused: QCIRC refused: ibm: libqarm was built without libcurl or another HTTP client (QARM_NO_CURL): no ibm backend
 PASS
 </code></pre>

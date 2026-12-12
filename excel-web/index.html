@@ -312,7 +312,7 @@
          classical one. Download them all at once in <a href="https://github.com/quantag/cpu-qpu/releases/latest/download/qnative-excel.zip">qnative-excel.zip</a> (folder
          <code>algorithms</code>), or one at a time:</p>
       <table class="plain">
-        <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-fundamental-algorithms.xlsx">Fundamentals</a></td><td>Grover's search, Shor's factoring of 15, the quantum Fourier transform and the other textbook algorithms</td></tr>
+        <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-fundamental-algorithms.xlsx">Fundamentals</a></td><td>Grover's search, Shor's factoring of 15, breaking a tiny RSA key, the quantum Fourier transform and the other textbook algorithms</td></tr>
         <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-optimization-algorithms.xlsx">Optimization</a></td><td>QAOA, VQE, annealing and other ways to find the best choice</td></tr>
         <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-simulation-and-chemistry.xlsx">Chemistry and simulation</a></td><td>the energy curve of the hydrogen molecule, and how quantum systems change over time</td></tr>
         <tr><td><a href="https://github.com/quantag/cpu-qpu/raw/main/examples/excel/algorithms/QNative-quantum-machine-learning.xlsx">Machine learning</a></td><td>classifiers, clustering and neural networks on qubits</td></tr>
@@ -327,6 +327,39 @@
         <figcaption>Molecule: QNative finds the lowest point of the energy curve.</figcaption></figure>
       <figure><img src="shot-dynamics.png" alt="The Dynamics sheet: the average direction of four magnets against time" width="1366" height="768" loading="lazy">
         <figcaption>Dynamics: four magnets after a field is switched on.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="rsa">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Break a tiny RSA key</h2>
+      <p>RSA locks much of the internet's traffic. Alice publishes a number n made of two secret primes, and anyone can
+         lock a message with it; only someone who knows the primes can unlock it. Finding them is what a large quantum
+         computer could do with Shor's algorithm. The sheet <b>Break RSA</b> of the Fundamentals workbook does it with a
+         13-bit key, n = 4369 (<code>1000100010001</code> in bits): Alice locks the 4 letters of <code>QNTM</code>,
+         one formula finds her primes, and Excel unlocks the message.</p>
+    </div>
+    <table class="grid" aria-label="Break RSA: the message, locked and unlocked">
+      <tr><th class="row"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+      <tr><th class="row">1</th><td class="h">Letter</td><td class="h">Byte</td><td class="h">Locked</td><td class="h">Locked, in bits</td><td class="h">Unlocked by Eve</td></tr>
+        <tr><th class="row">2</th><td>Q</td><td class="n">81</td><td class="n">3464</td><td>0110110001000</td><td>Q</td></tr>
+        <tr><th class="row">3</th><td>N</td><td class="n">78</td><td class="n">3729</td><td>0111010010001</td><td>N</td></tr>
+        <tr><th class="row">4</th><td>T</td><td class="n">84</td><td class="n">3399</td><td>0110101000111</td><td>T</td></tr>
+        <tr><th class="row">5</th><td>M</td><td class="n">77</td><td class="n">790</td><td>0001100010110</td><td>M</td></tr>
+    </table>
+    <div class="prose">
+      <p>The quantum part is one formula. Column Q holds a^x mod n for x = 0 to 255, made by ordinary formulas
+         (1 in Q5, then <code>=MOD(Q5*15, 4369)</code> filled down); the circuit puts every x into 8 qubits at once, writes a^x mod n
+         into 13 more, and turns the repetition into peaks:</p>
+      <pre>=QCOUNTS("h 0-7; oracle 0-7 8-20; iqft 0-7", 20, , , Q5:Q260)</pre>
+      <p>From the peaks the sheet reads the period, 32, then the primes 17 and 257, Alice's private key, and her
+         message. 20 measurements of 21 qubits are enough, and they run on this computer in a moment.</p>
+      <p class="note">The key is tiny on purpose: 21 qubits are about the most a laptop imitates exactly. A real 2048-bit
+         key needs thousands of error-corrected qubits, far beyond today's machines. The <code>oracle</code> line needs
+         QNative 1.2: the Windows add-in from the release after v1.9.0, and the web add-in once its Marketplace listing
+         is through.</p>
     </div>
   </div>
 </section>

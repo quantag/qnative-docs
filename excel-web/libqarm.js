@@ -324,7 +324,7 @@ export class Library {
   }
   QNATIVE(backend) { return this.call("QNATIVE", backend); }
   QRAND(rows, columns, backend) { return this.call("QRAND", rows, columns, backend); }
-  QCOUNTS(circuit, shots, backend, outcomes) { return this.call("QCOUNTS", circuit, shots, backend, outcomes); }
+  QCOUNTS(circuit, shots, backend, outcomes, oracle) { return this.call("QCOUNTS", circuit, shots, backend, outcomes, oracle); }
   QENERGY(hamiltonian, ansatz, parameters, shots, backend) { return this.call("QENERGY", hamiltonian, ansatz, parameters, shots, backend); }
   QVQE(hamiltonian, ansatz, start, backend, iterations) { return this.call("QVQE", hamiltonian, ansatz, start, backend, iterations); }
   QEVOLVE(hamiltonian, observable, times, initial, accuracy, backend) { return this.call("QEVOLVE", hamiltonian, observable, times, initial, accuracy, backend); }

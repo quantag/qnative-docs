@@ -62,7 +62,7 @@ and tools, and for any place where a native library cannot go.</p>
 <pre><code class="language-bash">git clone https://github.com/quantag/cpu-qpu &amp;&amp; cd cpu-qpu
 node bindings/js/examples/demo.mjs
 </code></pre>
-<pre><code>libqarm 1.0.0 (QISA 1.4), backend exact
+<pre><code>libqarm 1.0.0 (QISA 1.5), backend exact
 Bell: 00 453, 11 547
 H2: E = -1.137306 Ha at theta = -2.9181 (exact ground state -1.137306 Ha)
 </code></pre>
@@ -72,7 +72,7 @@ package (<code>bindings/js/package.json</code>), so <code>npm install path/to/cp
 <pre><code class="language-js">import { Library } from &quot;libqarm&quot;;
 const q = await Library.load();
 console.log(q.QNATIVE());
-// QNative for JavaScript 1.1 (libqarm 1.0.0, QISA 1.4); backend exact: exact results on this computer; config: none
+// QNative for JavaScript 1.2 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
 </code></pre>
 <h2 id="the-functions">The functions</h2>
 <p>Each function has a page of its own, with its arguments, its defaults and its call on every platform:
@@ -91,7 +91,7 @@ console.log(q.QNATIVE());
 <td>a number from 0 to 1, or rows of them</td>
 </tr>
 <tr>
-<td><code>q.QCOUNTS(circuit, [shots], [backend], [outcomes])</code></td>
+<td><code>q.QCOUNTS(circuit, [shots], [backend], [outcomes], [oracle])</code></td>
 <td>rows <code>[outcome, count]</code>; with <code>outcomes</code> (such as <code>["00", "11"]</code>), the counts of those, in one row</td>
 </tr>
 <tr>
@@ -126,7 +126,7 @@ console.log(q.QNATIVE());
 <li>A list of numbers is an array: <code>[0, 0.25, 0.5]</code> is one row, <code>[[0.4], [0.8]]</code> two rows of one parameter.</li>
 <li>A result of one cell is a value; a result that would fill cells is an array of rows.</li>
 <li>A call that cannot run throws a <code>QarmError</code> with the core's message, such as
-  <code>circuit: unknown gate "hh" (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx)</code>.</li>
+  <code>circuit: unknown gate "hh" (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)</code>.</li>
 </ul>
 <p>Circuits, Hamiltonians and ansätze are written as in Excel; see
 <a href="excel.html#writing-circuits-and-hamiltonians">Writing circuits and Hamiltonians</a>. The last character of a Pauli

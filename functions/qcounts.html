@@ -20,7 +20,7 @@
   <main>
     <article><h1 id="qcounts-run-a-circuit">QCOUNTS: run a circuit</h1>
 <p>Runs a quantum circuit many times and measures every qubit: a table of the outcomes and how often each came.</p>
-<pre><code>QCOUNTS(circuit, [shots], [backend], [outcomes])
+<pre><code>QCOUNTS(circuit, [shots], [backend], [outcomes], [oracle])
 </code></pre>
 <h2 id="arguments">Arguments</h2>
 <div class="table"><table>
@@ -52,6 +52,11 @@
 <td>outcomes such as <code>00</code> and <code>11</code>: the result is then the counts of these</td>
 <td>every outcome that came</td>
 </tr>
+<tr>
+<td><code>oracle</code></td>
+<td>the values f(0), f(1), ... of the function in the circuit's <code>oracle</code> and <code>phase</code> lines: see <a href="language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a></td>
+<td>the circuit has no oracle</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="result">Result</h2>
@@ -79,17 +84,17 @@ compiled for the device and run there as one job, and a few other outcomes appea
 <tbody>
 <tr>
 <td>Excel</td>
-<td><code>=QCOUNTS(circuit, shots, backend, outcomes)</code></td>
+<td><code>=QCOUNTS(circuit, shots, backend, outcomes, oracle)</code></td>
 <td>two columns of cells: outcome, count. With <code>outcomes</code>: the counts, in the shape of those cells</td>
 </tr>
 <tr>
 <td>PostgreSQL</td>
-<td><code>SELECT * FROM qcounts(circuit, shots, backend, outcomes)</code></td>
+<td><code>SELECT * FROM qcounts(circuit, shots, backend, outcomes, oracle)</code></td>
 <td>rows <code>(outcome text, count bigint)</code>. With <code>outcomes</code>: a row for each outcome asked for</td>
 </tr>
 <tr>
 <td>JavaScript</td>
-<td><code>q.QCOUNTS(circuit, shots, backend, outcomes)</code></td>
+<td><code>q.QCOUNTS(circuit, shots, backend, outcomes, oracle)</code></td>
 <td>an array of <code>[outcome, count]</code>. With <code>outcomes</code>: the counts, in the shape of that array</td>
 </tr>
 </tbody>
@@ -99,6 +104,8 @@ compiled for the device and run there as one job, and a few other outcomes appea
 =QCOUNTS(A2:C4, 1000)                           the circuit in cells: one gate in each row
 =QCOUNTS(A2:C4, 1000, &quot;simulator&quot;)
 =QCOUNTS(A2:C4, 1000, , E2:E5)                  the counts of the outcomes in E2:E5
+=QCOUNTS(&quot;h 0-7; oracle 0-7 8-11; iqft 0-7&quot;, 1000, , , B2:B257)
+                                                Shor's period finding, f(x) in B2:B257
 </code></pre>
 <p>The first formula fills two columns:</p>
 <div class="table"><table>
@@ -135,6 +142,9 @@ SELECT * FROM qcounts('h 0; cx 0 1', 1000, 'simulator');
 SELECT * FROM qcounts('h 0; cx 0 1', backend =&gt; 'simulator');     -- arguments by name; shots is 1000
 SELECT * FROM qcounts('h 0; cx 0 1', 1000, outcomes =&gt; ARRAY['00', '01', '10', '11']);
 --  00 | 542,  01 | 0,  10 | 0,  11 | 458: a row for each outcome asked for
+SELECT * FROM qcounts('h 0-2; oracle 0-2 3-4', 1000,
+                      oracle =&gt; ARRAY(SELECT x % 3 FROM generate_series(0, 7) AS x)::float8[]);
+--  the 8 inputs x, each with x mod 3 beside it
 </code></pre>
 <p>The result is rows, so it joins, filters and aggregates like a table:</p>
 <pre><code class="language-sql">SELECT outcome, count, round(100.0 * count / sum(count) OVER (), 1) AS percent
@@ -145,11 +155,14 @@ FROM qcounts('h 0; cx 0 1', 1000);
 q.QCOUNTS([[&quot;h&quot;, 0], [&quot;cx&quot;, 0, 1]], 1000)       // the circuit as an array of rows
 q.QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000, &quot;simulator&quot;)
 q.QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000, null, [&quot;00&quot;, &quot;01&quot;, &quot;10&quot;, &quot;11&quot;])    // the counts, in one row: such as [[526, 0, 0, 474]]
+q.QCOUNTS(&quot;h 0-1; phase 0-1 2; h 0-1; phase 0-1; h 0-1&quot;, 100, null, null, [[0, 0], [1, 0], [1, 1], [1, 0]])   // [[&quot;10&quot;, 100]]
 </code></pre>
 <p>With <code>outcomes</code>, the result has the shape of that array: <code>["00", "11"]</code> is one row and gives one row of counts,
 and <code>[["00"], ["11"]]</code> is two rows and gives two.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
-<pre><code>circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx)
+<pre><code>circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)
+circuit: oracle 0-7 8-11 needs the oracle argument: the values f(0), f(1), ... in a column
+circuit: oracle 0-2 3-4: 3 input qubits need 8 values, the table has 5
 circuit: rx takes 1 qubit and an angle
 circuit: 31 qubits; the exact backend takes up to 24
 QCOUNTS: shots, 1 to 1000000

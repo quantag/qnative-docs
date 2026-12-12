@@ -32,6 +32,14 @@ source (<code>qemu-10.2.4.tar.xz</code>, for the GPL). Published ISA versions ar
 <li><strong>ISA 1.5, table oracles:</strong> <code>ORACLE</code> and <code>PHASE</code> gates in circuits, the classical function given by a table of
   its values (<code>qarm_table</code>, <code>qarm_table_gate</code>), the Table profile. On the state vectors (libqarm, the QEMU plugin,
   <code>qarm_exec.py</code>); ibm and qdmi refuse them for now. See <a href="../qarm/circuits.html#table-oracles-oracle-and-phase">table oracles</a>.</li>
+<li><strong>QNative 1.2: oracles in the functions.</strong> A circuit may have <code>oracle 0-7 8-11</code> and <code>phase 0-4</code> lines, whose
+  function is <code>QCOUNTS</code>' new <code>oracle</code> argument (a column in Excel, an array in SQL and JavaScript); <code>qft 0-7</code> and
+  <code>iqft 0-7</code>; one-qubit gates on a range, <code>h 0-7</code>. PostgreSQL: extension 1.2 (<code>ALTER EXTENSION qnative UPDATE</code>).
+  The web add-in gets the <code>oracle</code> argument after its Marketplace listing. See
+  <a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a>.</li>
+<li><strong>Break RSA</strong>, a new sheet of the Fundamentals workbook: Alice locks a 4-letter message with a 13-bit RSA key
+  (4369 = 17 x 257), one <code>QCOUNTS</code> formula with an oracle runs Shor's algorithm on 21 qubits, and the sheet finds
+  the primes, the private key and the message. Also on <a href="https://docs.qnative.site/excel-web/#rsa" target="_blank" rel="noopener">Quantum in Excel</a>.</li>
 </ul>
 <h2 id="v190-2026-12-12">v1.9.0 (2026-12-12)</h2>
 <ul>

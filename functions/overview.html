@@ -41,7 +41,7 @@ q.QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000)                    JavaScript
 <td>random numbers from 0 to 1</td>
 </tr>
 <tr>
-<td><a href="qcounts.html"><code>QCOUNTS(circuit, [shots], [backend], [outcomes])</code></a></td>
+<td><a href="qcounts.html"><code>QCOUNTS(circuit, [shots], [backend], [outcomes], [oracle])</code></a></td>
 <td>runs a circuit and measures every qubit: each outcome and its count</td>
 </tr>
 <tr>
@@ -269,9 +269,9 @@ to keep an API key secret, so the JavaScript module has the two local backends o
 <h2 id="errors">Errors</h2>
 <p>A call that cannot run says why. The reason is the core's text, so it is the same on every platform. Only the way
 it is shown differs:</p>
-<pre><code>#QNATIVE! circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx)     Excel: the text of the cell
-ERROR:  circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx)       PostgreSQL: an SQL error
-circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx)               JavaScript: a QarmError's message
+<pre><code>#QNATIVE! circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)     Excel: the text of the cell
+ERROR:  circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)       PostgreSQL: an SQL error
+circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)               JavaScript: a QarmError's message
 </code></pre>
 <h2 id="another-platform">Another platform</h2>
 <p>A new platform needs an adapter and nothing else. The core's interface is four calls

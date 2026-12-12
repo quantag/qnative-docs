@@ -180,7 +180,7 @@ sudo -u postgres psql -c "CREATE EXTENSION qnative"</pre>
 <pre class="sql"><span class="k">SELECT</span> qnative();</pre>
 <pre class="out differ">                                                      qnative
 -------------------------------------------------------------------------------------------------------------------
- QNative for PostgreSQL 1.1 (libqarm 1.0.0, QISA 1.4); backend exact: exact results on this computer; config: none</pre>
+ QNative for PostgreSQL 1.2 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none</pre>
     <p class="note">Everything on this page runs on the server's own processor, which imitates a small quantum
        computer exactly. Nothing is sent anywhere. Managed PostgreSQL services do not take extensions of your own:
        use a server you control, or the official Docker image.</p>
@@ -273,6 +273,28 @@ sudo -u postgres psql -c "CREATE EXTENSION qnative"</pre>
 ------------+-------
  0000000000 |   500
  1111111111 |   500</pre>
+    <h3>The classical part of an algorithm, as an array</h3>
+    <p>Most quantum algorithms run an ordinary function on every input at once: Grover's search a test, Shor's
+       factoring a power. An <code>oracle</code> line puts that function into the circuit, and its values come as
+       an array, which a query can compute. Here f(x) = x mod 3 for the 8 inputs of qubits 0-2, added to qubits 3-4;
+       <code>h 0-2</code> is <code>h</code> on each of qubits 0 to 2. Each outcome is an input with f of it in front.</p>
+<pre class="sql"><span class="k">SELECT</span> * <span class="k">FROM</span> qcounts('h 0-2; oracle 0-2 3-4', 8000,
+                      oracle => <span class="k">ARRAY</span>(<span class="k">SELECT</span> x % 3 <span class="k">FROM</span> generate_series(0, 7) <span class="k">AS</span> x)::float8[])
+<span class="k">ORDER BY</span> outcome;</pre>
+<pre class="out vary"> outcome | count
+---------+-------
+ 00000   |  1000
+ 00011   |  1000
+ 00110   |  1000
+ 01001   |  1000
+ 01100   |  1000
+ 01111   |  1000
+ 10010   |  1000
+ 10101   |  1000</pre>
+    <p class="varies">The counts vary a little from run to run.</p>
+    <p>With <code>iqft</code>, the inverse quantum Fourier transform, this is Shor's algorithm: the second example
+       file factors 4369 = 17 × 257 on 21 qubits that way. A <code>phase</code> line marks the rows Grover's search
+       looks for. See <a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a>.</p>
     <h3>A molecule from a table</h3>
     <p>A Hamiltonian, the energy of a physical system, is a table of terms. <code>qvqe</code> finds the lowest energy
        a circuit with a parameter can reach: here the hydrogen molecule, −1.137 Hartree, as chemistry textbooks
@@ -303,7 +325,7 @@ sudo -u postgres psql -c "CREATE EXTENSION qnative"</pre>
           <a href="https://github.com/quantag/cpu-qpu/raw/main/examples/postgres/01_first_steps.sql">Download</a></div></div>
       <div class="card"><span class="file">02_algorithms.sql</span><h3>The textbook algorithms</h3>
         <ul><li>Deutsch–Jozsa, Bernstein–Vazirani, Simon</li><li>Grover's search over a table</li>
-            <li>the quantum Fourier transform and phase estimation</li><li>Shor's factoring of 15</li>
+            <li>the quantum Fourier transform and phase estimation</li><li>Shor's factoring of 15, and of 4369 with an oracle</li>
             <li>quantum counting, a quantum walk</li></ul>
         <div class="links"><a href="https://github.com/quantag/cpu-qpu/blob/main/examples/postgres/02_algorithms.sql">Read</a>
           <a href="https://github.com/quantag/cpu-qpu/raw/main/examples/postgres/02_algorithms.sql">Download</a></div></div>

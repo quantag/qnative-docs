@@ -111,6 +111,48 @@ number <code>0</code> also names parameter 0.</p>
 </ul>
 <p><strong>An outcome</strong> is the measured bits with qubit 0 last, as Qiskit writes it. After <code>x 0; x 2</code> the outcome is <code>101</code>,
 and <code>011</code> would mean that qubits 0 and 1 gave 1 and qubit 2 gave 0.</p>
+<h2 id="qubit-ranges-the-fourier-transform-and-oracles">Qubit ranges, the Fourier transform and oracles</h2>
+<p>Three more kinds of statement make the textbook algorithms short to write:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>statement</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h 0-7</code></td>
+<td>a one-qubit gate on each qubit of a range: <code>h 0; h 1; ... h 7</code>. <code>ry 0-3 pi/4</code> works too</td>
+</tr>
+<tr>
+<td><code>qft 0-7</code>, <code>iqft 0-7</code></td>
+<td>the quantum Fourier transform on qubits 0 to 7 (qubit 0 its lowest bit), or its inverse. They are made of ordinary gates (H, controlled phases, swaps), so they run on every backend</td>
+</tr>
+<tr>
+<td><code>oracle 0-7 8-11</code></td>
+<td>adds f(x) to qubits 8 to 11, where x is the number on qubits 0 to 7: the classical function of the algorithm. f comes from <code>QCOUNTS</code>' <code>oracle</code> argument</td>
+</tr>
+<tr>
+<td><code>phase 0-4</code></td>
+<td>flips the sign of every x on qubits 0 to 4 where f(x) is 1: the marking oracle of Grover's search</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The oracle argument</strong> is the list of f's values: f(0), f(1), f(2), and so on, as many as the input qubits allow
+(8 input qubits: 256 values). Each value is a whole number that fits in the output qubits (4 output qubits: 0 to
+15); for <code>phase</code>, 0 or 1. In Excel it is a column of cells, which ordinary formulas can fill: <code>=MOD(7^A2, 15)</code>
+filled down from x = 0. In SQL it is an array, and in JavaScript a list. Several oracles in one circuit take one
+column each: <code>oracle 0-7 8-11 2</code> uses the second column.</p>
+<pre><code>h 0-7; oracle 0-7 8-11; iqft 0-7          Shor's period finding for 15, with f(x) = 7^x mod 15
+h 0-1; phase 0-1 2; h 0-1; phase 0-1; h 0-1
+                                          a step of Grover's search on 2 qubits: column 2 marks the answer,
+                                          column 1 (0 1 1 1) reflects about the start
+</code></pre>
+<p>Oracles run on <code>exact</code> and <code>simulator</code>. On <code>ibm</code> and <code>qdmi</code> a circuit with an oracle is refused for now: on a device,
+the table of values must first be turned into gates.</p>
+<p>A table lists f at every input, so filling it takes as many classical steps as the table has rows. That is what
+teaching and testing an algorithm needs; a quantum speed-up needs an oracle compiled from the function's code.</p>
 <h2 id="hamiltonians-and-observables">Hamiltonians and observables</h2>
 <p>A Hamiltonian is for <a href="qenergy.html"><code>QENERGY</code></a>, <a href="qvqe.html"><code>QVQE</code></a> and <a href="qevolve.html"><code>QEVOLVE</code></a>. It is a sum of
 terms, and each statement is one term: a <strong>Pauli string</strong> and its <strong>coefficient</strong>.</p>
@@ -248,7 +290,7 @@ ZZ 0.5                           the same edge, as a string
 </code></pre>
 <h2 id="when-something-is-wrong">When something is wrong</h2>
 <p>The error names the part and says what is expected:</p>
-<pre><code>circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx)
+<pre><code>circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)
 circuit: rx takes 1 qubit and an angle
 circuit: 31 qubits; the exact backend takes up to 24
 hamiltonian: Pauli strings of 2 and 1 qubits
@@ -259,7 +301,7 @@ ansatz, operation 1 (ry): x q | h q | cx a b | cz a b | ry q p [scale] | rz q p 
     <footer>Copyright 2026 Quantag IT Solutions GmbH · Apache License 2.0 ·
       <a href="https://github.com/quantag/cpu-qpu/blob/main/docs/site/functions/language.md" target="_blank" rel="noopener">Source of this page</a></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#statements">Statements</a></li><li><a href="#numbers-qubits-and-parameters">Numbers, qubits and parameters</a></li><li><a href="#circuits">Circuits</a></li><li><a href="#hamiltonians-and-observables">Hamiltonians and observables</a></li><li><a href="#ansatz-circuits">Ansatz circuits</a></li><li><a href="#the-initial-state-of-qevolve">The initial state of QEVOLVE</a></li><li><a href="#costs">Costs</a></li><li><a href="#when-something-is-wrong">When something is wrong</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#statements">Statements</a></li><li><a href="#numbers-qubits-and-parameters">Numbers, qubits and parameters</a></li><li><a href="#circuits">Circuits</a></li><li><a href="#qubit-ranges-the-fourier-transform-and-oracles">Qubit ranges, the Fourier transform and oracles</a></li><li><a href="#hamiltonians-and-observables">Hamiltonians and observables</a></li><li><a href="#ansatz-circuits">Ansatz circuits</a></li><li><a href="#the-initial-state-of-qevolve">The initial state of QEVOLVE</a></li><li><a href="#costs">Costs</a></li><li><a href="#when-something-is-wrong">When something is wrong</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
