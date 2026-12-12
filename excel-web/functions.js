@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // QNative for Excel on the web (and Excel on Mac, and Excel on Windows without the XLL add-in): the worksheet

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // The few WASI (preview 1) calls libqarm.wasm makes, for browsers and Node.js alike, with nothing to install:

@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: Apache-2.0
+-- SPDX-License-Identifier: LicenseRef-QNative-Evaluation
 -- Copyright 2026 Quantag IT Solutions GmbH
 --
 -- QNative for PostgreSQL: the textbook quantum algorithms, in SQL. Deutsch-Jozsa, Bernstein-Vazirani, Simon,

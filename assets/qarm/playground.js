@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // The documentation's playground: libqarm.wasm (bindings/js) in the browser.

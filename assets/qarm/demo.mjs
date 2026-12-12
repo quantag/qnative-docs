@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // node bindings/js/examples/demo.mjs: a Bell pair and the H2 ground state from Node.js, with libqarm.wasm.
