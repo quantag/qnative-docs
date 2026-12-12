@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QNative functions · QNative documentation</title>
-<meta name="description" content="The QNative functions put quantum computing into the tools people already work in: a spreadsheet, a database, a web page. They are the same functions everywhere. There is one implementation of them, t">
+<meta name="description" content="The QNative functions put quantum computing into the tools people already work in: a spreadsheet, a database, a web page, an AI agent. They are the same functions everywhere. There is one implementati">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -20,13 +20,14 @@
   <main>
     <article><h1 id="qnative-functions">QNative functions</h1>
 <p>The QNative functions put quantum computing into the tools people already work in: a spreadsheet, a database, a
-web page. They are the same functions everywhere. There is one implementation of them, the <strong>core</strong>, and each
+web page, an AI agent. They are the same functions everywhere. There is one implementation of them, the <strong>core</strong>, and each
 platform has a small adapter to it.</p>
 <pre><code>=QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000)                     Excel
 SELECT * FROM qcounts('h 0; cx 0 1', 1000);       PostgreSQL
 q.QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000)                    JavaScript
+quantum_circuit {&quot;circuit&quot;: &quot;h 0; cx 0 1&quot;}         an AI agent, through the MCP server
 </code></pre>
-<p>Each of the three lines runs the same circuit 1000 times and gives each outcome with its count.</p>
+<p>Each of the four lines runs the same circuit 1000 times and gives each outcome with its count.</p>
 <h2 id="the-functions">The functions</h2>
 <div class="table"><table>
 <thead>
@@ -67,7 +68,10 @@ q.QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000)                    JavaScript
 </tbody>
 </table></div>
 <p>Arguments in brackets can be left out. Circuits, Hamiltonians, ansätze and costs are written in one small
-language, which is the same on every platform: <a href="language.html">Circuits and Hamiltonians</a>.</p>
+language, which is the same on every platform: <a href="language.html">Circuits and Hamiltonians</a>. Since QNative 1.2 a circuit
+can also hold the classical function of an algorithm, <code>oracle</code> and <code>phase</code> lines with <code>QCOUNTS</code>' <code>oracle</code> argument,
+and the quantum Fourier transform, <code>qft</code> and <code>iqft</code>: see
+<a href="language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a>.</p>
 <p>Each function's page has its arguments, its defaults, its result, and the call on each platform.</p>
 <h2 id="one-core-several-platforms">One core, several platforms</h2>
 <pre><code>  Excel formula            SQL query               JavaScript call
@@ -114,6 +118,11 @@ adapter has a few hundred lines and no quantum code.</p>
 <td>JavaScript</td>
 <td>the module <code>libqarm.wasm</code>, for browsers and Node.js</td>
 <td><a href="../runtimes/webassembly.html">WebAssembly</a></td>
+</tr>
+<tr>
+<td>AI agents (Claude, ChatGPT, Cursor, ...)</td>
+<td>the MCP server <code>qnative-mcp.zip</code>, on the JavaScript module</td>
+<td><a href="../runtimes/mcp.html">AI agents (MCP)</a></td>
 </tr>
 </tbody>
 </table></div>

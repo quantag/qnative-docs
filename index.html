@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QNative: ordinary software on quantum computers · QNative documentation</title>
-<meta name="description" content="">
+<meta name="description" content="New in v1.10.0: oracles in a formula. A circuit can now hold the classical function of a quantum algorithm: oracle 0-7 8-11 writes f(x) into qubits 8-11, phase 0-4 marks the x where f(x) = 1, and qft ">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -27,9 +27,16 @@ the same answers classically.</p>
 <p class="cta"><a class="btn" href="getting-started.html">Get started</a>
 <a class="btn alt" href="playground.html">Try it in your browser</a>
 <a class="btn alt" href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
-<span class="ver">Release v1.9.0 · QISA 1.5 · Quantag IT Solutions GmbH</span></p>
+<span class="ver">Release v1.10.0 · QISA 1.5 · Quantag IT Solutions GmbH</span></p>
 </div>
 
+<p><strong>New in v1.10.0: oracles in a formula.</strong> A circuit can now hold the classical function of a quantum algorithm:
+<code>oracle 0-7 8-11</code> writes f(x) into qubits 8-11, <code>phase 0-4</code> marks the x where f(x) = 1, and <code>qft 0-7</code> and <code>iqft 0-7</code>
+are the quantum Fourier transform. Shor's period finding is one formula,
+<code>=QCOUNTS("h 0-7; oracle 0-7 8-11; iqft 0-7", 1000, , , B2:B257)</code>, with f's values in a column. The sheet
+<a href="https://docs.qnative.site/excel-web/#rsa" target="_blank" rel="noopener">Break RSA</a> breaks a tiny RSA key with it, and AI agents get the same
+functions through an <a href="runtimes/mcp.html">MCP server</a>. See <a href="functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a>
+and the <a href="reference/releases.html">releases</a>.</p>
 <p><img alt="The QNative platform: your software, the toolchain, one binary, the runtimes and the quantum backends" src="images/platform.svg" /></p>
 <h2 id="the-idea">The idea</h2>
 <p>Quantum computers are reached today through separate quantum programs: a circuit, a kernel or a quantum language,
@@ -55,7 +62,7 @@ that already exists:</p>
 <a class="card" href="qarm/auto.html"><b>QArmAuto</b><span>An LLVM pass: search, minimum, count and sum loops in plain C become quantum instructions, with no quantum code.</span></a>
 <a class="card" href="qarm/patch.html"><b>Binary patching</b><span>Adds quantum search to binaries that were built without the platform, ELF and Mach-O, without the source.</span></a>
 <a class="card" href="runtimes/overview.html"><b>Runtimes</b><span><code>qarm-run</code> and the QEMU plugin, <code>qarm_exec.py</code>, the native C runtime libqarm, a 200-line reference runtime.</span></a>
-<a class="card" href="functions/overview.html"><b>QNative functions</b><span>The same quantum functions in Excel, PostgreSQL and JavaScript, with the same names, arguments and results: one core, and an adapter for each platform.</span></a>
+<a class="card" href="functions/overview.html"><b>QNative functions</b><span>The same quantum functions in Excel, PostgreSQL, JavaScript, mobile apps and AI agents (MCP), with the same names, arguments and results; circuits with oracles for Grover and Shor. One core, an adapter for each platform.</span></a>
 <a class="card" href="runtimes/backends.html"><b>Backends</b><span>Exact and sampled simulators, Qiskit Aer with IBM noise models, IBM Quantum hardware, any QDMI device, NVIDIA CUDA-Q.</span></a>
 <a class="card" href="runtimes/transpiler.html"><b>Device compiler in C</b><span>Placement, routing and two-qubit resynthesis for real devices, on par with Qiskit's highest level on most circuits.</span></a>
 </div>
@@ -139,6 +146,11 @@ $ qarm-run -b ibm -c config.json ./game   # the same binary, sent to IBM Quantum
 <td><a href="quantum-cpu/dll.html">QPU libraries</a></td>
 </tr>
 <tr>
+<td>Quantum algorithms from a spreadsheet, a database or an AI agent, with the oracle as a column of values</td>
+<td><code>=QCOUNTS("h 0-7; oracle 0-7 8-11; iqft 0-7", ...)</code>, <code>oracle</code>, <code>phase</code>, <code>qft</code></td>
+<td><a href="functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a>, <a href="functions/qcounts.html">QCOUNTS</a></td>
+</tr>
+<tr>
 <td>Implement QISA in your own emulator, service or hardware</td>
 <td>the specification and conformance program</td>
 <td><a href="reference/isa.html">ISA</a>, <a href="runtimes/writing-a-runtime.html">Writing a runtime</a></td>
@@ -196,7 +208,8 @@ ordinary programs that are ready for quantum hardware, run correctly without it,
 <a href="reference/status.html">Status and limits</a>.</p>
 <h2 id="documentation">Documentation</h2>
 <ul>
-<li><strong>Start:</strong> <a href="getting-started.html">Getting started</a> · <a href="concepts.html">Concepts</a></li>
+<li><strong>Start:</strong> <a href="getting-started.html">Getting started</a> · <a href="concepts.html">Concepts</a> · <a href="https://docs.qnative.site/excel-web/" target="_blank" rel="noopener">Quantum in Excel</a> ·
+  <a href="https://docs.qnative.site/postgres/" target="_blank" rel="noopener">Quantum in SQL</a></li>
 <li><strong>QISA:</strong> <a href="qarm/overview.html">Overview</a> · <a href="qarm/oracles.html">Oracles</a> · <a href="qarm/circuits.html">Circuits</a> ·
   <a href="qarm/dynamic-circuits.html">Dynamic circuits</a> · <a href="qarm/vqe.html">VQE and QAOA</a> · <a href="qarm/evolution.html">Time evolution</a> ·
   <a href="qarm/async.html">Async</a> · <a href="qarm/auto.html">QArmAuto</a> · <a href="qarm/patch.html">Patching</a> · <a href="qarm/x86-64.html">x86-64</a> ·
@@ -210,10 +223,10 @@ ordinary programs that are ready for quantum hardware, run correctly without it,
   <a href="functions/qvqe.html">QVQE</a> · <a href="functions/qevolve.html">QEVOLVE</a> · <a href="functions/qaoa.html">QAOA</a> ·
   <a href="functions/qnative.html">QNATIVE</a></li>
 <li><strong>Runtimes:</strong> <a href="runtimes/overview.html">Overview</a> · <a href="runtimes/qarm-run.html">qarm-run</a> ·
-  <a href="runtimes/qarm-exec.html">qarm_exec.py</a> · <a href="runtimes/qemu.html">QEMU</a> · <a href="runtimes/libqarm.html">libqarm</a> · <a href="runtimes/excel.html">Excel add-in</a> · <a href="runtimes/postgres.html">PostgreSQL extension</a> · <a href="runtimes/webassembly.html">WebAssembly</a> · <a href="runtimes/android.html">Android</a> · <a href="runtimes/ios.html">iOS</a> ·
+  <a href="runtimes/qarm-exec.html">qarm_exec.py</a> · <a href="runtimes/qemu.html">QEMU</a> · <a href="runtimes/libqarm.html">libqarm</a> · <a href="runtimes/excel.html">Excel add-in</a> · <a href="runtimes/postgres.html">PostgreSQL extension</a> · <a href="runtimes/webassembly.html">WebAssembly</a> · <a href="runtimes/android.html">Android</a> · <a href="runtimes/ios.html">iOS</a> · <a href="runtimes/mcp.html">AI agents (MCP)</a> ·
   <a href="runtimes/backends.html">Backends</a> · <a href="runtimes/transpiler.html">Device compiler</a> ·
   <a href="runtimes/writing-a-runtime.html">Writing a runtime</a></li>
-<li><strong>Reference:</strong> <a href="reference/isa.html">ISA 1.4</a> · <a href="reference/c-api.html">C API</a> · <a href="reference/cli.html">CLI</a> ·
+<li><strong>Reference:</strong> <a href="reference/isa.html">ISA 1.5</a> · <a href="reference/c-api.html">C API</a> · <a href="reference/cli.html">CLI</a> ·
   <a href="reference/configuration.html">Configuration</a> · <a href="reference/examples.html">Examples</a> · <a href="reference/testing.html">Testing</a> ·
   <a href="reference/benchmarks.html">Benchmarks</a> · <a href="reference/status.html">Status</a> · <a href="reference/releases.html">Releases</a> · <a href="reference/prior-work.html">Prior work</a> ·
   <a href="reference/glossary.html">Glossary</a></li>

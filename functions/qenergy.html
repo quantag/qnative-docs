@@ -99,6 +99,11 @@ configuration file. On a device, all the sets of one call go in one job.</p>
 <td><code>q.QENERGY(hamiltonian, ansatz, parameters, shots, backend)</code></td>
 <td>a number, or an array of rows for several sets</td>
 </tr>
+<tr>
+<td>AI agents (MCP)</td>
+<td>the tool <code>quantum_energy</code> with <code>hamiltonian</code>, <code>ansatz</code>, <code>parameters</code></td>
+<td><code>energy</code>, a number</td>
+</tr>
 </tbody>
 </table></div>
 <p>The examples use a Hamiltonian of two qubits, <code>ZZ 1; XI 0.5; IX 0.5</code>, and an ansatz with two parameters. Its
@@ -135,6 +140,8 @@ q.QENERGY(&quot;ZZ 1; XI 0.5; IX 0.5&quot;, &quot;ry 0 p0; ry 1 p1; cx 0 1&quot;
 // measured: near -1.41
 </code></pre>
 <p>An array of numbers is one row, and so one set of parameters. An array of arrays is several sets.</p>
+<p>An AI agent calls the function through the <a href="../runtimes/mcp.html">MCP server</a>, which runs it on the JavaScript module: the backends
+are <code>exact</code> and <code>simulator</code>.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <pre><code>parameters: missing (1 for each energy)
 parameters: 1 columns, the ansatz has 2 parameters (one row for each energy)

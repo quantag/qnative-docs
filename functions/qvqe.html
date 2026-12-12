@@ -102,6 +102,11 @@ of an ansatz is at best the lowest energy of the Hamiltonian.</p>
 <td><code>q.QVQE(hamiltonian, ansatz, start, backend, iterations)</code></td>
 <td>one row in an array: <code>[[energy, p0, p1, ...]]</code></td>
 </tr>
+<tr>
+<td>AI agents (MCP)</td>
+<td>the tool <code>quantum_vqe</code> with <code>hamiltonian</code>, <code>ansatz</code>, <code>start</code></td>
+<td><code>energy</code> and <code>parameters</code></td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="excel">Excel</h3>
@@ -133,6 +138,8 @@ const [[energy, ...parameters]] = q.QVQE(&quot;ZZ 1; XI 0.5; IX 0.5&quot;, &quot
 q.QVQE(&quot;ZZ 1; XI 0.5; IX 0.5&quot;, &quot;ry 0 p0; ry 1 p1; cx 0 1&quot;, [1, -2])                    // from another start
 q.QVQE(&quot;ZZ 1; XI 0.5; IX 0.5&quot;, &quot;ry 0 p0; ry 1 p1; cx 0 1&quot;, null, &quot;simulator&quot;, 100)     // measured: near -1.41
 </code></pre>
+<p>An AI agent calls the function through the <a href="../runtimes/mcp.html">MCP server</a>, which runs it on the JavaScript module: the backends
+are <code>exact</code> and <code>simulator</code>.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <pre><code>QVQE on ibm sends one job for each iteration: give the iterations (the 5th argument)
 QVQE: start: 2 numbers, one for each parameter

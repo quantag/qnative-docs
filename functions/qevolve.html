@@ -103,6 +103,11 @@ does the magnetization of these spins change after the field is switched on?".</
 <td><code>q.QEVOLVE(hamiltonian, observable, times, initial, accuracy, backend)</code></td>
 <td>the values, in the shape of the <code>times</code> array; a number for a single time</td>
 </tr>
+<tr>
+<td>AI agents (MCP)</td>
+<td>the tool <code>quantum_evolve</code> with <code>hamiltonian</code>, <code>observable</code>, <code>times</code>, <code>initial</code></td>
+<td><code>times</code> and <code>values</code></td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="excel">Excel</h3>
@@ -139,6 +144,8 @@ q.QEVOLVE(&quot;X 1&quot;, &quot;Z&quot;, 0.25)
 q.QEVOLVE(&quot;ZZI -1; IZZ -1; XII -1; IXI -1; IIX -1&quot;, &quot;IIZ&quot;, [0, 0.5, 1], &quot;001&quot;)
 // [[-1, -0.5767248058026743, 0.03302821818455404]]: three spins, starting with qubit 0 at 1
 </code></pre>
+<p>An AI agent calls the function through the <a href="../runtimes/mcp.html">MCP server</a>, which runs it on the JavaScript module: the backends
+are <code>exact</code> and <code>simulator</code>.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <pre><code>QEVOLVE: the observable has 2 qubits, the Hamiltonian 1
 QEVOLVE: initial: a pattern of up to 1 bits, such as 0101

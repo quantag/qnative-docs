@@ -97,6 +97,11 @@ compiled for the device and run there as one job, and a few other outcomes appea
 <td><code>q.QCOUNTS(circuit, shots, backend, outcomes, oracle)</code></td>
 <td>an array of <code>[outcome, count]</code>. With <code>outcomes</code>: the counts, in the shape of that array</td>
 </tr>
+<tr>
+<td>AI agents (MCP)</td>
+<td>the tool <code>quantum_circuit</code> with <code>circuit</code>, <code>shots</code>, <code>outcomes</code>, <code>oracle</code></td>
+<td><code>counts</code>: each outcome and its count, as JSON, and a line of text</td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="excel">Excel</h3>
@@ -159,6 +164,8 @@ q.QCOUNTS(&quot;h 0-1; phase 0-1 2; h 0-1; phase 0-1; h 0-1&quot;, 100, null, nu
 </code></pre>
 <p>With <code>outcomes</code>, the result has the shape of that array: <code>["00", "11"]</code> is one row and gives one row of counts,
 and <code>[["00"], ["11"]]</code> is two rows and gives two.</p>
+<p>An AI agent calls the function through the <a href="../runtimes/mcp.html">MCP server</a>, which runs it on the JavaScript module: the backends
+are <code>exact</code> and <code>simulator</code>.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <pre><code>circuit: unknown gate &quot;hh&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)
 circuit: oracle 0-7 8-11 needs the oracle argument: the values f(0), f(1), ... in a column

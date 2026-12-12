@@ -147,6 +147,11 @@ instruction set.</p>
 <td><code>q.QAOA(cost, layers, shots, backend, iterations)</code></td>
 <td>one row in an array: <code>[[bits, cost, share, mean]]</code></td>
 </tr>
+<tr>
+<td>AI agents (MCP)</td>
+<td>the tool <code>quantum_optimize</code> with <code>cost</code>, <code>names</code>, <code>layers</code>, <code>shots</code></td>
+<td>the chosen bits (and names), their cost, their share, and whether every choice was tried</td>
+</tr>
 </tbody>
 </table></div>
 <p>The examples solve MaxCut on a graph of 4 vertices and 5 edges: 0–1, 1–2, 2–3, 3–0 and 0–2. A cut puts each
@@ -206,6 +211,8 @@ q.QAOA([[0, 1, 2], [1, 2, 2], [2, 3, 2], [3, 0, 2], [0, 2, 2], [0, 0, -3], [1, 1
 // the cost as an array of rows; 5 layers
 </code></pre>
 <p>The module has the backends <code>exact</code> and <code>simulator</code>.</p>
+<p>An AI agent calls the function through the <a href="../runtimes/mcp.html">MCP server</a>, which runs it on the JavaScript module: the backends
+are <code>exact</code> and <code>simulator</code>.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <pre><code>cost, row 1: i j w (w x_i x_j), i w (w x_i), or a string of I and Z and its coefficient
 cost, row 1: &quot;xz&quot;: a cost has only I and Z

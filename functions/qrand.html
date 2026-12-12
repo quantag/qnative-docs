@@ -83,6 +83,11 @@ precision a number of this kind has.</p>
 <td><code>q.QRAND(rows, columns, backend)</code></td>
 <td>a number, or an array of <code>rows</code> arrays</td>
 </tr>
+<tr>
+<td>AI agents (MCP)</td>
+<td>the tool <code>quantum_random</code> with <code>count</code></td>
+<td><code>numbers</code>, a list</td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="excel">Excel</h3>
@@ -108,6 +113,8 @@ q.QRAND(3)                               // 3 rows of one number: [[0.53], [0.82
 Math.floor(q.QRAND() * 6) + 1            // a die
 </code></pre>
 <p>The module has the backends <code>exact</code> and <code>simulator</code>, so its numbers are pseudo-random.</p>
+<p>An AI agent calls the function through the <a href="../runtimes/mcp.html">MCP server</a>, which runs it on the JavaScript module: the backends
+are <code>exact</code> and <code>simulator</code>.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <pre><code>QRAND: rows and columns, at most 4096 numbers
 backend &quot;cloud&quot;: exact, simulator, ibm or qdmi
