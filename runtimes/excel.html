@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excel add-in · QNative documentation</title>
-<meta name="description" content="QNative for Excel puts quantum computing into worksheet cells. The add-in, qnative.xll, has libqarm built into it. A formula such as =QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000) runs a circuit and fills the cells wi">
+<meta name="description" content="QNative for Excel puts quantum computing into worksheet cells. The add-in, qnative.xll, has libqarm built into it. A formula such as =QAOA(A6:C26) takes a cost from cells, runs the quantum optimizatio">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -16,24 +16,24 @@
   <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
 </header>
 <div class="layout">
-  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html" class="active" aria-current="page">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li></ul></div></aside>
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html" class="active" aria-current="page">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li></ul></div></aside>
   <main>
     <article><h1 id="excel-add-in">Excel add-in</h1>
 <p>QNative for Excel puts quantum computing into worksheet cells. The add-in, <code>qnative.xll</code>, has libqarm built into
-it. A formula such as <code>=QCOUNTS("h 0; cx 0 1", 1000)</code> runs a circuit and fills the cells with outcomes and counts. A
-chart over those cells is a histogram of the measurement. It is one file, with no macros and nothing else to install.</p>
-<pre><code>=QRAND()                                        a random number from 0 to 1
-=QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000)                   a circuit run 1000 times: each outcome and its count
+it. A formula such as <code>=QAOA(A6:C26)</code> takes a cost from cells, runs the quantum optimization algorithm QAOA and
+fills the cells with the best choice: which projects to fund, which assets to hold. It is one file, with no macros
+and nothing else to install.</p>
+<pre><code>=QAOA(A6:C26)                                   the bits that make a cost smallest (QAOA): a portfolio, a graph's cut
+=QRAND()                                        a random number from 0 to 1
 =QENERGY(A6:B11, D6:F8, H6:H38)                 the energy of a Hamiltonian, for each set of parameters
 =QVQE(A6:B11, D6:F8)                            the lowest energy (VQE) and the parameters that give it
 =QEVOLVE(A7:B13, D7:E10, G7:G37)                an observable at each time, evolving under a Hamiltonian
-=QAOA(A6:C26)                                   the bits that make a cost smallest (QAOA): a portfolio, a graph's cut
 =QNATIVE()                                      what is loaded
 </code></pre>
+<p><code>QCOUNTS</code> runs a quantum circuit written in cells: see <a href="#the-functions">The functions</a>.</p>
 <p><strong>A real quantum computer from a cell.</strong> The backend is the last argument of each function, so the same formula runs
 on an IBM quantum computer when it says <code>ibm</code>:</p>
-<pre><code>=QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000, &quot;ibm&quot;)            a Bell pair measured on IBM hardware
-=QRAND(4, 4, &quot;ibm&quot;)                             random numbers from measured qubits
+<pre><code>=QRAND(4, 4, &quot;ibm&quot;)                             random numbers from qubits measured on IBM hardware
 =QENERGY(A6:B11, D6:F8, -2.9184, 4000, &quot;ibm&quot;)   H2's energy at one angle, measured on a device
 </code></pre>
 <p>Excel talks to IBM Quantum's REST API itself. There is no Python, no Qiskit, no Jupyter, and no server in between:
@@ -109,7 +109,7 @@ tells Excel where the add-in's files are, on this site.</p>
 <li>The Home tab gets a <strong>QNative</strong> button. Its task pane says what is loaded, adds a demo sheet (a Bell pair, random
    numbers, H2's lowest energy, a graph cut with QAOA, a spin in a field), and lists the functions with an example
    of each to insert.</li>
-<li>Or type a formula, the same as with <code>qnative.xll</code>: <code>=QCOUNTS("h 0; cx 0 1", 1000)</code>.</li>
+<li>Or type a formula, the same as with <code>qnative.xll</code>: <code>=QRAND(3, 2)</code>.</li>
 </ol>
 <p>On a Mac, copy <code>manifest.xml</code> into <code>~/Library/Containers/com.microsoft.Excel/Data/Documents/wef</code> and open Excel
 again; the add-in is then under <strong>Home &gt; Add-ins</strong>. An organization can give it to everyone from the Microsoft 365
@@ -131,8 +131,8 @@ admin center (<strong>Settings &gt; Integrated apps &gt; Upload custom apps</str
 </tr>
 <tr>
 <td>a formula</td>
-<td><code>=QCOUNTS("h 0; cx 0 1", 1000)</code></td>
-<td>the same: <code>=QCOUNTS("h 0; cx 0 1", 1000)</code>, so a workbook works with either</td>
+<td><code>=QAOA(A6:C26)</code></td>
+<td>the same: <code>=QAOA(A6:C26)</code>, so a workbook works with either</td>
 </tr>
 <tr>
 <td>functions, arguments, results, messages</td>
@@ -188,7 +188,7 @@ copy that folder and change the address in <code>manifest.xml</code>.</p>
    waits for them, and fills the counts and the chart with measurements of real qubits. Next to <code>000</code> and <code>111</code> a few
    other outcomes now appear: the device's noise.</li>
 </ol>
-<p>Any cell can do the same: <code>=QCOUNTS("h 0; cx 0 1", 100, "ibm")</code>. Each call is a job that uses your account's
+<p>Any cell can do the same: <code>=QRAND(4, 4, "ibm")</code>. Each call is a job that uses your account's
 quantum time. <a href="#configuration">Configuration</a> has the details, and how to keep the key out of the file.</p>
 <h2 id="the-demo-workbook">The demo workbook</h2>
 <p><code>QNative-demo.xlsx</code> shows every function, and each sheet has its inputs in yellow cells:</p>
