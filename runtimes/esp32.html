@@ -237,8 +237,7 @@ QNATIVE CHECK DONE PASS
 </code></pre>
 <p>The counts (<code>00 517, 11 483</code>) and the times change from run to run. The last line must be
 <code>QNATIVE CHECK DONE PASS</code>. To leave the monitor: Ctrl+].</p>
-<p>The output above is from Espressif's QEMU, which CI runs on every change. Running on a real ESP-WROOM-32 is not
-checked yet.</p>
+<p>The check passes on a real ESP-WROOM-32 board, and CI runs it on every change in Espressif's QEMU.</p>
 <h3 id="6-your-own-program">6. Your own program</h3>
 <p><code>bindings/esp32/hello</code> is the smallest program: it prints what QNative runs on, then finds with QAOA the bits with
 the lowest cost.</p>
