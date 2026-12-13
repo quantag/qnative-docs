@@ -146,7 +146,7 @@ admin center (<strong>Settings &gt; Integrated apps &gt; Upload custom apps</str
 </tr>
 <tr>
 <td>while it calculates</td>
-<td>Excel waits</td>
+<td>the cell shows <code>#GETTING_DATA</code>, and Excel goes on</td>
 <td>the cell shows <code>#BUSY!</code>, and Excel goes on</td>
 </tr>
 <tr>
@@ -181,8 +181,8 @@ copy that folder and change the address in <code>manifest.xml</code>.</p>
      }
    }</code></p>
 <ol start="4">
-<li><strong>Restart Excel</strong>, so that the add-in reads the file. <code>=QNATIVE("ibm")</code> now shows
-   <code>backend ibm: ibm ibm_fez, quantum hardware</code>, and no job is sent yet.</li>
+<li><strong>Check it.</strong> The add-in reads <code>config.json</code> again whenever it changes, so Excel does not need a restart.
+   <code>=QNATIVE("ibm")</code> now shows <code>backend ibm: ibm ibm_fez, quantum hardware</code>, and no job is sent yet.</li>
 <li><strong>Open <code>QNative-demo.xlsx</code></strong>, go to the <strong>Circuit</strong> sheet, set <strong>Shots</strong> (B4) to <code>100</code>, and choose <code>ibm</code> in
    <strong>Backend</strong> (B3). Excel sends the circuit to IBM (two jobs: the table of gates, and the same circuit as text),
    waits for them, and fills the counts and the chart with measurements of real qubits. Next to <code>000</code> and <code>111</code> a few
@@ -538,7 +538,8 @@ found on this computer, by simulating the circuit. Then the backend prepares the
 trains the angles from its own measurements instead (SPSA): a job for each iteration, and three more.</p>
 <p><strong>Limits.</strong> A cost has up to 20 bits, or 24 when a backend trains it with <code>iterations</code>. The time doubles with each
 bit. With 3 layers and a term for every pair of bits, 12 bits took 0.4 seconds, 16 bits 5 seconds, 18 bits half a
-minute and 20 bits a little over two minutes on the machine it was tested on. Excel waits meanwhile.</p>
+minute and 20 bits a little over two minutes on the machine it was tested on. Excel stays responsive meanwhile:
+the cell shows <code>#GETTING_DATA</code> until the result comes.</p>
 <p><strong>It is a heuristic.</strong> The result is the best of the bits that were measured, not a proven minimum. Measured on
 <code>exact</code> with 3 layers, against a search of every x: the true minimum for 47 of 48 costs of 6 to 12 bits; for all 34
 graph cuts and random costs of 14 to 16 bits; and for 10 of 17 portfolio costs with a count constraint of 14 to 16
@@ -604,8 +605,13 @@ as <code>qnative.xll</code></strong>. It is not looked for beside the workbook: 
 <p>To keep the file somewhere else, set the environment variable <code>QARM_CONFIG</code> to its full path (Windows: Settings &gt;
 System &gt; About &gt; Advanced system settings &gt; Environment Variables) and start Excel after setting it. When
 <code>QARM_CONFIG</code> is set, the file beside the add-in is not read.</p>
-<p><strong>The add-in reads the file when Excel loads it.</strong> After you create or change <code>config.json</code>, close Excel completely
-and start it again.</p>
+<p><strong>The add-in reads the file again when it changes.</strong> Before each call it looks at the file's time and size; when
+you create, change or delete <code>config.json</code>, the next call uses the new settings, without restarting Excel. (An
+environment variable such as <code>QARM_CONFIG</code> or <code>IBM_TOKEN</code> is read when Excel starts: after changing one, restart
+Excel.)</p>
+<p><strong>An instance can be named or given by its CRN.</strong> IBM lets an account have several instances of one name, in one
+region or in several. With a name, the add-in uses the one of that name whose devices include the <code>device</code>; if
+none has it, the message lists their CRNs, and <code>instance</code> should then be the CRN of the one you mean.</p>
 <p><strong>Check what it found</strong> with <code>=QNATIVE()</code>, which ends with <code>config:</code> and the file's path, or <code>config: none</code>.
 <code>=QNATIVE("ibm")</code> names the IBM device it will use, without sending a job.</p>
 <h3 id="3-what-goes-in-the-file">3. What goes in the file</h3>
@@ -701,9 +707,12 @@ options</code>.</p>
 <ul>
 <li><strong>Each call is a job</strong> on the device's queue, and it uses your account's quantum time. Start with small shot
   counts and one cell at a time.</li>
-<li><strong>Excel waits while a job runs.</strong> A job can sit in a device's queue for minutes.</li>
-<li><strong>Each calculation sends the job again.</strong> The functions are not volatile: Excel calls one again only when its
-  inputs change, or on Ctrl+Alt+F9. To keep a device's result, copy the cells and paste them as values.</li>
+<li><strong>Excel goes on while a job runs.</strong> A job can sit in a device's queue for minutes; meanwhile its cells show
+  <code>#GETTING_DATA</code>, and you can work in Excel. The add-in runs calls one after another.</li>
+<li><strong>A result from a device is kept.</strong> The functions are not volatile: Excel calls one again only when its inputs
+  change, or on Ctrl+Alt+F9. The same call again (the same function and arguments) gives the result the device
+  already gave, without a new job, until Excel closes or <code>config.json</code> changes. To run it again, change an
+  argument (shots, say). To keep a result after Excel closes, copy the cells and paste them as values.</li>
 <li><strong>Nothing is sent while the Function Arguments or Replace dialog is open.</strong> Excel calls a function at every
   keystroke there.</li>
 <li><strong><code>QVQE</code> needs <code>iterations</code> on <code>ibm</code> and <code>qdmi</code></strong>, because each step of its optimizer is a job. A practical way is
