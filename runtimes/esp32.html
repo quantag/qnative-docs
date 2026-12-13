@@ -115,14 +115,42 @@ which holds the account and sends the circuit to the hardware: the board then ne
 <li>a board with an ESP-WROOM-32 and a USB cable that carries data (some cables only charge);</li>
 <li>a computer with Windows, macOS or Linux;</li>
 <li>the QNative sources: the component is built from them (<code>bindings/esp32</code>, with <code>runtime/libqarm</code>, <code>include</code> and
-  <code>bindings/core</code> of the same tree). It is not in a release package yet.</li>
+  <code>bindings/core</code> of the same tree). It is not in a release package yet. Get them with git, on any system:</li>
 </ul>
+<p><code>bash
+  git clone https://github.com/quantag/cpu-qpu.git</code></p>
+<p>or, in a copy you already have, <code>git pull</code> (the ESP32 component arrived on 13 December 2026).</p>
+<p><strong>On Windows the commands are the same as on Linux and macOS</strong>: <code>idf.py</code>, <code>cd</code> and <code>git</code> run in the ESP-IDF
+PowerShell as below (step 1 says how to open it); only the paths differ (<code>C:\work\cpu-qpu\...</code> instead of <code>~/...</code>,
+and <code>COM4</code> instead of <code>/dev/ttyUSB0</code>).</p>
 <h3 id="1-install-esp-idf-55">1. Install ESP-IDF 5.5</h3>
 <p>ESP-IDF is Espressif's toolkit for ESP32 programs: the compiler, the build and the flashing tool.</p>
-<p><strong>Windows.</strong> Download the ESP-IDF Tools Installer from Espressif's
-<a href="https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/get-started/windows-setup.html" target="_blank" rel="noopener">installation guide</a>,
-choose ESP-IDF v5.5, and install. Then open "ESP-IDF 5.5 PowerShell" (or "CMD") from the Start menu: every command
-below runs there.</p>
+<p><strong>Windows.</strong></p>
+<ol>
+<li>Download the ESP-IDF Tools Installer from Espressif's
+   <a href="https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/get-started/windows-setup.html" target="_blank" rel="noopener">installation guide for v5.5</a>
+   and choose <strong>ESP-IDF v5.5</strong>: QNative is checked with 5.5. (Espressif's guides for ESP-IDF 6 use another installer,
+   the ESP-IDF Installation Manager; there too, choose v5.5.) Install into a short folder without spaces, such as
+   <code>C:\Espressif</code>: ESP-IDF does not build in a path with spaces or longer than 90 characters.</li>
+<li>Open the ESP-IDF terminal: Start menu &gt; <strong>ESP-IDF 5.5 PowerShell</strong> (or <strong>ESP-IDF 5.5 CMD</strong>). Every command on
+   this page runs there. Not in Windows PowerShell ISE, and not in an ordinary PowerShell window: there <code>idf.py</code> is
+   unknown.</li>
+<li>Check: <code>idf.py --version</code> prints <code>ESP-IDF v5.5</code>.</li>
+</ol>
+<p><strong>No such shortcut, or <code>idf.py</code> is unknown?</strong> Load ESP-IDF's environment into an ordinary PowerShell window yourself
+(Start menu &gt; type <code>powershell</code> &gt; Windows PowerShell). First find the file <code>export.ps1</code> of your ESP-IDF; this looks in
+the usual folders:</p>
+<pre><code class="language-powershell">Get-ChildItem C:\Espressif, C:\esp, &quot;$env:USERPROFILE\esp&quot;, &quot;$env:USERPROFILE\Desktop\esp-idf&quot; -Filter export.ps1 -Recurse -Depth 5 -ErrorAction SilentlyContinue | Select-Object FullName
+</code></pre>
+<p>Then run it with the path it printed, for example:</p>
+<pre><code class="language-powershell">&amp; &quot;C:\Espressif\frameworks\esp-idf-v5.5\export.ps1&quot;
+idf.py --version
+</code></pre>
+<p>A new PowerShell window needs this again. If PowerShell answers that running scripts is disabled on this system,
+allow scripts for your user once, then run <code>export.ps1</code> again:</p>
+<pre><code class="language-powershell">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+</code></pre>
+<p>If the search finds nothing, ESP-IDF is not installed (or is installed elsewhere): install it as in 1.</p>
 <p><strong>Linux</strong> (Ubuntu or Debian):</p>
 <pre><code class="language-bash">sudo apt-get install git wget flex bison gperf python3 python3-pip python3-venv cmake ninja-build ccache \
      libffi-dev libssl-dev dfu-util libusb-1.0-0
@@ -168,8 +196,13 @@ cd ~/esp/esp-idf &amp;&amp; ./install.sh esp32
 </table></div>
 <p>Below, <code>PORT</code> stands for your port.</p>
 <h3 id="3-go-to-the-check-project">3. Go to the check project</h3>
-<pre><code class="language-bash">cd path/to/qnative/bindings/esp32/check
+<pre><code class="language-bash">cd path/to/cpu-qpu/bindings/esp32/check
 </code></pre>
+<p>On Windows, for example (where <code>git clone</code> put the sources):</p>
+<pre><code class="language-powershell">cd C:\work\cpu-qpu\bindings\esp32\check
+</code></pre>
+<p>The commands of steps 4 to 6 run in this folder, not in the top folder of the sources: there <code>idf.py</code> finds no
+project.</p>
 <p>The check project runs every QNative function on the chip and compares each result with the one it must give.</p>
 <h3 id="4-build">4. Build</h3>
 <pre><code class="language-bash">idf.py set-target esp32
@@ -259,6 +292,22 @@ idf_component_register(SRCS main.c REQUIRES qnative)
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Windows: <code>idf.py : The term 'idf.py' is not recognized</code></td>
+<td>the window does not have ESP-IDF's environment: open <strong>ESP-IDF 5.5 PowerShell</strong>, or run <code>export.ps1</code> (step 1)</td>
+</tr>
+<tr>
+<td>Windows: <code>... export.ps1' is not recognized</code></td>
+<td>ESP-IDF is in another folder: find <code>export.ps1</code> with the <code>Get-ChildItem</code> command of step 1</td>
+</tr>
+<tr>
+<td>Windows: <code>running scripts is disabled on this system</code></td>
+<td><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, then <code>export.ps1</code> again</td>
+</tr>
+<tr>
+<td><code>CMakeLists.txt not found in project directory</code></td>
+<td><code>cd</code> into <code>bindings/esp32/check</code> (or <code>hello</code>) first (step 3)</td>
+</tr>
 <tr>
 <td><code>Failed to connect to ESP32</code> or <code>Wrong boot mode detected</code></td>
 <td>hold BOOT while it connects (step 5); try another cable or port</td>
