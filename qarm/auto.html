@@ -242,18 +242,12 @@ it was left alone. Outside one, <code>-Rpass-analysis=qarm-auto</code> reports e
 --remarks</code> turns all of them on.</p>
 <p>At run time the oracle builder still decides: if the function's machine code is not a leaf function without vector
 code, it declines, and the loop runs as written.</p>
-<h2 id="building-the-pass">Building the pass</h2>
-<p>The plugin must match the clang that loads it. <code>qarm-cc --auto</code> handles this:</p>
-<ul>
-<li><strong>An installed build:</strong> it uses <code>lib/qarm/QArmAuto-llvmN.so</code> when the installation has one.</li>
-<li><strong>Otherwise:</strong> on first use it builds the plugin into <code>~/.cache/qarm</code> from <code>share/qarm/compiler</code>. That needs
-  <code>llvm-N-dev</code> and cmake. <code>QARM_AUTO_PLUGIN</code> names a plugin to use instead, <code>QARM_CLANG</code> another clang.</li>
-</ul>
-<p>The container image has clang 18 with the pass built. By hand:</p>
-<pre><code>cmake -S compiler -B build/auto -DLLVM_DIR=$(llvm-config --cmakedir) &amp;&amp; cmake --build build/auto
-clang -O1 -fpass-plugin=build/auto/QArmAuto.so prog.c compiler/qarm_auto.c -lm
-</code></pre>
-<p><code>compiler/qarm_auto.c</code> is the small runtime side; <code>qarm-cc --auto</code> adds it.</p>
+<h2 id="the-pass-and-your-clang">The pass and your clang</h2>
+<p>The plugin must match the clang that loads it. Releases come with the pass built for <strong>clang 18 and 19</strong>
+(<code>lib/qarm/QArmAuto-llvmN.so</code>); <code>qarm-run --info</code> lists them. <code>qarm-cc --auto</code> picks the one for your clang;
+<code>QARM_CLANG</code> names another clang, for example <code>QARM_CLANG=clang-18</code>. The container image has clang 18 with the pass.
+For another LLVM version, write to info@quantag-it.com.</p>
+<p>The small run-time side of the pass, <code>lib/qarm/qarm_auto-ARCH.o</code>, is linked into the program by <code>qarm-cc --auto</code>.</p>
 <p>GCC has no such plugin interface. With GCC, <code>QARM_AUTO</code> and <code>QARM_ESTIMATE</code> are empty, the loops run as written,
 and <code>qarm_auto_error()</code> is 0.</p>
 <p>For binaries that were already built, without the pass, see <a href="patch.html">Patching built binaries</a>.</p></article>
@@ -261,7 +255,7 @@ and <code>qarm_auto_error()</code> is 0.</p>
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
       <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#searches-and-minimums-qarm_auto">Searches and minimums: QARM_AUTO</a></li><li><a href="#counts-and-sums-qarm_estimate">Counts and sums: QARM_ESTIMATE</a></li><li><a href="#what-the-mark-allows">What the mark allows</a></li><li><a href="#how-the-rewrite-works">How the rewrite works</a></li><li><a href="#which-loops">Which loops</a></li><li><a href="#building-the-pass">Building the pass</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#searches-and-minimums-qarm_auto">Searches and minimums: QARM_AUTO</a></li><li><a href="#counts-and-sums-qarm_estimate">Counts and sums: QARM_ESTIMATE</a></li><li><a href="#what-the-mark-allows">What the mark allows</a></li><li><a href="#how-the-rewrite-works">How the rewrite works</a></li><li><a href="#which-loops">Which loops</a></li><li><a href="#the-pass-and-your-clang">The pass and your clang</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
