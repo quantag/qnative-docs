@@ -200,8 +200,8 @@ $ qarm-run -b ibm -c config.json ./game   # the same binary, sent to IBM Quantum
 </tbody>
 </table></div>
 <h2 id="status">Status</h2>
-<p>Every result in this documentation comes from simulation or a device's noise model; the IBM and QDMI backends are
-implemented and tested against faithful local stand-ins. The quantum speedups the instructions name are asymptotic:
+<p>The results in this documentation come from simulation or a device's noise model. The IBM backend runs jobs on IBM
+Quantum hardware (ibm_fez, from Excel), and its tests, like the QDMI backend's, run against faithful local stand-ins. The quantum speedups the instructions name are asymptotic:
 at the sizes that fit a simulator today, a classical loop is faster. What the platform delivers now is the path:
 ordinary programs that are ready for quantum hardware, run correctly without it, and check what it returns. See
 <a href="reference/status.html">Status and limits</a>.</p>

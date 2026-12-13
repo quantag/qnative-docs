@@ -47,7 +47,7 @@
 </tr>
 <tr>
 <td>Backends</td>
-<td>exact, simulator, Aer, IBM noise models, CUDA-Q; IBM and QDMI tested against local stand-ins</td>
+<td>exact, simulator, Aer, IBM noise models, CUDA-Q; IBM on IBM Quantum hardware (ibm_fez); IBM and QDMI also tested against local stand-ins</td>
 </tr>
 <tr>
 <td>Platforms</td>
@@ -58,8 +58,8 @@
 <h2 id="what-is-simulated">What is simulated</h2>
 <ul>
 <li><strong>Every result in the documentation comes from simulation or a noise model,</strong> unless it says otherwise.</li>
-<li>The IBM backends are implemented and tested against a mock of IBM's API with Fez's real configuration and errors.
-  The QDMI backend is tested against QDMI's example driver. Neither has been run on a production device here.</li>
+<li>The IBM backend runs jobs on IBM Quantum hardware (ibm_fez, from Excel); its tests run against a mock of IBM's API
+  with Fez's real configuration and errors. The QDMI backend is tested against QDMI's example driver.</li>
 <li>Oracle searches under QEMU and <code>qarm_exec.py</code> are simulated on the 2^bits search register, with the oracle
   evaluated classically; that is why a 1,120-qubit oracle runs in under a second.</li>
 </ul>

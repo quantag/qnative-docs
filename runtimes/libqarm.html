@@ -232,7 +232,7 @@ interface between quantum software and devices in the Munich Quantum Software St
 </code></pre>
 <p>The options are listed in <a href="../reference/configuration.html#qdmi">Configuration</a>. <code>tests/test_qdmi.py</code> builds QDMI's own
 example driver and runs five device variants through it (grids in cz/rz/sx and cx/ry, a line in cz/rx, an
-OpenQASM-2-only grid, all pairs coupled). It has not run on a production QDMI device yet.</p>
+OpenQASM-2-only grid, all pairs coupled).</p>
 <h2 id="the-qrmi-backend">The <code>qrmi</code> backend</h2>
 <p>QRMI, the Quantum Resource Management Interface
 (<a href="https://github.com/qiskit-community/qrmi" target="_blank" rel="noopener">github.com/qiskit-community/qrmi</a>), is what HPC centres use to schedule
@@ -265,7 +265,6 @@ the environment.</p>
 repository has the quick start. <code>tests/test_qrmi.py</code> runs QRMI's own C library (0.28.1) against
 <code>tests/ibm_mock.py</code>: circuits, dynamic circuits, routing, H₂'s VQE, a Slurm job's environment, and the errors.</p>
 <ul>
-<li>It has not run on a real QPU through QRMI yet, nor inside a real Slurm cluster.</li>
 <li>It takes QRMI's IBM resource types (<code>ibm-quantum-compute-service</code>, <code>ibm-quantum-system</code>). The other types take
   other payloads and are refused with the reason.</li>
 <li>libqarm declares the few structures it passes to QRMI as QRMI 0.28 lays them out.</li>
