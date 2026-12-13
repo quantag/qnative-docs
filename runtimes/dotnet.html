@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C# and .NET · QNative documentation</title>
+<meta name="description" content="Quantum functions for C#: run quantum circuits, find the lowest energy of a molecule with VQE, evolve a quantum system in time, and solve yes/no optimization problems with QAOA. They are the functions">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html" class="active" aria-current="page">C# and .NET</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="c-and-net">C# and .NET</h1>
+<p>Quantum functions for C#: run quantum circuits, find the lowest energy of a molecule with VQE, evolve a quantum
+system in time, and solve yes/no optimization problems with QAOA. They are the functions of QNative's Excel add-in
+and PostgreSQL extension, with the same arguments and the same results, on libqarm: an exact simulator of a quantum
+computer on this computer, or IBM Quantum hardware.</p>
+<pre><code>dotnet add package QNative
+</code></pre>
+<p>The package is on <a href="https://www.nuget.org/packages/QNative" target="_blank" rel="noopener">nuget.org</a> and, as <code>QNative.&lt;version&gt;.nupkg</code>, on each
+release (from releases after v1.10.0); a file from a release is added from its folder:
+<code>dotnet add package QNative --source /path/to/folder</code>.</p>
+<pre><code class="language-csharp">using QNative;
+
+// a circuit, run 1000 times: each outcome (qubit 0 is the last bit) and how often it came
+var bell = Quantum.Counts(&quot;h 0; cx 0 1&quot;, 1000);                 // { &quot;00&quot;: 507, &quot;11&quot;: 493 }
+
+// the hydrogen molecule's lowest energy, by the variational quantum eigensolver
+var h2 = Quantum.Vqe(&quot;II -0.33240425; IZ 0.39793742; ZI -0.39793742; ZZ -0.0112801; XX 0.1809312&quot;,
+                     &quot;ry 0 p0; x 1; cx 0 1&quot;);
+Console.WriteLine(h2.Energy);                                    // -1.137306 (Hartree)
+
+// four projects with values 5, 4, 3, 6, and the team can do exactly two: which two?
+string[] projects = { &quot;Website&quot;, &quot;App&quot;, &quot;Training&quot;, &quot;Shop&quot; };
+double[] value = { 5, 4, 3, 6 };
+var cost = new List&lt;(int, int, double)&gt;();
+for (int i = 0; i &lt; 4; i++) cost.Add((i, i, -value[i] - 30));    // a project earns its value
+for (int i = 0; i &lt; 4; i++)
+    for (int j = i + 1; j &lt; 4; j++) cost.Add((i, j, 20));        // with -30 above: &quot;exactly two&quot;
+var best = Quantum.Qaoa(cost);
+Console.WriteLine(string.Join(&quot;, &quot;, best.Chosen(projects)));     // Website, Shop
+</code></pre>
+<h2 id="the-functions">The functions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>C#</th>
+<th>QNative function</th>
+<th>returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Quantum.Counts(circuit, shots, backend)</code></td>
+<td><code>QCOUNTS</code></td>
+<td>each outcome and its count</td>
+</tr>
+<tr>
+<td><code>Quantum.Counts(circuit, outcomes, shots, backend)</code></td>
+<td><code>QCOUNTS</code></td>
+<td>a count for each outcome asked for</td>
+</tr>
+<tr>
+<td><code>Quantum.Random(count, backend)</code></td>
+<td><code>QRAND</code></td>
+<td>numbers from 0 to 1 from measured qubits</td>
+</tr>
+<tr>
+<td><code>Quantum.Energy(hamiltonian, ansatz, parameters, shots, backend)</code></td>
+<td><code>QENERGY</code></td>
+<td>the energy of the state the ansatz prepares</td>
+</tr>
+<tr>
+<td><code>Quantum.Energies(hamiltonian, ansatz, parameterRows, ...)</code></td>
+<td><code>QENERGY</code></td>
+<td>an energy for each row of parameters</td>
+</tr>
+<tr>
+<td><code>Quantum.Vqe(hamiltonian, ansatz, start, backend, iterations)</code></td>
+<td><code>QVQE</code></td>
+<td>the lowest energy and its parameters</td>
+</tr>
+<tr>
+<td><code>Quantum.Evolve(hamiltonian, observable, times, initial, accuracy, backend)</code></td>
+<td><code>QEVOLVE</code></td>
+<td>the observable at each time</td>
+</tr>
+<tr>
+<td><code>Quantum.Qaoa(costRows, layers, shots, backend, iterations)</code></td>
+<td><code>QAOA</code></td>
+<td>the bits with the lowest cost, <code>Ones</code>, <code>Chosen(items)</code></td>
+</tr>
+<tr>
+<td><code>Quantum.Info(backend)</code></td>
+<td><code>QNATIVE</code></td>
+<td>the version and the backend</td>
+</tr>
+<tr>
+<td><code>Quantum.Call(name, args...)</code></td>
+<td>any</td>
+<td>the core's cells, as Excel and SQL get them</td>
+</tr>
+</tbody>
+</table></div>
+<p>Circuits, Hamiltonians and costs are written as in Excel and SQL:
+<a href="../functions/language.html">the language</a>. <code>Quantum.Hamiltonian(terms)</code> makes a
+Hamiltonian's text from <code>(pauli, coefficient)</code> pairs, for example from the rows of a database table. A call that
+cannot run throws <code>QNativeException</code> with the reason.</p>
+<p>The backend is the last argument of each function: <code>exact</code> (the default) and <code>simulator</code> run on this computer;
+<code>ibm</code> and <code>qdmi</code> send the work to a quantum computer, set up in a <code>config.json</code> that the environment variable
+<code>QARM_CONFIG</code> names (<a href="../reference/configuration.html">configuration</a>).</p>
+<p>Under <code>Quantum</code> there is also libqarm's lower-level API (<code>Quantag.Qarm.Runtime</code>): circuits as gate arrays,
+dynamic circuits, VQE with gradients and samples.</p>
+<h2 id="systems">Systems</h2>
+<p>The package has libqarm for Windows x64, Linux x64 and ARM64, and macOS (Apple Silicon and Intel), for .NET 8 and
+newer. On Linux it needs libcurl and libgomp (<code>apt install libcurl4 libgomp1</code>; most systems have them). libqarm
+runs one call at a time; calls from several threads take turns.</p>
+<h2 id="how-it-is-made">How it is made</h2>
+<p>The package has two parts: the C# code of the functions, and libqarm, built for each system with the QNative
+functions in it: the same core as the Excel add-in and the PostgreSQL extension. Each release's package is tested
+from a new .NET project on Windows, Linux and macOS before it is published. libqarm itself, and its use from other
+languages: <a href="libqarm.html">libqarm</a>.</p>
+<p>QNative is licensed under the QNative Evaluation License (the package's <code>LICENSE</code>).</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/postgres.html"><span class="lbl">Previous</span>PostgreSQL extension</a><a class="next" href="../runtimes/mcp.html"><span class="lbl">Next</span>AI agents (MCP)</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-functions">The functions</a></li><li><a href="#systems">Systems</a></li><li><a href="#how-it-is-made">How it is made</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
