@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust · QNative documentation</title>
+<meta name="description" content="Quantum functions for Rust: run quantum circuits, find the lowest energy of a molecule with VQE, evolve a quantum system in time, and solve yes/no optimization problems with QAOA. They are the functio">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html" class="active" aria-current="page">Rust</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="rust">Rust</h1>
+<p>Quantum functions for Rust: run quantum circuits, find the lowest energy of a molecule with VQE, evolve a quantum
+system in time, and solve yes/no optimization problems with QAOA. They are the functions of QNative's Excel add-in,
+PostgreSQL extension, C# and Java packages, with the same arguments and the same results, on libqarm: an exact
+simulator of a quantum computer on this computer, or IBM Quantum hardware.</p>
+<pre><code>cargo add qnative
+</code></pre>
+<p>The crate is on <a href="https://crates.io/crates/qnative" target="_blank" rel="noopener">crates.io</a> and, as <code>qnative-&lt;version&gt;.crate</code>, on each release
+(from v1.12.0).</p>
+<pre><code class="language-rust">// four projects with values 5, 4, 3, 6, and the team can do exactly two: which two?
+let projects = [&quot;Website&quot;, &quot;App&quot;, &quot;Training&quot;, &quot;Shop&quot;];
+let value = [5.0, 4.0, 3.0, 6.0];
+let mut cost = Vec::new();
+for i in 0..4 {
+    cost.push((i, i, -value[i] - 30.0));                   // a project earns its value
+    for j in i + 1..4 {
+        cost.push((i, j, 20.0));                           // with -30 above: &quot;exactly two&quot;
+    }
+}
+let best = qnative::qaoa(&amp;cost)?;
+println!(&quot;{:?}&quot;, best.chosen(&amp;projects));                  // [&quot;Website&quot;, &quot;Shop&quot;]
+
+// a Bell pair, measured 1000 times
+println!(&quot;{:?}&quot;, qnative::counts(&quot;h 0; cx 0 1&quot;, 1000)?);   // {&quot;00&quot;: 507, &quot;11&quot;: 493}
+</code></pre>
+<p>For people new to quantum computing there is a separate page, <a href="https://docs.qnative.site/rust/" target="_blank" rel="noopener">Quantum in Rust</a>:
+a first answer from your own data, and examples to download (<code>examples/rust</code>, a Cargo project): optimization,
+random numbers, molecules, Grover and Shor.</p>
+<h2 id="the-functions">The functions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Rust</th>
+<th>QNative function</th>
+<th>returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qnative::counts(circuit, shots)</code></td>
+<td><code>QCOUNTS</code></td>
+<td>each outcome and its count (a <code>BTreeMap</code>)</td>
+</tr>
+<tr>
+<td><code>qnative::counts_of(circuit, outcomes, shots)</code></td>
+<td><code>QCOUNTS</code></td>
+<td>a count for each outcome asked for</td>
+</tr>
+<tr>
+<td><code>qnative::random(count)</code></td>
+<td><code>QRAND</code></td>
+<td>numbers from 0 to 1 from measured qubits</td>
+</tr>
+<tr>
+<td><code>qnative::energy(hamiltonian, ansatz, parameters)</code></td>
+<td><code>QENERGY</code></td>
+<td>the energy of the state the ansatz prepares</td>
+</tr>
+<tr>
+<td><code>qnative::energies(hamiltonian, ansatz, rows)</code></td>
+<td><code>QENERGY</code></td>
+<td>an energy for each row of parameters</td>
+</tr>
+<tr>
+<td><code>qnative::vqe(hamiltonian, ansatz)</code></td>
+<td><code>QVQE</code></td>
+<td>the lowest energy and its parameters</td>
+</tr>
+<tr>
+<td><code>qnative::evolve(hamiltonian, observable, times)</code></td>
+<td><code>QEVOLVE</code></td>
+<td>the observable at each time</td>
+</tr>
+<tr>
+<td><code>qnative::qaoa(cost_rows)</code>, <code>qnative::qaoa_text(cost)</code></td>
+<td><code>QAOA</code></td>
+<td>the bits with the lowest cost, <code>ones()</code>, <code>chosen(items)</code></td>
+</tr>
+<tr>
+<td><code>qnative::info()</code></td>
+<td><code>QNATIVE</code></td>
+<td>the version and the backend</td>
+</tr>
+<tr>
+<td><code>qnative::call(name, args)</code></td>
+<td>any</td>
+<td>the core's cells, as Excel and SQL get them</td>
+</tr>
+</tbody>
+</table></div>
+<p>Circuits, Hamiltonians and costs are written as in Excel and SQL: <a href="../functions/language.html">the language</a>.
+<code>qnative::hamiltonian(&amp;[(pauli, coefficient), ...])</code> makes a Hamiltonian's text from its terms. Each function has a
+<code>_with</code> form that takes the optional arguments as <code>Options</code>:</p>
+<pre><code class="language-rust">let o = qnative::Options::new().backend(&quot;simulator&quot;).shots(500);
+let counts = qnative::counts_with(&quot;h 0; cx 0 1&quot;, &amp;o)?;
+</code></pre>
+<p>The backend <code>exact</code> (the default) and <code>simulator</code> run on this computer; <code>ibm</code> and <code>qdmi</code> send the work to a quantum
+computer, set up in a <code>config.json</code> that the environment variable <code>QARM_CONFIG</code> names
+(<a href="../reference/configuration.html">configuration</a>). A call that cannot run returns <code>Err(qnative::Error)</code> with the
+reason.</p>
+<h2 id="systems">Systems</h2>
+<p>The crate has libqarm for Windows x64, Linux x64 and ARM64, and macOS (Apple Silicon and Intel). A program built with
+it carries the library for its target and needs nothing else: at the first call the library is copied into a folder
+of its own in the temporary directory and loaded from there; the next runs use that copy. On Linux it needs libcurl
+and libgomp (<code>apt install libcurl4 libgomp1</code>; most systems have them). The environment variable <code>QNATIVE_LIBRARY</code>
+names another library file to load instead. libqarm runs one call at a time; calls from several threads take turns.</p>
+<p>The crate <code>qarm</code> (<code>bindings/rust</code>) is libqarm's lower-level API: circuits as gate arrays, VQE with gradients.</p>
+<h2 id="how-it-is-made">How it is made</h2>
+<p>The crate has two parts: the Rust code of the functions, and libqarm, built for each system with the QNative
+functions in it: the same core as the Excel add-in, the PostgreSQL extension and the C# and Java packages. Each
+release's crate is tested from a new program on Windows, Linux and macOS before it is published. libqarm itself, and
+its use from other languages: <a href="libqarm.html">libqarm</a>.</p>
+<p>QNative is licensed under the QNative Evaluation License (the crate's <code>LICENSE</code>).</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/java.html"><span class="lbl">Previous</span>Java</a><a class="next" href="../runtimes/mcp.html"><span class="lbl">Next</span>AI agents (MCP)</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-functions">The functions</a></li><li><a href="#systems">Systems</a></li><li><a href="#how-it-is-made">How it is made</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
