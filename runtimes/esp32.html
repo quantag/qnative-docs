@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 · QNative documentation</title>
+<meta name="description" content="libqarm and the QNative functions as an ESP-IDF component, for ESP32 microcontrollers. Circuits, energies, VQE, time evolution and QAOA are computed on the chip itself, with no network and no account.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/esp32.html" class="active" aria-current="page">ESP32</a></li><li><a href="../runtimes/esp32-start.html">ESP32, step by step</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="esp32">ESP32</h1>
+<p>libqarm and the QNative functions as an ESP-IDF component, for ESP32 microcontrollers. Circuits, energies, VQE,
+time evolution and QAOA are computed on the chip itself, with no network and no account. This makes small quantum
+experiments possible on a board of a few euros, for teaching for example.</p>
+<p>To start with a board: <a href="esp32-start.html">ESP32, step by step</a> (ESP-WROOM-32).</p>
+<pre><code class="language-c">#include &quot;qnative_core.h&quot;
+
+qn_init(&quot;MyBoard&quot;, NULL, NULL);                                 /* once */
+
+qn_cell cost = {QN_TEXT, 0, &quot;0 1 2; 0 -2; 1 -1&quot;};               /* rows (i, j, w) of a cost */
+qn_arg a0 = {&amp;cost, 1, 1, 0};
+const qn_arg *args[QN_MAX_ARGS] = {&amp;a0};
+
+qn_result r;
+if (qn_call(QN_F_QAOA, args, &amp;r))                               /* QAOA: the bits with the lowest cost */
+    printf(&quot;%s, cost %g\n&quot;, r.c[0].text, r.c[1].num);          /* 01, cost -2 */
+qn_free(&amp;r);
+</code></pre>
+<p>It is the same C as the <a href="android.html">Android</a> and <a href="ios.html">iOS</a> libraries, so the same functions, arguments and
+results.</p>
+<h2 id="chips-and-qubits">Chips and qubits</h2>
+<p>The simulator keeps the whole state: 2^n complex numbers of double precision for n qubits, 16 bytes each. The
+chip's memory sets the limit, <code>CONFIG_QNATIVE_MAX_QUBITS</code> (menuconfig: QNative). A larger circuit is refused with a
+reason, never cut.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>chip</th>
+<th>memory</th>
+<th>qubits (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32 (Xtensa LX6: ESP-WROOM-32)</td>
+<td>internal RAM</td>
+<td>12</td>
+</tr>
+<tr>
+<td>ESP32-S3 (Xtensa LX7)</td>
+<td>internal RAM</td>
+<td>12</td>
+</tr>
+<tr>
+<td>ESP32-C3 (RISC-V)</td>
+<td>internal RAM</td>
+<td>12</td>
+</tr>
+<tr>
+<td>ESP32, ESP32-S3 with PSRAM</td>
+<td>4 MB PSRAM, <code>CONFIG_SPIRAM_USE_MALLOC</code></td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Tested in QEMU, not yet on boards.</strong> CI builds the component for each row of the table and runs a check
+  firmware in Espressif's QEMU (<code>tests/test_esp32.py</code>). Espressif's QEMU emulates PSRAM for the ESP32 but not for the
+  ESP32-S3, so the PSRAM row is checked on the ESP32. The component's code is the same for both.</li>
+<li><strong>Speed is not measured yet.</strong> QEMU's times say nothing about a chip's. The ESP32-C3 has no floating-point unit,
+  so its double-precision arithmetic runs in software and is the slowest.</li>
+<li><strong>About 320 KB of flash</strong> for the whole check firmware. The component keeps about 65 KB of static RAM, mostly
+  buffers of the functions' texts and the optimizers.</li>
+</ul>
+<h2 id="backends">Backends</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>backend</th>
+<th>on the chip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exact</code>, <code>simulator</code></td>
+<td>yes: computed on the chip</td>
+</tr>
+<tr>
+<td><code>ibm</code></td>
+<td>no: the component has no HTTP client, so it is refused with a reason</td>
+</tr>
+<tr>
+<td><code>qdmi</code>, <code>qrmi</code></td>
+<td>no: they load libraries at run time, which a microcontroller does not do</td>
+</tr>
+</tbody>
+</table></div>
+<p>A real quantum computer is not reachable from the chip yet. The way planned for it is a call to a QNative server,
+which holds the account and sends the circuit to the hardware: the board then needs no API key of its own.</p>
+<h2 id="add-it-to-a-project">Add it to a project</h2>
+<p>The component is <code>bindings/esp32/components/qnative</code>, ESP-IDF 5.5. It is not in a release package yet.</p>
+<pre><code class="language-cmake"># the project's CMakeLists.txt, before project()
+set(EXTRA_COMPONENT_DIRS path/to/bindings/esp32/components)
+</code></pre>
+<pre><code class="language-cmake"># main/CMakeLists.txt
+idf_component_register(SRCS main.c REQUIRES qnative)
+</code></pre>
+<ul>
+<li><strong>The stack.</strong> A call needs a stack of tens of KB. Run the calls in a task of their own with a large stack, such
+  as <code>xTaskCreate(task, "qnative", 48 * 1024, NULL, 5, NULL)</code>, not in <code>app_main</code>'s default stack.</li>
+<li><strong>The watchdog.</strong> A long QVQE or QAOA keeps one core busy for a while. The check project turns the task watchdog
+  off (<code>sdkconfig.defaults</code>). In an app, run the calls on a core without the watchdog, or feed it between calls.</li>
+</ul>
+<p><code>bindings/esp32/check</code> is a complete project: the check of every function that the Android and iOS libraries
+run too (<code>bindings/core/check.c</code>), then the chip's qubit limit and the refusal one qubit above it.</p>
+<pre><code class="language-bash">. $IDF_PATH/export.sh
+cd bindings/esp32/check
+idf.py set-target esp32s3
+idf.py build flash monitor
+</code></pre>
+<h2 id="the-functions">The functions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>function</th>
+<th><code>qn_call</code>'s first argument</th>
+<th>its page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QNATIVE([backend])</code></td>
+<td><code>QN_F_NATIVE</code></td>
+<td><a href="../functions/qnative.html">QNATIVE</a></td>
+</tr>
+<tr>
+<td><code>QRAND([rows], [columns], [backend])</code></td>
+<td><code>QN_F_RAND</code></td>
+<td><a href="../functions/qrand.html">QRAND</a></td>
+</tr>
+<tr>
+<td><code>QCOUNTS(circuit, [shots], [backend], [outcomes], [oracle])</code></td>
+<td><code>QN_F_COUNTS</code></td>
+<td><a href="../functions/qcounts.html">QCOUNTS</a></td>
+</tr>
+<tr>
+<td><code>QENERGY(hamiltonian, ansatz, parameters, [shots], [backend])</code></td>
+<td><code>QN_F_ENERGY</code></td>
+<td><a href="../functions/qenergy.html">QENERGY</a></td>
+</tr>
+<tr>
+<td><code>QVQE(hamiltonian, ansatz, [start], [backend], [iterations])</code></td>
+<td><code>QN_F_VQE</code></td>
+<td><a href="../functions/qvqe.html">QVQE</a></td>
+</tr>
+<tr>
+<td><code>QEVOLVE(hamiltonian, observable, times, [initial], [accuracy], [backend])</code></td>
+<td><code>QN_F_EVOLVE</code></td>
+<td><a href="../functions/qevolve.html">QEVOLVE</a></td>
+</tr>
+<tr>
+<td><code>QAOA(cost, [layers], [shots], [backend], [iterations])</code></td>
+<td><code>QN_F_QAOA</code></td>
+<td><a href="../functions/qaoa.html">QAOA</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The arguments and the result are as in the <a href="ios.html#the-functions">iOS library</a>. The static arrays are sized for the
+chip's RAM, so a few limits are lower than elsewhere, and a call above them is refused with a reason:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>on the chip</th>
+<th>elsewhere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QVQE's parameters</td>
+<td>32</td>
+<td>256</td>
+</tr>
+<tr>
+<td>QAOA's layers</td>
+<td>16</td>
+<td>32</td>
+</tr>
+<tr>
+<td>the text of one cell (a circuit, a Hamiltonian, a cost)</td>
+<td>8 KB</td>
+<td>32 KB</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>QRAND</code> on the chip is pseudo-random, as on every local backend: the chip has no quantum randomness. For keys, use
+the chip's own hardware random number generator (<code>esp_random</code>), not <code>QRAND</code>.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/ios.html"><span class="lbl">Previous</span>iOS</a><a class="next" href="../runtimes/esp32-start.html"><span class="lbl">Next</span>ESP32, step by step</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#chips-and-qubits">Chips and qubits</a></li><li><a href="#backends">Backends</a></li><li><a href="#add-it-to-a-project">Add it to a project</a></li><li><a href="#the-functions">The functions</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
