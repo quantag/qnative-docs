@@ -74,10 +74,10 @@ reason, never cut.</p>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Tested in QEMU, not yet on boards.</strong> CI builds the component for each row of the table and runs a check
-  firmware in Espressif's QEMU (<code>tests/test_esp32.py</code>). Espressif's QEMU emulates PSRAM for the ESP32 but not for the
+<li><strong>Tested on a board and in QEMU.</strong> The check firmware passes on a real ESP-WROOM-32 board, and CI builds the
+  component for each row of the table and runs the check in Espressif's QEMU (<code>tests/test_esp32.py</code>). Espressif's QEMU emulates PSRAM for the ESP32 but not for the
   ESP32-S3, so the PSRAM row is checked on the ESP32. The component's code is the same for both.</li>
-<li><strong>Speed is not measured yet.</strong> QEMU's times say nothing about a chip's. The ESP32-C3 has no floating-point unit,
+<li><strong>Speed.</strong> QEMU's times say nothing about a chip's. The ESP32-C3 has no floating-point unit,
   so its double-precision arithmetic runs in software and is the slowest.</li>
 <li><strong>About 320 KB of flash</strong> for the whole check firmware. The component keeps about 65 KB of static RAM, mostly
   buffers of the functions' texts and the optimizers.</li>
