@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeBSD · QNative documentation</title>
+<meta name="description" content="QNative for FreeBSD on x86-64 (amd64): libqarm as a shared library, the headers, and qarm-cc, which compiles a C program with quantum instructions into an ordinary FreeBSD program. The program runs di">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/freebsd.html" class="active" aria-current="page">FreeBSD</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="freebsd">FreeBSD</h1>
+<p>QNative for FreeBSD on x86-64 (amd64): libqarm as a shared library, the headers, and <code>qarm-cc</code>, which compiles a C
+program with quantum instructions into an ordinary FreeBSD program. The program runs directly, at full speed: its
+quantum calls go to libqarm, which simulates them on this machine or sends them to a quantum device.</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &quot;qarm.h&quot;
+
+static const qarm_gate gates[] = {{QARM_G_H, 0, 0, 0, 0, 0}, {QARM_G_CX, 0, 1, 0, 0, 0}};
+static const qarm_circuit bell = {2, 2, gates};          /* 2 qubits, 2 gates: H 0; CX 0 1 */
+static uint64_t samples[1000];
+
+int main(void)
+{
+    if (qarm_run(&amp;bell, 1000, samples) &lt; 0) return 1;
+    int zeros = 0, ones = 0;
+    for (int s = 0; s &lt; 1000; s++) zeros += samples[s] == 0, ones += samples[s] == 3;
+    printf(&quot;00: %d, 11: %d\n&quot;, zeros, ones);             /* for example 00: 507, 11: 493 */
+    return 0;
+}
+</code></pre>
+<h2 id="download">Download</h2>
+<p><a href="https://github.com/quantag/qnative-releases/releases/latest/download/qarm-freebsd-x86_64.tar.gz" target="_blank" rel="noopener">qarm-freebsd-x86_64.tar.gz</a>,
+from the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a> (in releases from v1.16.0 on):</p>
+<pre><code>$ pkg install curl
+$ fetch https://github.com/quantag/qnative-releases/releases/latest/download/qarm-freebsd-x86_64.tar.gz
+$ tar xzf qarm-freebsd-x86_64.tar.gz
+$ export PATH=$PWD/$(echo qarm-*-freebsd-x86_64)/bin:$PATH
+$ qarm-run --info
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>in the package</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bin/qarm-cc</code></td>
+<td>compiles a C program with <code>qarm.h</code> and links it to libqarm</td>
+</tr>
+<tr>
+<td><code>bin/qarm-run</code></td>
+<td><code>qarm-run --info</code> shows what the installation has</td>
+</tr>
+<tr>
+<td><code>lib/qarm/libqarm.so</code></td>
+<td>libqarm, the runtime, for C and for other languages</td>
+</tr>
+<tr>
+<td><code>include/qarm/</code></td>
+<td><code>qarm.h</code> (the quantum instructions in C), <code>qarm_lib.h</code> and <code>qarm_rt.h</code> (the library's interface)</td>
+</tr>
+<tr>
+<td><code>share/qarm/examples/</code></td>
+<td>programs to start from: <code>ghz.c</code>, <code>h2_vqe.c</code>, <code>maxcut_qaoa.c</code>, <code>quench.c</code> and others</td>
+</tr>
+<tr>
+<td><code>share/qarm/bindings/</code></td>
+<td>libqarm from Python, C# and Rust</td>
+</tr>
+<tr>
+<td><code>share/doc/qarm/</code></td>
+<td>the QISA specification, the license</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>FreeBSD 14.5 and newer, and FreeBSD 15</strong>, on x86-64.</li>
+<li><strong>It needs <code>curl</code></strong> (<code>pkg install curl</code>): libqarm reaches IBM Quantum through libcurl. The C compiler and OpenMP
+  are part of FreeBSD.</li>
+<li><strong>It can be unpacked anywhere.</strong> The commands find the library and the headers from their own place.</li>
+</ul>
+<h2 id="compile-and-run">Compile and run</h2>
+<p>Save the program above as <code>bell.c</code>:</p>
+<pre><code>$ qarm-cc bell.c -o bell
+$ ./bell
+[qarm: QCIRC: 2 qubits, 2 gates (1 multi-qubit), 1000 shots on the state vector]
+00: 507, 11: 493
+</code></pre>
+<p>The line in brackets is libqarm's report of what it ran, on the standard error stream; the counts differ from run to
+run, and only <code>00</code> and <code>11</code> come out.</p>
+<p><code>qarm-cc</code> is the system's <code>cc</code> with the headers, <code>-DQARM_RUNTIME</code> and libqarm added; compiler options go through
+(<code>qarm-cc -O2 -c part.c</code>), and <code>QARM_NATIVE_CC</code> names another compiler. The examples build the same way:</p>
+<pre><code>$ qarm-cc $(dirname $(which qarm-cc))/../share/qarm/examples/h2_vqe.c -o h2_vqe
+$ ./h2_vqe
+...
+E(-2.918398) = -1.137306 Ha; exact ground state -1.137306 Ha, difference 0.0 mHa
+</code></pre>
+<h2 id="backends">Backends</h2>
+<p>A program computes exactly by default. Environment variables choose another backend, with no change to the program:</p>
+<pre><code>$ QARM_BACKEND=simulator ./bell                    # sampled shots, as a device returns them
+$ QARM_BACKEND=simulator QARM_NOISE=0.01 ./bell    # with gate and readout errors
+$ QARM_CONFIG=config.json ./bell                   # the backend of config.json: an IBM Quantum device
+</code></pre>
+<p><code>share/qarm/config.example.json</code> is a config file to copy and fill in. <a href="backends.html">Backends</a> describes each
+backend and its settings, and <a href="libqarm.html">libqarm</a> lists the environment variables.</p>
+<h2 id="from-python">From Python</h2>
+<p>The Python binding is one file that loads <code>libqarm.so</code> from the installation:</p>
+<pre><code class="language-python">import sys
+sys.path.insert(0, &quot;/path/to/qarm-freebsd/share/qarm/bindings/python&quot;)
+import libqarm
+
+q = libqarm.Library()
+print(q.counts(2, [(&quot;h&quot;, 0), (&quot;cx&quot;, 0, 1)], shots=1000))      # {'00': 507, '11': 493}
+</code></pre>
+<h2 id="what-is-not-in-it">What is not in it</h2>
+<p>Linux has two more ways to run a program: under QEMU with the QISA plugin, and under <code>qarm_exec.py</code>. Both emulate
+a CPU and run AArch64 or x86-64 Linux programs; neither is in the FreeBSD package. On FreeBSD a program is compiled
+for FreeBSD and linked to libqarm, which runs every instruction family except the oracle instructions (<code>QSEARCH</code>,
+<code>QMIN</code> and the rest of the Oracle profile): those take their classical paths, as in any native build. <code>qarm-cc
+--auto</code> needs the Linux package too.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/libqarm.html"><span class="lbl">Previous</span>libqarm: the native runtime</a><a class="next" href="../runtimes/excel.html"><span class="lbl">Next</span>Excel add-in</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#download">Download</a></li><li><a href="#compile-and-run">Compile and run</a></li><li><a href="#backends">Backends</a></li><li><a href="#from-python">From Python</a></li><li><a href="#what-is-not-in-it">What is not in it</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
