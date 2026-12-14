@@ -25,11 +25,37 @@
 add-in alone (<code>qnative-excel-vX.Y.Z.zip</code>, and as <code>qnative-excel.zip</code> for a link that always gives the latest, from
 v1.5.0), the PostgreSQL extension for each major version of PostgreSQL and each system
 (<code>qnative-postgres-pgNN-linux-&lt;arch&gt;.tar.gz</code>, <code>qnative-postgres-pgNN-windows-x64.zip</code>, from v1.6.0), libqarm for
-Android and for iOS (<code>qnative-android.zip</code>, <code>qnative-ios.zip</code>, from v1.7.0), the container image <code>ghcr.io/quantag/qarm</code>, and QEMU's
+Android and for iOS (<code>qnative-android.zip</code>, <code>qnative-ios.zip</code>, from v1.7.0), the addon for Godot, the package for
+MATLAB and GNU Octave and the app for the Flipper Zero (<code>qnative-godot.zip</code>, <code>qnative-matlab.zip</code>, <code>qnative.fap</code>, from
+v1.15.0), the container image <code>ghcr.io/quantag/qarm</code>, and QEMU's
 source (<code>qemu-10.2.4.tar.xz</code>, for the GPL). Published ISA versions are tagged <code>isa-v*</code>. Install instructions:
 <a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a>.</p>
 <p>What each release includes is listed below, newest first. The same list is the file <code>CHANGELOG.md</code> of every
 release, from v1.14.0.</p>
+<h2 id="v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</h2>
+<ul>
+<li><strong>Chemistry with your own integrals:</strong> <a href="../functions/qmolecule.html"><code>QMOLECULE</code></a> reads an FCIDUMP file, so a
+  molecule in any basis set comes from the chemistry program you already use. New options: <code>taper</code> takes out the
+  qubits that the molecule's symmetries fix, with the UCCSD ansatz tapered to match (<code>uccsd</code>), and <code>number</code>, <code>sz</code>,
+  <code>s2</code>, <code>dipole-x</code>, <code>dipole-y</code>, <code>dipole-z</code> give observables for <a href="../functions/qenergy.html"><code>QENERGY</code></a>. The page
+  <a href="../chemistry.html">Chemistry</a> shows the whole path from the atoms to the energy and says what QNative does and
+  does not do next to a quantum chemistry package.</li>
+<li><strong>A workbook for chemists:</strong> <code>QNative-chemistry.xlsx</code>, in the Excel zip and in <code>examples/excel</code>: water with its
+  energy, electrons, spin and dipole moment, the curve of lithium hydride at ten distances, and a sheet that takes
+  an FCIDUMP file.</li>
+<li><strong>QNative for MATLAB and GNU Octave:</strong> the package <code>qnative</code> (<code>qnative-matlab.zip</code>), the QNative functions as
+  <code>qnative.counts</code>, <code>qnative.vqe</code>, <code>qnative.molecule</code> and the others, with ordinary MATLAB values as results. It
+  calls QNative's Java package and has no MEX file: MATLAB R2020a and newer, GNU Octave 8 and newer.
+  See <a href="../runtimes/matlab.html">MATLAB</a>.</li>
+<li><strong>QNative for Godot:</strong> the addon <code>qnative-godot.zip</code>, the class <code>QNative</code> for GDScript in Godot 4.3 and newer, on
+  Windows, macOS, Linux and Android. See <a href="../runtimes/godot.html">Godot</a>.</li>
+<li><strong>Flipper Zero:</strong> <code>qnative.fap</code>, an app for the current release firmware: a circuit of 4 qubits on the Flipper's
+  screen, placed with the buttons and run on the Flipper itself. It has not been run on a Flipper yet. See
+  <a href="../runtimes/flipper.html">Flipper Zero</a>.</li>
+<li><strong>Docs:</strong> the runtimes are in groups (office and data, languages, web and mobile, GameDev, IoT and embedded, AI),
+  and the backends and the pages for hardware vendors have sections of their own.</li>
+</ul>
+<p>The QNative functions are version 1.3; the PostgreSQL extension 1.3.</p>
 <h2 id="v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</h2>
 <ul>
 <li><strong>QNative for Go:</strong> the module <a href="https://github.com/quantag/qnative-go" target="_blank" rel="noopener"><code>github.com/quantag/qnative-go</code></a>, the
@@ -57,8 +83,7 @@ release, from v1.14.0.</p>
   <a href="../runtimes/backends.html#noise-on-the-simulator">Noise on the simulator</a>.</li>
 <li><strong>Microcontrollers:</strong> <a href="../runtimes/esp32.html">ESP32</a>, an ESP-IDF component checked on a real ESP-WROOM-32 board,
   and <a href="../runtimes/stm32.html">STM32</a>, a folder of C sources checked in QEMU. Both are built from the sources and are
-  not in the release's packages. For the <a href="../runtimes/flipper.html">Flipper Zero</a>, an app from the sources:
-  a circuit of 4 qubits on its screen, with a small simulator of its own.</li>
+  not in the release's packages.</li>
 <li><strong>In every binding:</strong> Excel (the demo workbook has the sheets Atoms and Bond), PostgreSQL (extension 1.3,
   <code>ALTER EXTENSION qnative UPDATE</code>), C#, Java, Rust, JavaScript, Android, iOS and the MCP server. The web add-in
   gets the new functions after its Marketplace listing.</li>
@@ -298,7 +323,7 @@ the exact sparse simulator.</p></article>
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

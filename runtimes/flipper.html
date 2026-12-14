@@ -36,8 +36,14 @@ outcomes.</p>
 <p>The app runs circuits. For the other QNative functions (energies, VQE, time evolution, QAOA), use an STM32 board:
 <a href="stm32.html#step-by-step-a-nucleo-board-in-stm32cubeide">STM32</a>.</p>
 <h2 id="install-the-app">Install the app</h2>
-<p>You need a Flipper Zero with an SD card and the current firmware (update it with qFlipper or the mobile app), a USB
-cable, Python 3 and the QNative sources (<code>git clone https://github.com/quantag/cpu-qpu.git</code>).</p>
+<p><strong>From a release.</strong> Each release from v1.15.0 has the app built, <code>qnative.fap</code>, on
+<a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">github.com/quantag/qnative-releases</a>. You need a
+Flipper Zero with an SD card and the current release firmware (update it with qFlipper or the mobile app) and a USB
+cable. Download <code>qnative.fap</code>, connect the Flipper, and copy the file to <code>SD Card/apps/Tools</code> with qFlipper's file
+manager. The app is then under Apps &gt; Tools &gt; QNative. It is built for the firmware that is current when the release
+is made: if the Flipper says the app is outdated, update the firmware, or build the app as below.</p>
+<p><strong>From the sources.</strong> You need a Flipper Zero with an SD card and the current firmware (update it with qFlipper or
+the mobile app), a USB cable, Python 3 and the QNative sources (<code>git clone https://github.com/quantag/cpu-qpu.git</code>).</p>
 <ol>
 <li>Install ufbt, Flipper's build tool for apps:</li>
 </ol>
