@@ -276,6 +276,14 @@ to keep an API key secret, so the JavaScript module has the two local backends o
 <td>24</td>
 </tr>
 <tr>
+<td>qubits of a circuit on a device (<code>ibm</code>, <code>qdmi</code>, <code>qrmi</code>)</td>
+<td>the device's, up to 256</td>
+</tr>
+<tr>
+<td>qubits of a Hamiltonian (<code>QENERGY</code>, <code>QVQE</code>, <code>QEVOLVE</code>)</td>
+<td>24 on <code>exact</code> and <code>simulator</code>, 64 on a device</td>
+</tr>
+<tr>
 <td>parameters of an ansatz</td>
 <td>256</td>
 </tr>
@@ -285,7 +293,7 @@ to keep an API key secret, so the JavaScript module has the two local backends o
 </tr>
 <tr>
 <td>variables of a <code>QAOA</code> cost</td>
-<td>20; 24 when the backend trains the angles</td>
+<td>20; 24 when the backend trains the angles; 64 when a device does</td>
 </tr>
 <tr>
 <td>layers of a <code>QAOA</code> circuit</td>

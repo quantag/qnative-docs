@@ -107,7 +107,7 @@ and so does which of several equally good x is reported.</p>
   The cost has up to 20 variables.</li>
 <li><strong>With <code>iterations</code></strong>, on <code>simulator</code>, <code>ibm</code> and <code>qdmi</code>: on the backend's own measurements, with SPSA, a method
   that tolerates shot noise. On a device each step is a job, and there are three more jobs. The cost has up to 24
-  variables. On <code>exact</code>, <code>iterations</code> changes nothing.</li>
+  variables on <code>simulator</code>, and 64 on a device. On <code>exact</code>, <code>iterations</code> changes nothing.</li>
 </ul>
 <p>So a call on a device needs no <code>iterations</code>, and without them it spends one job. Training on measurements is the
 noisier of the two. For the example below on <code>simulator</code>, 30 to 300 steps found the best x each time, with a mean
@@ -220,7 +220,7 @@ cost, row 1: &quot;xz&quot;: a cost has only I and Z
 cost: strings of 2 and 3 characters
 cost: it is the same for every x (3)
 cost: 22 variables; QAOA trains up to 20 on this computer (with iterations, the backend trains: up to 24)
-cost: 26 variables; QAOA takes up to 24
+cost: 26 variables; QAOA takes up to 24 (64 on a device)
 cost, row 1: a variable above 63
 QAOA: layers, 1 to 32
 QAOA: shots, 1 to 1000000

@@ -427,7 +427,7 @@ own <code>"backend"</code> is not used: a call's argument or <code>qnative.backe
 <li><strong>A function in a query runs for each row.</strong> On <code>ibm</code> that is a job for each row. <code>qrand(n)</code> gets <code>n</code> numbers
   with one job.</li>
 <li><strong><code>qvqe</code> needs its <code>iterations</code></strong> on <code>ibm</code> and <code>qdmi</code>, where each step of the optimizer is a job.</li>
-<li>On <code>exact</code> and <code>simulator</code>, a circuit has up to 24 qubits.</li>
+<li>On <code>exact</code> and <code>simulator</code>, a circuit has up to 24 qubits; on <code>ibm</code>, as many as the device.</li>
 <li>PostgreSQL 15 to 19, on Linux and on Windows (64-bit). The build file has what macOS needs, but that is not
   tested.</li>
 </ul>

@@ -156,6 +156,8 @@ of work is refused with a reason. The report says how many shots had an error an
 <li><strong>Sessions</strong> with <code>QSESSION</code> where the plan allows them.</li>
 <li><strong>Dynamic circuits</strong> as OpenQASM 3 with <code>if</code> and classical XOR.</li>
 <li><strong>Before submitting</strong>, an oracle larger than the device is refused with the numbers.</li>
+<li><strong>As many qubits as the device:</strong> a circuit up to the device's size (156 on <code>ibm_fez</code>), a Hamiltonian up to 64
+  qubits. Nothing is simulated on this computer, so the 24 qubits of <code>exact</code> and <code>simulator</code> do not apply.</li>
 </ul>
 <p>The token is personal: keep it in <code>config.json</code> (ignored by git) or in an environment variable (<code>env:VAR</code>).</p>
 <h2 id="qdmi">QDMI</h2>

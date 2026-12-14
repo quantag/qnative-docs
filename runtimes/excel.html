@@ -466,7 +466,7 @@ it, then press Ctrl+Shift+Enter, or Excel says "You can't change part of an arra
 <a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a>. The web add-in gets the fifth
 argument after its Marketplace listing.</p>
 <p>Qubits are numbered from 0, and every qubit is measured at the end. Empty rows and a heading row are skipped. On
-<code>exact</code> and <code>simulator</code> a circuit has up to 24 qubits.</p>
+<code>exact</code> and <code>simulator</code> a circuit has up to 24 qubits; on <code>ibm</code>, as many as the device (156 on <code>ibm_fez</code>).</p>
 <p><strong>An outcome</strong> is written with qubit 0 last, as Qiskit writes it: <code>011</code> means qubits 0 and 1 gave 1 and qubit 2
 gave 0.</p>
 <p><strong>A Hamiltonian</strong> and an observable are ranges with a Pauli string and a coefficient in each row:</p>
@@ -553,7 +553,7 @@ example, and the Recipes sheet of <a href="#the-use-case-workbook">the use-case 
 found on this computer, by simulating the circuit. Then the backend prepares the trained circuit and measures it
 <code>shots</code> times (1000 when left out). On <code>ibm</code> and <code>qdmi</code> a call is therefore one job. With <code>iterations</code>, the backend
 trains the angles from its own measurements instead (SPSA): a job for each iteration, and three more.</p>
-<p><strong>Limits.</strong> A cost has up to 20 bits, or 24 when a backend trains it with <code>iterations</code>. The time doubles with each
+<p><strong>Limits.</strong> A cost has up to 20 bits, or 24 when a backend trains it with <code>iterations</code> (64 on <code>ibm</code>). The time doubles with each
 bit. With 3 layers and a term for every pair of bits, 12 bits took 0.4 seconds, 16 bits 5 seconds, 18 bits half a
 minute and 20 bits a little over two minutes on the machine it was tested on. Excel stays responsive meanwhile:
 the cell shows <code>#GETTING_DATA</code> until the result comes.</p>

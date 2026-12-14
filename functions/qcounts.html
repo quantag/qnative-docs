@@ -73,7 +73,9 @@ its bits, with qubit 0 last.</p>
 <p>The counts are samples, so they change from call to call: a Bell pair gives about half <code>00</code> and half <code>11</code>, not
 exactly 500 each. With <code>simulator 0.01</code>, a few other outcomes appear as well, such as <code>01</code>: the errors of
 the noise. On <code>exact</code> and <code>simulator</code> the circuit has up to 24 qubits. On <code>ibm</code> and <code>qdmi</code> the circuit is
-compiled for the device and run there as one job, and a few other outcomes appear: the device's noise.</p>
+compiled for the device and run there as one job, and a few other outcomes appear: the device's noise. There it has
+as many qubits as the device, up to 256, and an outcome is that many characters long: GHZ on 100 qubits of
+<code>ibm_fez</code> gives outcomes of 100 zeros and 100 ones, and a few others.</p>
 <h2 id="on-each-platform">On each platform</h2>
 <div class="table"><table>
 <thead>

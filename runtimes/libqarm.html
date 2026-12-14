@@ -216,10 +216,36 @@ worksheet functions such as <code>=QAOA(A6:C26)</code>, <code>=QRAND()</code> an
 <li><strong>Send one job per batch.</strong> Each <code>QEXPECTN</code> batch is one Sampler job: OpenQASM 3 on physical qubits
    (<code>cz $12, $13;</code>), with every parameter vector and measurement basis, plus the two readout calibration circuits.</li>
 <li><strong>Wait asynchronously.</strong> The job's state is polled (<code>poll_seconds</code>, default 5). The samples are read from
-   <code>data.c.samples</code> and readout corrected.</li>
+   <code>data.c.samples</code> and readout corrected: each energy is the mean over the shots, so no table of 2^n outcomes is
+   kept, and a Hamiltonian can have up to 64 qubits.</li>
 <li><strong>Sessions.</strong> <code>qarm_session(1)</code> opens an IBM session. The Open Plan refuses sessions; then each job queues on its
    own, and the report says so.</li>
 </ol>
+<p><strong>How many qubits.</strong> On a device nothing is simulated, so the limits are the device's and the tables':</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>on <code>exact</code> and <code>simulator</code></th>
+<th>on <code>ibm</code>, <code>qdmi</code>, <code>qrmi</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a circuit (<code>QCIRC</code>, <code>QCOUNTS</code>)</td>
+<td>24 qubits</td>
+<td>the device's, up to 256 (a gate's qubit is a byte). Above 64 qubits a shot does not fit one 64-bit word: <code>qarm_rt_circuit_bits</code> gives <code>(qubits + 63) / 64</code> words per shot</td>
+</tr>
+<tr>
+<td>a Hamiltonian (<code>QEXPECT</code>, <code>QVQE</code>, <code>QEVOLVE</code>, <code>QAOA</code>)</td>
+<td>24 qubits</td>
+<td>64 (a Pauli term is two 64-bit masks)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A circuit of 100 qubits is placed on the device by the same compiler as a small one; above 24 qubits it searches
+fewer placements (orders grown from 8 qubits, exchanges only between neighbouring qubits), so that a 100-qubit
+circuit takes seconds to compile, not hours.</p>
 <h2 id="the-qdmi-backend">The <code>qdmi</code> backend</h2>
 <p>QDMI, the Quantum Device Management Interface
 (<a href="https://github.com/Munich-Quantum-Software-Stack/QDMI" target="_blank" rel="noopener">github.com/Munich-Quantum-Software-Stack/QDMI</a>), is the C

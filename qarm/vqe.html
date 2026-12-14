@@ -378,7 +378,9 @@ and shot-noise runs, and for error-corrected machines later.</p>
 <li>Apple's clang has no OpenMP; with Homebrew's <code>libomp</code>, use <code>-Xpreprocessor -fopenmp -lomp</code>. MSVC has only
   OpenMP 2.0, so libqarm falls back to serial code there.</li>
 <li>Build with <code>-march=native</code> (or at least <code>-mpopcnt</code> on x86-64) for the hardware parity instruction.</li>
-<li>libqarm takes up to 24 qubits (six vectors of 2²⁴ doubles, 768 MB). The plain-CPU path of <code>qarm.h</code> keeps static
+<li>libqarm takes up to 24 qubits on <code>exact</code> and <code>simulator</code> (six vectors of 2²⁴ doubles, 768 MB). On a device
+  (<code>ibm</code>, <code>qdmi</code>, <code>qrmi</code>) up to 64: no state vector is kept, and each energy is the mean over the shots of its
+  terms' signs, with the readout correction applied shot by shot. The plain-CPU path of <code>qarm.h</code> keeps static
   buffers of <code>QARM_VQE_MAX_QUBITS</code> qubits.</li>
 </ul>
 <h2 id="how-results-are-checked">How results are checked</h2>

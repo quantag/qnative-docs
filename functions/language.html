@@ -108,7 +108,8 @@ number <code>0</code> also names parameter 0.</p>
 <li>The circuit has as many qubits as its highest qubit number needs: <code>x 0; x 2</code> is a circuit of 3 qubits.</li>
 <li>Every qubit starts at 0, and every qubit is measured at the end.</li>
 <li>A row that starts with <code>gate</code>, <code>op</code> or <code>operation</code> is a heading, and is skipped.</li>
-<li>On <code>exact</code> and <code>simulator</code> a circuit has up to 24 qubits.</li>
+<li>On <code>exact</code> and <code>simulator</code> a circuit has up to 24 qubits. On a device (<code>ibm</code>, <code>qdmi</code>, <code>qrmi</code>) it has as many as
+  the device, up to 256: a 100-qubit circuit runs on a 156-qubit <code>ibm_fez</code>.</li>
 </ul>
 <p><strong>An outcome</strong> is the measured bits with qubit 0 last, as Qiskit writes it. After <code>x 0; x 2</code> the outcome is <code>101</code>,
 and <code>011</code> would mean that qubits 0 and 1 gave 1 and qubit 2 gave 0.</p>
@@ -161,7 +162,8 @@ terms, and each statement is one term: a <strong>Pauli string</strong> and its <
 </code></pre>
 <ul>
 <li>A Pauli string has one letter for each qubit: <code>I</code>, <code>X</code>, <code>Y</code> or <code>Z</code>. Its <strong>last</strong> letter is qubit 0.</li>
-<li>Every string of a Hamiltonian has the same length, which is its number of qubits. A string has up to 64 letters.</li>
+<li>Every string of a Hamiltonian has the same length, which is its number of qubits. A string has up to 64 letters.
+  On <code>exact</code> and <code>simulator</code> a Hamiltonian has up to 24 qubits; on a device, up to 64.</li>
 <li>The string and the coefficient can come in either order: <code>ZZ -1</code> or <code>-1 ZZ</code>.</li>
 <li>A string alone has the coefficient 1.</li>
 <li>A term of only <code>I</code> is a constant, such as a nuclear repulsion energy. The same string can come more than once;
