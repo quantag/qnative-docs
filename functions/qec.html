@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QEC: a logical qubit and its errors · QNative documentation</title>
+<meta name="description" content="Keeps one logical qubit in an error-correcting code on a simulator with noise, corrects it, and gives how often it still came out wrong.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html" class="active" aria-current="page">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="qec-a-logical-qubit-and-its-errors">QEC: a logical qubit and its errors</h1>
+<p>Keeps one logical qubit in an error-correcting code on a simulator with noise, corrects it, and gives how often it
+still came out wrong.</p>
+<pre><code>QEC(code, distance, [rounds], [noise], [shots], [backend])
+</code></pre>
+<p>Physical qubits fail: a gate or a readout is wrong now and then. A code spreads one <strong>logical qubit</strong> over several
+physical ones and measures <strong>checks</strong> (stabilizers) of them again and again. The checks show where errors
+happened, without reading the logical qubit itself. After the last round a <strong>decoder</strong> works out from the checks
+which errors most likely happened, and corrects the logical qubit. It still comes out wrong when too many errors
+happened at once. How often that happens is the <strong>logical error rate</strong>.</p>
+<p>A code helps only below a <strong>threshold</strong>: when the physical error rate is low enough, a larger distance makes the
+logical qubit better. Above the threshold, more qubits only add more errors. A table of <code>QEC</code> over error rates and
+distances shows that crossing.</p>
+<p><code>QEC</code> is in releases after v1.10.0.</p>
+<h2 id="arguments">Arguments</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>argument</th>
+<th>what it is</th>
+<th>when left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td>the code: <code>repetition</code> or <code>surface</code></td>
+<td>it is needed</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td>the code's distance: <code>repetition</code> 2 to 12, <code>surface</code> 3. A code of distance d corrects any (d − 1)/2 errors at once</td>
+<td>it is needed</td>
+</tr>
+<tr>
+<td><code>rounds</code></td>
+<td>how many rounds of checks: from 1 to as many as 64 classical bits hold (<code>repetition</code> of distance 3: 30; <code>surface</code>: 13)</td>
+<td>the distance</td>
+</tr>
+<tr>
+<td><code>noise</code></td>
+<td>the physical error rate p: a number such as <code>0.01</code> (two-qubit gates and readout fail with p, one-qubit gates with p/10), or <code>p1=0.001 p2=0.01 readout=0.02</code>: see <a href="../runtimes/backends.html#noise-on-the-simulator">Noise</a></td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><code>shots</code></td>
+<td>how many times the experiment is run: 1 to 1,000,000</td>
+<td>10000</td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td><code>simulator</code></td>
+<td><code>simulator</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="result">Result</h2>
+<p>One row of two numbers:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>value</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rate</code></td>
+<td>the logical error rate: the share of the shots whose logical qubit came out wrong after correction</td>
+</tr>
+<tr>
+<td><code>standard error</code></td>
+<td>the standard error of the rate, from the number of shots</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without noise (<code>noise</code> 0) nothing goes wrong, and the result is 0, 0.</p>
+<h2 id="the-codes">The codes</h2>
+<ul>
+<li><strong><code>repetition</code></strong>: d data qubits in a line and d − 1 checks, each the parity of two neighbours. It corrects bit
+  flips (X errors) only, so it is the simplest code to see a threshold with. 2d − 1 qubits.</li>
+<li><strong><code>surface</code></strong>: the rotated surface code of distance 3: 9 data qubits in a 3 × 3 grid, 4 Z checks and 4 X checks,
+  17 qubits. It is the code of today's error-correction experiments on hardware. Distance 5 needs 49 qubits, more
+  than the simulator takes.</li>
+</ul>
+<p>Each check has an ancilla qubit of its own: the gates from its data qubits (cx), a measurement, a reset. The logical
+qubit starts as 0 and is read out at the end with every data qubit.</p>
+<p><strong>The decoder</strong> matches the changes of the checks in pairs, in space and time, by the fewest errors that explain
+them (minimum-weight matching), exactly up to 12 changes in a shot and greedily above. A Z check that changes
+between rounds marks an error; the X checks of the surface code are measured as on hardware, but a logical 0 is
+only flipped by X errors, which the Z checks see.</p>
+<p><strong>How it runs.</strong> The circuits have only Clifford gates, so the simulator runs every shot as a Pauli frame: the
+errors of the shot, pushed through the gates, on one noiseless reference. That takes bit operations instead of a
+state vector per shot: 100,000 shots take well under a second at low error rates. At high ones the decoder has
+more to match, and a large distance takes a few seconds. The errors are the
+<a href="../runtimes/backends.html#noise-on-the-simulator">noise model</a> of the simulator: depolarizing errors after the gates
+and readout errors, with no idle errors and no leakage.</p>
+<p><strong>Measured</strong> with 100,000 shots (the rate changes a little from run to run):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>p</th>
+<th>repetition, d = 3</th>
+<th>repetition, d = 5</th>
+<th>repetition, d = 7</th>
+<th>surface, d = 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.001</td>
+<td>4 × 10⁻⁵</td>
+<td>below 10⁻⁵</td>
+<td>below 10⁻⁵</td>
+<td>4 × 10⁻⁴</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>3.1 × 10⁻³</td>
+<td>5 × 10⁻⁴</td>
+<td>below 10⁻⁵</td>
+<td>0.038</td>
+</tr>
+<tr>
+<td>0.05</td>
+<td>0.060</td>
+<td>0.042</td>
+<td>0.056</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>0.17</td>
+<td>0.19</td>
+<td>0.30</td>
+<td>0.48</td>
+</tr>
+</tbody>
+</table></div>
+<p>Up to about p = 0.03 the repetition code gets better with every step of distance. From about p = 0.05 a larger
+distance stops helping, and at 0.1 it hurts: that is the threshold. The surface code
+corrects every kind of error, so with the same p it has more to correct, and its threshold here is lower.</p>
+<h2 id="on-each-platform">On each platform</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>platform</th>
+<th>the call</th>
+<th>the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel</td>
+<td><code>=QEC(code, distance, rounds, noise, shots, backend)</code></td>
+<td>two cells in a row: rate, standard error</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>SELECT * FROM qec(code, distance, rounds, noise, shots, backend)</code></td>
+<td>one row <code>(rate double precision, standard_error double precision)</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QEC(code, distance, rounds, noise, shots, backend)</code></td>
+<td>one row in an array: <code>[[rate, standard error]]</code></td>
+</tr>
+<tr>
+<td>AI agents (MCP)</td>
+<td>the tool <code>quantum_error_correction</code> with <code>code</code>, <code>distance</code>, <code>error_rate</code>, <code>rounds</code>, <code>shots</code></td>
+<td>the logical error rate, its standard error, and whether it is below the physical rate</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="excel">Excel</h3>
+<pre><code>=QEC(&quot;repetition&quot;, 3, , 0.01)                 fills two cells, such as 0.0031, 0.00056
+=QEC(&quot;repetition&quot;, 5, , 0.01)                 such as 0.0005, 0.00022: distance 5 is better at this p
+=QEC(&quot;surface&quot;, 3, , 0.001, 100000)
+=QEC(&quot;surface&quot;, 3, 5, &quot;p2=0.005 readout=0.01&quot;)
+</code></pre>
+<p>The demo workbook's <strong>Error correction</strong> sheet fills a table of error rates and distances this way, with a chart
+of the threshold.</p>
+<h3 id="postgresql">PostgreSQL</h3>
+<pre><code class="language-sql">SELECT * FROM qec('repetition', 3, noise =&gt; '0.01');
+-- one row such as   rate 0.0031 | standard_error 0.00056
+
+SELECT d, (qec('repetition', d, noise =&gt; p::text)).rate
+FROM generate_series(3, 7, 2) AS d, unnest(ARRAY[0.005, 0.05]) AS p;
+</code></pre>
+<p><code>noise</code> is text in SQL: <code>'0.01'</code> or <code>'p2=0.01 readout=0.02'</code>. <code>qec</code> is new in version 1.3 of the extension: in a
+database that has an earlier one, <code>ALTER EXTENSION qnative UPDATE;</code> adds it.</p>
+<h3 id="javascript">JavaScript</h3>
+<pre><code class="language-js">q.QEC(&quot;repetition&quot;, 3, undefined, 0.01)
+// such as [[0.0031, 0.00056]]
+
+q.QEC(&quot;surface&quot;, 3, undefined, 0)
+// [[0,0]]
+</code></pre>
+<h2 id="what-can-go-wrong">What can go wrong</h2>
+<pre><code>QEC: code &quot;torus&quot;: repetition or surface
+QEC: the repetition code's distance, 2 to 12 (2d - 1 qubits, up to 24)
+QEC: the surface code's distance, 3 (5 needs 49 qubits, more than the simulator's 24)
+QEC: rounds, 1 to 6 for this code and distance (its outcomes fill 64 bits)
+QEC: noise &quot;0.7&quot;: one error rate: 0 to 0.5
+QEC: backend &quot;exact&quot;: simulator (on exact nothing goes wrong; devices are a next step)
+QEC: shots, 1 to 1000000
+</code></pre></article>
+    <nav class="pager"><a class="prev" href="../functions/quccsd.html"><span class="lbl">Previous</span>QUCCSD: the ansatz for a molecule</a><a class="next" href="../functions/qnative.html"><span class="lbl">Next</span>QNATIVE: what is loaded</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#the-codes">The codes</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

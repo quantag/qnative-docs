@@ -337,10 +337,13 @@ export class Library {
   QMOLECULE(geometry, options, charge, multiplicity, electrons, orbitals) { return this.call("QMOLECULE", geometry, options, charge, multiplicity, electrons, orbitals); }
   /** QUCCSD: the UCCSD ansatz for QVQE, [[operation], ...], for the active electrons and orbitals of a molecule. */
   QUCCSD(electrons, orbitals, mapping, multiplicity, excitations) { return this.call("QUCCSD", electrons, orbitals, mapping, multiplicity, excitations); }
+  /** QEC: [[rate, standard error]], how often a logical qubit kept in a code ("repetition" or "surface") for rounds
+   *  of stabilizer measurements on the simulator with noise (0.01, or "p2=0.01 readout=0.02") still came out wrong. */
+  QEC(code, distance, rounds, noise, shots, backend) { return this.call("QEC", code, distance, rounds, noise, shots, backend); }
 }
 
 /** The QNative functions, in the order of bindings/core's enum (QN_F_NATIVE, ...). */
-export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD"];
+export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC"];
 
 /** A Hamiltonian and an ansatz loaded on the backend; close() frees it. */
 export class VQE {
