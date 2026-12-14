@@ -112,6 +112,7 @@ the first job.</p>
 <h3 id="excel">Excel</h3>
 <pre><code>=QNATIVE()                      QNative for Excel 1.2 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
 =QNATIVE(&quot;simulator&quot;)           ...; backend simulator: measurements sampled on this computer; config: none
+=QNATIVE(&quot;simulator 0.01&quot;)      ...; backend simulator: measurements sampled on this computer, noise p1 0.001, p2 0.01, readout 0.01; config: none
 =QNATIVE(&quot;ibm&quot;)                 the IBM device of config.json
 </code></pre>
 <p>The cell shows <code>#NAME?</code> when the add-in is not loaded. <code>config:</code> ends with the path of the <code>config.json</code> that was

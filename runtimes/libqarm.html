@@ -62,6 +62,10 @@ target (it defines <code>QARM_RUNTIME</code>). OpenMP is turned on when the comp
 <td>makes the <code>simulator</code> backend repeatable</td>
 </tr>
 <tr>
+<td><code>QARM_NOISE</code></td>
+<td>the <code>simulator</code> backend's noise: <code>0.01</code>, or <code>p1=0.001 p2=0.01 readout=0.02</code> (<a href="backends.html#noise-on-the-simulator">Noise</a>); <code>qarm_lib_noise()</code> returns the noise in effect, or why the setting is refused</td>
+</tr>
+<tr>
 <td><code>QARM_SV_CACHE_MB</code></td>
 <td>memory for the kept Hamiltonian factors of the state vector (default 1024)</td>
 </tr>

@@ -89,6 +89,60 @@
 trajectories, VQE with adjoint gradients, <code>QEVOLVE</code> and <code>QLINDBLAD</code> with proven bounds.</p>
 <p><code>simulator</code> samples shots from the same state, so energies come with a standard error and the optimizers see shot
 noise as on a device. <code>QARM_SEED</code> (libqarm) or <code>QCPU_SEED</code> (<code>qarm_exec.py</code>) makes it repeatable.</p>
+<h2 id="noise-on-the-simulator">Noise on the simulator</h2>
+<p>In libqarm, <code>simulator</code> can also have the errors of a device: gate errors and readout errors. Without a setting
+it has none, and <code>exact</code> never has any.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>setting</th>
+<th>what it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p1</code></td>
+<td>after each one-qubit gate <code>x</code>, <code>y</code>, <code>h</code>, <code>ry</code>: a depolarizing error, X, Y or Z, each with probability p1/3. <code>sx</code> and <code>rx</code> become <code>h</code>, <code>rz</code>, <code>h</code>, so they have two. Z rotations (<code>z</code>, <code>rz</code>, <code>s</code>, <code>t</code> ...) have none: on hardware they are virtual</td>
+</tr>
+<tr>
+<td><code>p2</code></td>
+<td>after each two-qubit gate (<code>cx</code>, <code>cz</code>; a <code>swap</code> is 3 <code>cx</code>, a <code>ccx</code> 6): a two-qubit depolarizing error, one of the 15 Paulis other than II, each with probability p2/15</td>
+</tr>
+<tr>
+<td><code>readout</code></td>
+<td>each measured bit is flipped with this probability; the state is not (a second measurement of the same qubit gives its true value again)</td>
+</tr>
+<tr>
+<td>one number p</td>
+<td>p1 = p/10, p2 = p, readout = p: a device of error rate p in one number</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ways to set it, the first one found wins:</p>
+<ul>
+<li><strong>The backend argument of a QNative function:</strong> <code>"simulator 0.01"</code>, or <code>"simulator p2=0.01 readout=0.02"</code>.
+  <code>"simulator"</code> alone takes the noise of the settings below.</li>
+<li><strong>The setting <code>QARM_NOISE</code>:</strong> an environment variable, or <code>qarm_lib_set("QARM_NOISE", "0.01")</code>.</li>
+<li><strong><code>config.json</code>:</strong> <code>"simulator": {"noise": 0.01}</code>, or a text such as <code>"p2=0.01 readout=0.02"</code>.</li>
+</ul>
+<p>A wrong setting is refused with the reason (<code>noise "0.7": one error rate: 0 to 0.5</code>), never ignored.
+<code>QNATIVE("simulator 0.01")</code> and <code>qarm_lib_noise()</code> show the noise in effect.</p>
+<p><strong>How it is computed.</strong> By quantum trajectories: each shot draws its own errors, and the shots that drew the same
+errors share one state vector. At low noise most shots draw none, so a run costs little more than without noise.
+At high noise every shot is a state vector of its own, and a run that would take more than the simulator's limit
+of work is refused with a reason. The report says how many shots had an error and how many trajectories ran.</p>
+<p><strong>What it applies to:</strong></p>
+<ul>
+<li><strong>Applied:</strong> circuits (<code>QCOUNTS</code>, <code>QCIRC</code>) and dynamic circuits (<code>QDCIRC</code>), including their mid-circuit
+  measurements.</li>
+<li><strong>Not applied yet: energies.</strong> With noise, <code>QENERGY</code>, <code>QVQE</code>, <code>QEVOLVE</code> and <code>QAOA</code> are refused with the reason
+  instead of giving results without it. Use <code>simulator</code> without noise, or <code>exact</code>.</li>
+<li><strong>Not applied: table oracles</strong> (<code>oracle</code>, <code>phase</code>). They are applied exactly, since they have no gate-level form
+  yet.</li>
+<li><strong>Not modelled:</strong> relaxation (T1, T2), idle errors, crosstalk and leakage. The model is the standard
+  depolarizing one, for seeing how errors change a result, and for error correction. It does not imitate a
+  particular device.</li>
+</ul>
 <h2 id="ibm-quantum">IBM Quantum</h2>
 <p>What the runtimes do on <code>ibm</code>:</p>
 <ul>
@@ -159,7 +213,7 @@ itself). <a href="../reference/benchmarks.html">Benchmarks</a> compares QISA wit
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
       <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#exact-and-simulator">Exact and simulator</a></li><li><a href="#ibm-quantum">IBM Quantum</a></li><li><a href="#qdmi">QDMI</a></li><li><a href="#qrmi">QRMI</a></li><li><a href="#cuda-q">CUDA-Q</a></li><li><a href="#what-each-backend-reports">What each backend reports</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#exact-and-simulator">Exact and simulator</a></li><li><a href="#noise-on-the-simulator">Noise on the simulator</a></li><li><a href="#ibm-quantum">IBM Quantum</a></li><li><a href="#qdmi">QDMI</a></li><li><a href="#qrmi">QRMI</a></li><li><a href="#cuda-q">CUDA-Q</a></li><li><a href="#what-each-backend-reports">What each backend reports</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

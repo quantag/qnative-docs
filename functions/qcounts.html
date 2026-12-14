@@ -44,7 +44,7 @@
 </tr>
 <tr>
 <td><code>backend</code></td>
-<td>where it runs: <code>exact</code>, <code>simulator</code>, <code>ibm</code> or <code>qdmi</code></td>
+<td>where it runs: <code>exact</code>, <code>simulator</code>, <code>ibm</code> or <code>qdmi</code>. The simulator can have a device's errors: <code>simulator 0.01</code> (see <a href="../runtimes/backends.html#noise-on-the-simulator">Noise</a>)</td>
 <td><code>exact</code></td>
 </tr>
 <tr>
@@ -70,7 +70,8 @@ its bits, with qubit 0 last.</p>
   The result then has the same size whatever was measured, which suits a chart or a fixed layout.</li>
 </ul>
 <p>The counts are samples, so they change from call to call: a Bell pair gives about half <code>00</code> and half <code>11</code>, not
-exactly 500 each. On <code>exact</code> and <code>simulator</code> the circuit has up to 24 qubits. On <code>ibm</code> and <code>qdmi</code> the circuit is
+exactly 500 each. With <code>simulator 0.01</code>, a few other outcomes appear as well, such as <code>01</code>: the errors of
+the noise. On <code>exact</code> and <code>simulator</code> the circuit has up to 24 qubits. On <code>ibm</code> and <code>qdmi</code> the circuit is
 compiled for the device and run there as one job, and a few other outcomes appear: the device's noise.</p>
 <h2 id="on-each-platform">On each platform</h2>
 <div class="table"><table>

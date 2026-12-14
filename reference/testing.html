@@ -168,6 +168,10 @@ counts per outcome); it takes about an hour (<code>--quick</code> for less).</p>
 <td>libqarm for iOS, on a Mac with Xcode: each library's platform and visible names, the check program and a Swift program against the package in the simulator</td>
 </tr>
 <tr>
+<td><code>python3 -m tests.test_qarm_noise</code></td>
+<td>The simulator's noise: each error (p1, p2, readout, in circuits and dynamic circuits) at its exact probability within 5 standard errors over 200000 shots; the settings and their refusals; the backend argument <code>simulator 0.01</code> of the QNative functions</td>
+</tr>
+<tr>
 <td><code>python3 -m tests.test_esp32</code></td>
 <td>QNative for ESP32, with ESP-IDF 5.5 and Espressif's QEMU: the component built for ESP32-S3, ESP32-C3 and ESP32 with PSRAM, each check firmware run in QEMU (every function, the qubit limit, the refusals above the limits)</td>
 </tr>

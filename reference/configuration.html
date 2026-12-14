@@ -283,6 +283,11 @@ a config only when one is given (<code>qarm_exec.py --qpu</code> or <code>--conf
 <td>repeatable <code>simulator</code> runs</td>
 </tr>
 <tr>
+<td><code>QARM_NOISE</code></td>
+<td>libqarm</td>
+<td>the simulator's noise: <code>0.01</code>, or <code>p1=0.001 p2=0.01 readout=0.02</code> (see <a href="../runtimes/backends.html#noise-on-the-simulator">Noise</a>); overrides config.json's <code>"simulator": {"noise": ...}</code></td>
+</tr>
+<tr>
 <td><code>QARM_SV_CACHE_MB</code></td>
 <td><code>qarm_sv.h</code></td>
 <td>memory for kept Hamiltonian factors (default 1024)</td>
