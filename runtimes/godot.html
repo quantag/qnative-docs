@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godot · QNative documentation</title>
+<meta name="description" content="Quantum computing in a Godot game: the QNative functions as the class QNative, on a quantum simulator inside the game, for GDScript. It works in Godot 4.3 and newer, on Windows, macOS, Linux and Andro">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html" class="active" aria-current="page">Godot</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="godot">Godot</h1>
+<p>Quantum computing in a Godot game: the QNative functions as the class <code>QNative</code>, on a quantum simulator inside the
+game, for GDScript. It works in Godot 4.3 and newer, on Windows, macOS, Linux and Android. The functions are
+those of QNative's Excel add-in, PostgreSQL extension, <a href="dotnet.html">.NET package</a> and <a href="unity.html">Unity package</a>, with
+the same arguments and the same results. Use them for games that teach quantum computing, or puzzles whose rules
+are superposition, entanglement and measurement, computed for real.</p>
+<pre><code class="language-gdscript">extends Node
+
+func _ready() -&gt; void:
+    # two entangled qubits, measured 1000 times: each lands 0 or 1 at random, but the two always agree
+    var counts = await QNative.run(func(): return QNative.counts(&quot;h 0; cx 0 1&quot;, 1000)).done
+    print(counts)                                   # {&quot;00&quot;: 507, &quot;11&quot;: 493}
+</code></pre>
+<h2 id="install">Install</h2>
+<p>The addon is <code>qnative-godot.zip</code> on each release. Copy its folder <code>addons/qnative</code> into your project; Godot loads it
+when the project opens (no plugin to enable). The zip is also a demo project: unpack it, open the folder in Godot
+(Import, then the folder's <code>project.godot</code>) and press Play for <em>Quantum coins</em>. Space, or the first button, tosses two
+entangled coins; Q, or the second, one quantum coin.</p>
+<h2 id="in-a-game">In a game</h2>
+<p>A call takes from microseconds (a few qubits) to a second or more (VQE, QAOA, many qubits). Call it off the main
+thread so that no frame waits for it: <code>QNative.run(callable)</code> runs the callable on Godot's worker threads and
+returns a <code>QNativeTask</code>, whose signal <code>done</code> brings the result on the main thread, where nodes can be changed.
+libqarm runs one call at a time; calls from several threads take turns.</p>
+<pre><code class="language-gdscript">func _on_toss_pressed() -&gt; void:
+    $Toss.disabled = true
+    var r: PackedFloat64Array = await QNative.run(func(): return QNative.random(1)).done
+    $Coin.text = &quot;Heads&quot; if r[0] &lt; 0.5 else &quot;Tails&quot;
+    $Toss.disabled = false
+</code></pre>
+<p>A call that cannot run returns an empty value (<code>0</code>, <code>""</code>, <code>{}</code>, <code>[]</code>), reports the reason with <code>push_error</code> (in the
+Output panel and the Debugger), and <code>QNative.last_error()</code> gives it; after a call that ran it is <code>""</code>. A task has it
+in <code>get_error()</code>.</p>
+<p>The <code>exact</code> backend (the default) computes the probabilities of the outcomes exactly and samples from them;
+<code>simulator</code> runs the circuit shot by shot, and can add the noise of a real quantum computer
+(<a href="backends.html#noise-on-the-simulator">noise on the simulator</a>). Both run inside the game, with no network. On
+desktop systems, <code>ibm</code> sends the work to IBM Quantum hardware (seconds to minutes in a queue: for a turn, not a
+frame), set up in a <code>config.json</code> that the environment variable <code>QARM_CONFIG</code> names
+(<a href="../reference/configuration.html">configuration</a>).</p>
+<h2 id="the-functions">The functions</h2>
+<p>The methods are static: <code>QNative.counts(...)</code>, with no instance. An optional argument left at <code>0</code>, <code>0.0</code> or <code>""</code> is
+left out, and the function's default applies.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>GDScript</th>
+<th>QNative function</th>
+<th>returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QNative.counts(circuit, shots = 1000, backend = "")</code></td>
+<td><code>QCOUNTS</code></td>
+<td>a Dictionary: each outcome and its count</td>
+</tr>
+<tr>
+<td><code>QNative.counts_of(circuit, outcomes, shots, backend)</code></td>
+<td><code>QCOUNTS</code></td>
+<td>a count for each outcome asked for (<code>PackedInt64Array</code>)</td>
+</tr>
+<tr>
+<td><code>QNative.random(count = 1, backend = "")</code></td>
+<td><code>QRAND</code></td>
+<td>numbers from 0 to 1 from measured qubits (<code>PackedFloat64Array</code>)</td>
+</tr>
+<tr>
+<td><code>QNative.energy(hamiltonian, ansatz, parameters, shots, backend)</code></td>
+<td><code>QENERGY</code></td>
+<td>the energy of the state the ansatz prepares</td>
+</tr>
+<tr>
+<td><code>QNative.energies(hamiltonian, ansatz, parameter_rows, shots, backend)</code></td>
+<td><code>QENERGY</code></td>
+<td>an energy for each row of parameters</td>
+</tr>
+<tr>
+<td><code>QNative.vqe(hamiltonian, ansatz, start, backend, iterations)</code></td>
+<td><code>QVQE</code></td>
+<td><code>{"energy", "parameters"}</code>: the lowest energy and its parameters</td>
+</tr>
+<tr>
+<td><code>QNative.evolve(hamiltonian, observable, times, initial, accuracy, backend)</code></td>
+<td><code>QEVOLVE</code></td>
+<td>the observable at each time</td>
+</tr>
+<tr>
+<td><code>QNative.qaoa(cost, layers, shots, backend, iterations)</code></td>
+<td><code>QAOA</code></td>
+<td><code>{"bits", "cost", "share", "mean", "ones"}</code>: the bits with the lowest cost</td>
+</tr>
+<tr>
+<td><code>QNative.molecule(geometry, options, charge, multiplicity, electrons, orbitals)</code></td>
+<td><code>QMOLECULE</code></td>
+<td><code>{"hamiltonian", "terms", "qubits", "hartree_fock_energy", ...}</code>: a molecule from its atoms</td>
+</tr>
+<tr>
+<td><code>QNative.uccsd(electrons, orbitals, mapping, multiplicity, excitations)</code></td>
+<td><code>QUCCSD</code></td>
+<td>the UCCSD ansatz for a molecule</td>
+</tr>
+<tr>
+<td><code>QNative.qec(code, distance, noise = 0.01, rounds, shots)</code></td>
+<td><code>QEC</code></td>
+<td><code>{"rate", "standard_error"}</code>: how often a logical qubit in a code still came out wrong</td>
+</tr>
+<tr>
+<td><code>QNative.info(backend = "")</code></td>
+<td><code>QNATIVE</code></td>
+<td>the version and the backend: <code>QNative for Godot 1.3, ...</code></td>
+</tr>
+<tr>
+<td><code>QNative.call_function(name, args)</code></td>
+<td>any</td>
+<td>the core's cells, rows of Arrays, as Excel and SQL get them</td>
+</tr>
+<tr>
+<td><code>QNative.functions()</code></td>
+<td></td>
+<td>each function's name, arguments and help</td>
+</tr>
+<tr>
+<td><code>QNative.run(callable)</code></td>
+<td></td>
+<td>a <code>QNativeTask</code>: <code>await task.done</code>, <code>is_done()</code>, <code>get_result()</code>, <code>get_error()</code></td>
+</tr>
+<tr>
+<td><code>QNative.last_error()</code></td>
+<td></td>
+<td>why the last call on this thread did not run, or <code>""</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Circuits, Hamiltonians and costs are written as in Excel and SQL: <a href="../functions/language.html">the language</a>. A cost
+for <code>qaoa</code> and a geometry for <code>molecule</code> can also be rows: <code>[[0, 1, 2], [0, 0, -1]]</code>,
+<code>[["H", 0, 0, 0], ["H", 0, 0, 0.735]]</code>.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Library in <code>addons/qnative/bin</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td><code>qnative.windows.x86_64.dll</code></td>
+</tr>
+<tr>
+<td>macOS 11+, Apple silicon and Intel</td>
+<td><code>libqnative.macos.universal.dylib</code></td>
+</tr>
+<tr>
+<td>Linux x86-64 and ARM64 (glibc 2.35+)</td>
+<td><code>libqnative.linux.x86_64.so</code>, <code>libqnative.linux.arm64.so</code></td>
+</tr>
+<tr>
+<td>Android arm64 and x86_64</td>
+<td><code>libqnative.android.arm64.so</code>, <code>libqnative.android.x86_64.so</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each library has the core and the simulator in it, and needs nothing installed beside it. iOS and the web
+export are not supported yet (in a browser, use <a href="webassembly.html">WebAssembly</a>). A circuit of n qubits needs
+16 bytes × 2ⁿ of memory for its state: 16 MB for 20 qubits, 270 MB for 24, which is the limit. A phone gives a game
+less memory than a computer does, so keep circuits small there.</p>
+<h2 id="how-it-is-made">How it is made</h2>
+<p><code>packaging/build_godot.py</code> builds the library against godot-cpp at <code>godot-4.3-stable</code>, the oldest Godot the addon is
+for (Godot loads it in newer versions too), and makes the zip from the six libraries. <code>tests/test_godot.py</code> checks
+that each library is for the platform its name says, then opens the zip as a project in Godot 4.3 and in Godot 4.8,
+headless, on Linux (x86-64 and ARM64), Windows and macOS (Apple silicon and Intel). There
+<code>bindings/godot/tests/test_qnative.gd</code> calls every function, checks refusals and tasks, and plays the demo.</p>
+<p>QNative is licensed under the QNative Evaluation License (the addon's <code>LICENSE.md</code>).</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/unity.html"><span class="lbl">Previous</span>Unity</a><a class="next" href="../runtimes/java.html"><span class="lbl">Next</span>Java</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install">Install</a></li><li><a href="#in-a-game">In a game</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#platforms">Platforms</a></li><li><a href="#how-it-is-made">How it is made</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
