@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity · QNative documentation</title>
+<meta name="description" content="Quantum computing in a Unity game: the QNative functions in C#, on a quantum simulator inside the game, on Windows, macOS, Linux, Android and iOS. They are the functions of QNative&#x27;s Excel add-in, Pos">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/unity.html" class="active" aria-current="page">Unity</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="unity">Unity</h1>
+<p>Quantum computing in a Unity game: the QNative functions in C#, on a quantum simulator inside the game, on Windows,
+macOS, Linux, Android and iOS. They are the functions of QNative's Excel add-in, PostgreSQL extension and
+<a href="dotnet.html">.NET package</a>, with the same arguments and the same results. Use them for games that teach quantum
+computing, or puzzles whose rules are superposition, entanglement and measurement, computed for real.</p>
+<pre><code class="language-csharp">using QNative;
+using UnityEngine;
+
+public class Coins : MonoBehaviour
+{
+    async void Start()
+    {
+        // two entangled qubits, measured 1000 times: each lands 0 or 1 at random, but the two always agree
+        var counts = await Quantum.Run(() =&gt; Quantum.Counts(&quot;h 0; cx 0 1&quot;, 1000));
+        Debug.Log(string.Join(&quot;, &quot;, counts));        // [00, 507], [11, 493]
+    }
+}
+</code></pre>
+<h2 id="install">Install</h2>
+<p>The package is <code>qnative-unity.tgz</code> (the same as <code>com.quantag.qnative-&lt;version&gt;.tgz</code>) on each release. In Unity
+2021.3 or newer: Window &gt; Package Manager &gt; + &gt; Add package from tarball..., and choose the file. To keep it with
+the project, put the file in the project's folder first; Unity then records a path relative to the project in
+<code>Packages/manifest.json</code>.</p>
+<p>The package has a sample: in the Package Manager, select QNative, then Samples &gt; <em>Quantum coins</em> &gt; Import. Put its
+script <code>QuantumCoins</code> on any GameObject and press Play: Space tosses two entangled coins, Q one quantum coin.</p>
+<h2 id="in-a-game">In a game</h2>
+<p>A call takes from microseconds (a few qubits) to a second or more (VQE, QAOA, many qubits). Call it off the main
+thread so that no frame waits for it: <code>Quantum.Run(() =&gt; ...)</code> runs the call on the thread pool and returns a
+<code>Task</code>. Awaited in a MonoBehaviour, the code after <code>await</code> runs on the main thread again, where Unity's objects can
+be used. libqarm runs one call at a time; calls from several threads take turns.</p>
+<pre><code class="language-csharp">async void OnToss()
+{
+    tossButton.interactable = false;
+    double[] r = await Quantum.Run(() =&gt; Quantum.Random(1));
+    coin.text = r[0] &lt; 0.5 ? &quot;Heads&quot; : &quot;Tails&quot;;
+    tossButton.interactable = true;
+}
+</code></pre>
+<p>The <code>exact</code> backend (the default) computes the probabilities of the outcomes exactly and samples from them;
+<code>simulator</code> runs the circuit shot by shot, and can add the noise of a real quantum computer
+(<a href="backends.html#noise-on-the-simulator">noise on the simulator</a>). Both run inside the game, with no network. On
+desktop systems, <code>ibm</code> sends the work to IBM Quantum hardware (seconds to minutes in a queue: for a turn, not a
+frame), set up in a <code>config.json</code> that the environment variable <code>QARM_CONFIG</code> names
+(<a href="../reference/configuration.html">configuration</a>).</p>
+<h2 id="the-functions">The functions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>C#</th>
+<th>QNative function</th>
+<th>returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Quantum.Counts(circuit, shots, backend)</code></td>
+<td><code>QCOUNTS</code></td>
+<td>each outcome and its count</td>
+</tr>
+<tr>
+<td><code>Quantum.Counts(circuit, outcomes, shots, backend)</code></td>
+<td><code>QCOUNTS</code></td>
+<td>a count for each outcome asked for</td>
+</tr>
+<tr>
+<td><code>Quantum.Random(count, backend)</code></td>
+<td><code>QRAND</code></td>
+<td>numbers from 0 to 1 from measured qubits</td>
+</tr>
+<tr>
+<td><code>Quantum.Energy(hamiltonian, ansatz, parameters, shots, backend)</code></td>
+<td><code>QENERGY</code></td>
+<td>the energy of the state the ansatz prepares</td>
+</tr>
+<tr>
+<td><code>Quantum.Energies(hamiltonian, ansatz, parameterRows, ...)</code></td>
+<td><code>QENERGY</code></td>
+<td>an energy for each row of parameters</td>
+</tr>
+<tr>
+<td><code>Quantum.Vqe(hamiltonian, ansatz, start, backend, iterations)</code></td>
+<td><code>QVQE</code></td>
+<td>the lowest energy and its parameters</td>
+</tr>
+<tr>
+<td><code>Quantum.Evolve(hamiltonian, observable, times, initial, accuracy, backend)</code></td>
+<td><code>QEVOLVE</code></td>
+<td>the observable at each time</td>
+</tr>
+<tr>
+<td><code>Quantum.Qaoa(costRows, layers, shots, backend, iterations)</code></td>
+<td><code>QAOA</code></td>
+<td>the bits with the lowest cost, <code>Ones</code>, <code>Chosen(items)</code></td>
+</tr>
+<tr>
+<td><code>Quantum.Molecule(atoms, basis, charge, multiplicity, electrons, orbitals, mapping)</code></td>
+<td><code>QMOLECULE</code></td>
+<td>a molecule from its atoms: <code>Hamiltonian</code>, <code>HartreeFockEnergy</code>, the active space, <code>Uccsd()</code></td>
+</tr>
+<tr>
+<td><code>Quantum.Uccsd(electrons, orbitals, mapping, multiplicity)</code></td>
+<td><code>QUCCSD</code></td>
+<td>the UCCSD ansatz for a molecule</td>
+</tr>
+<tr>
+<td><code>Quantum.Qec(code, distance, noise, rounds, shots)</code></td>
+<td><code>QEC</code></td>
+<td><code>Rate</code> and <code>StandardError</code>: how often a logical qubit in a code still came out wrong</td>
+</tr>
+<tr>
+<td><code>Quantum.Info(backend)</code></td>
+<td><code>QNATIVE</code></td>
+<td>the version and the backend: <code>QNative for Unity 1.3, ...</code></td>
+</tr>
+<tr>
+<td><code>Quantum.Call(name, args...)</code></td>
+<td>any</td>
+<td>the core's cells, as Excel and SQL get them</td>
+</tr>
+<tr>
+<td><code>Quantum.Run(() =&gt; ...)</code></td>
+<td></td>
+<td>any of them on the thread pool, as a <code>Task</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Circuits, Hamiltonians and costs are written as in Excel and SQL: <a href="../functions/language.html">the language</a>. A call
+that cannot run throws <code>QNativeException</code> with the reason. The C# is the file of the <a href="dotnet.html">.NET package</a>;
+libqarm's lower-level API (<code>Quantag.Qarm.Runtime</code>) is not in the Unity package.</p>
+<h2 id="platforms">Platforms</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Library in the package</th>
+<th>Editor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x86-64</td>
+<td><code>Runtime/Plugins/Windows/x86_64/qarm.dll</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>macOS, Apple silicon and Intel</td>
+<td><code>Runtime/Plugins/macOS/arm64</code> and <code>x86_64/libqarm.dylib</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Linux x86-64</td>
+<td><code>Runtime/Plugins/Linux/x86_64/libqarm.so</code> (needs libcurl and libgomp)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Android ARM64, ARMv7, x86-64</td>
+<td><code>Runtime/Plugins/Android/&lt;abi&gt;/libqarm.so</code></td>
+<td></td>
+</tr>
+<tr>
+<td>iOS devices</td>
+<td><code>Runtime/Plugins/iOS/libqarm.a</code>, linked into the app</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Both scripting backends, Mono and IL2CPP, work: the functions are plain imports from the library, with no
+callbacks. The iOS library is the device's; the iOS Simulator and WebGL are not supported yet (in a browser, use
+<a href="webassembly.html">WebAssembly</a>). A circuit of n qubits needs 16 bytes × 2ⁿ of memory for its state: 16 MB for 20
+qubits, 270 MB for 24, which is the limit. A phone gives a game less memory than a computer does, so keep circuits
+small there, as on <a href="android.html">Android</a> and <a href="ios.html">iOS</a>.</p>
+<h2 id="how-it-is-made">How it is made</h2>
+<p><code>packaging/build_unity.py</code> makes the package from three files of each release: the libraries for Windows, Linux
+and macOS from the <a href="dotnet.html">NuGet package</a>, and those of <code>qnative-android.zip</code> and <code>qnative-ios.zip</code>. A package
+that Unity installs cannot be changed, so each file has its <code>.meta</code>: a GUID that stays the same from release to
+release, and for each library the platform and CPU it is for. <code>tests/test_unity.py</code> checks those files, compiles the
+C# as Unity compiles it (C# 9 for .NET Standard 2.1, and as for iOS, where the functions come from <code>__Internal</code>),
+runs the package's tests (<code>Tests/Editor</code>, which also run in Unity's Test Runner) against the library in the
+package, and compiles the sample.</p>
+<p>QNative is licensed under the QNative Evaluation License (the package's <code>LICENSE.md</code>).</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/dotnet.html"><span class="lbl">Previous</span>C# and .NET</a><a class="next" href="../runtimes/java.html"><span class="lbl">Next</span>Java</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install">Install</a></li><li><a href="#in-a-game">In a game</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#platforms">Platforms</a></li><li><a href="#how-it-is-made">How it is made</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
