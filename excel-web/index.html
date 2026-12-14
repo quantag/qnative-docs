@@ -120,7 +120,7 @@
     if (window.qnAnalyticsLoaded) return;
     window.qnAnalyticsLoaded = true;
     gtag('consent', 'update', {analytics_storage: 'granted'});
-    gtag('js', new Date());
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});   // what the container's "All Pages" waits for
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MBPW6ZCG';
     document.head.appendChild(s);

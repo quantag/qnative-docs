@@ -100,6 +100,7 @@
   footer { border-top: 1px solid var(--grid); padding: 32px 0 48px; font-size: 14px; color: var(--ink-2); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
   footer nav { display: flex; gap: 18px; }
+  footer nav button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 
   .hero .wrap > *, .cards > *, .three > * { min-width: 0; }      /* a long line scrolls in its block, not the page */
   @media (max-width: 900px) {
@@ -109,6 +110,7 @@
     .hero { padding-top: 40px; }
   }
 </style>
+<script src="../assets/analytics.js"></script>
 </head>
 <body>
 <header class="bar">
@@ -414,7 +416,7 @@ sudo -u postgres psql -c "CREATE EXTENSION qnative"</pre>
 <footer>
   <div class="wrap">
     <span>QNative for PostgreSQL by Quantag IT Solutions GmbH, München. A free 30-day evaluation; commercial licenses: info@quantag-it.com.</span>
-    <nav aria-label="About"><a href="../runtimes/postgres.html">Documentation</a><a href="../excel-web/">Quantum in Excel</a><a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a><a href="../index.html">QNative</a></nav>
+    <nav aria-label="About"><a href="../runtimes/postgres.html">Documentation</a><a href="../excel-web/">Quantum in Excel</a><a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a><a href="../index.html">QNative</a><a href="../reference/privacy.html">Privacy</a><button type="button" data-consent-open>Cookie settings</button></nav>
   </div>
 </footer>
 
