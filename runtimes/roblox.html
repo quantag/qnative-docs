@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox · QNative documentation</title>
+<meta name="description" content="Qubit Lab is a quantum computing lesson inside Roblox, for children of about 9 to 13. The player walks through a lab, starts a lesson at a station, puts gate blocks on a wire and presses RUN. A glowin">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html" class="active" aria-current="page">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="roblox">Roblox</h1>
+<p>Qubit Lab is a quantum computing lesson inside Roblox, for children of about 9 to 13. The player walks through a
+lab, starts a lesson at a station, puts gate blocks on a wire and presses RUN. A glowing ball shows each qubit: blue
+is 0, orange is 1. After the run the qubits are measured 100 times, and bars show how often each answer came out.</p>
+<p>Qubit Lab is not a QNative runtime. Roblox runs only its own language, Luau, and loads no C library, so libqarm
+cannot run there. The game has its own simulator, written in Luau, for circuits of up to 10 qubits. Everything is
+computed inside Roblox, on a simulator: no quantum computer and no server outside Roblox is used. For QNative's own
+functions in a game, see <a href="unity.html">Unity</a> and <a href="godot.html">Godot</a>.</p>
+<h2 id="open-it">Open it</h2>
+<ol>
+<li>Download <code>QubitLab.rbxlx</code> from the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a>.</li>
+<li>Open the file in <a href="https://create.roblox.com/" target="_blank" rel="noopener">Roblox Studio</a> (File &gt; Open from File).</li>
+<li>Press Play. Walk to a glowing station and start its lesson (the key E, or a tap on a phone).</li>
+</ol>
+<p>The lab, its stations and the lesson screen are made by the game's scripts when it starts, so the file has
+nothing else to set up.</p>
+<h2 id="the-lessons">The lessons</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Station</th>
+<th>The idea</th>
+<th>What the player builds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Bit or Qubit?</td>
+<td>a qubit starts at 0 and can be flipped to 1</td>
+<td>X, then X twice</td>
+</tr>
+<tr>
+<td>2. Superposition</td>
+<td>a qubit that is half 0 and half 1, and gives one of them by chance when measured</td>
+<td>H</td>
+</tr>
+<tr>
+<td>3. Entanglement</td>
+<td>two qubits that are each random and always agree</td>
+<td>X and IF-FLIP, then H and IF-FLIP</td>
+</tr>
+<tr>
+<td>4. Interference</td>
+<td>parts of a state cancel out: two H undo each other, and H, Z, H acts as X</td>
+<td>H, H, then H, Z, H</td>
+</tr>
+<tr>
+<td>5. Treasure Search</td>
+<td>Grover's search: the treasure in one of four chests, found with one use of the hint</td>
+<td>H on both qubits, HINT, MIRROR</td>
+</tr>
+<tr>
+<td>Free Lab</td>
+<td>no task: any circuit on three qubits</td>
+<td>X, Z, H, IF-FLIP, IF-Z</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each task is checked on the circuit's exact probabilities, not on the 100 measured tries, so a right answer is
+never refused by chance. A wrong answer gets a hint.</p>
+<h2 id="the-blocks">The blocks</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Gate</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td>X</td>
+<td>flips a qubit: 0 becomes 1, and 1 becomes 0</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Hadamard</td>
+<td>makes a qubit half 0 and half 1</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Z</td>
+<td>changes the sign of the 1 part; on its own it does not change what is measured</td>
+</tr>
+<tr>
+<td>IF-FLIP</td>
+<td>CNOT</td>
+<td>if the IF qubit is 1, the next qubit flips</td>
+</tr>
+<tr>
+<td>IF-Z</td>
+<td>CZ</td>
+<td>if the IF qubit is 1, the next qubit gets a Z</td>
+</tr>
+<tr>
+<td>HINT</td>
+<td>Grover's oracle</td>
+<td>changes the sign of the chest with the treasure, without showing which one it is</td>
+</tr>
+<tr>
+<td>MIRROR</td>
+<td>Grover's diffusion</td>
+<td>reflects every amplitude about the average, so that the marked chest stands out</td>
+</tr>
+</tbody>
+</table></div>
+<p>On four chests one HINT and one MIRROR find the treasure every time. Opening the chests one by one can take three
+tries. This is what the lesson shows, on a simulator; it says nothing about the speed of a real quantum computer.</p>
+<h2 id="what-the-game-keeps">What the game keeps</h2>
+<p>The game has no chat of its own, no purchases, no advertisements and no links that lead out of Roblox. About a
+player it keeps one thing: for each lesson, whether it is done. That is kept in a Roblox DataStore of the game, and
+only when the game is published; in Roblox Studio the lessons work without it, and progress lasts until the game
+stops.</p>
+<h2 id="publishing-it-on-roblox">Publishing it on Roblox</h2>
+<p>The file is a place you can publish from your own Roblox account (File &gt; Publish to Roblox). Roblox decides who
+may see a game: a new game is first shown to users of 16 and older whose age is checked, and reaches younger
+players only after Roblox's own steps for the creator and the game. See Roblox's page
+<a href="https://create.roblox.com/docs/production/publishing/kids-and-select" target="_blank" rel="noopener">Roblox Kids and Select</a>. A parent can also
+allow one game for their child in Roblox's parental controls.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/godot.html"><span class="lbl">Previous</span>Godot</a><a class="next" href="../runtimes/esp32.html"><span class="lbl">Next</span>ESP32</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#open-it">Open it</a></li><li><a href="#the-lessons">The lessons</a></li><li><a href="#the-blocks">The blocks</a></li><li><a href="#what-the-game-keeps">What the game keeps</a></li><li><a href="#publishing-it-on-roblox">Publishing it on Roblox</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
