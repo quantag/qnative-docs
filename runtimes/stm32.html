@@ -23,7 +23,8 @@
 <p>libqarm and the QNative functions as one folder of C sources for STM32 microcontrollers. Circuits, energies, VQE,
 time evolution and QAOA are computed on the chip itself, with no operating system, no network and no account. A
 Nucleo board of about 20 euros runs small quantum experiments, for teaching for example.</p>
-<p>To start with a board: <a href="#step-by-step-a-nucleo-board-in-stm32cubeide">Step by step</a> (STM32CubeIDE, a Nucleo board).</p>
+<p>To start with a board: <a href="#step-by-step-a-nucleo-board-in-stm32cubeide">Step by step</a> (STM32CubeIDE, a Nucleo board).
+For a Flipper Zero, which has an STM32 inside: <a href="#flipper-zero">Flipper Zero</a>, an app of its own.</p>
 <pre><code class="language-c">#include &quot;qnative/qnative_stm32.h&quot;
 
 qn_init(&quot;MyBoard&quot;, NULL, NULL);                                 /* once */
@@ -273,6 +274,128 @@ its startup code and linker script.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="flipper-zero">Flipper Zero</h2>
+<p>A Flipper Zero has an STM32WB55 inside (a Cortex-M4F, 256 KB of RAM). QNative for it is an app: a circuit of 4 qubits
+on the Flipper's screen. You place the gates with the buttons, run the circuit on the Flipper itself, and see the
+outcomes.</p>
+<p><img alt="The app's three screens: a GHZ circuit on 4 qubits, its exact result, and 100 measured runs" src="../images/flipper.png" /></p>
+<p><em>The app's screens, drawn on a computer with the display library and the fonts of the Flipper's firmware.</em></p>
+<ul>
+<li><strong>The circuit:</strong> 4 qubits, 8 columns. The gates are H, X, Y, Z, S, T and a control dot. A dot makes the other gates
+  of its column controlled: a dot and X are <code>cx</code>, a dot and Z are <code>cz</code>, two dots and X are <code>ccx</code>.</li>
+<li><strong>The line below the circuit</strong> is the column under the cursor as a QNative statement, such as <code>cx 0 1</code>. The same
+  text runs in <a href="../functions/qcounts.html"><code>QCOUNTS</code></a> on every other platform.</li>
+<li><strong>The result:</strong> each outcome with its exact probability, the likeliest first, with qubit 0 last as everywhere in
+  QNative. OK measures: 100 runs with the Flipper's hardware random number generator.</li>
+</ul>
+<p><strong>It is not libqarm.</strong> A Flipper app is copied from the SD card into RAM, where about 100 KB are free, and libqarm is
+127 KB of code for this chip. So the app has a simulator of its own, 4 KB in all: <code>QCOUNTS</code> for small circuits, and
+none of the other functions. For those, use an STM32 board as <a href="#step-by-step-a-nucleo-board-in-stm32cubeide">above</a>.</p>
+<p><strong>How it is checked.</strong> <code>tests/test_flipper.py</code> runs the app's simulator on a computer: 415 circuits give the
+probabilities of a second simulator, and for the 225 of them that are QNative circuits, <code>QCOUNTS</code> of libqarm gives
+the same outcomes. The app is built with the Flipper's own build tool. It has not been run on a Flipper yet.</p>
+<h3 id="install-the-app">Install the app</h3>
+<p>You need a Flipper Zero with an SD card and the current firmware (update it with qFlipper or the mobile app), a USB
+cable, Python 3 and the QNative sources (<code>git clone https://github.com/quantag/cpu-qpu.git</code>).</p>
+<ol>
+<li>Install ufbt, Flipper's build tool for apps:</li>
+</ol>
+<p><code>bash
+   python3 -m pip install --upgrade ufbt</code></p>
+<ol start="2">
+<li>Build the app. The first run downloads the Flipper's SDK and its compiler:</li>
+</ol>
+<p><code>bash
+   cd bindings/flipper
+   ufbt</code></p>
+<p>It writes <code>dist/qnative.fap</code>, about 9 KB.</p>
+<ol start="3">
+<li>Put it on the Flipper. Connect the Flipper by USB, close qFlipper (it holds the serial port), and run:</li>
+</ol>
+<p><code>bash
+   ufbt launch</code></p>
+<p>It copies the app to the SD card and starts it. Or copy <code>dist/qnative.fap</code> yourself to <code>SD Card/apps/Tools</code>
+   with qFlipper's file manager.</p>
+<p>Later, the app is on the Flipper under Apps &gt; Tools &gt; QNative.</p>
+<h3 id="use-it">Use it</h3>
+<p>The app starts with a Bell pair: <code>h 0; cx 0 1</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>screen</th>
+<th>button</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the circuit</td>
+<td>arrows</td>
+<td>move the cursor to another cell</td>
+</tr>
+<tr>
+<td></td>
+<td>OK</td>
+<td>the cell's next gate: none, H, X, Y, Z, S, T, the control dot, none again</td>
+</tr>
+<tr>
+<td></td>
+<td>hold OK</td>
+<td>run the circuit</td>
+</tr>
+<tr>
+<td></td>
+<td>Back</td>
+<td>leave the app</td>
+</tr>
+<tr>
+<td>the result</td>
+<td>OK</td>
+<td>measure: 100 runs. Again for 100 new ones</td>
+</tr>
+<tr>
+<td></td>
+<td>up, down</td>
+<td>more outcomes, when there are more than five</td>
+</tr>
+<tr>
+<td></td>
+<td>Back</td>
+<td>the circuit again</td>
+</tr>
+</tbody>
+</table></div>
+<p>To try: hold OK on the first screen. The result is <code>0000</code> and <code>0011</code>, 50% each: qubits 0 and 1 give the same bit,
+whatever it is. Press OK a few times: about 50 runs of each, a little different each time.</p>
+<p>A GHZ state on 4 qubits, as in the picture: add a control dot on q1 and X on q2 in the third column, then a dot on q2
+and X on q3 in the fourth. The result is <code>0000</code> and <code>1111</code>.</p>
+<h3 id="if-something-goes-wrong_1">If something goes wrong</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>what you see</th>
+<th>what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the Flipper says the app is outdated, or its API does not match</td>
+<td>the firmware and the SDK differ: update the Flipper's firmware, run <code>ufbt update</code>, then <code>ufbt launch</code> again</td>
+</tr>
+<tr>
+<td><code>ufbt launch</code> finds no Flipper</td>
+<td>close qFlipper and other programs that use the serial port; a USB cable that carries data</td>
+</tr>
+<tr>
+<td>a custom firmware (Unleashed, Momentum)</td>
+<td>build with that firmware's SDK: its documentation says how to point ufbt at it</td>
+</tr>
+<tr>
+<td>the line below the circuit shows <code>c-h 0 2</code></td>
+<td>a controlled gate QNative has no statement for (a controlled H, three controls): the app runs it, <code>QCOUNTS</code> does not take the text</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="the-functions">The functions</h2>
 <div class="table"><table>
 <thead>
@@ -371,7 +494,7 @@ generator (the HAL's <code>HAL_RNG_GenerateRandomNumber</code>, on chips that ha
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#chips-and-qubits">Chips and qubits</a></li><li><a href="#backends">Backends</a></li><li><a href="#step-by-step-a-nucleo-board-in-stm32cubeide">Step by step: a Nucleo board in STM32CubeIDE</a></li><li class="h3"><a href="#1-make-the-folder">1. Make the folder</a></li><li class="h3"><a href="#2-make-a-project">2. Make a project</a></li><li class="h3"><a href="#3-copy-the-folder-in">3. Copy the folder in</a></li><li class="h3"><a href="#4-print-to-the-serial-port">4. Print to the serial port</a></li><li class="h3"><a href="#5-call-qnative">5. Call QNative</a></li><li class="h3"><a href="#6-settings-of-the-project">6. Settings of the project</a></li><li class="h3"><a href="#7-build-flash-and-watch">7. Build, flash and watch</a></li><li class="h3"><a href="#8-your-own-program">8. Your own program</a></li><li class="h3"><a href="#without-stm32cubeide">Without STM32CubeIDE</a></li><li class="h3"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#the-functions">The functions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#chips-and-qubits">Chips and qubits</a></li><li><a href="#backends">Backends</a></li><li><a href="#step-by-step-a-nucleo-board-in-stm32cubeide">Step by step: a Nucleo board in STM32CubeIDE</a></li><li class="h3"><a href="#1-make-the-folder">1. Make the folder</a></li><li class="h3"><a href="#2-make-a-project">2. Make a project</a></li><li class="h3"><a href="#3-copy-the-folder-in">3. Copy the folder in</a></li><li class="h3"><a href="#4-print-to-the-serial-port">4. Print to the serial port</a></li><li class="h3"><a href="#5-call-qnative">5. Call QNative</a></li><li class="h3"><a href="#6-settings-of-the-project">6. Settings of the project</a></li><li class="h3"><a href="#7-build-flash-and-watch">7. Build, flash and watch</a></li><li class="h3"><a href="#8-your-own-program">8. Your own program</a></li><li class="h3"><a href="#without-stm32cubeide">Without STM32CubeIDE</a></li><li class="h3"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#flipper-zero">Flipper Zero</a></li><li class="h3"><a href="#install-the-app">Install the app</a></li><li class="h3"><a href="#use-it">Use it</a></li><li class="h3"><a href="#if-something-goes-wrong_1">If something goes wrong</a></li><li><a href="#the-functions">The functions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

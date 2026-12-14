@@ -181,6 +181,10 @@ counts per outcome); it takes about an hour (<code>--quick</code> for less).</p>
 <td>QNative for STM32, with the GNU Arm toolchain and QEMU: the folder of <code>bindings/stm32/make_folder.py</code> compiled for Cortex-M0+, M4F and M7 with no warnings, and its check firmware run in QEMU on an STM32F405 (11 qubits) and on a Cortex-M7 with 512 KB of RAM (14 qubits): every function, the qubit limit, the refusals above the limits, the stack used</td>
 </tr>
 <tr>
+<td><code>python3 -m tests.test_flipper</code></td>
+<td>the Flipper Zero app's simulator, on this computer: 415 circuits of 4 qubits give the probabilities of a second simulator, each column's text is its QNative statement, and for the 225 that are QNative circuits <code>QCOUNTS</code> of libqarm gives the same outcomes; with the GNU Arm toolchain, it compiles for the Cortex-M4F and calls no mathematical library; with ufbt, the app is built</td>
+</tr>
+<tr>
 <td><code>python3 -m tests.test_godot</code></td>
 <td>the Godot addon <code>qnative-godot.zip</code>: each library what its name says, then the zip as a project in Godot 4.3 and 4.8, headless (every function, refusals, tasks on worker threads, the demo played); <code>--package --every</code> checks a release's six libraries</td>
 </tr>
