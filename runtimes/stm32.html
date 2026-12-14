@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STM32 · QNative documentation</title>
-<meta name="description" content="libqarm and the QNative functions as one folder of C sources for STM32 microcontrollers. Circuits, energies, VQE, time evolution and QAOA are computed on the chip itself, with no operating system, no ">
+<meta name="description" content="The QNative functions as a static library for STM32 microcontrollers, built for each Arm core, with its headers. Circuits, energies, VQE, time evolution and QAOA are computed on the chip itself, with ">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/analytics.js"></script>
 </head>
@@ -20,12 +20,14 @@
   <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html" class="active" aria-current="page">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
   <main>
     <article><h1 id="stm32">STM32</h1>
-<p>libqarm and the QNative functions as one folder of C sources for STM32 microcontrollers. Circuits, energies, VQE,
-time evolution and QAOA are computed on the chip itself, with no operating system, no network and no account. A
-Nucleo board of about 20 euros runs small quantum experiments, for teaching for example.</p>
+<p>The QNative functions as a static library for STM32 microcontrollers, built for each Arm core, with its headers.
+Circuits, energies, VQE, time evolution and QAOA are computed on the chip itself, with no operating system, no
+network and no account. A Nucleo board of about 20 euros runs small quantum experiments, for teaching for example.</p>
+<p>Download <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-stm32.zip" target="_blank" rel="noopener">qnative-stm32.zip</a>
+from the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a>.</p>
 <p>To start with a board: <a href="#step-by-step-a-nucleo-board-in-stm32cubeide">Step by step</a> (STM32CubeIDE, a Nucleo board).
 For a Flipper Zero, which has an STM32 inside: <a href="flipper.html">Flipper Zero</a>, an app of its own.</p>
-<pre><code class="language-c">#include &quot;qnative/qnative_stm32.h&quot;
+<pre><code class="language-c">#include &quot;qnative_stm32.h&quot;
 
 qn_init(&quot;MyBoard&quot;, NULL, NULL);                                 /* once */
 
@@ -41,14 +43,41 @@ qn_free(&amp;r);
 <p>It is the same C as the <a href="esp32.html">ESP32</a>, <a href="android.html">Android</a> and <a href="ios.html">iOS</a> libraries, so the same
 functions, arguments and results.</p>
 <h2 id="chips-and-qubits">Chips and qubits</h2>
+<p>The package has the library for three cores. Take the one of your chip:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>library of the package</th>
+<th>cores</th>
+<th>for example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lib/cortex-m4f</code></td>
+<td>Cortex-M4F; Cortex-M7 and M33 with a single-precision FPU (hard float)</td>
+<td>STM32F405, STM32F411, STM32F446 (Nucleo-F446RE), STM32G474, STM32F746</td>
+</tr>
+<tr>
+<td><code>lib/cortex-m7</code></td>
+<td>Cortex-M7 with a double-precision FPU (hard float)</td>
+<td>STM32F767 (Nucleo-F767ZI), STM32H743 (Nucleo-H743ZI)</td>
+</tr>
+<tr>
+<td><code>lib/cortex-m0plus</code></td>
+<td>Cortex-M0 and M0+, and any core in a project built without an FPU (soft float)</td>
+<td>STM32G0B1</td>
+</tr>
+</tbody>
+</table></div>
 <p>The simulator keeps the whole state: 2^n complex numbers of double precision for n qubits, 16 bytes each, from
-<code>malloc</code>. The RAM left for the heap sets the limit, <code>QARM_MAX_QUBITS</code> in <code>qnative/qnative_config.h</code>. A larger
-circuit is refused with a reason, never cut.</p>
+<code>malloc</code>. The RAM left for the heap sets the limit, which the program gives with <code>qnative_max_qubits</code> before the
+first circuit. A larger circuit is refused with a reason, never cut.</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>RAM for the heap</th>
-<th><code>QARM_MAX_QUBITS</code></th>
+<th><code>qnative_max_qubits</code></th>
 <th>for example</th>
 </tr>
 </thead>
@@ -66,13 +95,15 @@ circuit is refused with a reason, never cut.</p>
 </tbody>
 </table></div>
 <ul>
-<li><strong>About 160 KB of flash</strong> for the whole check firmware, <strong>35 KB of static RAM</strong> (buffers of the functions' texts
+<li><strong>The GNU Arm toolchain.</strong> The libraries are built with <code>arm-none-eabi-gcc</code> for newlib, as STM32CubeIDE projects
+  are. They link in an STM32CubeIDE, Makefile, CMake or PlatformIO project of that toolchain, not in Keil or IAR.</li>
+<li><strong>About 160 KB of flash</strong> for the whole check firmware, <strong>36 KB of static RAM</strong> (buffers of the functions' texts
   and the optimizers), and <strong>6 KB of stack</strong> for the deepest call.</li>
 <li><strong>A floating-point unit helps.</strong> The simulator computes in double precision. A Cortex-M7 with a double-precision
   FPU (STM32F767, STM32H743) runs it in hardware; a Cortex-M4F has single precision only, so doubles run in software,
   as on any chip without an FPU.</li>
-<li>Chips with less than about 96 KB of RAM (most Cortex-M0+ parts) build the folder but have too little room left for
-  a useful state vector.</li>
+<li>Chips with less than about 96 KB of RAM (most Cortex-M0+ parts) have too little room left for a useful state
+  vector.</li>
 </ul>
 <h2 id="backends">Backends</h2>
 <div class="table"><table>
@@ -89,7 +120,7 @@ circuit is refused with a reason, never cut.</p>
 </tr>
 <tr>
 <td><code>ibm</code></td>
-<td>no: the folder has no HTTP client, so it is refused with a reason</td>
+<td>no: the library has no HTTP client, so it is refused with a reason</td>
 </tr>
 <tr>
 <td><code>qdmi</code>, <code>qrmi</code></td>
@@ -99,30 +130,40 @@ circuit is refused with a reason, never cut.</p>
 </table></div>
 <h2 id="step-by-step-a-nucleo-board-in-stm32cubeide">Step by step: a Nucleo board in STM32CubeIDE</h2>
 <p>How to run QNative on a Nucleo-64 board such as the Nucleo-F446RE. The same steps work for other STM32 boards: the
-UART and the qubit limit change (steps 4 and 6).</p>
+UART, the library's core and the qubit limit change (steps 3 to 5).</p>
 <p>You need:</p>
 <ul>
 <li>a Nucleo board and a USB cable that carries data. The board's ST-LINK is also its serial port, so no other cable
   or adapter;</li>
 <li>STM32CubeIDE (free, from st.com), on Windows, macOS or Linux;</li>
-<li>the QNative folder for STM32, <code>qnative</code>. It is not in a release yet; it will be on the
-  <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">releases page</a> with the others.</li>
+<li>the QNative package for STM32,
+  <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-stm32.zip" target="_blank" rel="noopener">qnative-stm32.zip</a> from
+  the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a>.</li>
 </ul>
-<h3 id="1-get-the-folder">1. Get the folder</h3>
-<p>Unpack the package. The folder <code>qnative</code> holds libqarm and the QNative functions in 12 C files, their headers, and
-<code>qnative_config.h</code>, the settings for a microcontroller. Every C file includes the settings first, so the project
-needs no defines and no include paths of its own.</p>
+<h3 id="1-get-the-package">1. Get the package</h3>
+<p>Unpack <code>qnative-stm32.zip</code>. Its folder <code>qnative-stm32</code> holds <code>include</code> (the two headers), <code>lib</code> (the library
+<code>libqnative.a</code> for each core) and <code>example</code> (a firmware that runs <a href="#without-a-board">without a board</a>).</p>
 <h3 id="2-make-a-project">2. Make a project</h3>
 <p>In STM32CubeIDE: File &gt; New &gt; STM32 Project, Board Selector, choose your board (NUCLEO-F446RE), Next, a name, Finish.
 Answer <strong>Yes</strong> to "Initialize all peripherals with their default Mode?": that sets up the UART of the ST-LINK's
 serial port.</p>
-<h3 id="3-copy-the-folder-in">3. Copy the folder in</h3>
-<p>Copy the folder <code>qnative</code> (from <code>build/stm32</code>) into the project's <code>Core/Src</code>, so that it is <code>Core/Src/qnative</code>. In
-STM32CubeIDE, right-click the project &gt; Refresh: the folder appears under <code>Core/Src</code> and is built with the project.</p>
+<h3 id="3-add-the-library">3. Add the library</h3>
+<ol>
+<li>Copy the folder <code>qnative-stm32</code> into the project's top folder (where <code>Core</code> and <code>Drivers</code> are). In STM32CubeIDE,
+   right-click the project &gt; Refresh: the folder appears in the project.</li>
+<li>Project &gt; Properties &gt; C/C++ Build &gt; Settings &gt; Tool Settings:<ul>
+<li><strong>MCU/MPU GCC Compiler &gt; Include paths</strong>: add <code>../qnative-stm32/include</code>;</li>
+<li><strong>MCU/MPU GCC Linker &gt; Libraries</strong>: under Libraries (-l) add <code>qnative</code>, and under Library search path (-L) add
+  <code>../qnative-stm32/lib/cortex-m4f</code>.</li>
+</ul>
+</li>
+</ol>
+<p><code>cortex-m4f</code> is the core of the Nucleo-F446RE. For another chip, the folder of its row in
+<a href="#chips-and-qubits">the table</a>.</p>
 <h3 id="4-print-to-the-serial-port">4. Print to the serial port</h3>
 <p>Open <code>Core/Src/main.c</code>. Between <code>/* USER CODE BEGIN Includes */</code> and <code>/* USER CODE END Includes */</code>:</p>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
-#include &quot;qnative/qnative_stm32.h&quot;
+#include &quot;qnative_stm32.h&quot;
 </code></pre>
 <p>Between <code>/* USER CODE BEGIN 0 */</code> and <code>/* USER CODE END 0 */</code>:</p>
 <pre><code class="language-c">int __io_putchar(int ch)                       /* printf goes to the ST-LINK's serial port */
@@ -138,9 +179,11 @@ H743ZI). The name is in <code>main.c</code>, above <code>/* USER CODE BEGIN PV *
 <h3 id="5-call-qnative">5. Call QNative</h3>
 <p>Between <code>/* USER CODE BEGIN 2 */</code> and <code>/* USER CODE END 2 */</code> (after the board is set up):</p>
 <pre><code class="language-c">setvbuf(stdout, NULL, _IONBF, 0);              /* every character at once */
+qnative_max_qubits(11);                        /* the most qubits: 11 for 128 KB of heap, 14 for 512 KB */
 qnative_hello();
 qnative_stm32_check();
 </code></pre>
+<p><code>qnative_max_qubits</code> takes the number of your chip's row in <a href="#chips-and-qubits">the table</a>.</p>
 <h3 id="6-settings-of-the-project">6. Settings of the project</h3>
 <ul>
 <li><strong>printf of numbers with a decimal point.</strong> Project &gt; Properties &gt; C/C++ Build &gt; Settings &gt; Tool Settings &gt; MCU Settings: tick
@@ -148,11 +191,9 @@ qnative_stm32_check();
 <li><strong>The stack.</strong> In the linker script (<code>STM32F446RETX_FLASH.ld</code>, in the project's top folder), set
   <code>_Min_Stack_Size = 0x2000;</code> (8 KB; the check uses about 6 KB). The heap needs no setting: <code>malloc</code> takes the RAM between
   the end of the program's data and the stack.</li>
-<li><strong>Another chip.</strong> In <code>Core/Src/qnative/qnative_config.h</code>, set <code>QARM_MAX_QUBITS</code> to your chip's row of
-  <a href="#chips-and-qubits">the table</a>.</li>
 <li><strong>STM32H743.</strong> Look in the linker script for the line <code>._user_heap_stack</code> and the memory after <code>&gt;</code>. If it is
-  <code>DTCMRAM</code> (128 KB), keep <code>QARM_MAX_QUBITS</code> at 11, or put the section, <code>.data</code> and <code>.bss</code> in <code>RAM_D1</code> (512 KB) and
-  set 14.</li>
+  <code>DTCMRAM</code> (128 KB), keep <code>qnative_max_qubits(11)</code>, or put the section, <code>.data</code> and <code>.bss</code> in <code>RAM_D1</code> (512 KB)
+  and call <code>qnative_max_qubits(14)</code>.</li>
 </ul>
 <h3 id="7-build-flash-and-watch">7. Build, flash and watch</h3>
 <ol>
@@ -187,10 +228,10 @@ qnative_stm32_check();
 <li>Run &gt; Run As &gt; STM32 C/C++ Application, OK. The board is flashed and starts.</li>
 </ol>
 <p>It prints:</p>
-<pre><code class="language-text">QNative for STM32 1.2 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
+<pre><code class="language-text">QNative for STM32 1.3 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
 QAOA: the bits 01, cost -2
 ok   the library: libqarm 1.0.0, QISA 1.5, 32-bit, backend exact
-ok   QNATIVE: QNative for STM32 1.2 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
+ok   QNATIVE: QNative for STM32 1.3 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
 ok   QRAND: 2 x 3 numbers from 0 to 1
 ok   QCOUNTS: a Bell pair: 00 519, 11 481
 ok   QCOUNTS on the simulator: GHZ on 11 qubits: all 0 202, all 1 198
@@ -211,12 +252,23 @@ QNATIVE CHECK DONE PASS
 <p>The counts (<code>00 519, 11 481</code>, the cut's share) and the time change from run to run. The last line must be <code>QNATIVE CHECK DONE PASS</code>.</p>
 <h3 id="8-your-own-program">8. Your own program</h3>
 <p>Keep <code>qnative_hello()</code> as the start, or replace both calls with your own. <code>qn_init</code> once, then <code>qn_call</code> for each
-function, as in <a href="#stm32">the example at the top</a>. <code>qnative/qnative_stm32.c</code> shows how arguments of numbers and texts
-are made. Every function and its arguments: <a href="#the-functions">The functions</a>.</p>
+function, as in <a href="#stm32">the example at the top</a>. Every function and its arguments:
+<a href="#the-functions">The functions</a>.</p>
 <h3 id="without-stm32cubeide">Without STM32CubeIDE</h3>
-<p>The folder is plain C11 with no defines of its own. In a Makefile project with the GNU Arm toolchain, compile every
-<code>.c</code> of <code>qnative</code> with the project's flags, link with <code>-lm</code>, <code>--specs=nano.specs -u _printf_float</code>, and give the
-heap the RAM up to the stack, as STM32CubeIDE's <code>sysmem.c</code> does.</p>
+<p>In a Makefile or CMake project with the GNU Arm toolchain, add the package's <code>include</code> to the include paths and
+link the library of your core after the project's objects, with float printf, and give the heap the RAM up to the
+stack, as STM32CubeIDE's <code>sysmem.c</code> does:</p>
+<pre><code class="language-bash">arm-none-eabi-gcc ... -Iqnative-stm32/include main.o ... \
+    -Lqnative-stm32/lib/cortex-m4f -lqnative -lm --specs=nano.specs -u _printf_float
+</code></pre>
+<h3 id="without-a-board">Without a board</h3>
+<p>The package's <code>example</code> is a whole firmware for the STM32F405 of QEMU, with its startup code, linker script and
+Makefile. With the GNU Arm toolchain and QEMU installed (on Ubuntu:
+<code>sudo apt install gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm make</code>):</p>
+<pre><code class="language-bash">cd qnative-stm32/example
+make run
+</code></pre>
+<p>It builds the firmware with <code>lib/cortex-m4f</code>, runs it in <code>qemu-system-arm</code> and prints the lines of step 7.</p>
 <h3 id="if-something-goes-wrong">If something goes wrong</h3>
 <div class="table"><table>
 <thead>
@@ -240,7 +292,7 @@ heap the RAM up to the stack, as STM32CubeIDE's <code>sysmem.c</code> does.</p>
 </tr>
 <tr>
 <td><code>12 qubits: the state vector takes up to 11</code></td>
-<td>the chip's limit; a chip with more RAM, and <code>QARM_MAX_QUBITS</code> (step 6)</td>
+<td>the limit in use; on a chip with more RAM, a larger <code>qnative_max_qubits</code> (step 5)</td>
 </tr>
 <tr>
 <td><code>out of memory for 11 qubits</code></td>
@@ -248,11 +300,19 @@ heap the RAM up to the stack, as STM32CubeIDE's <code>sysmem.c</code> does.</p>
 </tr>
 <tr>
 <td><code>undefined reference to 'qn_call'</code></td>
-<td>the folder is not built: it must be in <code>Core/Src</code> (step 3), then Refresh</td>
+<td>the library is not linked: <code>qnative</code> and its search path in the linker's settings (step 3)</td>
+</tr>
+<tr>
+<td><code>cannot find -lqnative</code></td>
+<td>the Library search path does not lead to the folder of <code>libqnative.a</code> (step 3)</td>
+</tr>
+<tr>
+<td><code>uses VFP register arguments</code> and the output does not</td>
+<td>the library of another core: <code>lib/cortex-m0plus</code> for a project without an FPU, <code>lib/cortex-m4f</code> or <code>lib/cortex-m7</code> with one (step 3)</td>
 </tr>
 <tr>
 <td><code>region 'RAM' overflowed</code></td>
-<td>a chip with less RAM than the 35 KB the folder keeps, plus the project's own</td>
+<td>a chip with less RAM than the 36 KB the library keeps, plus the project's own</td>
 </tr>
 <tr>
 <td><code>checked in 0.0 s</code></td>
@@ -361,7 +421,7 @@ generator (the HAL's <code>HAL_RNG_GenerateRandomNumber</code>, on chips that ha
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#chips-and-qubits">Chips and qubits</a></li><li><a href="#backends">Backends</a></li><li><a href="#step-by-step-a-nucleo-board-in-stm32cubeide">Step by step: a Nucleo board in STM32CubeIDE</a></li><li class="h3"><a href="#1-get-the-folder">1. Get the folder</a></li><li class="h3"><a href="#2-make-a-project">2. Make a project</a></li><li class="h3"><a href="#3-copy-the-folder-in">3. Copy the folder in</a></li><li class="h3"><a href="#4-print-to-the-serial-port">4. Print to the serial port</a></li><li class="h3"><a href="#5-call-qnative">5. Call QNative</a></li><li class="h3"><a href="#6-settings-of-the-project">6. Settings of the project</a></li><li class="h3"><a href="#7-build-flash-and-watch">7. Build, flash and watch</a></li><li class="h3"><a href="#8-your-own-program">8. Your own program</a></li><li class="h3"><a href="#without-stm32cubeide">Without STM32CubeIDE</a></li><li class="h3"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#flipper-zero">Flipper Zero</a></li><li><a href="#the-functions">The functions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#chips-and-qubits">Chips and qubits</a></li><li><a href="#backends">Backends</a></li><li><a href="#step-by-step-a-nucleo-board-in-stm32cubeide">Step by step: a Nucleo board in STM32CubeIDE</a></li><li class="h3"><a href="#1-get-the-package">1. Get the package</a></li><li class="h3"><a href="#2-make-a-project">2. Make a project</a></li><li class="h3"><a href="#3-add-the-library">3. Add the library</a></li><li class="h3"><a href="#4-print-to-the-serial-port">4. Print to the serial port</a></li><li class="h3"><a href="#5-call-qnative">5. Call QNative</a></li><li class="h3"><a href="#6-settings-of-the-project">6. Settings of the project</a></li><li class="h3"><a href="#7-build-flash-and-watch">7. Build, flash and watch</a></li><li class="h3"><a href="#8-your-own-program">8. Your own program</a></li><li class="h3"><a href="#without-stm32cubeide">Without STM32CubeIDE</a></li><li class="h3"><a href="#without-a-board">Without a board</a></li><li class="h3"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#flipper-zero">Flipper Zero</a></li><li><a href="#the-functions">The functions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

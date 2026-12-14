@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESP32 · QNative documentation</title>
-<meta name="description" content="libqarm and the QNative functions as an ESP-IDF component, for ESP32 microcontrollers. Circuits, energies, VQE, time evolution and QAOA are computed on the chip itself, with no network and no account.">
+<meta name="description" content="The QNative functions as an ESP-IDF component for ESP32 microcontrollers: a library built for each chip, with its headers and two ready projects. Circuits, energies, VQE, time evolution and QAOA are c">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/analytics.js"></script>
 </head>
@@ -20,9 +20,12 @@
   <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html" class="active" aria-current="page">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
   <main>
     <article><h1 id="esp32">ESP32</h1>
-<p>libqarm and the QNative functions as an ESP-IDF component, for ESP32 microcontrollers. Circuits, energies, VQE,
-time evolution and QAOA are computed on the chip itself, with no network and no account. This makes small quantum
-experiments possible on a board of a few euros, for teaching for example.</p>
+<p>The QNative functions as an ESP-IDF component for ESP32 microcontrollers: a library built for each chip, with its
+headers and two ready projects. Circuits, energies, VQE, time evolution and QAOA are computed on the chip itself,
+with no network and no account. This makes small quantum experiments possible on a board of a few euros, for
+teaching for example.</p>
+<p>Download <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-esp32.zip" target="_blank" rel="noopener">qnative-esp32.zip</a>
+from the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a>.</p>
 <p>To start with a board: <a href="#step-by-step-a-board-with-esp-wroom-32">Step by step</a> (ESP-WROOM-32).</p>
 <pre><code class="language-c">#include &quot;qnative_core.h&quot;
 
@@ -41,44 +44,54 @@ qn_free(&amp;r);
 results.</p>
 <h2 id="chips-and-qubits">Chips and qubits</h2>
 <p>The simulator keeps the whole state: 2^n complex numbers of double precision for n qubits, 16 bytes each. The
-chip's memory sets the limit, <code>CONFIG_QNATIVE_MAX_QUBITS</code> (menuconfig: QNative). A larger circuit is refused with a
-reason, never cut.</p>
+chip's memory sets the limit. A larger circuit is refused with a reason, never cut.</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>chip</th>
+<th>library of the package</th>
 <th>memory</th>
-<th>qubits (default)</th>
+<th>qubits</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ESP32 (Xtensa LX6: ESP-WROOM-32)</td>
+<td><code>lib/esp32</code></td>
 <td>internal RAM</td>
 <td>12</td>
 </tr>
 <tr>
 <td>ESP32-S3 (Xtensa LX7)</td>
+<td><code>lib/esp32s3</code></td>
 <td>internal RAM</td>
 <td>12</td>
 </tr>
 <tr>
 <td>ESP32-C3 (RISC-V)</td>
+<td><code>lib/esp32c3</code></td>
 <td>internal RAM</td>
 <td>12</td>
 </tr>
 <tr>
 <td>ESP32, ESP32-S3 with PSRAM</td>
+<td><code>lib/esp32</code>, <code>lib/esp32-psram</code>, <code>lib/esp32s3</code></td>
 <td>4 MB PSRAM, <code>CONFIG_SPIRAM_USE_MALLOC</code></td>
 <td>17</td>
 </tr>
 </tbody>
 </table></div>
+<p>The build takes the library of the project's target by itself. The limit is 12 qubits, and 17 when <code>malloc</code>
+reaches PSRAM; nothing has to be set. For another limit, call <code>qnative_max_qubits</code> once before the first circuit:</p>
+<pre><code class="language-c">#include &quot;qnative_esp32.h&quot;
+
+qnative_max_qubits(10);          /* leave more of the RAM to the rest of the program */
+</code></pre>
 <ul>
-<li><strong>Runs on a real board:</strong> an ESP-WROOM-32.</li>
+<li><strong>ESP-IDF 5.5.</strong> The libraries are built with ESP-IDF 5.5, for projects of ESP-IDF 5.5.</li>
 <li><strong>Speed.</strong> The ESP32-C3 has no floating-point unit,
   so its double-precision arithmetic runs in software and is the slowest.</li>
-<li><strong>About 320 KB of flash</strong> for the whole check firmware. The component keeps about 65 KB of static RAM, mostly
+<li><strong>About 370 KB of flash</strong> for the whole check firmware. The component keeps about 65 KB of static RAM, mostly
   buffers of the functions' texts and the optimizers.</li>
 </ul>
 <h2 id="backends">Backends</h2>
@@ -113,8 +126,11 @@ which holds the account and sends the circuit to the hardware: the board then ne
 <ul>
 <li>a board with an ESP-WROOM-32 and a USB cable that carries data (some cables only charge);</li>
 <li>a computer with Windows, macOS or Linux;</li>
-<li>the QNative package for ESP32: the component <code>qnative</code> with its two projects, <code>check</code> and <code>hello</code>. It is not in
-  a release yet; it will be on the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">releases page</a> with the others.</li>
+<li>the QNative package for ESP32,
+  <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-esp32.zip" target="_blank" rel="noopener">qnative-esp32.zip</a> from
+  the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a>, unpacked. Its folder
+  <code>qnative-esp32</code> holds the component (<code>components/qnative</code>) and two projects, <code>check</code> and <code>hello</code>. Unpack it into
+  a short path without spaces, such as <code>C:\work</code> on Windows.</li>
 </ul>
 <p><strong>On Windows the commands are the same as on Linux and macOS</strong>: <code>idf.py</code>, <code>cd</code> and <code>git</code> run in the ESP-IDF
 PowerShell as below (step 1 says how to open it); only the paths differ (<code>C:\work\qnative-esp32\...</code> instead of <code>~/...</code>,
@@ -125,7 +141,7 @@ and <code>COM4</code> instead of <code>/dev/ttyUSB0</code>).</p>
 <ol>
 <li>Download the ESP-IDF Tools Installer from Espressif's
    <a href="https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/get-started/windows-setup.html" target="_blank" rel="noopener">installation guide for v5.5</a>
-   and choose <strong>ESP-IDF v5.5</strong>: QNative is checked with 5.5. (Espressif's guides for ESP-IDF 6 use another installer,
+   and choose <strong>ESP-IDF v5.5</strong>: QNative's libraries are built for 5.5. (Espressif's guides for ESP-IDF 6 use another installer,
    the ESP-IDF Installation Manager; there too, choose v5.5.) Install into a short folder without spaces, such as
    <code>C:\Espressif</code>: ESP-IDF does not build in a path with spaces or longer than 90 characters.</li>
 <li>Open the ESP-IDF terminal: Start menu &gt; <strong>ESP-IDF 5.5 PowerShell</strong> (or <strong>ESP-IDF 5.5 CMD</strong>). Every command on
@@ -228,12 +244,11 @@ PASS
 ok   GHZ on 12 qubits, the limit: 2 outcomes
 ok   GHZ on 13 qubits is refused: QCIRC refused: 13 qubits: the state vector takes up to 12
 ok   QVQE with 33 parameters is refused: QVQE: 33 parameters, at most 32
-checked in ... s; free heap ... bytes (largest block ...), least ever ...
+checked in ... s; free heap ... bytes, least ever ...
 QNATIVE CHECK DONE PASS
 </code></pre>
 <p>The counts (<code>00 517, 11 483</code>) and the times change from run to run. The last line must be
 <code>QNATIVE CHECK DONE PASS</code>. To leave the monitor: Ctrl+].</p>
-<p>The check passes on a real ESP-WROOM-32 board, and CI runs it on every change in Espressif's QEMU.</p>
 <h3 id="6-your-own-program">6. Your own program</h3>
 <p><code>hello</code> is the smallest program: it prints what QNative runs on, then finds with QAOA the bits with
 the lowest cost.</p>
@@ -304,6 +319,10 @@ idf_component_register(SRCS main.c REQUIRES qnative)
 <td><code>cd</code> into <code>check</code> (or <code>hello</code>) first (step 3)</td>
 </tr>
 <tr>
+<td><code>QNative has no library for the target ...</code></td>
+<td>the package has libraries for <code>esp32</code>, <code>esp32s3</code> and <code>esp32c3</code> (step 4)</td>
+</tr>
+<tr>
 <td><code>Failed to connect to ESP32</code> or <code>Wrong boot mode detected</code></td>
 <td>hold BOOT while it connects (step 5); try another cable or port</td>
 </tr>
@@ -330,8 +349,12 @@ idf_component_register(SRCS main.c REQUIRES qnative)
 <pre><code class="language-bash">idf.py menuconfig
 </code></pre>
 <p>Component config &gt; ESP PSRAM &gt; Support for external, SPI-connected RAM; and under SPI RAM config, "Make RAM
-allocatable using malloc() as well". Then, in the menu QNative, set "Most qubits of the local simulator" to 17 (a
-new project gets 17 by itself when PSRAM is on before its first build). Build and flash as in steps 4 and 5.</p>
+allocatable using malloc() as well". Build and flash as in steps 4 and 5: QNative finds the PSRAM and takes up to
+17 qubits.</p>
+<p>The check project has these settings ready:</p>
+<pre><code class="language-bash">idf.py -DSDKCONFIG_DEFAULTS=&quot;sdkconfig.defaults;sdkconfig.psram&quot; set-target esp32
+idf.py -p PORT flash monitor
+</code></pre>
 <h2 id="the-functions">The functions</h2>
 <div class="table"><table>
 <thead>

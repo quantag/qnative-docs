@@ -178,7 +178,7 @@ counts per outcome); it takes about an hour (<code>--quick</code> for less).</p>
 </tr>
 <tr>
 <td><code>python3 -m tests.test_stm32</code></td>
-<td>QNative for STM32, with the GNU Arm toolchain and QEMU: the folder of <code>bindings/stm32/make_folder.py</code> compiled for Cortex-M0+, M4F and M7 with no warnings, and its check firmware run in QEMU on an STM32F405 (11 qubits) and on a Cortex-M7 with 512 KB of RAM (14 qubits): every function, the qubit limit, the refusals above the limits, the stack used</td>
+<td>QNative for STM32, with the GNU Arm toolchain and QEMU: <code>qnative-stm32.zip</code> built (the library for Cortex-M0+, M4F and M7, no sources), its example linked with each library and run in QEMU: every function, the qubit limit set at run time, the refusals above the limits, the stack used; with newlib-nano and the full newlib</td>
 </tr>
 <tr>
 <td><code>python3 -m tests.test_flipper</code></td>
@@ -198,7 +198,7 @@ counts per outcome); it takes about an hour (<code>--quick</code> for less).</p>
 </tr>
 <tr>
 <td><code>python3 -m tests.test_esp32</code></td>
-<td>QNative for ESP32, with ESP-IDF 5.5 and Espressif's QEMU: the component built for ESP32-S3, ESP32-C3 and ESP32 with PSRAM, each check firmware run in QEMU (every function, the qubit limit, the refusals above the limits)</td>
+<td>QNative for ESP32, with ESP-IDF 5.5 and Espressif's QEMU: <code>qnative-esp32.zip</code> built (the component with the library for ESP32, ESP32 with PSRAM, ESP32-S3 and ESP32-C3, no sources), its projects built against it and run in QEMU: every function, 12 qubits in internal RAM and 17 with PSRAM, the refusals above the limits</td>
 </tr>
 <tr>
 <td><code>python3 -m tests.test_qrmi</code></td>
