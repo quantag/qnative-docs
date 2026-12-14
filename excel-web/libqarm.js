@@ -333,7 +333,10 @@ export class Library {
   QAOA(cost, layers, shots, backend, iterations) { return this.call("QAOA", cost, layers, shots, backend, iterations); }
   /** QMOLECULE: a molecule's Hamiltonian for QVQE, [[Pauli string, coefficient], ...] in Hartree, from its geometry
    *  (rows [element, x, y, z] in Angstrom, or text "H 0 0 0; H 0 0 0.735"). options, as words: sto-3g or 6-31g;
-   *  jordan-wigner, parity or bravyi-kitaev; bohr; frozen-core; info (then rows [name, number]). */
+   *  jordan-wigner, parity or bravyi-kitaev; bohr; frozen-core; info (then rows [name, number]); an observable in
+   *  place of the Hamiltonian, for QENERGY: number, sz, s2, dipole-x, dipole-y, dipole-z; taper (fewer qubits, by
+   *  the molecule's symmetries) and uccsd (then this molecule's ansatz, tapered with taper). The geometry may be the
+   *  text of an FCIDUMP file: the integrals over the molecule's orbitals from another program. */
   QMOLECULE(geometry, options, charge, multiplicity, electrons, orbitals) { return this.call("QMOLECULE", geometry, options, charge, multiplicity, electrons, orbitals); }
   /** QUCCSD: the UCCSD ansatz for QVQE, [[operation], ...], for the active electrons and orbitals of a molecule. */
   QUCCSD(electrons, orbitals, mapping, multiplicity, excitations) { return this.call("QUCCSD", electrons, orbitals, mapping, multiplicity, excitations); }

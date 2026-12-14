@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemistry: a molecule&#x27;s energy on qubits, in the tools you have · QNative documentation</title>
+<meta name="description" content="For chemists who want to try a quantum algorithm on a molecule of their own without setting up a Python stack: QNative computes a molecule&#x27;s ground-state energy with the variational quantum eigensolve">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="index.html">Home</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="concepts.html">Concepts</a></li><li><a href="chemistry.html" class="active" aria-current="page">Chemistry</a></li><li><a href="playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="excel-web/">Quantum in Excel</a></li><li><a href="postgres/">Quantum in SQL</a></li><li><a href="csharp/">Quantum in C#</a></li><li><a href="java/">Quantum in Java</a></li><li><a href="rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="quantum-cpu/machine.html">The machine</a></li><li><a href="quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="qarm/overview.html">QISA overview</a></li><li><a href="qarm/oracles.html">Oracle instructions</a></li><li><a href="qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="qarm/evolution.html">Time evolution</a></li><li><a href="qarm/async.html">Asynchronous execution</a></li><li><a href="qarm/auto.html">QArmAuto</a></li><li><a href="qarm/patch.html">Patching built binaries</a></li><li><a href="qarm/x86-64.html">QISA on x86-64</a></li><li><a href="qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="functions/overview.html">QNative functions</a></li><li><a href="functions/language.html">Circuits and Hamiltonians</a></li><li><a href="functions/qrand.html">QRAND</a></li><li><a href="functions/qcounts.html">QCOUNTS</a></li><li><a href="functions/qenergy.html">QENERGY</a></li><li><a href="functions/qvqe.html">QVQE</a></li><li><a href="functions/qevolve.html">QEVOLVE</a></li><li><a href="functions/qaoa.html">QAOA</a></li><li><a href="functions/qmolecule.html">QMOLECULE</a></li><li><a href="functions/quccsd.html">QUCCSD</a></li><li><a href="functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="runtimes/overview.html">Runtimes</a></li><li><a href="runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="runtimes/qemu.html">The QEMU plugin</a></li><li><a href="runtimes/libqarm.html">libqarm</a></li><li class="nav-group">Office and data</li><li><a href="runtimes/excel.html">Excel add-in</a></li><li><a href="runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="runtimes/dotnet.html">C# and .NET</a></li><li><a href="runtimes/java.html">Java</a></li><li><a href="runtimes/rust.html">Rust</a></li><li><a href="runtimes/go.html">Go</a></li><li><a href="runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="runtimes/webassembly.html">WebAssembly</a></li><li><a href="runtimes/android.html">Android</a></li><li><a href="runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="runtimes/unity.html">Unity</a></li><li><a href="runtimes/godot.html">Godot</a></li><li class="nav-group">IoT and embedded</li><li><a href="runtimes/esp32.html">ESP32</a></li><li><a href="runtimes/stm32.html">STM32</a></li><li><a href="runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="runtimes/backends.html">Backends</a></li><li><a href="runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="reference/isa.html">QISA 1.5 reference</a></li><li><a href="reference/c-api.html">C API</a></li><li><a href="reference/cli.html">Command-line tools</a></li><li><a href="reference/configuration.html">Configuration</a></li><li><a href="reference/examples.html">Examples</a></li><li><a href="reference/testing.html">Testing</a></li><li><a href="reference/benchmarks.html">Benchmarks</a></li><li><a href="reference/status.html">Status and limits</a></li><li><a href="reference/releases.html">Releases</a></li><li><a href="reference/prior-work.html">Prior work</a></li><li><a href="reference/glossary.html">Glossary</a></li><li><a href="reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="chemistry-a-molecules-energy-on-qubits-in-the-tools-you-have">Chemistry: a molecule's energy on qubits, in the tools you have</h1>
+<p>For chemists who want to try a quantum algorithm on a molecule of their own without setting up a Python stack:
+QNative computes a molecule's ground-state energy with the variational quantum eigensolver (VQE) and the UCCSD
+ansatz, <strong>in a worksheet cell, an SQL query, or a few lines of C#, Java, Rust, Go or JavaScript</strong>. The molecule
+comes from its atoms, or from the integrals of the chemistry program you already use (an FCIDUMP file), in any
+basis set.</p>
+<p>Read <a href="#what-it-is-and-is-not">What it is, and is not</a> before you plan work on it: this is a small, checked
+pipeline for one task, not a replacement for a quantum chemistry package.</p>
+<h2 id="in-excel">In Excel</h2>
+<p>Three formulas take a molecule from its atoms to its energy. The atoms are in cells, one row for each: the
+element, then x, y, z in Angstrom.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Atom</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>2</td>
+<td>O</td>
+<td>0</td>
+<td>0</td>
+<td>0.1173</td>
+</tr>
+<tr>
+<td>3</td>
+<td>H</td>
+<td>0</td>
+<td>0.7572</td>
+<td>-0.4692</td>
+</tr>
+<tr>
+<td>4</td>
+<td>H</td>
+<td>0</td>
+<td>-0.7572</td>
+<td>-0.4692</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>=QMOLECULE(A1:D4, &quot;info&quot;, , , 4, 4)                                   the facts: electrons, qubits, the Hartree-Fock energy
+=QVQE(QMOLECULE(A1:D4, , , , 4, 4), QUCCSD(4, 4))                     the energy by VQE with UCCSD: -74.970454 Hartree
+=QENERGY(QMOLECULE(A1:D4, &quot;dipole-z&quot;, , , 4, 4), QUCCSD(4, 4), G2:AF2)    the dipole moment in that state (G2:AF2: the 26 parameters QVQE gave after the energy)
+</code></pre>
+<p>The workbook <strong><a href="https://docs.qnative.site/examples/excel/QNative-chemistry.xlsx" target="_blank" rel="noopener">QNative-chemistry.xlsx</a></strong> has it
+ready: type your atoms into the yellow cells of the sheet Molecule and read the Hartree-Fock energy, the VQE
+energy, the correlation energy, the number of electrons, the spin and the dipole moment. The sheet Curve stretches
+lithium hydride and draws Hartree-Fock, VQE and PySCF's energy at ten distances; the sheet FCIDUMP takes a file
+from your chemistry program. Each number stands next to PySCF's. See
+<a href="runtimes/excel.html#the-chemistry-workbook">the chemistry workbook</a>, and <a href="runtimes/excel.html">Excel</a> for loading
+the add-in (64-bit Excel on Windows; the workbook comes with the add-in from v1.15.0 on).</p>
+<h2 id="the-path">The path</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>step</th>
+<th>what happens</th>
+<th>function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. The molecule</td>
+<td>the atoms' basis functions (STO-3G or 6-31G), the integrals, Hartree-Fock (RHF, or ROHF for unpaired electrons). Or: the integrals from your program, as an FCIDUMP file</td>
+<td><a href="functions/qmolecule.html"><code>QMOLECULE</code></a></td>
+</tr>
+<tr>
+<td>2. The active space</td>
+<td>the electrons and orbitals treated on qubits (two qubits an orbital); the others stay in their Hartree-Fock orbitals, their energy in the constant. <code>frozen-core</code> leaves out the atoms' inner shells</td>
+<td><code>QMOLECULE</code>'s <code>electrons</code>, <code>orbitals</code></td>
+</tr>
+<tr>
+<td>3. Qubits</td>
+<td>the Hamiltonian as Pauli strings: Jordan-Wigner, parity (two qubits fewer) or Bravyi-Kitaev; with <a href="functions/qmolecule.html#fewer-qubits-tapering"><code>taper</code></a> the qubits that symmetries fix are taken out (water: 10 in place of 14)</td>
+<td><code>QMOLECULE</code>'s options</td>
+</tr>
+<tr>
+<td>4. The ansatz</td>
+<td>the Hartree-Fock state, then every single and double excitation with its parameter</td>
+<td><a href="functions/quccsd.html"><code>QUCCSD</code></a></td>
+</tr>
+<tr>
+<td>5. The energy</td>
+<td>the lowest energy over the parameters</td>
+<td><a href="functions/qvqe.html"><code>QVQE</code></a></td>
+</tr>
+<tr>
+<td>6. Other numbers</td>
+<td>the number of electrons, S<sub>z</sub>, S<sup>2</sup>, the dipole moment in that state</td>
+<td><a href="functions/qenergy.html"><code>QENERGY</code></a> with <code>QMOLECULE</code>'s <a href="functions/qmolecule.html#observables">observables</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Every step's result is visible: the Hamiltonian is rows of a Pauli string and a coefficient, the ansatz is rows of
+operations, and both can be read, changed and given to another program.</p>
+<h2 id="your-molecule-your-basis-set-fcidump">Your molecule, your basis set: FCIDUMP</h2>
+<p>The built-in basis sets are small. For real work, do the classical part where you always do it, in PySCF, Molpro,
+Psi4, ORCA or another program, in the basis set you need, and write the integrals over the molecule's orbitals as
+an <strong>FCIDUMP</strong> file. Give the file's text to <code>QMOLECULE</code> in place of the atoms; it then does only the last step,
+from orbitals to qubits.</p>
+<pre><code class="language-python">from pyscf import gto, scf, mcscf
+from pyscf.tools import fcidump
+
+mol = gto.M(atom=&quot;N 0 0 0; N 0 0 1.0977&quot;, basis=&quot;cc-pvdz&quot;)
+mf = scf.RHF(mol).run()
+mc = mcscf.CASCI(mf, 6, 6)                                    # the active space: 6 orbitals, 6 electrons
+h1, e_core = mc.get_h1eff()
+fcidump.from_integrals(&quot;n2_ccpvdz.fcidump&quot;, h1, mc.get_h2eff(), 6, 6, nuc=e_core)
+</code></pre>
+<pre><code>=QVQE(QMOLECULE(A1:A300, &quot;parity&quot;), QUCCSD(6, 6, &quot;parity&quot;))                         Excel: the file pasted into column A
+SELECT energy FROM qvqe(qmolecule(pg_read_file('/data/n2_ccpvdz.fcidump'), 'parity'), quccsd(6, 6, 'parity'));
+</code></pre>
+<p>This is the only Python on this page, and it is your chemistry program's, not QNative's. See
+<a href="functions/qmolecule.html#integrals-from-another-program-fcidump">Integrals from another program</a> for what is read
+from the file, the order of its orbitals, and its limits.</p>
+<h2 id="in-sql-javascript-and-c">In SQL, JavaScript and C</h2>
+<pre><code class="language-sql">SELECT energy FROM qvqe(qmolecule('H 0 0 0; H 0 0 0.735', 'parity'), quccsd(2, 2, 'parity'));
+--  -1.137306035753419
+
+SELECT * FROM qmolecule_info('O 0 0 0.1173; H 0 0.7572 -0.4692; H 0 -0.7572 -0.4692', electrons =&gt; 4, orbitals =&gt; 4);
+</code></pre>
+<pre><code class="language-js">q.QVQE(q.QMOLECULE(&quot;H 0 0 0; H 0 0 0.735&quot;, &quot;parity&quot;), q.QUCCSD(2, 2, &quot;parity&quot;))[0][0]     // -1.137306035753419
+q.QVQE(q.QMOLECULE(&quot;Li 0 0 0; H 0 0 1.5949&quot;, &quot;frozen-core&quot;), q.QUCCSD(2, 5))[0][0]       // -7.882175990799401
+</code></pre>
+<pre><code>var water = Quantum.Molecule(&quot;O 0 0 0.1173; H 0 0.7572 -0.4692; H 0 -0.7572 -0.4692&quot;, electrons: 4, orbitals: 4);   // C#
+var energy = Quantum.Vqe(water.Hamiltonian, water.Uccsd()).Energy;             // -74.970454; water.HartreeFockEnergy: -74.963023
+</code></pre>
+<p>The functions are the same on every platform, because there is one implementation of them:
+<a href="runtimes/postgres.html">PostgreSQL</a>, <a href="runtimes/dotnet.html">.NET</a>, <a href="runtimes/java.html">Java</a>,
+<a href="runtimes/rust.html">Rust</a>, <a href="runtimes/go.html">Go</a>, <a href="runtimes/webassembly.html">JavaScript and the browser</a>,
+<a href="runtimes/mcp.html">AI agents</a>. The JavaScript lines above run in the <a href="playground.html">playground</a>, with nothing
+installed.</p>
+<h2 id="what-it-is-and-is-not">What it is, and is not</h2>
+<ul>
+<li><strong>Where it runs.</strong> By default everything is computed on your computer, exactly (a state vector). To run on a
+  simulator with shots and noise, on IBM Quantum or on a device behind QDMI, give <code>QVQE</code> and <code>QENERGY</code> a
+  <a href="runtimes/backends.html">backend</a>, such as <code>"ibm"</code>. On a device each optimizer step is a job, and the energies
+  carry the device's noise.</li>
+<li><strong>No quantum advantage.</strong> Molecules that fit here are solved exactly by classical programs in less than a
+  second. The use is to learn the method, to prepare and check a calculation before it goes to a device, and to
+  have it inside software that is not a Python notebook.</li>
+<li><strong>Ground states of molecules only.</strong> See the comparison below for what is missing.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>limit</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>built-in basis sets</td>
+<td>STO-3G and 6-31G, elements H to Ar, s and p functions; anything else through FCIDUMP</td>
+</tr>
+<tr>
+<td>an FCIDUMP file</td>
+<td>64 orbitals, real orbitals, the same for both spins (no UHF)</td>
+</tr>
+<tr>
+<td>qubits</td>
+<td>24 on the exact backend: 12 active orbitals, or 13 with the parity mapping</td>
+</tr>
+<tr>
+<td>parameters of <code>QVQE</code></td>
+<td>256: UCCSD for 6 electrons in 6 orbitals has 117, for 8 in 8 it has 360 and is refused; with <code>taper</code> a molecule with symmetry has far fewer</td>
+</tr>
+<tr>
+<td>the practical size</td>
+<td>an active space of about 6 electrons in 6 orbitals</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qnative-and-qiskit-nature">QNative and Qiskit Nature</h2>
+<p><a href="https://qiskit-community.github.io/qiskit-nature/" target="_blank" rel="noopener">Qiskit Nature</a> is the best-known open-source library for this
+field: a Python framework on Qiskit, in the qiskit-community organization
+<a href="https://medium.com/qiskit/a-new-chapter-for-qiskit-algorithms-and-applications-5baff541e826" target="_blank" rel="noopener">since November 2023</a>,
+with version 0.8.0 released in June 2026. It covers much more of quantum chemistry and physics than QNative does.
+QNative is not a port of it and does not replace it. It takes one path of it, the ground state of a molecule, and
+puts that path where Python is not: a worksheet, a database, a compiled program, a browser, a phone.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>QNative</th>
+<th>Qiskit Nature 0.8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>where it runs</td>
+<td>Excel, PostgreSQL, C, C#, Java, Rust, Go, JavaScript, Unity, Godot, Android, iOS, AI agents (MCP)</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>what it needs</td>
+<td>the add-in, the extension or one library; no Python, no Qiskit</td>
+<td>Python 3.10 or newer, Qiskit, Qiskit Algorithms, and a chemistry driver</td>
+</tr>
+<tr>
+<td>integrals and Hartree-Fock</td>
+<td>its own, for STO-3G and 6-31G (RHF, ROHF)</td>
+<td>from a driver: PySCF, Psi4, Gaussian</td>
+</tr>
+<tr>
+<td>integrals from a file</td>
+<td>FCIDUMP</td>
+<td>FCIDUMP, QCSchema</td>
+</tr>
+<tr>
+<td>active space, frozen core</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>mappings</td>
+<td>Jordan-Wigner, parity with two-qubit reduction, Bravyi-Kitaev</td>
+<td>these, and more (among them ternary tree, superfast Bravyi-Kitaev, bosonic and mixed mappers)</td>
+</tr>
+<tr>
+<td>tapering by Z<sub>2</sub> symmetries</td>
+<td>yes: found from the Hamiltonian, with the ansatz tapered to match (<code>taper</code>)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>ansatz</td>
+<td>UCCSD (singles, doubles, or both)</td>
+<td>UCC of any order, UCCSD, PUCCD, SUCCD, and others</td>
+</tr>
+<tr>
+<td>ground state</td>
+<td>VQE (<code>QVQE</code>)</td>
+<td>VQE and other solvers of Qiskit Algorithms</td>
+</tr>
+<tr>
+<td>excited states</td>
+<td>no function (a lesson sheet for qEOM in the algorithm workbooks)</td>
+<td>qEOM and excited-state solvers</td>
+</tr>
+<tr>
+<td>properties</td>
+<td>number of electrons, S<sub>z</sub>, S<sup>2</sup>, dipole moment</td>
+<td>these, and more (electronic density, among others)</td>
+</tr>
+<tr>
+<td>unrestricted orbitals (UHF)</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>vibrational structure</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>lattice models (Fermi-Hubbard, Ising)</td>
+<td>no; a spin model is a Hamiltonian typed as rows, for <a href="functions/qevolve.html"><code>QEVOLVE</code></a> and <code>QVQE</code></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table is from Qiskit Nature's documentation and release notes of December 2026; where it is out of date, its
+documentation is right. If you work in Python and need what the right column has, use Qiskit Nature. If you want
+the left column's first rows, a molecule's energy on qubits in the tool you already have open, that is what this
+is for.</p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="functions/qmolecule.html">QMOLECULE</a>, <a href="functions/quccsd.html">QUCCSD</a>, <a href="functions/qvqe.html">QVQE</a>,
+  <a href="functions/qenergy.html">QENERGY</a>: every argument, result and error.</li>
+<li><a href="runtimes/excel.html#the-chemistry-workbook">The chemistry workbook</a>.</li>
+<li><a href="runtimes/backends.html">Backends</a>: simulators and devices.</li>
+</ul></article>
+    <nav class="pager"><a class="prev" href="concepts.html"><span class="lbl">Previous</span>Concepts</a><a class="next" href="playground.html"><span class="lbl">Next</span>Playground</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#in-excel">In Excel</a></li><li><a href="#the-path">The path</a></li><li><a href="#your-molecule-your-basis-set-fcidump">Your molecule, your basis set: FCIDUMP</a></li><li><a href="#in-sql-javascript-and-c">In SQL, JavaScript and C</a></li><li><a href="#what-it-is-and-is-not">What it is, and is not</a></li><li><a href="#qnative-and-qiskit-nature">QNative and Qiskit Nature</a></li><li><a href="#next">Next</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
