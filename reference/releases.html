@@ -27,11 +27,41 @@ v1.5.0), the PostgreSQL extension for each major version of PostgreSQL and each 
 (<code>qnative-postgres-pgNN-linux-&lt;arch&gt;.tar.gz</code>, <code>qnative-postgres-pgNN-windows-x64.zip</code>, from v1.6.0), libqarm for
 Android and for iOS (<code>qnative-android.zip</code>, <code>qnative-ios.zip</code>, from v1.7.0), the addon for Godot, the package for
 MATLAB and GNU Octave and the app for the Flipper Zero (<code>qnative-godot.zip</code>, <code>qnative-matlab.zip</code>, <code>qnative.fap</code>, from
-v1.15.0), the firmware for the Flipper's WiFi Developer Board (<code>qnative-flipper-wifi.bin</code>, from v1.16.0), the container image <code>ghcr.io/quantag/qarm</code>, and QEMU's
+v1.15.0), a tarball for FreeBSD, the libraries for ESP32 and STM32, the place Qubit Lab for Roblox and the firmware
+for the Flipper's WiFi Developer Board (<code>qarm-vX.Y.Z-freebsd-x86_64.tar.gz</code>, <code>qnative-esp32.zip</code>,
+<code>qnative-stm32.zip</code>, <code>QubitLab.rbxlx</code>, <code>qnative-flipper-wifi.bin</code>, from v1.16.0), the
+container image <code>ghcr.io/quantag/qarm</code>, and QEMU's
 source (<code>qemu-10.2.4.tar.xz</code>, for the GPL). Published ISA versions are tagged <code>isa-v*</code>. Install instructions:
 <a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a>.</p>
 <p>What each release includes is listed below, newest first. The same list is the file <code>CHANGELOG.md</code> of every
 release, from v1.14.0.</p>
+<h2 id="v1160-2026-12-15-qisa-15">v1.16.0 (2026-12-15), QISA 1.5</h2>
+<ul>
+<li><strong>FreeBSD</strong> (x86-64; 14.5 and newer, 15): <code>qarm-freebsd-x86_64.tar.gz</code> has libqarm as a shared library, the
+  headers and <code>qarm-cc</code>, which builds a C program with quantum instructions into a FreeBSD program that runs
+  directly; <code>qarm-cc --native</code> does the same on Linux. See <a href="../runtimes/freebsd.html">FreeBSD</a>.</li>
+<li><strong>Microcontrollers as built libraries:</strong> <a href="../runtimes/esp32.html">ESP32</a> and <a href="../runtimes/stm32.html">STM32</a> now
+  come as release packages without sources: <code>qnative-esp32.zip</code>, an ESP-IDF 5.5 component with the library for
+  ESP32, ESP32-S3 and ESP32-C3, and <code>qnative-stm32.zip</code>, the library for Cortex-M0+, M4F and M7 (GNU Arm
+  toolchain). The most qubits is set when the program runs, with <code>qnative_max_qubits</code>, instead of a build setting.</li>
+<li><strong>Qubit Lab for Roblox:</strong> <code>QubitLab.rbxlx</code>, a place for Roblox Studio with five lessons for children on qubits,
+  superposition, entanglement, interference and Grover's search, on its own simulator in Luau (it does not use
+  libqarm). See <a href="../runtimes/roblox.html">Roblox</a>.</li>
+<li><strong>Flipper Zero on IBM Quantum:</strong> with the Flipper's WiFi Developer Board and QNative's firmware on it
+  (<code>qnative-flipper-wifi.bin</code>), the app sends a circuit to a device of IBM Quantum and shows what it measured: your
+  own circuit, or a GHZ state, Bernstein-Vazirani or random bits on 5 to 100 qubits. It is tested against a stand-in
+  for IBM's service and has not been run on a board yet. See
+  <a href="../runtimes/flipper.html#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a>.</li>
+<li><strong>Flipper Zero, the app:</strong> circuits of up to 12 qubits and 32 columns, with the screen scrolling; a menu of eight
+  algorithms as examples, from a Bell pair to Grover's search and the Fourier transform; each run's circuit is
+  written to the SD card as text for <a href="../functions/qcounts.html"><code>QCOUNTS</code></a>.</li>
+<li><strong>Downloads with one address:</strong> the tarballs and the Windows zip are also in each release under names without
+  the version (<code>qarm-linux-x86_64.tar.gz</code>, <code>qarm-linux-aarch64.tar.gz</code>, <code>qarm-windows-x86_64.zip</code>, from v1.15.0, and
+  <code>qarm-freebsd-x86_64.tar.gz</code>), so
+  <code>https://github.com/quantag/qnative-releases/releases/latest/download/&lt;name&gt;</code> always gives the latest.</li>
+<li><strong>Docs:</strong> every page installs from a release; nothing in the docs needs the sources.</li>
+</ul>
+<p>The QNative functions are version 1.3; the PostgreSQL extension 1.3.</p>
 <h2 id="v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</h2>
 <ul>
 <li><strong>Chemistry with your own integrals:</strong> <a href="../functions/qmolecule.html"><code>QMOLECULE</code></a> reads an FCIDUMP file, so a
@@ -323,7 +353,7 @@ the exact sparse simulator.</p></article>
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1160-2026-12-15-qisa-15">v1.16.0 (2026-12-15), QISA 1.5</a></li><li><a href="#v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
