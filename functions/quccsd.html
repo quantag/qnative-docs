@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUCCSD: the ansatz for a molecule · QNative documentation</title>
+<meta name="description" content="The UCCSD ansatz for a molecule of QMOLECULE: the Hartree-Fock state, then the excitations, an operation in each row.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html" class="active" aria-current="page">QUCCSD</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="quccsd-the-ansatz-for-a-molecule">QUCCSD: the ansatz for a molecule</h1>
+<p>The UCCSD ansatz for a molecule of <a href="qmolecule.html"><code>QMOLECULE</code></a>: the Hartree-Fock state, then the excitations, an
+operation in each row.</p>
+<pre><code>QUCCSD(electrons, orbitals, [mapping], [multiplicity], [excitations])
+</code></pre>
+<p><a href="qvqe.html"><code>QVQE</code></a> needs two things: a Hamiltonian and a circuit with parameters, the ansatz.
+<a href="qmolecule.html"><code>QMOLECULE</code></a> gives the first and <code>QUCCSD</code> the second. UCCSD (unitary coupled cluster with singles
+and doubles) is the standard ansatz of quantum chemistry. It starts from the Hartree-Fock state, in which the
+electrons fill the lowest orbitals, and lets them move: one electron at a time to an empty orbital (a single
+excitation), and two at a time (a double excitation). Each excitation has one parameter, which says how much of it
+is mixed in. With all parameters 0 the circuit prepares the Hartree-Fock state itself.</p>
+<pre><code>=QVQE(QMOLECULE(A2:D4, , , , 4, 4), QUCCSD(4, 4))
+</code></pre>
+<h2 id="arguments">Arguments</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>argument</th>
+<th>what it is</th>
+<th>when left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>electrons</code></td>
+<td>the electrons of the active space: <code>active electrons</code> in <code>QMOLECULE</code>'s <code>info</code></td>
+<td>it is needed</td>
+</tr>
+<tr>
+<td><code>orbitals</code></td>
+<td>the orbitals of the active space: <code>active orbitals</code> in <code>QMOLECULE</code>'s <code>info</code></td>
+<td>it is needed</td>
+</tr>
+<tr>
+<td><code>mapping</code></td>
+<td><code>jordan-wigner</code>, <code>parity</code> or <code>bravyi-kitaev</code>: the mapping of the Hamiltonian</td>
+<td><code>jordan-wigner</code></td>
+</tr>
+<tr>
+<td><code>multiplicity</code></td>
+<td>1 when all electrons are paired, 2 with one unpaired electron, ...</td>
+<td>1, or 2 for an odd number of electrons</td>
+</tr>
+<tr>
+<td><code>excitations</code></td>
+<td><code>sd</code> (singles and doubles), <code>s</code> (singles only) or <code>d</code> (doubles only)</td>
+<td><code>sd</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The electrons and orbitals are those of the Hamiltonian: for a molecule in full, all its electrons and all its
+orbitals (water in STO-3G: 10 and 7); with an active space, the active ones. The mapping must be the
+Hamiltonian's, because it decides which qubits mean what.</p>
+<h2 id="result">Result</h2>
+<p>A column of operations in the language of <a href="language.html#ansatz-circuits">ansatz circuits</a>: first an <code>x</code> for each
+qubit that is 1 in the Hartree-Fock state, then the excitations as Pauli rotations.</p>
+<pre><code>x 0
+x 2
+rot IIXY p0 -0.5
+rot IIYX p0 0.5
+rot XYII p1 -0.5
+rot YXII p1 0.5
+rot XXXY p2 -0.125
+rot XXYX p2 0.125
+...
+</code></pre>
+<p>This is <code>QUCCSD(2, 2)</code>, for the hydrogen molecule: two single excitations (<code>p0</code>, <code>p1</code>) and one double (<code>p2</code>). The
+rotations of one excitation share its parameter; a single is two rotations, a double eight (in the Jordan-Wigner
+mapping). The parameters are the amplitudes of the excitations: <a href="qvqe.html"><code>QVQE</code></a> returns them after the energy,
+and small values mean the molecule is close to its Hartree-Fock state.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>electrons, orbitals</th>
+<th>qubits</th>
+<th>parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2, 2 (H<sub>2</sub>)</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2, 5 (LiH, frozen core)</td>
+<td>10</td>
+<td>24</td>
+</tr>
+<tr>
+<td>4, 4 (water's active space)</td>
+<td>8</td>
+<td>26</td>
+</tr>
+<tr>
+<td>4, 6 (LiH)</td>
+<td>12</td>
+<td>92</td>
+</tr>
+<tr>
+<td>10, 7 (water)</td>
+<td>14</td>
+<td>140</td>
+</tr>
+</tbody>
+</table></div>
+<p>For two electrons UCCSD is exact: <code>QVQE</code> finds the lowest energy of the Hamiltonian. For more it is very close:
+0.0003 mHa above for water's four active electrons, 0.01 mHa for LiH, 0.1 mHa for water in full. Chemical accuracy
+is 1.6 mHa.</p>
+<h2 id="on-each-platform">On each platform</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>platform</th>
+<th>the call</th>
+<th>the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel</td>
+<td><code>=QUCCSD(electrons, orbitals, mapping, multiplicity, excitations)</code></td>
+<td>a column of cells, an operation in each</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>SELECT quccsd(electrons, orbitals, mapping, multiplicity, excitations)</code></td>
+<td>the ansatz as text, as <code>qvqe</code> takes it</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QUCCSD(electrons, orbitals, mapping, multiplicity, excitations)</code></td>
+<td>an array of rows <code>[operation]</code></td>
+</tr>
+<tr>
+<td>C#, Java, Rust</td>
+<td><code>molecule.Uccsd()</code>, or <code>Quantum.Uccsd(2, 2)</code>, <code>Quantum.uccsd(2, 2)</code>, <code>qnative::uccsd(2, 2)</code></td>
+<td>the ansatz as text</td>
+</tr>
+<tr>
+<td>AI agents (MCP)</td>
+<td>the tool <code>quantum_molecule</code> uses it; with <code>hamiltonian: true</code> it returns the ansatz too</td>
+<td>text</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="excel">Excel</h3>
+<pre><code>=QUCCSD(2, 2)                                             the ansatz of the hydrogen molecule: 14 rows
+=QUCCSD(2, 2, &quot;parity&quot;)                                   for a Hamiltonian in the parity mapping: 5 rows on 2 qubits
+=QUCCSD(G7, G8)                                           the electrons and orbitals from QMOLECULE's info
+=QVQE(QMOLECULE(A2:D3, &quot;parity&quot;), QUCCSD(2, 2, &quot;parity&quot;))                 the energy of the molecule in A2:D3
+=QENERGY(QMOLECULE(A2:D3), QUCCSD(2, 2), F2:H2)                           its energy at the three parameters in F2:H2
+</code></pre>
+<h3 id="postgresql">PostgreSQL</h3>
+<pre><code class="language-sql">SELECT quccsd(2, 2, 'parity');
+--  x 0; rot IY p0 -1; rot YI p1 1; rot XY p2 -0.5; rot YX p2 0.5
+
+SELECT * FROM qvqe(qmolecule('H 0 0 0; H 0 0 0.735', 'parity'), quccsd(2, 2, 'parity'));
+--        energy       |          parameters
+--  -------------------+-------------------------------
+--  -1.137306035753419 | {0,0,-0.11176849913381154}
+</code></pre>
+<h3 id="javascript">JavaScript</h3>
+<pre><code class="language-js">q.QUCCSD(2, 2, &quot;parity&quot;)
+// [[&quot;x 0&quot;], [&quot;rot IY p0 -1&quot;], [&quot;rot YI p1 1&quot;], [&quot;rot XY p2 -0.5&quot;], [&quot;rot YX p2 0.5&quot;]]
+
+q.QUCCSD(2, 2).length                                                            // 14
+q.QUCCSD(4, 4).length                                                            // 164: 26 parameters
+q.QUCCSD(2, 2, null, null, &quot;d&quot;).length                                           // 10: the two x, and the double excitation
+
+q.QVQE(q.QMOLECULE(&quot;H 0 0 0; H 0 0 0.735&quot;, &quot;parity&quot;), q.QUCCSD(2, 2, &quot;parity&quot;))
+// [[-1.137306035753419, 0, 0, -0.11176849913381154]]
+</code></pre>
+<p>The last result reads: the energy, then the three parameters. The two single excitations stay at 0 (in the
+hydrogen molecule they cannot lower the energy, by symmetry) and the double excitation is -0.112.</p>
+<h2 id="limits">Limits</h2>
+<p><a href="qvqe.html"><code>QVQE</code></a> takes up to 256 parameters, so <code>QUCCSD</code> refuses an active space with more excitations than
+that: 6 electrons in 6 orbitals have 117, 8 electrons in 8 orbitals 360. Use <code>d</code> for doubles only, or a smaller
+active space.</p>
+<h2 id="what-can-go-wrong">What can go wrong</h2>
+<pre><code>QUCCSD: electrons, a whole number from 1
+QUCCSD: 3 electrons cannot have the multiplicity 1
+QUCCSD: 6 electrons do not fit into 2 orbitals
+QUCCSD: mapping: jordan-wigner (the default), parity or bravyi-kitaev
+QUCCSD: 360 excitations, each a parameter, and QVQE takes at most 256: fewer electrons or orbitals (an active space)
+</code></pre>
+<p>An ansatz whose mapping or size is not the Hamiltonian's is refused by <code>QVQE</code>, or gives an energy that is not the
+molecule's: take both from the same electrons, orbitals and mapping.</p></article>
+    <nav class="pager"><a class="prev" href="../functions/qmolecule.html"><span class="lbl">Previous</span>QMOLECULE: a molecule from its atoms</a><a class="next" href="../functions/qnative.html"><span class="lbl">Next</span>QNATIVE: what is loaded</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#limits">Limits</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

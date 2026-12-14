@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMOLECULE: a molecule from its atoms · QNative documentation</title>
+<meta name="description" content="A molecule&#x27;s Hamiltonian for QVQE, from its geometry: rows of a Pauli string and its coefficient, in Hartree.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html" class="active" aria-current="page">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="qmolecule-a-molecule-from-its-atoms">QMOLECULE: a molecule from its atoms</h1>
+<p>A molecule's Hamiltonian for <a href="qvqe.html"><code>QVQE</code></a>, from its geometry: rows of a Pauli string and its coefficient, in
+Hartree.</p>
+<pre><code>QMOLECULE(geometry, [options], [charge], [multiplicity], [electrons], [orbitals])
+</code></pre>
+<p>You give the atoms and where they are. The function does the chemistry: it builds the molecule's orbitals from
+the atoms' basis functions, solves the Hartree-Fock equations, and writes the energy of the electrons as a
+Hamiltonian on qubits, two qubits for each orbital. That Hamiltonian is what <a href="qvqe.html"><code>QVQE</code></a>,
+<a href="qenergy.html"><code>QENERGY</code></a> and <a href="qevolve.html"><code>QEVOLVE</code></a> take, and <a href="quccsd.html"><code>QUCCSD</code></a> gives the circuit to go with
+it:</p>
+<pre><code>=QVQE(QMOLECULE(A2:D4), QUCCSD(10, 7))          the energy of the molecule in A2:D4, with 10 electrons in 7 orbitals
+</code></pre>
+<p>No other program is needed: the integrals, Hartree-Fock and the mapping to qubits are in QNative's core, and the
+results equal those of PySCF and Qiskit Nature (see <a href="#how-it-is-checked">How it is checked</a>).</p>
+<h2 id="arguments">Arguments</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>argument</th>
+<th>what it is</th>
+<th>when left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>geometry</code></td>
+<td>a row for each atom: its element and its x, y, z. In Excel a range of four columns; elsewhere rows or text</td>
+<td>it is needed</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>words, in any order: the basis set, the mapping, <code>bohr</code>, <code>frozen-core</code>, <code>info</code>: see <a href="#options">Options</a></td>
+<td><code>sto-3g</code>, <code>jordan-wigner</code>, Angstrom</td>
+</tr>
+<tr>
+<td><code>charge</code></td>
+<td>the molecule's charge: 1 for a cation that lacks one electron, -1 for an anion</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>multiplicity</code></td>
+<td>1 when all electrons are paired, 2 with one unpaired electron, 3 with two, ...</td>
+<td>1, or 2 for an odd number of electrons</td>
+</tr>
+<tr>
+<td><code>electrons</code></td>
+<td>the electrons of the active space</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>orbitals</code></td>
+<td>the orbitals of the active space; each is two qubits</td>
+<td>all</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The geometry.</strong> An element is its symbol, from <code>H</code> to <code>Ar</code>, or its atomic number. The coordinates are in
+Angstrom (with the option <code>bohr</code>: in Bohr). A heading row (<code>Atom</code>, <code>X</code>, <code>Y</code>, <code>Z</code>) and empty rows are skipped, so a
+range may be longer than the molecule. As text, the atoms are separated by semicolons:
+<code>"O 0 0 0.117; H 0 0.757 -0.469; H 0 -0.757 -0.469"</code>.</p>
+<h2 id="options">Options</h2>
+<p>The second argument is words in one text, such as <code>"6-31g parity"</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>word</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sto-3g</code>, <code>6-31g</code></td>
+<td>the basis set. STO-3G is the smallest: one function for each orbital of the free atoms. 6-31G has two for each valence orbital: more accurate, and more qubits</td>
+</tr>
+<tr>
+<td><code>jordan-wigner</code>, <code>parity</code>, <code>bravyi-kitaev</code></td>
+<td>how electrons become qubits. <code>parity</code> gives two qubits fewer: the two that hold the electron numbers' parities are taken out. Use the same word in <a href="quccsd.html"><code>QUCCSD</code></a></td>
+</tr>
+<tr>
+<td><code>bohr</code></td>
+<td>the coordinates are in Bohr (1 Bohr = 0.52917721092 Angstrom)</td>
+</tr>
+<tr>
+<td><code>frozen-core</code></td>
+<td>the atoms' inner shells (1s of Li to Ne; 1s, 2s, 2p of Na to Ar) stay out of the active space</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>the result is the facts of the calculation, not the Hamiltonian: see <a href="#result">Result</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The active space.</strong> A molecule in full takes two qubits for each of its orbitals: water in STO-3G has 7
+orbitals, 14 qubits. Most of chemistry happens in a few orbitals around the highest occupied one, so the usual
+step is to treat only those on the quantum computer: <code>electrons</code> 4 and <code>orbitals</code> 4 means the four highest
+electrons in the four orbitals around them, 8 qubits. The electrons left out stay in their Hartree-Fock orbitals;
+their energy and their repulsion are in the Hamiltonian, so its energies are still the whole molecule's.</p>
+<h2 id="result">Result</h2>
+<p><strong>The Hamiltonian</strong>: a row for each term, a Pauli string and its coefficient in Hartree. The first row is the
+identity; it holds the repulsion of the nuclei and the energy of the electrons outside the active space, so the
+lowest energy of the Hamiltonian is the molecule's total energy, as chemistry tables give it. The last character
+of a Pauli string is qubit 0. The qubits are the spin orbitals: first the orbitals with spin up, in order of their
+energy, then those with spin down.</p>
+<p><strong>With <code>info</code></strong>: nine rows of a name and a number.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>electrons</code></td>
+<td>the molecule's electrons</td>
+</tr>
+<tr>
+<td><code>basis functions</code></td>
+<td>its orbitals in this basis set</td>
+</tr>
+<tr>
+<td><code>active electrons</code>, <code>active orbitals</code></td>
+<td>the active space: the first two arguments of <a href="quccsd.html"><code>QUCCSD</code></a></td>
+</tr>
+<tr>
+<td><code>qubits</code></td>
+<td>the qubits of the Hamiltonian</td>
+</tr>
+<tr>
+<td><code>Pauli terms</code></td>
+<td>its rows</td>
+</tr>
+<tr>
+<td><code>nuclear repulsion</code></td>
+<td>the repulsion of the nuclei, in Hartree</td>
+</tr>
+<tr>
+<td><code>Hartree-Fock energy</code></td>
+<td>the energy of the Hartree-Fock state, in Hartree: the classical answer that VQE improves on</td>
+</tr>
+<tr>
+<td><code>Hartree-Fock iterations</code></td>
+<td>the steps the Hartree-Fock calculation took</td>
+</tr>
+</tbody>
+</table></div>
+<p>The difference between the lowest energy of the Hamiltonian and the Hartree-Fock energy is the <strong>correlation
+energy</strong>: what a mean-field method cannot describe, and what quantum computers are meant to capture.</p>
+<p>Closed shells are computed with restricted Hartree-Fock, and molecules with unpaired electrons (a multiplicity
+above 1) with restricted open-shell Hartree-Fock. The same call always gives the same Hamiltonian.</p>
+<h2 id="on-each-platform">On each platform</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>platform</th>
+<th>the call</th>
+<th>the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel</td>
+<td><code>=QMOLECULE(geometry, options, charge, multiplicity, electrons, orbitals)</code></td>
+<td>a table of two columns: the Pauli strings and the coefficients</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>SELECT qmolecule(geometry, options, charge, multiplicity, electrons, orbitals)</code></td>
+<td>the Hamiltonian as text, as <code>qvqe</code> takes it; <code>qmolecule_info(...)</code> for the facts, as rows <code>(name, value)</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QMOLECULE(geometry, options, charge, multiplicity, electrons, orbitals)</code></td>
+<td>an array of rows <code>[pauli, coefficient]</code></td>
+</tr>
+<tr>
+<td>C#, Java, Rust</td>
+<td><code>Quantum.Molecule(atoms, ...)</code>, <code>Quantum.molecule(atoms, ...)</code>, <code>qnative::molecule(&amp;atoms)</code></td>
+<td>an object with the Hamiltonian as text, the Hartree-Fock energy, the active space, and <code>Uccsd()</code></td>
+</tr>
+<tr>
+<td>AI agents (MCP)</td>
+<td>the tool <code>quantum_molecule</code> with <code>atoms</code> and the options</td>
+<td>the facts, and the energy by VQE with UCCSD</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="excel">Excel</h3>
+<pre><code>=QMOLECULE(A2:D4)                                         the Hamiltonian of the molecule in A2:D4 (a heading in row 1 is fine)
+=QMOLECULE(A2:D4, &quot;info&quot;)                                 the facts: electrons, qubits, the Hartree-Fock energy, ...
+=QMOLECULE(A2:D4, &quot;parity&quot;)                               the parity mapping: two qubits fewer
+=QMOLECULE(A2:D4, &quot;6-31g&quot;, , , 4, 4)                      the 6-31G basis set, 4 electrons in 4 orbitals
+=QMOLECULE(A2:D3, , 1)                                    a cation: charge 1
+=QVQE(QMOLECULE(A2:D4, , , , 4, 4), QUCCSD(4, 4))         the molecule's energy, in one cell
+=INDEX(QMOLECULE(A2:D4, &quot;info&quot;), 8, 2)                    its Hartree-Fock energy alone
+</code></pre>
+<p>Put the atoms into cells, one row for each: the element, then x, y and z in Angstrom.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Atom</td>
+<td>X</td>
+<td>Y</td>
+<td>Z</td>
+</tr>
+<tr>
+<td>2</td>
+<td>O</td>
+<td>0</td>
+<td>0</td>
+<td>0.1173</td>
+</tr>
+<tr>
+<td>3</td>
+<td>H</td>
+<td>0</td>
+<td>0.7572</td>
+<td>-0.4692</td>
+</tr>
+<tr>
+<td>4</td>
+<td>H</td>
+<td>0</td>
+<td>-0.7572</td>
+<td>-0.4692</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Hamiltonian fills as many rows as it has terms (the <code>Pauli terms</code> of <code>info</code>: 105 for this molecule with 4
+electrons in 4 orbitals, 1086 in full). To get an energy you do not need to see it: nest <code>QMOLECULE</code> in
+<a href="qvqe.html"><code>QVQE</code></a>, as above. Stretch a bond by changing a coordinate, and the energy follows: the demo workbook's
+sheets <strong>Atoms</strong> and <strong>Bond</strong> do this for water and for the hydrogen molecule's dissociation curve.</p>
+<h3 id="postgresql">PostgreSQL</h3>
+<pre><code class="language-sql">SELECT qmolecule('H 0 0 0; H 0 0 0.735', 'parity');
+--  II -0.33240425132392393; IZ 0.39793742484316752; ZI -0.39793742484316752; ZZ -0.011280104256237017; XX 0.18093119978423333
+
+SELECT energy FROM qvqe(qmolecule('H 0 0 0; H 0 0 0.735', 'parity'), quccsd(2, 2, 'parity'));
+--  -1.137306035753419
+
+SELECT * FROM qmolecule_info('O 0 0 0.1173; H 0 0.7572 -0.4692; H 0 -0.7572 -0.4692', electrons =&gt; 4, orbitals =&gt; 4);
+--           name           |       value
+--  ------------------------+--------------------
+--   electrons              |                 10
+--   basis functions        |                  7
+--   active electrons       |                  4
+--   active orbitals        |                  4
+--   qubits                 |                  8
+--   Pauli terms            |                105
+--   nuclear repulsion      |  9.189533762934902
+--   Hartree-Fock energy    |  -74.9630231384631
+--   Hartree-Fock iterations|                  8
+
+-- the atoms from a table: a molecule for each group
+SELECT molecule, qmolecule(atom, x, y, z) AS hamiltonian FROM atoms GROUP BY molecule;
+
+-- with options: the geometry as text from the table's rows
+SELECT qmolecule(string_agg(format('%s %s %s %s', atom, x, y, z), '; '), '6-31g parity') FROM atoms WHERE molecule = 'water';
+</code></pre>
+<p>In SQL the Hamiltonian is text, as <a href="qvqe.html"><code>qvqe</code></a>, <a href="qenergy.html"><code>qenergy</code></a> and <a href="qevolve.html"><code>qevolve</code></a> take
+it. <code>qmolecule(atom, x, y, z)</code> is also an aggregate over the rows of a query. The functions are in version 1.3 of
+the extension; a database that has an earlier one gets them with <code>ALTER EXTENSION qnative UPDATE;</code>.</p>
+<h3 id="javascript">JavaScript</h3>
+<pre><code class="language-js">q.QMOLECULE(&quot;H 0 0 0; H 0 0 0.735&quot;, &quot;parity&quot;)
+// [[&quot;II&quot;, -0.33240425], [&quot;IZ&quot;, 0.39793742], [&quot;ZI&quot;, -0.39793742], [&quot;ZZ&quot;, -0.0112801], [&quot;XX&quot;, 0.1809312]]
+
+q.QMOLECULE([[&quot;H&quot;, 0, 0, 0], [&quot;H&quot;, 0, 0, 0.735]]).length                         // 15: its terms on 4 qubits
+
+q.QMOLECULE([[&quot;O&quot;, 0, 0, 0.1173], [&quot;H&quot;, 0, 0.7572, -0.4692], [&quot;H&quot;, 0, -0.7572, -0.4692]], &quot;info&quot;, null, null, 4, 4)
+// [[&quot;electrons&quot;, 10], [&quot;basis functions&quot;, 7], [&quot;active electrons&quot;, 4], [&quot;active orbitals&quot;, 4], [&quot;qubits&quot;, 8], [&quot;Pauli terms&quot;, 105], [&quot;nuclear repulsion&quot;, 9.189533762934902], [&quot;Hartree-Fock energy&quot;, -74.9630231384631], [&quot;Hartree-Fock iterations&quot;, 8]]
+
+q.QVQE(q.QMOLECULE(&quot;H 0 0 0; H 0 0 0.735&quot;, &quot;parity&quot;), q.QUCCSD(2, 2, &quot;parity&quot;))[0][0]     // -1.137306035753419
+q.QVQE(q.QMOLECULE(&quot;Li 0 0 0; H 0 0 1.5949&quot;, &quot;frozen-core&quot;), q.QUCCSD(2, 5))[0][0]       // -7.882175990799401
+</code></pre>
+<p>In C#, Java and Rust the function returns an object: its Hamiltonian, its Hartree-Fock energy, and its ansatz.</p>
+<pre><code>var water = Quantum.Molecule(&quot;O 0 0 0.1173; H 0 0.7572 -0.4692; H 0 -0.7572 -0.4692&quot;, electrons: 4, orbitals: 4);   // C#
+var energy = Quantum.Vqe(water.Hamiltonian, water.Uccsd()).Energy;             // -74.970454; water.HartreeFockEnergy: -74.963023
+</code></pre>
+<h2 id="how-it-is-checked">How it is checked</h2>
+<p><code>tests/test_molecule.py</code> compares the function with <a href="https://pyscf.org" target="_blank" rel="noopener">PySCF</a>, a standard quantum chemistry
+package: the Hartree-Fock energies of 24 molecules, atoms, ions and radicals (both basis sets, closed and open
+shells, stretched bonds) agree to better than 10<sup>-8</sup> Hartree, and so do the lowest energies of the
+Hamiltonians with PySCF's exact (FCI) and active-space (CASCI) energies. For the hydrogen molecule the
+coefficients are those of the literature and of Qiskit Nature, to all printed digits. The three mappings give the
+same spectrum.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>molecule</th>
+<th>qubits</th>
+<th>Hartree-Fock</th>
+<th>lowest energy of the Hamiltonian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H<sub>2</sub></td>
+<td>4</td>
+<td>-1.116999</td>
+<td>-1.137306</td>
+</tr>
+<tr>
+<td>LiH</td>
+<td>12</td>
+<td>-7.862027</td>
+<td>-7.882403</td>
+</tr>
+<tr>
+<td>BeH<sub>2</sub></td>
+<td>14</td>
+<td>-15.560312</td>
+<td>-15.595177</td>
+</tr>
+<tr>
+<td>H<sub>2</sub>O</td>
+<td>14</td>
+<td>-74.963023</td>
+<td>-75.012578</td>
+</tr>
+<tr>
+<td>H<sub>2</sub>O, 4 electrons in 4 orbitals</td>
+<td>8</td>
+<td>-74.963023</td>
+<td>-74.970454</td>
+</tr>
+<tr>
+<td>N<sub>2</sub>, 6 electrons in 6 orbitals</td>
+<td>12</td>
+<td>-107.495893</td>
+<td>-107.621849</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limits">Limits</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>elements</td>
+<td>H to Ar</td>
+</tr>
+<tr>
+<td>basis sets</td>
+<td>STO-3G, 6-31G</td>
+</tr>
+<tr>
+<td>atoms</td>
+<td>64</td>
+</tr>
+<tr>
+<td>basis functions</td>
+<td>64 (benzene in STO-3G has 36)</td>
+</tr>
+<tr>
+<td>active orbitals</td>
+<td>32, which is 64 qubits; the exact backend computes up to 24 qubits, so 12 orbitals</td>
+</tr>
+<tr>
+<td>Pauli terms</td>
+<td>250,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>A large molecule is fine as long as its active space is small: benzene with 6 electrons in 6 orbitals is 12 qubits.</p>
+<h2 id="what-can-go-wrong">What can go wrong</h2>
+<pre><code>QMOLECULE, atom 2: the element &quot;xx&quot;: a symbol from H to Ar, or its atomic number
+QMOLECULE, atom 1: a row is an element and its x, y, z, such as H, 0, 0, 0.74
+QMOLECULE: atoms 1 and 2 are at the same place
+QMOLECULE: 10 electrons cannot have the multiplicity 2 (an even number: 1, 3, ...)
+QMOLECULE: 36 orbitals are 72 qubits: give an active space (electrons and orbitals) of at most 32 orbitals
+QMOLECULE: 9 active orbitals: from 2 (for 4 electrons) to 4
+QMOLECULE: option &quot;cc-pvdz&quot;: sto-3g or 6-31g; jordan-wigner, parity or bravyi-kitaev; angstrom or bohr; frozen-core; info
+QMOLECULE: the Hartree-Fock iteration did not converge (after 500 steps)
+</code></pre>
+<p>In Excel, type the coordinates into cells. A geometry written as text needs a point as its decimal sign
+(<code>0.735</code>), whatever the sheet's language: a comma separates values.</p></article>
+    <nav class="pager"><a class="prev" href="../functions/qaoa.html"><span class="lbl">Previous</span>QAOA: the bits with the lowest cost</a><a class="next" href="../functions/quccsd.html"><span class="lbl">Next</span>QUCCSD: the ansatz for a molecule</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#options">Options</a></li><li><a href="#result">Result</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#how-it-is-checked">How it is checked</a></li><li><a href="#limits">Limits</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -331,10 +331,16 @@ export class Library {
   /** QAOA: [[bits, cost, share, mean]], the best x found for a cost of bits (rows [i, j, w] for w x_i x_j, [i, i, w]
    *  for w x_i, or rows of a string of I and Z and its coefficient); the last character of bits is x0. */
   QAOA(cost, layers, shots, backend, iterations) { return this.call("QAOA", cost, layers, shots, backend, iterations); }
+  /** QMOLECULE: a molecule's Hamiltonian for QVQE, [[Pauli string, coefficient], ...] in Hartree, from its geometry
+   *  (rows [element, x, y, z] in Angstrom, or text "H 0 0 0; H 0 0 0.735"). options, as words: sto-3g or 6-31g;
+   *  jordan-wigner, parity or bravyi-kitaev; bohr; frozen-core; info (then rows [name, number]). */
+  QMOLECULE(geometry, options, charge, multiplicity, electrons, orbitals) { return this.call("QMOLECULE", geometry, options, charge, multiplicity, electrons, orbitals); }
+  /** QUCCSD: the UCCSD ansatz for QVQE, [[operation], ...], for the active electrons and orbitals of a molecule. */
+  QUCCSD(electrons, orbitals, mapping, multiplicity, excitations) { return this.call("QUCCSD", electrons, orbitals, mapping, multiplicity, excitations); }
 }
 
 /** The QNative functions, in the order of bindings/core's enum (QN_F_NATIVE, ...). */
-export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA"];
+export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD"];
 
 /** A Hamiltonian and an ansatz loaded on the backend; close() frees it. */
 export class VQE {
