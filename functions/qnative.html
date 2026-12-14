@@ -36,7 +36,7 @@ sends nothing: it is the call to make first, and the one to make when something 
 <tbody>
 <tr>
 <td><code>backend</code></td>
-<td>the backend to describe: <code>exact</code>, <code>simulator</code>, <code>ibm</code> or <code>qdmi</code></td>
+<td>the backend to describe: <code>exact</code>, <code>simulator</code>, <code>ibm</code> or <code>qdmi</code>; or <code>jobs</code>, for <a href="#the-jobs-sent">the jobs sent</a></td>
 <td><code>exact</code></td>
 </tr>
 </tbody>
@@ -78,6 +78,44 @@ sends nothing: it is the call to make first, and the one to make when something 
 <p>With <code>ibm</code> or <code>qdmi</code> the text names the device the calls will use, such as
 <code>backend ibm: ibm ibm_fez, quantum hardware</code>. No job is sent. It is the way to check a configuration file before
 the first job.</p>
+<h2 id="the-jobs-sent">The jobs sent</h2>
+<p><code>QNATIVE("jobs")</code> lists the jobs that were sent to a quantum computer since the host (Excel, the database's session,
+the program) started, the newest first, 64 at most. It is a table with a row for each job, and sends nothing:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>column</th>
+<th>what it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>when the job was sent, in UTC: <code>2026-12-14 11:52:39</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>the job's number, as the device's service gave it: on IBM Quantum, the job ID of the Workloads page</td>
+</tr>
+<tr>
+<td>3</td>
+<td>the device, such as <code>ibm_fez</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>the instruction: <code>QCIRC</code> for a circuit (<code>QCOUNTS</code>), <code>QRAND</code>, <code>QEXPECTN</code> for a batch of energies (<code>QENERGY</code>, <code>QEVOLVE</code>, <code>QVQE</code>, <code>QAOA</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>what the job held: <code>1 circuit, 1000 shots</code>, or <code>10 energies x 1 measurement bases + 2 readout calibrations, 2000 shots each</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Before the first job it is one row that says <code>no job sent yet</code>. A result measured on hardware is quoted with its job's
+number, the day and the device: this table is where a worksheet gets them. In Excel, enter it over a range of five
+columns (from v1.14.0 on); the function is not volatile, so enter it again (F2, then Ctrl+Shift+Enter or Enter) to
+bring the list up to date. The workbook <a href="../runtimes/excel.html#the-hardware-workbook"><code>QNative-ibm-hardware.xlsx</code></a>
+has it on its sheet Jobs.</p>
 <h2 id="on-each-platform">On each platform</h2>
 <div class="table"><table>
 <thead>
@@ -144,7 +182,7 @@ q.QNATIVE(&quot;simulator&quot;)
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#the-jobs-sent">The jobs sent</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
