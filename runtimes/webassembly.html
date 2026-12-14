@@ -111,6 +111,14 @@ console.log(q.QNATIVE());
 <td>one row <code>[bits, cost, share, mean]</code>: the bits with the lowest cost found. The cost is rows <code>[i, j, w]</code>, or text; see <a href="excel.html#optimization-with-qaoa">Optimization with QAOA</a>. From v1.7.0 on</td>
 </tr>
 <tr>
+<td><code>q.QMOLECULE(geometry, [options], [charge], [multiplicity], [electrons], [orbitals])</code></td>
+<td>a molecule's Hamiltonian for QVQE, rows <code>[Pauli string, coefficient]</code> in Hartree, from its atoms' positions; see <a href="../functions/qmolecule.html">QMOLECULE</a></td>
+</tr>
+<tr>
+<td><code>q.QUCCSD(electrons, orbitals, [mapping], [multiplicity], [excitations])</code></td>
+<td>the UCCSD ansatz for QVQE and QENERGY; see <a href="../functions/quccsd.html">QUCCSD</a></td>
+</tr>
+<tr>
 <td><code>q.QEC(code, distance, [rounds], [noise], [shots], [backend])</code></td>
 <td>one row <code>[rate, standard error]</code>: how often a logical qubit kept in a code on the simulator with noise still came out wrong; see <a href="../functions/qec.html">QEC</a></td>
 </tr>
