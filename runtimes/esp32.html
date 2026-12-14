@@ -113,14 +113,11 @@ which holds the account and sends the circuit to the hardware: the board then ne
 <ul>
 <li>a board with an ESP-WROOM-32 and a USB cable that carries data (some cables only charge);</li>
 <li>a computer with Windows, macOS or Linux;</li>
-<li>the QNative sources: the component is built from them (<code>bindings/esp32</code>, with <code>runtime/libqarm</code>, <code>include</code> and
-  <code>bindings/core</code> of the same tree). It is not in a release package yet. Get them with git, on any system:</li>
+<li>the QNative package for ESP32: the component <code>qnative</code> with its two projects, <code>check</code> and <code>hello</code>. It is not in
+  a release yet; it will be on the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">releases page</a> with the others.</li>
 </ul>
-<p><code>bash
-  git clone https://github.com/quantag/cpu-qpu.git</code></p>
-<p>or, in a copy you already have, <code>git pull</code> (the ESP32 component arrived on 13 December 2026).</p>
 <p><strong>On Windows the commands are the same as on Linux and macOS</strong>: <code>idf.py</code>, <code>cd</code> and <code>git</code> run in the ESP-IDF
-PowerShell as below (step 1 says how to open it); only the paths differ (<code>C:\work\cpu-qpu\...</code> instead of <code>~/...</code>,
+PowerShell as below (step 1 says how to open it); only the paths differ (<code>C:\work\qnative-esp32\...</code> instead of <code>~/...</code>,
 and <code>COM4</code> instead of <code>/dev/ttyUSB0</code>).</p>
 <h3 id="1-install-esp-idf-55">1. Install ESP-IDF 5.5</h3>
 <p>ESP-IDF is Espressif's toolkit for ESP32 programs: the compiler, the build and the flashing tool.</p>
@@ -195,12 +192,12 @@ cd ~/esp/esp-idf &amp;&amp; ./install.sh esp32
 </table></div>
 <p>Below, <code>PORT</code> stands for your port.</p>
 <h3 id="3-go-to-the-check-project">3. Go to the check project</h3>
-<pre><code class="language-bash">cd path/to/cpu-qpu/bindings/esp32/check
+<pre><code class="language-bash">cd path/to/qnative-esp32/check
 </code></pre>
-<p>On Windows, for example (where <code>git clone</code> put the sources):</p>
-<pre><code class="language-powershell">cd C:\work\cpu-qpu\bindings\esp32\check
+<p>On Windows, for example:</p>
+<pre><code class="language-powershell">cd C:\work\qnative-esp32\check
 </code></pre>
-<p>The commands of steps 4 to 6 run in this folder, not in the top folder of the sources: there <code>idf.py</code> finds no
+<p>The commands of steps 4 to 6 run in this folder, not in the package's top folder: there <code>idf.py</code> finds no
 project.</p>
 <p>The check project runs every QNative function on the chip and compares each result with the one it must give.</p>
 <h3 id="4-build">4. Build</h3>
@@ -238,7 +235,7 @@ QNATIVE CHECK DONE PASS
 <code>QNATIVE CHECK DONE PASS</code>. To leave the monitor: Ctrl+].</p>
 <p>The check passes on a real ESP-WROOM-32 board, and CI runs it on every change in Espressif's QEMU.</p>
 <h3 id="6-your-own-program">6. Your own program</h3>
-<p><code>bindings/esp32/hello</code> is the smallest program: it prints what QNative runs on, then finds with QAOA the bits with
+<p><code>hello</code> is the smallest program: it prints what QNative runs on, then finds with QAOA the bits with
 the lowest cost.</p>
 <pre><code class="language-bash">cd ../hello
 idf.py set-target esp32
@@ -276,7 +273,7 @@ void app_main(void)
 <p>Every function and its arguments: <a href="#the-functions">The functions</a>.</p>
 <p>For a project of your own elsewhere, two lines take the component in:</p>
 <pre><code class="language-cmake"># CMakeLists.txt of the project, before project()
-set(EXTRA_COMPONENT_DIRS path/to/qnative/bindings/esp32/components)
+set(EXTRA_COMPONENT_DIRS path/to/qnative-esp32/components)
 </code></pre>
 <pre><code class="language-cmake"># main/CMakeLists.txt
 idf_component_register(SRCS main.c REQUIRES qnative)
@@ -304,7 +301,7 @@ idf_component_register(SRCS main.c REQUIRES qnative)
 </tr>
 <tr>
 <td><code>CMakeLists.txt not found in project directory</code></td>
-<td><code>cd</code> into <code>bindings/esp32/check</code> (or <code>hello</code>) first (step 3)</td>
+<td><code>cd</code> into <code>check</code> (or <code>hello</code>) first (step 3)</td>
 </tr>
 <tr>
 <td><code>Failed to connect to ESP32</code> or <code>Wrong boot mode detected</code></td>

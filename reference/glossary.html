@@ -42,7 +42,7 @@ code on the declared domain (E2 and E3 are specified). See <a href="../quantum-c
 <p><strong>Feature bits.</strong> What a runtime implements, returned by <code>QAVAIL</code> in <code>W1</code>.</p>
 <p><strong>History, output log.</strong> The quantum CPU keeps a per-cycle record of what each instruction overwrote, so the run can be
 reversed; <code>printf</code> output is written to a log in data memory and decoded after the run.</p>
-<p><strong>libqarm.</strong> The native C runtime in <code>runtime/libqarm</code>: exact, simulator, IBM over REST, QDMI.</p>
+<p><strong>libqarm.</strong> The native C runtime: exact, simulator, IBM over REST, QDMI.</p>
 <p><strong>Packet.</strong> Eight 32-bit words in code: <code>B .+32</code> (or <code>JMP .+32</code>), "QARM", the format and opcode, five reserved words. A
 plain CPU jumps over it.</p>
 <p><strong>Parameter shift.</strong> A gradient from energies at shifted angles; <code>QGRAD</code> on measured backends, all shifts in one job.</p>

@@ -241,49 +241,14 @@ an app, call a server of yours, and let the server call IBM with <a href="libqar
   from two threads at once.</li>
 <li><strong>No files.</strong> The library reads no configuration file unless you name one (<code>qarm_lib_set("QARM_CONFIG", path)</code>),
   and writes none.</li>
-</ul>
-<h2 id="build-it">Build it</h2>
-<p>On a Mac with Xcode and CMake:</p>
-<pre><code>python3 packaging/build_ios.py --out dist                 # dist/qnative-ios.zip
-</code></pre>
-<h2 id="files">Files</h2>
-<div class="table"><table>
-<thead>
-<tr>
-<th>file</th>
-<th>contents</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>bindings/ios/CMakeLists.txt</code></td>
-<td>the static library with the QNative functions in it</td>
-</tr>
-<tr>
-<td><code>bindings/ios/check.swift</code></td>
-<td>the functions from Swift</td>
-</tr>
-<tr>
-<td><code>bindings/core/check.c</code></td>
-<td>the check program, also Android's</td>
-</tr>
-<tr>
-<td><code>packaging/build_ios.py</code></td>
-<td>the slices, the XCFramework and the package</td>
-</tr>
-<tr>
-<td><code>.github/workflows/ios.yml</code></td>
-<td>the build and the simulator in CI</td>
-</tr>
-</tbody>
-</table></div></article>
+</ul></article>
     <nav class="pager"><a class="prev" href="../runtimes/android.html"><span class="lbl">Previous</span>Android</a><a class="next" href="../runtimes/unity.html"><span class="lbl">Next</span>Unity</a></nav>
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
       <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#download">Download</a></li><li><a href="#add-it-to-a-project">Add it to a project</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#from-swift">From Swift</a></li><li><a href="#backends">Backends</a></li><li><a href="#what-to-know">What to know</a></li><li><a href="#build-it">Build it</a></li><li><a href="#files">Files</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#download">Download</a></li><li><a href="#add-it-to-a-project">Add it to a project</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#from-swift">From Swift</a></li><li><a href="#backends">Backends</a></li><li><a href="#what-to-know">What to know</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

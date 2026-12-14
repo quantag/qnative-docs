@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The QEMU plugin: runtime/qemu · QNative documentation</title>
+<title>The QEMU plugin · QNative documentation</title>
 <meta name="description" content="libqarm-qemu.so is a plugin for QEMU&#x27;s user-mode emulator. It runs the ordinary build, the same bytes that run on a plain ARM or x86-64 CPU, with Linux&#x27;s real C library and libqarm as the coprocessor.">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/analytics.js"></script>
@@ -19,19 +19,22 @@
 <div class="layout">
   <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html" class="active" aria-current="page">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
   <main>
-    <article><h1 id="the-qemu-plugin-runtimeqemu">The QEMU plugin: <code>runtime/qemu</code></h1>
+    <article><h1 id="the-qemu-plugin">The QEMU plugin</h1>
 <p><code>libqarm-qemu.so</code> is a plugin for QEMU's user-mode emulator. It runs <strong>the ordinary build</strong>, the same bytes that run
 on a plain ARM or x86-64 CPU, with Linux's real C library and <a href="libqarm.html">libqarm</a> as the coprocessor. <code>qarm-run</code>
 uses it on Linux.</p>
-<h2 id="build-and-run">Build and run</h2>
-<pre><code>$ aarch64-linux-gnu-gcc -O1 -iquote include examples/qarm/h2_vqe.c -o h2_vqe -lm
-$ cmake -S runtime/qemu -B build/qemu -DQEMU_PLUGIN_INCLUDE=$HOME/qemu/include &amp;&amp; cmake --build build/qemu
-$ qemu-aarch64 -L /usr/aarch64-linux-gnu -plugin build/qemu/libqarm-qemu.so ./h2_vqe
-$ qemu-aarch64 -plugin build/qemu/libqarm-qemu.so,config=config.json ./h2_vqe     # a real IBM device
-$ qemu-x86_64 -plugin build/qemu/libqarm-qemu.so ./h2_vqe_x86                    # the x86-64 build
+<h2 id="run-a-program-under-it">Run a program under it</h2>
+<p>The Linux tarball has the plugin in <code>lib/qarm</code> and QEMU's user-mode emulators in <code>libexec/qarm</code>
+(<a href="../getting-started.html">Getting started</a> sets <code>$QARM</code>). <code>qarm-run ./program</code> is the short way; these are the
+commands it runs:</p>
+<pre><code>$ qarm-cc $QARM/share/qarm/examples/h2_vqe.c -o h2_vqe                   # AArch64
+$ qarm-cc --x86-64 $QARM/share/qarm/examples/h2_vqe.c -o h2_vqe_x86      # x86-64
+$ $QARM/libexec/qarm/qemu-aarch64 -L /usr/aarch64-linux-gnu -plugin $QARM/lib/qarm/libqarm-qemu.so ./h2_vqe
+$ $QARM/libexec/qarm/qemu-aarch64 -L /usr/aarch64-linux-gnu -plugin $QARM/lib/qarm/libqarm-qemu.so,config=config.json ./h2_vqe   # a real IBM device
+$ $QARM/libexec/qarm/qemu-x86_64 -plugin $QARM/lib/qarm/libqarm-qemu.so ./h2_vqe_x86
 </code></pre>
-<p><code>-L</code> points QEMU at the arm64 libraries on an x86-64 host; on an arm64 Linux host it is not needed. QEMU 10.1 or
-newer is required: writing registers needs <code>qemu_plugin_write_register</code>.</p>
+<p><code>-L</code> points QEMU at the arm64 libraries on an x86-64 host; on an arm64 Linux host it is not needed. The plugin
+also loads into a QEMU of your own, 10.1 or newer, built with plugins.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -54,7 +57,7 @@ newer is required: writing registers needs <code>qemu_plugin_write_register</cod
 </tr>
 <tr>
 <td><code>helper=PATH</code></td>
-<td>the oracle helper, default the repository's <code>tools/qarm_oracle.py</code></td>
+<td>the oracle helper, default the package's own</td>
 </tr>
 <tr>
 <td><code>python=PATH</code></td>
@@ -113,7 +116,7 @@ multi-controlled gates in its transpiler, which <code>qarm_exec.py --qpu</code> 
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#build-and-run">Build and run</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#what-it-adds-over-qarm_execpy">What it adds over qarm_exec.py</a></li><li><a href="#oracle-instructions-under-qemu">Oracle instructions under QEMU</a></li><li><a href="#limits">Limits</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#run-a-program-under-it">Run a program under it</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#what-it-adds-over-qarm_execpy">What it adds over qarm_exec.py</a></li><li><a href="#oracle-instructions-under-qemu">Oracle instructions under QEMU</a></li><li><a href="#limits">Limits</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

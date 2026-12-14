@@ -145,11 +145,10 @@ it carries the library for its target and needs nothing else: at the first call 
 of its own in the temporary directory and loaded from there; the next runs use that copy. On Linux it needs libcurl
 and libgomp (<code>apt install libcurl4 libgomp1</code>; most systems have them). The environment variable <code>QNATIVE_LIBRARY</code>
 names another library file to load instead. libqarm runs one call at a time; calls from several threads take turns.</p>
-<p>The crate <code>qarm</code> (<code>bindings/rust</code>) is libqarm's lower-level API: circuits as gate arrays, VQE with gradients.</p>
+<p>The crate <code>qarm</code> (in the Linux tarball and the Windows zip, <code>share/qarm/bindings/rust</code>) is libqarm's lower-level API: circuits as gate arrays, VQE with gradients.</p>
 <h2 id="how-it-is-made">How it is made</h2>
 <p>The crate has two parts: the Rust code of the functions, and libqarm, built for each system with the QNative
-functions in it: the same core as the Excel add-in, the PostgreSQL extension and the C# and Java packages. Each
-release's crate is tested from a new program on Windows, Linux and macOS before it is published. libqarm itself, and
+functions in it: the same core as the Excel add-in, the PostgreSQL extension and the C# and Java packages. libqarm itself, and
 its use from other languages: <a href="libqarm.html">libqarm</a>.</p>
 <p>QNative is licensed under the QNative Evaluation License (the crate's <code>LICENSE</code>).</p></article>
     <nav class="pager"><a class="prev" href="../runtimes/java.html"><span class="lbl">Previous</span>Java</a><a class="next" href="../runtimes/go.html"><span class="lbl">Next</span>Go</a></nav>

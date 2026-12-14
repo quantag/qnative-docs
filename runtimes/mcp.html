@@ -44,8 +44,7 @@ it into a folder of your own. Then add the server to your agent, with the full p
 <p><strong>Cursor</strong> (<code>~/.cursor/mcp.json</code>) takes the same <code>mcpServers</code> entry. <strong>VS Code</strong> (<code>.vscode/mcp.json</code>):</p>
 <pre><code class="language-json">{ &quot;servers&quot;: { &quot;qnative&quot;: { &quot;type&quot;: &quot;stdio&quot;, &quot;command&quot;: &quot;node&quot;, &quot;args&quot;: [&quot;/path/to/qnative-mcp/server.mjs&quot;] } } }
 </code></pre>
-<p>Other MCP clients: the command is <code>node /path/to/qnative-mcp/server.mjs</code>, over stdio. From this repository the
-server runs as it is: <code>node bindings/mcp/server.mjs</code> (it finds libqarm in <code>bindings/js</code>).</p>
+<p>Other MCP clients: the command is <code>node /path/to/qnative-mcp/server.mjs</code>, over stdio.</p>
 <h2 id="the-tools">The tools</h2>
 <div class="table"><table>
 <thead>
@@ -126,7 +125,7 @@ results (<code>bindings/core</code>), on the <code>exact</code> simulator. Probl
 by ordinary computers; the point is to see how a question becomes a quantum program. The same programs run on IBM
 Quantum hardware with the Excel add-in (Windows), the PostgreSQL extension or libqarm:
 the <a href="excel.html">Excel add-in</a>, the <a href="postgres.html">PostgreSQL extension</a> and <a href="libqarm.html">libqarm</a>.</p>
-<p>The server is <code>server.mjs</code> in <code>qnative-mcp.zip</code>, one file with no packages to install: the protocol is implemented in it, and libqarm is the <a href="webassembly.html">WebAssembly</a> build. <code>packaging/build_mcp.py</code> makes the zip of a release.</p></article>
+<p>The server is <code>server.mjs</code> in <code>qnative-mcp.zip</code>, one file with no packages to install: the protocol is implemented in it, and libqarm is the <a href="webassembly.html">WebAssembly</a> build.</p></article>
     <nav class="pager"><a class="prev" href="../runtimes/flipper.html"><span class="lbl">Previous</span>Flipper Zero</a><a class="next" href="../runtimes/backends.html"><span class="lbl">Next</span>Backends</a></nav>
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
       <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·

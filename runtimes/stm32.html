@@ -105,21 +105,11 @@ UART and the qubit limit change (steps 4 and 6).</p>
 <li>a Nucleo board and a USB cable that carries data. The board's ST-LINK is also its serial port, so no other cable
   or adapter;</li>
 <li>STM32CubeIDE (free, from st.com), on Windows, macOS or Linux;</li>
-<li>Python 3 (on Windows: python.org, or <code>winget install Python.Python.3.12</code>);</li>
-<li>the QNative sources. Get them with git, on any system:</li>
+<li>the QNative folder for STM32, <code>qnative</code>. It is not in a release yet; it will be on the
+  <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">releases page</a> with the others.</li>
 </ul>
-<p><code>bash
-  git clone https://github.com/quantag/cpu-qpu.git</code></p>
-<p>or, in a copy you already have, <code>git pull</code>.</p>
-<h3 id="1-make-the-folder">1. Make the folder</h3>
-<p>In the top folder of the sources:</p>
-<pre><code class="language-bash">python3 bindings/stm32/make_folder.py
-</code></pre>
-<p>On Windows, in PowerShell or the command prompt:</p>
-<pre><code class="language-powershell">cd C:\work\cpu-qpu
-python bindings\stm32\make_folder.py
-</code></pre>
-<p>It writes <code>build/stm32/qnative</code>: libqarm and the QNative functions in 12 C files, their headers, and
+<h3 id="1-get-the-folder">1. Get the folder</h3>
+<p>Unpack the package. The folder <code>qnative</code> holds libqarm and the QNative functions in 12 C files, their headers, and
 <code>qnative_config.h</code>, the settings for a microcontroller. Every C file includes the settings first, so the project
 needs no defines and no include paths of its own.</p>
 <h3 id="2-make-a-project">2. Make a project</h3>
@@ -226,8 +216,7 @@ are made. Every function and its arguments: <a href="#the-functions">The functio
 <h3 id="without-stm32cubeide">Without STM32CubeIDE</h3>
 <p>The folder is plain C11 with no defines of its own. In a Makefile project with the GNU Arm toolchain, compile every
 <code>.c</code> of <code>qnative</code> with the project's flags, link with <code>-lm</code>, <code>--specs=nano.specs -u _printf_float</code>, and give the
-heap the RAM up to the stack, as STM32CubeIDE's <code>sysmem.c</code> does. <code>bindings/stm32/qemu</code> is such a project for QEMU:
-its startup code and linker script.</p>
+heap the RAM up to the stack, as STM32CubeIDE's <code>sysmem.c</code> does.</p>
 <h3 id="if-something-goes-wrong">If something goes wrong</h3>
 <div class="table"><table>
 <thead>
@@ -372,7 +361,7 @@ generator (the HAL's <code>HAL_RNG_GenerateRandomNumber</code>, on chips that ha
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#chips-and-qubits">Chips and qubits</a></li><li><a href="#backends">Backends</a></li><li><a href="#step-by-step-a-nucleo-board-in-stm32cubeide">Step by step: a Nucleo board in STM32CubeIDE</a></li><li class="h3"><a href="#1-make-the-folder">1. Make the folder</a></li><li class="h3"><a href="#2-make-a-project">2. Make a project</a></li><li class="h3"><a href="#3-copy-the-folder-in">3. Copy the folder in</a></li><li class="h3"><a href="#4-print-to-the-serial-port">4. Print to the serial port</a></li><li class="h3"><a href="#5-call-qnative">5. Call QNative</a></li><li class="h3"><a href="#6-settings-of-the-project">6. Settings of the project</a></li><li class="h3"><a href="#7-build-flash-and-watch">7. Build, flash and watch</a></li><li class="h3"><a href="#8-your-own-program">8. Your own program</a></li><li class="h3"><a href="#without-stm32cubeide">Without STM32CubeIDE</a></li><li class="h3"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#flipper-zero">Flipper Zero</a></li><li><a href="#the-functions">The functions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#chips-and-qubits">Chips and qubits</a></li><li><a href="#backends">Backends</a></li><li><a href="#step-by-step-a-nucleo-board-in-stm32cubeide">Step by step: a Nucleo board in STM32CubeIDE</a></li><li class="h3"><a href="#1-get-the-folder">1. Get the folder</a></li><li class="h3"><a href="#2-make-a-project">2. Make a project</a></li><li class="h3"><a href="#3-copy-the-folder-in">3. Copy the folder in</a></li><li class="h3"><a href="#4-print-to-the-serial-port">4. Print to the serial port</a></li><li class="h3"><a href="#5-call-qnative">5. Call QNative</a></li><li class="h3"><a href="#6-settings-of-the-project">6. Settings of the project</a></li><li class="h3"><a href="#7-build-flash-and-watch">7. Build, flash and watch</a></li><li class="h3"><a href="#8-your-own-program">8. Your own program</a></li><li class="h3"><a href="#without-stm32cubeide">Without STM32CubeIDE</a></li><li class="h3"><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#flipper-zero">Flipper Zero</a></li><li><a href="#the-functions">The functions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

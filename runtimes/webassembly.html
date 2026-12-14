@@ -200,7 +200,6 @@ q.oracle(text).search();                  // QSEARCH on an oracle from tools/qar
 </tr>
 </tbody>
 </table></div>
-<p>Details: <code>bindings/js/README.md</code>.</p>
 <h2 id="backends">Backends</h2>
 <div class="table"><table>
 <thead>
@@ -252,55 +251,14 @@ service of your own that a page calls.</p>
 <li>The core reads the text as a circuit and calls libqarm, which runs it on its state vector and samples the shots.
    The <a href="excel.html#how-it-works">Excel page</a> describes these steps.</li>
 <li>The adapter reads the result back from the module's memory: outcome and count in rows.</li>
-</ol>
-<h2 id="build-it">Build it</h2>
-<p><code>libqarm.wasm</code> is in the repository, so nothing needs building. After a change to <code>runtime/libqarm</code> or
-<code>bindings/core</code>, build it again:</p>
-<pre><code class="language-bash">bindings/js/build.sh                     # downloads wasi-sdk 25 into ~/.cache/qarm the first time
-python3 -m tests.test_js
-</code></pre>
-<p>The build is reproducible: the same sources give the same bytes.</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>file in <code>bindings/js</code></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>libqarm.wasm</code></td>
-<td>libqarm and the QNative core, compiled to WebAssembly</td>
-</tr>
-<tr>
-<td><code>libqarm.js</code></td>
-<td>the module's JavaScript: <code>Library</code>, the functions, <code>Hamiltonian</code>, <code>Ansatz</code>, <code>Oracle</code></td>
-</tr>
-<tr>
-<td><code>wasi.js</code></td>
-<td>the system calls the module needs</td>
-</tr>
-<tr>
-<td><code>build.sh</code></td>
-<td>builds <code>libqarm.wasm</code> with wasi-sdk</td>
-</tr>
-<tr>
-<td><code>examples/demo.mjs</code>, <code>test.mjs</code></td>
-<td>the Node.js demo and the checks</td>
-</tr>
-<tr>
-<td><code>package.json</code></td>
-<td>the npm package <code>libqarm</code></td>
-</tr>
-</tbody>
-</table></div></article>
+</ol></article>
     <nav class="pager"><a class="prev" href="../runtimes/matlab.html"><span class="lbl">Previous</span>MATLAB</a><a class="next" href="../runtimes/android.html"><span class="lbl">Next</span>Android</a></nav>
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
       <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#quick-start-in-a-web-page">Quick start in a web page</a></li><li><a href="#quick-start-in-nodejs">Quick start in Node.js</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#the-library-underneath">The library underneath</a></li><li><a href="#backends">Backends</a></li><li><a href="#what-to-know">What to know</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#build-it">Build it</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#quick-start-in-a-web-page">Quick start in a web page</a></li><li><a href="#quick-start-in-nodejs">Quick start in Node.js</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#the-library-underneath">The library underneath</a></li><li><a href="#backends">Backends</a></li><li><a href="#what-to-know">What to know</a></li><li><a href="#how-it-works">How it works</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

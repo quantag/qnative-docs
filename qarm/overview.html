@@ -202,9 +202,9 @@ range.</p>
 coprocessor. QAOA, Trotter evolution on the 1.0 instructions and the optimizers are library functions on top of
 the instructions, not instructions.</p>
 <h2 id="three-builds-of-one-source">Three builds of one source</h2>
-<pre><code class="language-bash">cc -O1 -iquote include prog.c -o prog -lm                       # plain: classical paths, any CPU and compiler
-clang -O1 -iquote include prog.c -o prog -lm                    # on arm64 or x86-64: packets, skipped on a CPU
-cc -O2 -DQARM_RUNTIME -iquote include -iquote runtime/libqarm/qdmi prog.c runtime/libqarm/*.c -o prog -lcurl -lm -ldl
+<pre><code class="language-bash">cc -O1 -I$QARM/include/qarm prog.c -o prog -lm                # plain: classical paths, any CPU and compiler
+clang -O1 -I$QARM/include/qarm prog.c -o prog -lm                # on arm64 or x86-64: packets, skipped on a CPU
+cc -O2 -DQARM_RUNTIME -I$QARM/include/qarm prog.c -o prog -L$QARM/lib/qarm -lqarm -Wl,-rpath,$QARM/lib/qarm -lm
                                                                 # native libqarm: exact, simulator, IBM, QDMI
 </code></pre>
 <div class="table"><table>
@@ -254,7 +254,7 @@ and must not replace the system's.</p>
 <td>everyday use</td>
 </tr>
 <tr>
-<td>QEMU plugin (<code>runtime/qemu</code>)</td>
+<td>QEMU plugin</td>
 <td>runs the ordinary binary under <code>qemu-aarch64</code> or <code>qemu-x86_64</code> with the real C library</td>
 <td>real programs, x86-64, speed</td>
 </tr>
@@ -264,7 +264,7 @@ and must not replace the system's.</p>
 <td>development, macOS, IBM via Qiskit, CUDA-Q</td>
 </tr>
 <tr>
-<td>libqarm (<code>runtime/libqarm</code>)</td>
+<td>libqarm</td>
 <td>a C library linked into a native build</td>
 <td>no emulator, no Python, IBM over REST, QDMI</td>
 </tr>

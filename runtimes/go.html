@@ -189,8 +189,7 @@ environment variable <code>QNATIVE_LIBRARY</code> names another library file to 
 calls from several goroutines take turns. Go 1.21 or newer.</p>
 <h2 id="how-it-is-made">How it is made</h2>
 <p>The module has two parts: the Go code of the functions, and libqarm, built for each system with the QNative functions
-in it: the same core as the Excel add-in, the PostgreSQL extension and the C#, Java and Rust packages. Each release's
-module is tested from a new program built with <code>CGO_ENABLED=0</code> on Windows, Linux and macOS before it is published.
+in it: the same core as the Excel add-in, the PostgreSQL extension and the C#, Java and Rust packages.
 libqarm itself, and its use from other languages: <a href="libqarm.html">libqarm</a>.</p>
 <p>QNative is licensed under the QNative Evaluation License (the module's <code>LICENSE</code>). Because of that license,
 pkg.go.dev does not show the module's documentation; this page and the module's README are its documentation.</p></article>

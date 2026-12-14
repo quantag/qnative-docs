@@ -237,51 +237,14 @@ an app, call a server of yours, and let the server call IBM with <a href="libqar
   from two threads at once.</li>
 <li><strong>No files.</strong> The library reads no configuration file unless you name one (<code>qarm_lib_set("QARM_CONFIG", path)</code>),
   and writes none.</li>
-</ul>
-<h2 id="build-it">Build it</h2>
-<p>With the Android NDK and CMake (CI builds with NDK r30):</p>
-<pre><code>ANDROID_NDK_HOME=/path/to/ndk python3 packaging/build_android.py --out dist       # dist/qnative-android.zip
-</code></pre>
-<p>or one ABI by hand:</p>
-<pre><code>cmake -S bindings/android -B build -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake \
-      -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-21 -DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON
-cmake --build build                                                             # build/libqarm/libqarm.so
-</code></pre>
-<h2 id="files">Files</h2>
-<div class="table"><table>
-<thead>
-<tr>
-<th>file</th>
-<th>contents</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>bindings/android/CMakeLists.txt</code></td>
-<td>the library with the QNative functions in it, and the check program</td>
-</tr>
-<tr>
-<td><code>bindings/core/check.c</code></td>
-<td>the check program</td>
-</tr>
-<tr>
-<td><code>packaging/build_android.py</code></td>
-<td>every ABI, and the package</td>
-</tr>
-<tr>
-<td><code>.github/workflows/android.yml</code></td>
-<td>the build and the emulators in CI</td>
-</tr>
-</tbody>
-</table></div></article>
+</ul></article>
     <nav class="pager"><a class="prev" href="../runtimes/webassembly.html"><span class="lbl">Previous</span>WebAssembly: browsers and Node.js</a><a class="next" href="../runtimes/ios.html"><span class="lbl">Next</span>iOS</a></nav>
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
       <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#download">Download</a></li><li><a href="#add-it-to-a-project">Add it to a project</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#check-it-on-a-device">Check it on a device</a></li><li><a href="#backends">Backends</a></li><li><a href="#what-to-know">What to know</a></li><li><a href="#build-it">Build it</a></li><li><a href="#files">Files</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#download">Download</a></li><li><a href="#add-it-to-a-project">Add it to a project</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#check-it-on-a-device">Check it on a device</a></li><li><a href="#backends">Backends</a></li><li><a href="#what-to-know">What to know</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

@@ -189,20 +189,14 @@ libqarm's lower-level API (<code>Quantag.Qarm.Runtime</code>) is not in the Unit
 callbacks. The iOS library is the device's; the iOS Simulator and WebGL are not supported yet (in a browser, use
 <a href="webassembly.html">WebAssembly</a>). A circuit of n qubits needs 16 bytes × 2ⁿ of memory for its state: 16 MB for 20
 qubits, 270 MB for 24, which is the limit. A phone gives a game less memory than a computer does, so keep circuits
-small there, as on <a href="android.html">Android</a> and <a href="ios.html">iOS</a>.</p>
-<h2 id="how-it-is-made">How it is made</h2>
-<p><code>packaging/build_unity.py</code> makes the package from three files of each release: the libraries for Windows, Linux
-and macOS from the <a href="dotnet.html">NuGet package</a>, and those of <code>qnative-android.zip</code> and <code>qnative-ios.zip</code>. A package
-that Unity installs cannot be changed, so each file has its <code>.meta</code>: a GUID that stays the same from release to
-release, and for each library the platform and CPU it is for.</p>
-<p>QNative is licensed under the QNative Evaluation License (the package's <code>LICENSE.md</code>).</p></article>
+small there, as on <a href="android.html">Android</a> and <a href="ios.html">iOS</a>.</p></article>
     <nav class="pager"><a class="prev" href="../runtimes/ios.html"><span class="lbl">Previous</span>iOS</a><a class="next" href="../runtimes/godot.html"><span class="lbl">Next</span>Godot</a></nav>
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
       <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install">Install</a></li><li><a href="#in-a-game">In a game</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#platforms">Platforms</a></li><li><a href="#how-it-is-made">How it is made</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install">Install</a></li><li><a href="#in-a-game">In a game</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#platforms">Platforms</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

@@ -82,8 +82,7 @@ yours.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Earlier versions are on the <a href="https://github.com/quantag/qnative-releases/releases" target="_blank" rel="noopener">releases page</a>, and you can also build the
-extension yourself (<a href="#build-it">Build it</a>).</p>
+<p>Earlier versions are on the <a href="https://github.com/quantag/qnative-releases/releases" target="_blank" rel="noopener">releases page</a>.</p>
 <p><strong>From an earlier release.</strong> Install the new package in the same way. Then, in each database that has the
 extension, <code>ALTER EXTENSION qnative UPDATE;</code> adds the new functions (<code>qaoa</code> is new in version 1.1 of the extension,
 release v1.7.0; <code>qmolecule</code> and <code>quccsd</code> in version 1.3). <code>SELECT extversion FROM pg_extension WHERE extname = 'qnative';</code> shows the version a database has.
@@ -91,7 +90,7 @@ On Windows, restart PostgreSQL before installing if sessions have used the funct
 replaced.</p>
 <h3 id="on-linux">On Linux</h3>
 <p>The packages are built on Ubuntu 22.04: for Ubuntu 22.04 or later, Debian 12 or later, and the official Docker
-image. On other systems, <a href="#build-it">build it</a>.</p>
+image.</p>
 <ol>
 <li><strong>Download and unpack</strong> the package for your PostgreSQL (16 here) and your processor:</li>
 </ol>
@@ -440,68 +439,14 @@ own <code>"backend"</code> is not used: a call's argument or <code>qnative.backe
    HTTPS and waits for the measurements. The <a href="excel.html#how-it-works">Excel page</a> describes these steps.</li>
 <li>The adapter turns the result into rows, and PostgreSQL sends them to the client. What cannot run is an ordinary
    SQL error with the core's message, such as <code>circuit: unknown gate "hh"</code>.</li>
-</ol>
-<h2 id="build-it">Build it</h2>
-<p>For Quantag developers with access to the source repository, for a system or a PostgreSQL that has no package. If you need a package that is not in the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">releases</a>, write to info@quantag-it.com. You need CMake, a C compiler and the server's headers.</p>
-<p><strong>Linux</strong> (Debian and Ubuntu; elsewhere the packages have other names):</p>
-<pre><code>sudo apt install git gcc cmake libcurl4-openssl-dev postgresql-server-dev-16
-git clone https://github.com/quantag/cpu-qpu
-cd cpu-qpu
-cmake -S bindings/postgres -B build/postgres -DCMAKE_BUILD_TYPE=Release
-cmake --build build/postgres
-sudo cmake --install build/postgres
-</code></pre>
-<p>With several PostgreSQL versions on the machine, add <code>-DPG_CONFIG=/usr/lib/postgresql/16/bin/pg_config</code> to the first
-<code>cmake</code> line.</p>
-<p><strong>Windows</strong>, for the PostgreSQL of the installer (it has the headers and <code>postgres.lib</code>): install Visual Studio or
-the Build Tools for Visual Studio with <strong>Desktop development with C++</strong>, and Git. Then, in an "x64 Native Tools
-Command Prompt for VS" run as an administrator:</p>
-<pre><code>git clone https://github.com/quantag/cpu-qpu
-cd cpu-qpu
-cmake -S bindings\postgres -B build\postgres -DPG_CONFIG=&quot;C:\Program Files\PostgreSQL\17\bin\pg_config.exe&quot;
-cmake --build build\postgres --config Release
-cmake --install build\postgres --config Release
-</code></pre>
-<p>The last command copies the extension's files into PostgreSQL's directories. Then <code>CREATE EXTENSION qnative</code>, as above.
-<code>packaging/build_postgres.py</code> makes the packages of the releases.</p>
-<h2 id="files">Files</h2>
-<div class="table"><table>
-<thead>
-<tr>
-<th>file in <code>bindings/postgres</code></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>qnative_pg.c</code></td>
-<td>the adapter: SQL values to the core's, results to rows, the settings</td>
-</tr>
-<tr>
-<td><code>qnative--1.0.sql</code></td>
-<td>the SQL functions of version 1.0</td>
-</tr>
-<tr>
-<td><code>qnative--1.0--1.1.sql</code></td>
-<td>what version 1.1 adds: <code>qaoa</code>. <code>CREATE EXTENSION</code> runs both scripts; <code>ALTER EXTENSION qnative UPDATE</code> runs this one</td>
-</tr>
-<tr>
-<td><code>qnative.control</code></td>
-<td>the extension's description for PostgreSQL</td>
-</tr>
-<tr>
-<td><code>bindings/core/qnative_core.c</code></td>
-<td>the functions themselves, the same for every host</td>
-</tr>
-</tbody>
-</table></div></article>
+</ol></article>
     <nav class="pager"><a class="prev" href="../runtimes/excel.html"><span class="lbl">Previous</span>Excel add-in</a><a class="next" href="../runtimes/dotnet.html"><span class="lbl">Next</span>C# and .NET</a></nav>
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
       <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#download-and-install">Download and install</a></li><li class="h3"><a href="#on-linux">On Linux</a></li><li class="h3"><a href="#on-windows">On Windows</a></li><li><a href="#quick-start-ibm-quantum-from-sql">Quick start: IBM Quantum from SQL</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#circuits-and-hamiltonians-from-text-and-from-tables">Circuits and Hamiltonians, from text and from tables</a></li><li><a href="#optimization-from-tables-qaoa">Optimization from tables: QAOA</a></li><li><a href="#examples-and-algorithms">Examples and algorithms</a></li><li><a href="#backends-and-settings">Backends and settings</a></li><li><a href="#what-to-know">What to know</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#build-it">Build it</a></li><li><a href="#files">Files</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#download-and-install">Download and install</a></li><li class="h3"><a href="#on-linux">On Linux</a></li><li class="h3"><a href="#on-windows">On Windows</a></li><li><a href="#quick-start-ibm-quantum-from-sql">Quick start: IBM Quantum from SQL</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#circuits-and-hamiltonians-from-text-and-from-tables">Circuits and Hamiltonians, from text and from tables</a></li><li><a href="#optimization-from-tables-qaoa">Optimization from tables: QAOA</a></li><li><a href="#examples-and-algorithms">Examples and algorithms</a></li><li><a href="#backends-and-settings">Backends and settings</a></li><li><a href="#what-to-know">What to know</a></li><li><a href="#how-it-works">How it works</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
