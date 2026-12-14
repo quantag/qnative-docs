@@ -182,7 +182,11 @@ counts per outcome); it takes about an hour (<code>--quick</code> for less).</p>
 </tr>
 <tr>
 <td><code>python3 -m tests.test_flipper</code></td>
-<td>the Flipper Zero app's simulator, on this computer: 415 circuits of 4 qubits give the probabilities of a second simulator, each column's text is its QNative statement, and for the 225 that are QNative circuits <code>QCOUNTS</code> of libqarm gives the same outcomes; with the GNU Arm toolchain, it compiles for the Cortex-M4F and calls no mathematical library; with ufbt, the app is built</td>
+<td>the Flipper Zero app's simulator, on this computer: the eight examples of its menu give the outcomes their page says; 425 circuits of up to 12 qubits give the probabilities of a second simulator, each column's text is its QNative statement, and for the 238 that are QNative circuits <code>QCOUNTS</code> of libqarm gives the same outcomes; with the GNU Arm toolchain, it compiles for the Cortex-M4F and calls no mathematical library; with ufbt, the app is built</td>
+</tr>
+<tr>
+<td><code>python3 -m tests.test_flipper_wifi</code></td>
+<td>the firmware of the Flipper's WiFi board, its part without the board, on this computer: 306 circuits compiled to <code>rz</code>, <code>sx</code>, <code>x</code> and <code>cz</code> on a chain give the outcomes of two simulators; wrong circuits get their messages; the built-in chain of 129 qubits is connected on the four 156-qubit devices; a whole session (the settings, a circuit, GHZ on 100 qubits, a wrong key, a stopped wait) against the stand-in for IBM's API. Needs qiskit, qiskit-aer and qiskit-ibm-runtime</td>
 </tr>
 <tr>
 <td><code>python3 -m tests.test_godot</code></td>

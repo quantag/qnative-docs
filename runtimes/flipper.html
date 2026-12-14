@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flipper Zero · QNative documentation</title>
-<meta name="description" content="A Flipper Zero has an STM32WB55 inside (a Cortex-M4F, 256 KB of RAM). QNative for it is an app: a circuit of 4 qubits on the Flipper&#x27;s screen. You place the gates with the buttons, run the circuit on ">
+<meta name="description" content="A Flipper Zero has an STM32WB55 inside (a Cortex-M4F, 256 KB of RAM). QNative for it is an app: a circuit of up to 12 qubits on the Flipper&#x27;s screen. You place the gates with the buttons, run the circ">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/analytics.js"></script>
 </head>
@@ -20,19 +20,25 @@
   <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html" class="active" aria-current="page">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
   <main>
     <article><h1 id="flipper-zero">Flipper Zero</h1>
-<p>A Flipper Zero has an STM32WB55 inside (a Cortex-M4F, 256 KB of RAM). QNative for it is an app: a circuit of 4 qubits
-on the Flipper's screen. You place the gates with the buttons, run the circuit on the Flipper itself, and see the
+<p>A Flipper Zero has an STM32WB55 inside (a Cortex-M4F, 256 KB of RAM). QNative for it is an app: a circuit of up to
+12 qubits on the Flipper's screen. You place the gates with the buttons, run the circuit on the Flipper itself, and see the
 outcomes.</p>
-<p><img alt="The app's three screens: a GHZ circuit on 4 qubits, its exact result, and 100 measured runs" src="../images/flipper.png" /></p>
+<p><img alt="The app's three screens: the menu of examples, Bernstein-Vazirani as a circuit, and its result, the secret 101" src="../images/flipper.png" /></p>
 <p><em>The app's screens, drawn on a computer with the display library and the fonts of the Flipper's firmware.</em></p>
 <ul>
-<li><strong>The circuit:</strong> 4 qubits, 8 columns. The gates are H, X, Y, Z, S, T and a control dot. A dot makes the other gates
+<li><strong>The circuit:</strong> up to 12 qubits and 32 columns. The screen shows 4 qubits and 8 columns of it and follows the
+  cursor. The gates are H, X, Y, Z, S, T and a control dot. A dot makes the other gates
   of its column controlled: a dot and X are <code>cx</code>, a dot and Z are <code>cz</code>, two dots and X are <code>ccx</code>.</li>
 <li><strong>The line below the circuit</strong> is the column under the cursor as a QNative statement, such as <code>cx 0 1</code>. The same
   text runs in <a href="../functions/qcounts.html"><code>QCOUNTS</code></a> on every other platform.</li>
+<li><strong>Examples:</strong> a menu of eight algorithms, from a Bell pair to Grover's search: <a href="#the-examples">The examples</a>.</li>
 <li><strong>The result:</strong> each outcome with its exact probability, the likeliest first, with qubit 0 last as everywhere in
   QNative. OK measures: 100 runs with the Flipper's hardware random number generator.</li>
 </ul>
+<p>With the Flipper's WiFi Developer Board, the app also sends a circuit to a real quantum computer of IBM Quantum and
+shows the device's answer, for circuits of up to 100 qubits:
+<a href="#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a>. Without the board, the same circuit runs on
+the device from Excel: <a href="#from-excel">From Excel</a>.</p>
 <p>The app runs circuits. For the other QNative functions (energies, VQE, time evolution, QAOA), use an STM32 board:
 <a href="stm32.html#step-by-step-a-nucleo-board-in-stm32cubeide">STM32</a>.</p>
 <h2 id="install-the-app">Install the app</h2>
@@ -47,7 +53,8 @@ app), and a USB cable.</p>
 <p>The app is built for the firmware that is current when the release is made. If the Flipper says the app is
 outdated, update the Flipper's firmware.</p>
 <h2 id="use-it">Use it</h2>
-<p>The app starts with a Bell pair: <code>h 0; cx 0 1</code>.</p>
+<p>The app starts with a menu: <strong>My circuit</strong>, the one you edit (empty at first), the <a href="#the-examples">examples</a>, and
+<strong>On IBM Quantum</strong>, for the <a href="#on-ibm-quantum-from-the-flipper">WiFi board</a>. OK on a circuit's line shows it.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -58,9 +65,24 @@ outdated, update the Flipper's firmware.</p>
 </thead>
 <tbody>
 <tr>
+<td>the menu</td>
+<td>up, down</td>
+<td>another line</td>
+</tr>
+<tr>
+<td></td>
+<td>OK</td>
+<td>the line's circuit. An example replaces My circuit: change it as you like</td>
+</tr>
+<tr>
+<td></td>
+<td>Back</td>
+<td>leave the app</td>
+</tr>
+<tr>
 <td>the circuit</td>
 <td>arrows</td>
-<td>move the cursor to another cell</td>
+<td>move the cursor to another cell. Past the edge the screen scrolls: qubits q0 to q11, columns 1 to 32. Small arrows on the right edge say where there is more</td>
 </tr>
 <tr>
 <td></td>
@@ -75,7 +97,7 @@ outdated, update the Flipper's firmware.</p>
 <tr>
 <td></td>
 <td>Back</td>
-<td>leave the app</td>
+<td>the menu. The circuit stays as My circuit</td>
 </tr>
 <tr>
 <td>the result</td>
@@ -84,8 +106,13 @@ outdated, update the Flipper's firmware.</p>
 </tr>
 <tr>
 <td></td>
+<td>hold OK</td>
+<td>send My circuit to IBM Quantum, 100 runs (needs the WiFi board)</td>
+</tr>
+<tr>
+<td></td>
 <td>up, down</td>
-<td>more outcomes, when there are more than five</td>
+<td>more outcomes, when there are more than five. The list has the 100 likeliest</td>
 </tr>
 <tr>
 <td></td>
@@ -94,10 +121,237 @@ outdated, update the Flipper's firmware.</p>
 </tr>
 </tbody>
 </table></div>
-<p>To try: hold OK on the first screen. The result is <code>0000</code> and <code>0011</code>, 50% each: qubits 0 and 1 give the same bit,
-whatever it is. Press OK a few times: about 50 runs of each, a little different each time.</p>
-<p>A GHZ state on 4 qubits, as in the picture: add a control dot on q1 and X on q2 in the third column, then a dot on q2
-and X on q3 in the fourth. The result is <code>0000</code> and <code>1111</code>.</p>
+<p>To try: OK on <strong>Bell pair</strong>, then hold OK. The result is <code>00</code> and <code>11</code>, 50% each: qubits 0 and 1 give the same
+bit, whatever it is. Press OK a few times: about 50 runs of each, a little different each time.</p>
+<p><strong>More qubits.</strong> A circuit has as many qubits as its highest used one needs, as everywhere in QNative: a gate on q11
+makes it a circuit of 12. The Flipper keeps the whole state, 2^n numbers of 8 bytes: 12 qubits take 32 KB of its
+RAM, which is why 12 is the limit. If other apps left too little memory, the result's screen says so.</p>
+<h2 id="the-examples">The examples</h2>
+<p>Each is a known algorithm within 4 qubits and 8 columns, one screen. Hold OK to run it. An outcome has a bit for each
+qubit the circuit uses, qubit 0 last.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>example</th>
+<th>what it shows</th>
+<th>the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bell pair</td>
+<td>two entangled qubits: each gives 0 or 1 at random, both always the same</td>
+<td><code>00</code> and <code>11</code>, 50% each</td>
+</tr>
+<tr>
+<td>GHZ state</td>
+<td>the same with four qubits: all 0 or all 1</td>
+<td><code>0000</code> and <code>1111</code>, 50% each</td>
+</tr>
+<tr>
+<td>Random number</td>
+<td>H on every qubit: four random bits from one run</td>
+<td>all 16 outcomes, about 6% each. OK measures some</td>
+</tr>
+<tr>
+<td>Deutsch-Jozsa</td>
+<td>is a function constant, or balanced (1 for half of its inputs)? One call of it answers. Here f(x) = x0 xor x1, balanced, is the two <code>cx</code> onto q2</td>
+<td><code>111</code>: q0 and q1 are not both 0, which says "balanced"</td>
+</tr>
+<tr>
+<td>Bernstein-Vazirani</td>
+<td>a secret number s hidden in f(x) = s·x, found with one call of f. Here s = 101: the <code>cx</code> from q0 and from q2 onto q3</td>
+<td><code>1101</code>: the secret on q2, q1, q0, below q3's 1</td>
+</tr>
+<tr>
+<td>Grover search</td>
+<td>one of four items is marked (11, by the first <code>cz</code>); one step finds it, where a search by hand takes two or three tries</td>
+<td><code>11</code>, 100%</td>
+</tr>
+<tr>
+<td>Teleportation</td>
+<td>the 1 of q0 arrives on q2 through a Bell pair of q1 and q2. The two corrections are controlled gates here, not measurements</td>
+<td>q2 is always 1: <code>100</code>, <code>101</code>, <code>110</code>, <code>111</code>, 25% each</td>
+</tr>
+<tr>
+<td>Fourier transform</td>
+<td>the transform finds how often a pattern repeats. Here the pattern 0, 2, 4, 6 (q0 its highest bit) repeats every 2 of 8 steps</td>
+<td><code>000</code> and <code>100</code>: 0 or 8 / 2 = 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Fourier transform uses a controlled S and a controlled T, which QNative's circuits write as one statement,
+<code>qft</code>. So its columns have no text for <code>QCOUNTS</code>: the line below shows <code>c-s 1 0</code>.</p>
+<h2 id="on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</h2>
+<p>With the WiFi Developer Board on its back, the Flipper runs circuits on a quantum computer of IBM Quantum by itself:
+the app sends the circuit to the board, the board joins your WiFi, sends a job to IBM, waits for it, and the Flipper's
+screen shows what the device measured. No computer takes part once it is set up.</p>
+<p>You need:</p>
+<ul>
+<li>the <strong>WiFi Developer Board</strong> of the Flipper Zero (an ESP32-S2) and a USB-C cable;</li>
+<li>a WiFi network of 2.4 GHz with a password (a phone's hotspot works; a network with a login page does not);</li>
+<li>an account on <a href="https://quantum.cloud.ibm.com" target="_blank" rel="noopener">IBM Quantum Platform</a>. Its free Open Plan is enough. Each job uses
+  a few seconds of the account's quantum time.</li>
+</ul>
+<h3 id="1-put-qnatives-firmware-on-the-board">1. Put QNative's firmware on the board</h3>
+<p>Download <strong><a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-flipper-wifi.bin" target="_blank" rel="noopener">qnative-flipper-wifi.bin</a></strong>
+from the latest release. It replaces the
+board's own firmware (Black Magic, the debugger); <a href="#back-to-the-boards-own-firmware">the last step</a> brings that back.</p>
+<ol>
+<li>Take the board off the Flipper and connect it to the computer by USB-C.</li>
+<li>Put it into its bootloader: hold <strong>BOOT</strong>, press and release <strong>RESET</strong>, release <strong>BOOT</strong>.</li>
+<li>Write the file, with Python 3 on the computer:</li>
+</ol>
+<p><code>bash
+   python3 -m pip install --upgrade esptool
+   python3 -m esptool --chip esp32s2 write-flash 0x0 qnative-flipper-wifi.bin</code></p>
+<p>On Windows, <code>py</code> in place of <code>python3</code>. It ends with <code>Hash of data verified</code>.
+4. Press <strong>RESET</strong>, disconnect the cable, and plug the board into the Flipper.</p>
+<h3 id="2-an-ibm-quantum-account-its-key-and-its-instance">2. An IBM Quantum account, its key and its instance</h3>
+<p>IBM gives the quantum computers' time for free on its Open Plan: 10 minutes of the devices' time in every 28 days.
+A job from the Flipper takes a few seconds of it. You do this once, on a computer:</p>
+<ol>
+<li><strong>Sign up.</strong> Open <a href="https://quantum.cloud.ibm.com" target="_blank" rel="noopener">quantum.cloud.ibm.com</a> and create an account, or log in with
+   an IBMid or a Google account. IBM asks you to register an IBM Cloud account on the way: the Open Plan itself costs
+   nothing.</li>
+<li><strong>Create an instance</strong>, the thing your jobs are counted on. In the header's account switcher choose the region
+   <strong>us-east</strong> (the Open Plan exists only there). On the dashboard's Instances pane click <strong>View all</strong>, then
+   <strong>Create instance</strong>: give it a name, choose the <strong>Open</strong> plan, and click <strong>Next</strong>. The page now lists the
+   quantum computers the instance can use: note one of the names, such as <code>ibm_fez</code>. <strong>Next</strong> again, then
+   <strong>Create instance</strong>.</li>
+<li><strong>Copy the instance's CRN.</strong> On the Instances page, move the pointer over the instance's CRN and click the icon
+   that copies it. It is a long text that starts with <code>crn:v1:</code>.</li>
+<li><strong>Create an API key.</strong> On the dashboard, create your API key and copy it at once: IBM shows it only this time.
+   Make a key for the Flipper alone, because it will be on the SD card as plain text: whoever has the card has
+   the key. If the card is lost, delete the key on IBM's site.</li>
+</ol>
+<h3 id="3-the-settings-on-the-flipper">3. The settings on the Flipper</h3>
+<p>The WiFi's name and password, the key, the CRN and the device go into one text file on the Flipper's SD card,
+<code>SD Card/apps_data/qnative/ibm.txt</code>. The board keeps nothing: the app sends it the file's lines with each job.</p>
+<ol>
+<li>On the Flipper, open the app, choose <strong>On IBM Quantum</strong> in the menu, OK, then right for <strong>GHZ state</strong>, and OK. The app creates the file,
+   with nothing filled in, and says so.</li>
+<li>Connect the Flipper to the computer, open qFlipper's file manager, and download <code>ibm.txt</code> from
+   <code>SD Card/apps_data/qnative</code>.</li>
+<li>Fill it in with a text editor, one value after each <code>=</code>, with no spaces and no quotes around it:</li>
+</ol>
+<p><code>text
+   wifi=the network's name
+   password=its password
+   key=the API key
+   crn=crn:v1:bluemix:public:quantum-computing:us-east:a/...
+   device=ibm_fez</code></p>
+<ol start="4">
+<li>Upload the file to the same folder, in place of the old one.</li>
+</ol>
+<p><code>device</code> is one of the quantum computers your instance listed. IBM's page Compute resources shows each one's state
+and how many jobs are waiting for it: choose one that is online with a short queue. The app works as it is with
+<code>ibm_fez</code>, <code>ibm_marrakesh</code>, <code>ibm_kingston</code> and <code>ibm_aachen</code>; another device also needs a line <code>chain=</code>, described
+<a href="#4-run">below</a>.</p>
+<h3 id="4-run">4. Run</h3>
+<p>In the menu, <strong>On IBM Quantum</strong>. Three lines to choose, with left and right; up and down change the line:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>line</th>
+<th>choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>what</td>
+<td><strong>My circuit</strong>, or an algorithm of any size: <strong>GHZ state</strong>, <strong>Bernstein-Vazirani</strong>, <strong>Random bits</strong></td>
+</tr>
+<tr>
+<td>qubits</td>
+<td>5, 10, 20, 50 or 100 for an algorithm. My circuit has its own</td>
+</tr>
+<tr>
+<td>runs</td>
+<td>100, 500 or 1000</td>
+</tr>
+</tbody>
+</table></div>
+<p>OK sends it. The screen shows the time, what the board is doing (joining the WiFi, IBM's token, the job queued or
+running), the job's id, and then the result. The job itself runs for a few seconds; before that it waits in the
+device's queue with everyone else's jobs, from under a minute to hours on a busy device. Keep the app open while
+it waits. Back stops the waiting: the job goes on at IBM, and its result is on IBM's site under Workloads, by the
+job's id.</p>
+<p>To try first: <strong>GHZ state</strong>, 5 qubits, 100 runs. From the result of a circuit you ran on the Flipper, hold OK sends
+My circuit with 100 runs, to compare the two.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>algorithm</th>
+<th>the circuit on n qubits</th>
+<th>the screen shows</th>
+<th>a perfect device gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GHZ state</td>
+<td>H on qubit 0, then a <code>cx</code> from each qubit to the next: all n entangled</td>
+<td>runs with all 0, with all 1, and the others</td>
+<td>half all 0, half all 1</td>
+</tr>
+<tr>
+<td>Bernstein-Vazirani</td>
+<td>a secret of n - 1 bits (1, 0, 1, 1, 0, 1, ...) hidden in a function, found with one call of it</td>
+<td>in how many runs the answer is the secret</td>
+<td>the secret in every run</td>
+</tr>
+<tr>
+<td>Random bits</td>
+<td>H on every qubit: n random bits a run</td>
+<td>how many different outcomes</td>
+<td>nearly every run a different one, from 20 qubits</td>
+</tr>
+</tbody>
+</table></div>
+<p>Below the summary, the list has the 20 most frequent outcomes, each with its count; up and down scroll. An outcome
+of more than 18 qubits takes several rows, 20 bits each, qubit 0 last.</p>
+<p><strong>What a real device gives.</strong> Today's devices make an error in about one two-qubit gate of a few hundred, and in
+about one readout of a hundred. GHZ on 5 qubits has 4 such gates: nearly all runs are all 0 or all 1. On 100 qubits
+it has 99 gates in a row and 100 readouts: expect only a few runs of all 0 or all 1, and the rest with some bits
+flipped. Bernstein-Vazirani on 100 qubits has 360 two-qubit gates, and the secret may not appear at all. That is the
+state of the hardware, and the steps 5, 10, 20, 50, 100 show where it stops. Random bits works at every size: its
+circuit has no two-qubit gates.</p>
+<p><strong>How the circuit reaches the device.</strong> The board places the circuit's qubits on a chain of connected qubits of the
+device and writes every gate with the device's own (<code>rz</code>, <code>sx</code>, <code>x</code>, <code>cz</code>), with swaps where two qubits of a gate
+are not neighbours. It takes the gates of the app's circuit, <code>h x y z s t</code>, <code>cx</code>, <code>cz</code>, <code>ccx</code>, and <code>sdg tdg sx swap</code>.
+The chain is built in for the 156-qubit devices <code>ibm_fez</code>, <code>ibm_marrakesh</code>, <code>ibm_kingston</code> and <code>ibm_aachen</code>, 129
+qubits long. For another device, or to avoid its bad qubits, give your own: a line <code>chain=3,4,5,6,7</code> in <code>ibm.txt</code>,
+the device's qubits in order, each connected to the next. The compiler of QNative on a computer chooses the qubits
+by the device's calibration and does better on the same circuit: <a href="#from-excel">From Excel</a>.</p>
+<h3 id="back-to-the-boards-own-firmware">Back to the board's own firmware</h3>
+<p>To have the debugger again, put the board into its bootloader as above and run Flipper's own update:</p>
+<pre><code class="language-bash">python3 -m pip install --upgrade ufbt
+python3 -m ufbt devboard_flash
+</code></pre>
+<h2 id="from-excel">From Excel</h2>
+<p>Without the WiFi board, the same circuit runs on the device from a QNative on a computer.</p>
+<p>Each time you run a circuit (hold OK), the app writes it to the SD card as one line of text, the circuit as
+<a href="../functions/qcounts.html"><code>QCOUNTS</code></a> takes it:</p>
+<pre><code class="language-text">SD Card/apps_data/qnative/circuit.txt        h 0; cx 0 1
+</code></pre>
+<ol>
+<li><strong>Get the text.</strong> Connect the Flipper, open qFlipper's file manager, and download <code>circuit.txt</code>. Or read the
+   circuit from the screen: the line below it is each column's statement, and the text is the columns joined with
+   <code>;</code>.</li>
+<li><strong>Set up Excel for IBM Quantum</strong>, once: the add-in from the same release, an API key of IBM Quantum Platform (its
+   free Open Plan is enough) and three lines in <code>config.json</code>. See
+   <a href="excel.html#quick-start-ibm-quantum-from-excel">Quick start: IBM Quantum from Excel</a>.</li>
+<li><strong>Run it.</strong> Paste the text into a cell, A1, and in another cell:</li>
+</ol>
+<p><code>=QCOUNTS(A1, 100, "ibm")</code></p>
+<p>Excel compiles the circuit for the device, sends one job of 100 runs, waits for it, and fills two columns: each
+   outcome and its count. The job uses your account's quantum time.</p>
+<p>What to expect, for the Bell pair on a device: mostly <code>00</code> and <code>11</code>, about half each, as on the Flipper, and a few
+<code>01</code> and <code>10</code>, the device's errors. <code>=QCOUNTS(A1, 100)</code> without <code>"ibm"</code> runs the same text on your computer, to
+compare.</p>
+<p>The same text runs from <a href="postgres.html">PostgreSQL</a> (<code>SELECT * FROM qcounts('h 0; cx 0 1', 100, 'ibm')</code>) and every
+other QNative with the <code>ibm</code> backend: <a href="backends.html#ibm-quantum">Backends</a>.</p>
 <h2 id="if-something-goes-wrong">If something goes wrong</h2>
 <div class="table"><table>
 <thead>
@@ -119,6 +373,38 @@ and X on q3 in the fourth. The result is <code>0000</code> and <code>1111</code>
 <td>the line below the circuit shows <code>c-h 0 2</code></td>
 <td>a controlled gate QNative has no statement for (a controlled H, three controls): the app runs it, <code>QCOUNTS</code> does not take the text</td>
 </tr>
+<tr>
+<td>there is no <code>circuit.txt</code></td>
+<td>it is written when a circuit is run (hold OK), and needs the SD card</td>
+</tr>
+<tr>
+<td><code>No answer from the WiFi board</code></td>
+<td>the board is not plugged in, or has another firmware: <a href="#1-put-qnatives-firmware-on-the-board">put QNative's on it</a>. Close other apps that use the Flipper's pins</td>
+</tr>
+<tr>
+<td><code>Fill in ... ibm.txt</code></td>
+<td><a href="#3-the-settings-on-the-flipper">the settings</a>: the file needs <code>wifi</code>, <code>key</code>, <code>crn</code> and <code>device</code></td>
+</tr>
+<tr>
+<td><code>WiFi: cannot join ...</code></td>
+<td>the network's name and password in <code>ibm.txt</code>, exactly as they are; a network of 2.4 GHz, in reach</td>
+</tr>
+<tr>
+<td><code>IBM Cloud IAM ... HTTP 400</code></td>
+<td>the key is not an API key of IBM Quantum Platform, or was deleted</td>
+</tr>
+<tr>
+<td><code>POST /jobs: HTTP 4..</code> with IBM's reason</td>
+<td>the CRN is not your instance's, the instance cannot use the device, or its quantum time is used up</td>
+</tr>
+<tr>
+<td><code>unknown gate "c-s"</code></td>
+<td>My circuit has a controlled gate the board does not take (a controlled S, T, H or Y, three controls)</td>
+</tr>
+<tr>
+<td>esptool finds no board</td>
+<td>the bootloader again (hold BOOT, press RESET), a cable that carries data, another USB port</td>
+</tr>
 </tbody>
 </table></div>
 <p>The other QNative functions on a microcontroller: <a href="stm32.html">STM32</a> and <a href="esp32.html">ESP32</a>.</p></article>
@@ -128,7 +414,7 @@ and X on q3 in the fourth. The result is <code>0000</code> and <code>1111</code>
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install-the-app">Install the app</a></li><li><a href="#use-it">Use it</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install-the-app">Install the app</a></li><li><a href="#use-it">Use it</a></li><li><a href="#the-examples">The examples</a></li><li><a href="#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a></li><li class="h3"><a href="#1-put-qnatives-firmware-on-the-board">1. Put QNative's firmware on the board</a></li><li class="h3"><a href="#2-an-ibm-quantum-account-its-key-and-its-instance">2. An IBM Quantum account, its key and its instance</a></li><li class="h3"><a href="#3-the-settings-on-the-flipper">3. The settings on the Flipper</a></li><li class="h3"><a href="#4-run">4. Run</a></li><li class="h3"><a href="#back-to-the-boards-own-firmware">Back to the board's own firmware</a></li><li><a href="#from-excel">From Excel</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
