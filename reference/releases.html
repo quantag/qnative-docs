@@ -30,11 +30,20 @@ MATLAB and GNU Octave and the app for the Flipper Zero (<code>qnative-godot.zip<
 v1.15.0), a tarball for FreeBSD, the libraries for ESP32 and STM32, the place Qubit Lab for Roblox and the firmware
 for the Flipper's WiFi Developer Board (<code>qarm-vX.Y.Z-freebsd-x86_64.tar.gz</code>, <code>qnative-esp32.zip</code>,
 <code>qnative-stm32.zip</code>, <code>QubitLab.rbxlx</code>, <code>qnative-flipper-wifi.bin</code>, from v1.16.0), the
+firmware for an ESP32 board wired to the Flipper (<code>qnative-flipper-wifi-esp32.bin</code>, from v1.17.0), the
 container image <code>ghcr.io/quantag/qarm</code>, and QEMU's
 source (<code>qemu-10.2.4.tar.xz</code>, for the GPL). Published ISA versions are tagged <code>isa-v*</code>. Install instructions:
 <a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a>.</p>
 <p>What each release includes is listed below, newest first. The same list is the file <code>CHANGELOG.md</code> of every
 release, from v1.14.0.</p>
+<h2 id="v1170-2026-12-16-qisa-15">v1.17.0 (2026-12-16), QISA 1.5</h2>
+<ul>
+<li><strong>Flipper Zero on IBM Quantum with an ordinary ESP32 board:</strong> no WiFi Developer Board needed. An ESP32-WROOM board
+  on four wires to the Flipper's GPIO pins (TX, RX, GND, 3V3) with its own firmware, <code>qnative-flipper-wifi-esp32.bin</code>,
+  does the same job: the app sends a circuit, the board runs it on IBM Quantum. The page shows how to write the
+  firmware and how to wire it. See
+  <a href="../runtimes/flipper.html#1-with-an-esp32-board-on-four-wires">With an ESP32 board on four wires</a>.</li>
+</ul>
 <h2 id="v1160-2026-12-15-qisa-15">v1.16.0 (2026-12-15), QISA 1.5</h2>
 <ul>
 <li><strong>FreeBSD</strong> (x86-64; 14.5 and newer, 15): <code>qarm-freebsd-x86_64.tar.gz</code> has libqarm as a shared library, the
@@ -353,7 +362,7 @@ the exact sparse simulator.</p></article>
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1160-2026-12-15-qisa-15">v1.16.0 (2026-12-15), QISA 1.5</a></li><li><a href="#v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1170-2026-12-16-qisa-15">v1.17.0 (2026-12-16), QISA 1.5</a></li><li><a href="#v1160-2026-12-15-qisa-15">v1.16.0 (2026-12-15), QISA 1.5</a></li><li><a href="#v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
