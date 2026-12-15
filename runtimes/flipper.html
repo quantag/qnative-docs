@@ -183,17 +183,21 @@ qubit the circuit uses, qubit 0 last.</p>
 <p>The Fourier transform uses a controlled S and a controlled T, which QNative's circuits write as one statement,
 <code>qft</code>. So its columns have no text for <code>QCOUNTS</code>: the line below shows <code>c-s 1 0</code>.</p>
 <h2 id="on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</h2>
-<p>With the WiFi Developer Board on its back, the Flipper runs circuits on a quantum computer of IBM Quantum by itself:
+<p>With a WiFi board, the Flipper runs circuits on a quantum computer of IBM Quantum by itself:
 the app sends the circuit to the board, the board joins your WiFi, sends a job to IBM, waits for it, and the Flipper's
 screen shows what the device measured. No computer takes part once it is set up.</p>
 <p>You need:</p>
 <ul>
-<li>the <strong>WiFi Developer Board</strong> of the Flipper Zero (an ESP32-S2) and a USB-C cable;</li>
+<li>a WiFi board: the Flipper's own <strong>WiFi Developer Board</strong> (an ESP32-S2), or <strong>any ESP32 board</strong> (an ESP32-WROOM
+  DevKit, about 5 euros) and four jumper wires, female to female;</li>
+<li>a USB cable for the board;</li>
 <li>a WiFi network of 2.4 GHz with a password (a phone's hotspot works; a network with a login page does not);</li>
 <li>an account on <a href="https://quantum.cloud.ibm.com" target="_blank" rel="noopener">IBM Quantum Platform</a>. Its free Open Plan is enough. Each job uses
   a few seconds of the account's quantum time.</li>
 </ul>
 <h3 id="1-put-qnatives-firmware-on-the-board">1. Put QNative's firmware on the board</h3>
+<p>The steps for the Developer Board are here; for an ESP32 board on wires, see
+<a href="#1-with-an-esp32-board-on-four-wires">1. With an ESP32 board on four wires</a> instead.</p>
 <p>Download <strong><a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-flipper-wifi.bin" target="_blank" rel="noopener">qnative-flipper-wifi.bin</a></strong>
 from the latest release. It replaces the
 board's own firmware (Black Magic, the debugger); <a href="#back-to-the-boards-own-firmware">the last step</a> brings that back.</p>
@@ -207,6 +211,60 @@ board's own firmware (Black Magic, the debugger); <a href="#back-to-the-boards-o
    python3 -m esptool --chip esp32s2 write-flash 0x0 qnative-flipper-wifi.bin</code></p>
 <p>On Windows, <code>py</code> in place of <code>python3</code>. It ends with <code>Hash of data verified</code>.
 4. Press <strong>RESET</strong>, disconnect the cable, and plug the board into the Flipper.</p>
+<h3 id="1-with-an-esp32-board-on-four-wires">1. With an ESP32 board on four wires</h3>
+<p>An ordinary ESP32 board does the same job as the Developer Board. It needs its own firmware file and four wires to
+the Flipper's GPIO pins.</p>
+<p><strong>Write the firmware.</strong> Download
+<strong><a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-flipper-wifi-esp32.bin" target="_blank" rel="noopener">qnative-flipper-wifi-esp32.bin</a></strong>
+from the latest release (from v1.17.0). Connect the ESP32 board to the computer by USB, with no wires to the Flipper
+yet, and run:</p>
+<pre><code class="language-bash">python3 -m pip install --upgrade esptool
+python3 -m esptool --chip esp32 write-flash 0x0 qnative-flipper-wifi-esp32.bin
+</code></pre>
+<p>On Windows, <code>py</code> in place of <code>python3</code>. If it says <code>Failed to connect</code>, run it again and hold the board's <strong>BOOT</strong>
+button until the writing starts. If the computer sees no port at all, it needs the driver of the board's USB chip
+(CP210x or CH340, written on the chip next to the USB socket). It ends with <code>Hash of data verified</code>. Then disconnect
+the USB cable.</p>
+<p><strong>Wire it.</strong> The Flipper's 18 GPIO pins are on its top edge, with their names printed on the case (TX, RX, GND,
+3V3). On the ESP32 board,
+the pins' names are printed next to them: <code>G16</code> or <code>RX2</code> is GPIO 16, <code>G17</code> or <code>TX2</code> is GPIO 17.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Flipper pin</th>
+<th></th>
+<th>ESP32 board pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13 (TX)</td>
+<td>to</td>
+<td>GPIO 16 (RX2)</td>
+</tr>
+<tr>
+<td>14 (RX)</td>
+<td>to</td>
+<td>GPIO 17 (TX2)</td>
+</tr>
+<tr>
+<td>8 (GND)</td>
+<td>to</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>9 (3V3)</td>
+<td>to</td>
+<td>3V3</td>
+</tr>
+</tbody>
+</table></div>
+<p>TX goes to RX and RX to TX: the Flipper's transmitter feeds the board's receiver. The Flipper powers the board
+through pin 9 (it gives up to 1.2 A; the board takes about 0.3 A when it sends). Do not connect the board's USB while
+pin 9 is wired: two supplies would meet on 3V3. To watch the board's log on a computer, remove the 3V3 wire first and
+power the board by USB; GND stays connected.</p>
+<p>Then go on with the settings. On a board of the ESP32-WROVER kind (with PSRAM), GPIO 16 and 17 are taken: use a
+WROOM board.</p>
 <h3 id="2-an-ibm-quantum-account-its-key-and-its-instance">2. An IBM Quantum account, its key and its instance</h3>
 <p>IBM gives the quantum computers' time for free on its Open Plan: 10 minutes of the devices' time in every 28 days.
 A job from the Flipper takes a few seconds of it. You do this once, on a computer:</p>
@@ -382,6 +440,10 @@ other QNative with the <code>ibm</code> backend: <a href="backends.html#ibm-quan
 <td>the board is not plugged in, or has another firmware: <a href="#1-put-qnatives-firmware-on-the-board">put QNative's on it</a>. Close other apps that use the Flipper's pins</td>
 </tr>
 <tr>
+<td><code>No answer from the WiFi board</code>, with an ESP32 on wires</td>
+<td>TX and RX crossed the wrong way: swap the two wires. GND must be connected. The board's red LED should be on</td>
+</tr>
+<tr>
 <td><code>Fill in ... ibm.txt</code></td>
 <td><a href="#3-the-settings-on-the-flipper">the settings</a>: the file needs <code>wifi</code>, <code>key</code>, <code>crn</code> and <code>device</code></td>
 </tr>
@@ -414,7 +476,7 @@ other QNative with the <code>ibm</code> backend: <a href="backends.html#ibm-quan
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install-the-app">Install the app</a></li><li><a href="#use-it">Use it</a></li><li><a href="#the-examples">The examples</a></li><li><a href="#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a></li><li class="h3"><a href="#1-put-qnatives-firmware-on-the-board">1. Put QNative's firmware on the board</a></li><li class="h3"><a href="#2-an-ibm-quantum-account-its-key-and-its-instance">2. An IBM Quantum account, its key and its instance</a></li><li class="h3"><a href="#3-the-settings-on-the-flipper">3. The settings on the Flipper</a></li><li class="h3"><a href="#4-run">4. Run</a></li><li class="h3"><a href="#back-to-the-boards-own-firmware">Back to the board's own firmware</a></li><li><a href="#from-excel">From Excel</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install-the-app">Install the app</a></li><li><a href="#use-it">Use it</a></li><li><a href="#the-examples">The examples</a></li><li><a href="#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a></li><li class="h3"><a href="#1-put-qnatives-firmware-on-the-board">1. Put QNative's firmware on the board</a></li><li class="h3"><a href="#1-with-an-esp32-board-on-four-wires">1. With an ESP32 board on four wires</a></li><li class="h3"><a href="#2-an-ibm-quantum-account-its-key-and-its-instance">2. An IBM Quantum account, its key and its instance</a></li><li class="h3"><a href="#3-the-settings-on-the-flipper">3. The settings on the Flipper</a></li><li class="h3"><a href="#4-run">4. Run</a></li><li class="h3"><a href="#back-to-the-boards-own-firmware">Back to the board's own firmware</a></li><li><a href="#from-excel">From Excel</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
