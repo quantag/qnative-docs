@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QANNEAL: the bits with the lowest cost, by annealing · QNative documentation</title>
+<meta name="description" content="Looks for the bits x that make a cost small by annealing: the best x found, its cost, its share of the reads, and the mean cost.">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html" class="active" aria-current="page">QANNEAL</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/benchmarks.html">Benchmarks</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="qanneal-the-bits-with-the-lowest-cost-by-annealing">QANNEAL: the bits with the lowest cost, by annealing</h1>
+<p>Looks for the bits x that make a cost small by annealing: the best x found, its cost, its share of the reads, and
+the mean cost.</p>
+<pre><code>QANNEAL(cost, [reads], [backend])
+</code></pre>
+<p>It takes the same costs as <a href="qaoa.html">QAOA</a>: yes-or-no choices, each a bit x0, x1 and so on, and a number for each
+combination of bits. Instead of a circuit, the answer is found by annealing. A quantum annealer, such as D-Wave's,
+holds one qubit for each bit, starts them all in a superposition and slowly turns on the cost, so that the qubits
+settle into a combination with a low cost. Each run of the annealer gives one combination, a read. On this computer
+the same search is done by simulated annealing, its classical counterpart.</p>
+<h2 id="arguments">Arguments</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>argument</th>
+<th>what it is</th>
+<th>when left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cost</code></td>
+<td>the cost to make small: rows <code>i j w</code> for w·x_i·x_j and <code>i w</code> for w·x_i, or rows of a string of <code>I</code> and <code>Z</code> with at most two <code>Z</code> and its coefficient: see <a href="language.html#costs">Costs</a></td>
+<td>it is needed</td>
+</tr>
+<tr>
+<td><code>reads</code></td>
+<td>how many combinations are read: 1 to 10,000</td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td>where it runs: <code>exact</code> (simulated annealing on this computer) or <code>dwave</code> (a D-Wave quantum annealer, through D-Wave Leap)</td>
+<td><code>exact</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="result">Result</h2>
+<p>One row of four values, as QAOA's:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>value</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bits</code></td>
+<td>the best x found, as bits with x0 last: <code>0101</code> is x0 = 1, x1 = 0, x2 = 1, x3 = 0</td>
+</tr>
+<tr>
+<td><code>cost</code></td>
+<td>the cost of that x</td>
+</tr>
+<tr>
+<td><code>share</code></td>
+<td>the share of the reads that gave that x, from 0 to 1</td>
+</tr>
+<tr>
+<td><code>mean</code></td>
+<td>the mean cost of all the reads</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>On a D-Wave annealer</strong> the cost goes to the annealer as one problem, and all the reads come back together. The
+qubits of the chip are not all coupled to each other, so each bit of the cost becomes a chain of a few qubits held
+to one value, laid out so that every pair of bits the cost couples has a coupler between their chains. QANNEAL does
+this layout itself. A cost of up to 64 bits can be sent; the more pairs of bits it couples, the longer the chains,
+and a cost that couples every pair of 16 bits takes about 40 qubits of an Advantage2. The number of the problem
+appears in <a href="qnative.html"><code>QNATIVE("jobs")</code></a>, with the bits, the qubits and the longest chain.</p>
+<p><strong>Annealing is a heuristic</strong>, on a quantum annealer as on this computer. The result is the best x that was read,
+and it does not prove that there is no better one. More reads make a good x more likely to be among them.</p>
+<h3 id="setting-up-d-wave">Setting up D-Wave</h3>
+<p>The <code>dwave</code> backend needs a D-Wave Leap account and its API token. The token goes into <code>config.json</code>, next to the
+other backends' settings:</p>
+<pre><code class="language-json">{
+  &quot;dwave&quot;: {
+    &quot;token&quot;: &quot;your Leap API token&quot;
+  }
+}
+</code></pre>
+<p>Or leave <code>token</code> out and set the environment variable <code>DWAVE_API_TOKEN</code>. Other settings, all optional:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>setting</th>
+<th>what it is</th>
+<th>when left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solver</code></td>
+<td>the annealer, such as <code>Advantage2_system1.6</code></td>
+<td>the online annealer with the lowest load</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>the Leap region's address</td>
+<td><code>https://na-west-1.cloud.dwavesys.com/sapi/v2</code></td>
+</tr>
+<tr>
+<td><code>chain_strength</code></td>
+<td>the coupling that holds each chain to one value</td>
+<td>from the cost's own couplings</td>
+</tr>
+<tr>
+<td><code>annealing_time</code></td>
+<td>the time of one anneal, in microseconds</td>
+<td>the annealer's own</td>
+</tr>
+</tbody>
+</table></div>
+<p>A call with <code>dwave</code> spends time on the annealer: about 15 milliseconds for each problem, and a fraction of a
+millisecond for each read.</p>
+<h2 id="on-each-platform">On each platform</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>platform</th>
+<th>the call</th>
+<th>the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel</td>
+<td><code>=QANNEAL(cost, reads, backend)</code></td>
+<td>four cells in a row: bits, cost, share, mean</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>SELECT * FROM qanneal(cost, reads, backend)</code></td>
+<td>one row <code>(bits text, cost double precision, share double precision, mean double precision, ones integer[])</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QANNEAL(cost, reads, backend)</code></td>
+<td>one row in an array: <code>[[bits, cost, share, mean]]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The examples take the cut of QAOA's page: a graph of 4 vertices and 5 edges, whose best cut has 4 edges, with x =
+<code>0101</code> or <code>1010</code>.</p>
+<h3 id="excel">Excel</h3>
+<pre><code>=QANNEAL(&quot;0 1 2; 1 2 2; 2 3 2; 3 0 2; 0 2 2;  0 -3; 1 -2; 2 -3; 3 -2&quot;)       fills four cells, such as 0101, -4, 0.5, -4
+=QANNEAL(A2:C10)                             the cost in cells: i, j and w in each row
+=QANNEAL(A2:C10, 1000)                       1000 reads
+=QANNEAL(A2:C10, 100, &quot;dwave&quot;)               on a D-Wave annealer
+=QAOA(A2:C10, , 1000, &quot;ibm&quot;)                 the same cost on an IBM gate-based computer, for comparison
+</code></pre>
+<h3 id="postgresql">PostgreSQL</h3>
+<pre><code class="language-sql">SELECT * FROM qanneal('0 1 2; 1 2 2; 2 3 2; 3 0 2; 0 2 2;  0 -3; 1 -2; 2 -3; 3 -2');
+--  bits | cost | share | mean | ones
+-- ------+------+-------+------+-------
+--  0101 |   -4 |   0.5 |   -4 | {0,2}
+
+SELECT * FROM qanneal('0 1 2; 1 2 2; 2 3 2', 100, 'dwave');
+</code></pre>
+<p>On a server, <code>dwave</code> works once a superuser adds it to <code>qnative.backends</code> and puts the token into the file of
+<code>qnative.config</code>.</p>
+<h3 id="javascript">JavaScript</h3>
+<pre><code class="language-js">q.QANNEAL(&quot;0 1 2; 1 2 2; 2 3 2; 3 0 2; 0 2 2;  0 -3; 1 -2; 2 -3; 3 -2&quot;)    // such as [[&quot;0101&quot;, -4, 0.5, -4]]
+q.QANNEAL(&quot;ZZ 1; IZ 0.5&quot;, 50)                                            // such as [[&quot;01&quot;, -1.5, 1, -1.5]]
+</code></pre>
+<p>In the browser only <code>exact</code> runs: the module has no connection to D-Wave.</p></article>
+    <nav class="pager"><a class="prev" href="../functions/qec.html"><span class="lbl">Previous</span>QEC: a logical qubit and its errors</a><a class="next" href="../functions/qnative.html"><span class="lbl">Next</span>QNATIVE: what is loaded</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li class="h3"><a href="#setting-up-d-wave">Setting up D-Wave</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

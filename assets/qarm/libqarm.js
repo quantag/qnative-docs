@@ -343,10 +343,13 @@ export class Library {
   /** QEC: [[rate, standard error]], how often a logical qubit kept in a code ("repetition" or "surface") for rounds
    *  of stabilizer measurements on the simulator with noise (0.01, or "p2=0.01 readout=0.02") still came out wrong. */
   QEC(code, distance, rounds, noise, shots, backend) { return this.call("QEC", code, distance, rounds, noise, shots, backend); }
+  /** QANNEAL: [[bits, cost, share, mean]], QAOA's cost by simulated annealing (reads: 100); the module has no
+   *  connection to a D-Wave annealer, so the backend is exact. */
+  QANNEAL(cost, reads, backend) { return this.call("QANNEAL", cost, reads, backend); }
 }
 
 /** The QNative functions, in the order of bindings/core's enum (QN_F_NATIVE, ...). */
-export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC"];
+export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL"];
 
 /** A Hamiltonian and an ansatz loaded on the backend; close() frees it. */
 export class VQE {
