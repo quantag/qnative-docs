@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // Wishes about yes/no choices, as cost rows for qnative::qaoa. A choice is bits x0, x1, ... (each 0 or 1); a row

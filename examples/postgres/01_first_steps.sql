@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: LicenseRef-QNative-Evaluation
+-- SPDX-License-Identifier: Apache-2.0
 -- Copyright 2026 Quantag IT Solutions GmbH
 --
 -- QNative for PostgreSQL: first steps. Qubits, superposition, entanglement and quantum random numbers, each as a

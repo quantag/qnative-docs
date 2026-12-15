@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // Optimization with QAOA: which projects to do, how to seat guests, which assets to hold, what to pack, how to load

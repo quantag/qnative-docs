@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SPDX-License-Identifier: LicenseRef-QNative-Evaluation
+<!-- SPDX-License-Identifier: Apache-2.0
      Copyright 2026 Quantag IT Solutions GmbH
      The Java examples of QNative; README.md says how to run them. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

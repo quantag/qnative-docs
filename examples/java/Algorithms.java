@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // Two textbook algorithms, for the curious: Grover's search over a list, and Shor's algorithm breaking a tiny RSA key.

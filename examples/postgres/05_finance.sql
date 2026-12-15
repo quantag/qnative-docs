@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: LicenseRef-QNative-Evaluation
+-- SPDX-License-Identifier: Apache-2.0
 -- Copyright 2026 Quantag IT Solutions GmbH
 --
 -- QNative for PostgreSQL: quantum computing for finance. An option priced by Monte Carlo with quantum random

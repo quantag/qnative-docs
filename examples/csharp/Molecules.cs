@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // Molecules and quantum dynamics: the energy of the hydrogen molecule with the variational quantum eigensolver (VQE),

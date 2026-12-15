@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // The Excel adapter of the QNative functions for the web add-in: Excel's values to libqarm.js's (bindings/js), and

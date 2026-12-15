@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LicenseRef-QNative-Evaluation
+// SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Quantag IT Solutions GmbH
 //
 // libqarm from JavaScript: the QISA runtime compiled to WebAssembly (libqarm.wasm), for browsers and Node.js, with
