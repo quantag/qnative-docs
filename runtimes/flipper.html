@@ -374,6 +374,10 @@ My circuit with 100 runs, to compare the two.</p>
 </table></div>
 <p>Below the summary, the list has the 20 most frequent outcomes, each with its count; up and down scroll. An outcome
 of more than 18 qubits takes several rows, 20 bits each, qubit 0 last.</p>
+<p>A run on <code>ibm_fez</code>, sent from a Flipper with an ESP32-WROOM board on four wires: GHZ on 5 qubits, 100 runs.</p>
+<p><img alt="The Flipper's screen after a job on ibm_fez: GHZ on 5 qubits, 100 runs, all 0 in 46, all 1 in 44, other 10" src="../images/flipper-ibm-ghz5.png" /></p>
+<p>90 of the 100 runs are all 0 or all 1, as a GHZ state should be; the other 10 have a bit or two flipped by the
+device's errors (scroll down for them: <code>00011</code>, <code>00111</code>, <code>11101</code> twice each, and single ones).</p>
 <p><strong>What a real device gives.</strong> Today's devices make an error in about one two-qubit gate of a few hundred, and in
 about one readout of a hundred. GHZ on 5 qubits has 4 such gates: nearly all runs are all 0 or all 1. On 100 qubits
 it has 99 gates in a row and 100 readouts: expect only a few runs of all 0 or all 1, and the rest with some bits
