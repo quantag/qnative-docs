@@ -285,7 +285,7 @@ the jobs' numbers and every measured outcome kept in the workbook. It comes with
 </tr>
 <tr>
 <td>Ising</td>
-<td>a chain of 64 spins after a quench: four Trotter steps with <code>QENERGY</code> and readout correction (504 two-qubit gates, one job of 12 circuits), next to the exact curve for 64 spins, the same steps without noise, and <code>QEVOLVE</code>'s exact curve for 16 spins</td>
+<td>a chain of 64 spins after a quench: one <code>QEVOLVE</code> formula of four Trotter steps (<code>"steps 4 shots 2000"</code>) with readout correction (about 570 two-qubit gates in 18 layers, one job of 12 circuits), next to the exact curve for 64 spins, the same steps without noise, and <code>QEVOLVE</code>'s exact curve for 16 spins</td>
 </tr>
 <tr>
 <td>Jobs</td>
@@ -305,8 +305,9 @@ is the figure to rely on.</p>
 model of <code>ibm_fez</code> (gate and readout errors of a calibration, no decoherence while a qubit waits) the population of
 the GHZ state falls from 0.96 on 5 qubits to 0.52 on 50 and 0.21 on 100, where the X parity is no longer told from
 0; a device is expected to do worse than that model. These are results of a model on a classical computer, not of
-hardware. The chain's device run sets its Trotter steps by hand: <code>QEVOLVE</code> chooses its steps from a proven error
-bound, which for 64 spins asks for thousands of two-qubit gates. None of these circuits is beyond a laptop.</p>
+hardware. The chain's device run <a href="../functions/qevolve.html#steps-set-by-hand">sets its Trotter steps by hand</a>: left
+to itself <code>QEVOLVE</code> chooses them from a proven error bound, which for 64 spins asks for thousands of two-qubit
+gates. None of these circuits is beyond a laptop.</p>
 <h2 id="the-use-case-workbook">The use-case workbook</h2>
 <p><code>QNative-usecases.xlsx</code> answers six business questions with <code>QAOA</code>. It comes with the add-in, and here: <a href="https://docs.qnative.site/examples/excel/QNative-usecases.xlsx" target="_blank" rel="noopener">download QNative-usecases.xlsx</a>.</p>
 <div class="table"><table>

@@ -58,7 +58,7 @@ does the magnetization of these spins change after the field is switched on?".</
 </tr>
 <tr>
 <td><code>accuracy</code></td>
-<td>the largest error allowed in each value: a number above 0</td>
+<td>the largest error allowed in each value: a number above 0. Or, as text, <a href="#steps-set-by-hand">the steps set by hand</a>: <code>"steps 4"</code>, <code>"steps 4 shots 2000"</code></td>
 <td>0.001</td>
 </tr>
 <tr>
@@ -79,6 +79,22 @@ does the magnetization of these spins change after the field is switched on?".</
 <li>On <code>simulator</code>, <code>ibm</code> and <code>qdmi</code> the values are measured, so they also have shot noise. On a device, all the
   times of one call go in one job.</li>
 </ul>
+<h2 id="steps-set-by-hand">Steps set by hand</h2>
+<p>Left to itself the runtime takes as many steps of a product formula as a proven bound on the error asks for. The
+bound holds for every state and observable, so for a long chain it asks for far more than the values need: for 64
+spins, thousands of two-qubit gates, which no device carries today. When <code>accuracy</code> is the text <code>"steps 4"</code>, the
+evolution is exactly four steps of the second-order (Strang) formula instead, whatever their error; <code>"steps 4 shots
+2000"</code> also sets the shots of each circuit on a measured backend (left out: the backend's). The error is then yours
+to judge: compare with more steps, or with a shorter chain on <code>exact</code>.</p>
+<pre><code>=QEVOLVE(A6:B132, D6:E69, G8:G17, , &quot;steps 4 shots 2000&quot;, &quot;ibm&quot;)
+</code></pre>
+<p>A step applies the Hamiltonian's terms in the order of its rows, and back. On a device, list the terms that share no
+qubit together (for a chain: the fields, then the even bonds, then the odd bonds): they then run side by side, and
+the steps join where one ends and the next begins. For the Ising chain of 64 spins that is about 570 two-qubit gates
+in 18 layers for four steps, where the rows in the order of the chain give a staircase about 1,000 gates deep. The
+workbook <a href="../runtimes/excel.html#the-hardware-workbook"><code>QNative-ibm-hardware.xlsx</code></a> does this. In Excel from the
+release after v1.16.0 on; the text is read by the hosts that pass <code>accuracy</code> as a cell (Excel), and the other
+platforms take a number.</p>
 <h2 id="on-each-platform">On each platform</h2>
 <div class="table"><table>
 <thead>
@@ -150,7 +166,7 @@ are <code>exact</code> and <code>simulator</code>.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <pre><code>QEVOLVE: the observable has 2 qubits, the Hamiltonian 1
 QEVOLVE: initial: a pattern of up to 1 bits, such as 0101
-QEVOLVE: accuracy, a number above 0
+QEVOLVE: accuracy, a number above 0, or the steps: &quot;steps 4&quot;
 QEVOLVE: times, 1 to 4096 of them
 </code></pre></article>
     <nav class="pager"><a class="prev" href="../functions/qvqe.html"><span class="lbl">Previous</span>QVQE: the lowest energy</a><a class="next" href="../functions/qaoa.html"><span class="lbl">Next</span>QAOA: the bits with the lowest cost</a></nav>
@@ -159,7 +175,7 @@ QEVOLVE: times, 1 to 4096 of them
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#steps-set-by-hand">Steps set by hand</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

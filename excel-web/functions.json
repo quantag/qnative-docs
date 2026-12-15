@@ -218,7 +218,7 @@
         },
         {
           "name": "accuracy",
-          "description": "the largest error allowed (0.001)",
+          "description": "the largest error allowed (0.001); or \"steps 4\": that many Trotter steps",
           "type": "any",
           "dimensionality": "scalar",
           "optional": true
