@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator: QNative and Qiskit Aer · QNative documentation</title>
+<meta name="description" content="How fast QNative&#x27;s own simulator is and how much memory it takes, from 8 to 24 qubits, beside Qiskit Aer on the same machine. Everything on this page is simulation on an ordinary CPU. Runs on real qua">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html" class="active" aria-current="page">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="simulator-qnative-and-qiskit-aer">Simulator: QNative and Qiskit Aer</h1>
+<p>How fast QNative's own simulator is and how much memory it takes, from 8 to 24 qubits, beside Qiskit Aer on the
+same machine. Everything on this page is <strong>simulation on an ordinary CPU</strong>. Runs on real quantum computers are on
+<a href="hardware.html">their own page</a>; the compiler for real devices is compared with Qiskit's in
+<a href="compiler.html">Device compiler</a>.</p>
+<p>The short version: up to 16 qubits QNative is several times to tens of times faster and takes a few megabytes,
+because a QNative program is a small C program with no start-up cost. From 20 qubits the two simulators are close:
+QNative is 1.5 to 2 times faster on QAOA, the two are equal on GHZ and on time evolution at 20 qubits, and Aer is a
+little ahead on GHZ at 24 qubits. QNative stops at 24 qubits; Aer goes further.</p>
+<h2 id="what-is-measured">What is measured</h2>
+<p>Five workloads, each written twice with the same mathematics: as a C program with QISA instructions, linked with
+libqarm (<a href="../runtimes/libqarm.html">the native runtime</a>) on its <code>exact</code> backend, and as a Qiskit program for Aer's
+state-vector simulator.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>What it does</th>
+<th>QNative</th>
+<th>Qiskit Aer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GHZ</td>
+<td>GHZ state on n qubits, 1000 shots</td>
+<td><code>qarm_run</code></td>
+<td><code>AerSimulator.run</code></td>
+</tr>
+<tr>
+<td>QAOA</td>
+<td>MaxCut on a ring with chords, 3 layers, 20 energies at 20 angle settings</td>
+<td><code>qarm_vqe_load</code>, 20 × <code>qarm_expect</code></td>
+<td>one parameterized circuit, Aer's <code>EstimatorV2</code> with the 20 settings in one call</td>
+</tr>
+<tr>
+<td>VQE gradient</td>
+<td>transverse-field Ising energy and its full gradient, 5n parameters</td>
+<td><code>qarm_grad</code></td>
+<td>parameter shift: 2·5n + 1 settings in one call of <code>EstimatorV2</code></td>
+</tr>
+<tr>
+<td>Trotter</td>
+<td>⟨Z₀⟩ after evolving under ZZ + 0.7 X, order 2, 50 steps</td>
+<td><code>qarm_evolve</code></td>
+<td>one circuit of 50 steps, <code>EstimatorV2</code></td>
+</tr>
+<tr>
+<td>Repetition code</td>
+<td>3-qubit code with mid-circuit measurement, feed-forward and reset, 2000 shots</td>
+<td><code>qarm_drun</code></td>
+<td><code>AerSimulator.run</code> with <code>if_test</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The two programs of a pair must give the same answer, and the run stops if they do not: energies and expectation
+values agree to 1e-8, GHZ gives only all 0 or all 1 in every shot, and the repetition code's success counts agree
+within five standard deviations.</p>
+<ul>
+<li><strong>Warm time</strong> is the second call in one process: the steady state that a loop in an optimizer sees. It is the
+  wall time of the quantum part, with building the circuit included on both sides.</li>
+<li><strong>Whole process</strong> is the program from start to exit, with the work done twice: for Aer it includes starting
+  Python and importing Qiskit.</li>
+<li><strong>Peak memory</strong> is the largest resident memory of the process, as the operating system reports it.</li>
+<li>Each number is the median of three processes (the memory: the largest of the three), or of one process when
+  it runs over a minute. A process is stopped after 8 minutes.</li>
+<li>Both simulators use double precision and every core. Aer runs with its defaults.</li>
+</ul>
+<h2 id="the-machine">The machine</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date</td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cores, a virtual machine in a cloud</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>16 GB</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39</td>
+</tr>
+<tr>
+<td>C compiler</td>
+<td>cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0</td>
+</tr>
+<tr>
+<td>Qiskit</td>
+<td>Qiskit 2.6.3, Qiskit Aer 0.18.4, Python 3.13.18</td>
+</tr>
+<tr>
+<td>QNative</td>
+<td>libqarm built as a release builds it (shared library, OpenMP)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A shared virtual machine is not a quiet one: the same run repeated gives times that differ by up to a third. Read
+a factor of 1.3 either way as "equal".</p>
+<h2 id="time-of-the-quantum-part-warm">Time of the quantum part, warm</h2>
+<p><img alt="Time of the quantum part by the number of qubits, four workloads: QNative below Qiskit Aer at small sizes, the two lines meeting from 20 qubits, QNative far below on the gradient" src="../images/bench-time.svg" /></p>
+<p>The table has the chart's numbers. The last column is how many times longer Aer takes: above 1, QNative is faster;
+below 1, Aer is faster.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Size</th>
+<th>QNative</th>
+<th>Qiskit Aer</th>
+<th>Aer time / QNative time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>8 qubits</td>
+<td>0.03 ms</td>
+<td>1.57 ms</td>
+<td>52</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>12 qubits</td>
+<td>0.075 ms</td>
+<td>2.06 ms</td>
+<td>27</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>16 qubits</td>
+<td>1.41 ms</td>
+<td>3.62 ms</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>20 qubits</td>
+<td>33.8 ms</td>
+<td>38.8 ms</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>24 qubits</td>
+<td>853 ms</td>
+<td>800 ms</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>8 qubits</td>
+<td>1.02 ms</td>
+<td>12.8 ms</td>
+<td>13</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>12 qubits</td>
+<td>11.6 ms</td>
+<td>45 ms</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>16 qubits</td>
+<td>74.4 ms</td>
+<td>210 ms</td>
+<td>2.8</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>20 qubits</td>
+<td>1.43 s</td>
+<td>3.16 s</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>24 qubits</td>
+<td>54.2 s</td>
+<td>83.4 s</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>8 qubits</td>
+<td>0.119 ms</td>
+<td>30.1 ms</td>
+<td>253</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>12 qubits</td>
+<td>1.46 ms</td>
+<td>227 ms</td>
+<td>155</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>16 qubits</td>
+<td>11 ms</td>
+<td>1.79 s</td>
+<td>162</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>20 qubits</td>
+<td>232 ms</td>
+<td>34.6 s</td>
+<td>149</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>24 qubits</td>
+<td>8.34 s</td>
+<td>over 8 min</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>8 qubits</td>
+<td>0.795 ms</td>
+<td>27.4 ms</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>12 qubits</td>
+<td>13.7 ms</td>
+<td>67.2 ms</td>
+<td>4.9</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>16 qubits</td>
+<td>78.5 ms</td>
+<td>177 ms</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>20 qubits</td>
+<td>1.85 s</td>
+<td>1.69 s</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>24 qubits</td>
+<td>refused</td>
+<td>40.2 s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repetition code, feed-forward</td>
+<td>1 round</td>
+<td>0.723 ms</td>
+<td>32.5 ms</td>
+<td>45</td>
+</tr>
+<tr>
+<td>repetition code, feed-forward</td>
+<td>4 rounds</td>
+<td>17.3 ms</td>
+<td>45.8 ms</td>
+<td>2.7</td>
+</tr>
+<tr>
+<td>repetition code, feed-forward</td>
+<td>16 rounds</td>
+<td>81.7 ms</td>
+<td>99 ms</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the numbers say:</p>
+<ul>
+<li><strong>At small sizes the gap is overhead, not simulation.</strong> At 8 to 12 qubits a state vector has a few thousand
+  numbers, and the time goes to building circuit objects in Python and passing them to the simulator. QNative's
+  circuit is a C table that the runtime reads in place.</li>
+<li><strong>From 20 qubits the simulators themselves are compared, and they are close.</strong> Both apply gates to a state vector
+  on every core. QNative is 1.5 to 2 times faster on QAOA; on GHZ and on time evolution the two are equal within
+  the machine's noise.</li>
+<li><strong>The gradient gap is the algorithm.</strong> <code>qarm_grad</code> on a simulator uses adjoint differentiation: one pass forward
+  and one back, whatever the number of parameters. The Aer program uses the parameter-shift rule, two circuits
+  per parameter, which is what a real device needs too. On hardware both sides need the shifted circuits, and this
+  gap disappears.</li>
+<li><strong>QNative has limits that Aer does not.</strong> libqarm simulates up to 24 qubits and refuses work beyond a fixed
+  budget: time evolution with 50 steps runs at 22 qubits and is refused at 24. Aer's state vector is limited only
+  by memory: 16 GB holds 29 qubits.</li>
+</ul>
+<h2 id="time-of-the-whole-process">Time of the whole process</h2>
+<p>Start-up included, the work done twice. Starting Python and importing Qiskit takes about 0.4 s, so a small
+QNative program finishes about a hundred times sooner; at 24 qubits the start-up no longer matters.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Size</th>
+<th>QNative</th>
+<th>Qiskit Aer</th>
+<th>Aer time / QNative time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>8 qubits</td>
+<td>2.61 ms</td>
+<td>435 ms</td>
+<td>167</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>12 qubits</td>
+<td>2.72 ms</td>
+<td>386 ms</td>
+<td>142</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>16 qubits</td>
+<td>5.46 ms</td>
+<td>378 ms</td>
+<td>69</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>20 qubits</td>
+<td>76.4 ms</td>
+<td>465 ms</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>24 qubits</td>
+<td>1.71 s</td>
+<td>2 s</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>8 qubits</td>
+<td>4.51 ms</td>
+<td>476 ms</td>
+<td>106</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>12 qubits</td>
+<td>26.3 ms</td>
+<td>484 ms</td>
+<td>18</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>16 qubits</td>
+<td>158 ms</td>
+<td>804 ms</td>
+<td>5.1</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>20 qubits</td>
+<td>2.94 s</td>
+<td>6.63 s</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>24 qubits</td>
+<td>109 s</td>
+<td>169 s</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>8 qubits</td>
+<td>2.97 ms</td>
+<td>506 ms</td>
+<td>170</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>12 qubits</td>
+<td>6.18 ms</td>
+<td>899 ms</td>
+<td>146</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>16 qubits</td>
+<td>27.7 ms</td>
+<td>4.05 s</td>
+<td>146</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>20 qubits</td>
+<td>524 ms</td>
+<td>70.7 s</td>
+<td>135</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>24 qubits</td>
+<td>17.1 s</td>
+<td>over 8 min</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>8 qubits</td>
+<td>4.6 ms</td>
+<td>514 ms</td>
+<td>112</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>12 qubits</td>
+<td>30.4 ms</td>
+<td>485 ms</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>16 qubits</td>
+<td>161 ms</td>
+<td>720 ms</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>20 qubits</td>
+<td>3.54 s</td>
+<td>3.82 s</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>24 qubits</td>
+<td>refused</td>
+<td>79 s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>repetition code, feed-forward</td>
+<td>1 round</td>
+<td>4.36 ms</td>
+<td>513 ms</td>
+<td>118</td>
+</tr>
+<tr>
+<td>repetition code, feed-forward</td>
+<td>4 rounds</td>
+<td>37.8 ms</td>
+<td>528 ms</td>
+<td>14</td>
+</tr>
+<tr>
+<td>repetition code, feed-forward</td>
+<td>16 rounds</td>
+<td>167 ms</td>
+<td>610 ms</td>
+<td>3.7</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="peak-memory">Peak memory</h2>
+<p><img alt="Peak memory by the number of qubits for GHZ: QNative from 3 MB, Qiskit Aer from 93 MB, both near 350 to 390 MB at 24 qubits" src="../images/bench-memory.svg" /></p>
+<p>One state vector of n qubits in double precision takes 16 bytes × 2ⁿ.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Size</th>
+<th>QNative</th>
+<th>Qiskit Aer</th>
+<th>One state vector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>8 qubits</td>
+<td>2.73 MB</td>
+<td>92.6 MB</td>
+<td>4 KB</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>12 qubits</td>
+<td>2.73 MB</td>
+<td>92.7 MB</td>
+<td>64 KB</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>16 qubits</td>
+<td>4.24 MB</td>
+<td>93.7 MB</td>
+<td>1 MB</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>20 qubits</td>
+<td>26.6 MB</td>
+<td>109 MB</td>
+<td>16 MB</td>
+</tr>
+<tr>
+<td>GHZ, 1000 shots</td>
+<td>24 qubits</td>
+<td>387 MB</td>
+<td>348 MB</td>
+<td>256 MB</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>8 qubits</td>
+<td>2.86 MB</td>
+<td>94.8 MB</td>
+<td>4 KB</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>12 qubits</td>
+<td>2.93 MB</td>
+<td>95.7 MB</td>
+<td>64 KB</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>16 qubits</td>
+<td>4.36 MB</td>
+<td>103 MB</td>
+<td>1 MB</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>20 qubits</td>
+<td>26.9 MB</td>
+<td>133 MB</td>
+<td>16 MB</td>
+</tr>
+<tr>
+<td>QAOA, 3 layers, 20 energies</td>
+<td>24 qubits</td>
+<td>387 MB</td>
+<td>358 MB</td>
+<td>256 MB</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>8 qubits</td>
+<td>2.84 MB</td>
+<td>100 MB</td>
+<td>4 KB</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>12 qubits</td>
+<td>2.89 MB</td>
+<td>110 MB</td>
+<td>64 KB</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>16 qubits</td>
+<td>5.39 MB</td>
+<td>126 MB</td>
+<td>1 MB</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>20 qubits</td>
+<td>42.8 MB</td>
+<td>164 MB</td>
+<td>16 MB</td>
+</tr>
+<tr>
+<td>VQE energy and gradient</td>
+<td>24 qubits</td>
+<td>643 MB</td>
+<td>over 8 min</td>
+<td>256 MB</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>8 qubits</td>
+<td>2.86 MB</td>
+<td>102 MB</td>
+<td>4 KB</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>12 qubits</td>
+<td>2.8 MB</td>
+<td>110 MB</td>
+<td>64 KB</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>16 qubits</td>
+<td>3.82 MB</td>
+<td>112 MB</td>
+<td>1 MB</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>20 qubits</td>
+<td>18.8 MB</td>
+<td>128 MB</td>
+<td>16 MB</td>
+</tr>
+<tr>
+<td>Trotter, order 2, 50 steps</td>
+<td>24 qubits</td>
+<td>refused</td>
+<td>373 MB</td>
+<td>256 MB</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>A QNative program is small:</strong> under 3 MB up to 12 qubits, where Python with Qiskit takes about 93 MB before
+  the first gate. This is why the same runtime fits a <a href="../runtimes/esp32.html">microcontroller</a> or a database
+  extension.</li>
+<li><strong>At 24 qubits both are set by the state vector,</strong> and Aer needs less: one state vector (256 MB) plus Python.
+  QNative holds more than one vector of that size at a time, most of all for the adjoint gradient.</li>
+</ul>
+<h2 id="what-this-does-not-show">What this does not show</h2>
+<ul>
+<li><strong>No quantum advantage.</strong> A state-vector simulator's time and memory double with every qubit, on both sides.
+  These numbers say how convenient small experiments are, and nothing about what a quantum computer will do.</li>
+<li><strong>Not Aer at its best.</strong> Aer also has a GPU state vector, matrix-product-state, stabilizer and tensor-network
+  methods, and noise models. They reach sizes and circuit classes that QNative's state vector does not, and none of
+  them is measured here. For 25 qubits and more, or a GPU, use Aer or CUDA-Q:
+  QNative runs both as <a href="../runtimes/backends.html">backends</a>.</li>
+<li><strong>Not every circuit.</strong> Five workloads on one machine. Deep random circuits, circuits with noise, or many small
+  circuits in one batch may come out differently.</li>
+<li><strong>Not hardware.</strong> Neither side ran on a quantum computer here.</li>
+</ul>
+<h2 id="repeat-it">Repeat it</h2>
+<p>The benchmark is in the Linux package, as sources you can read: <code>run_aer.py</code>, the five C programs in <code>qarm/</code> and
+the five Qiskit programs in <code>aer/</code>. With QNative installed and <code>$QARM</code> set
+(<a href="../getting-started.html">Getting started</a>), a C compiler and Python:</p>
+<pre><code class="language-sh">pip install qiskit qiskit-aer
+python3 $QARM/share/qarm/examples/bench/run_aer.py --quick --out results    # 8 and 12 qubits, a minute
+python3 $QARM/share/qarm/examples/bench/run_aer.py --out results            # every size, about half an hour
+</code></pre>
+<p>It builds the C programs against the installed libqarm, runs both sides, checks that the answers agree, and writes
+<code>results/aer.md</code> and <code>results/aer.json</code>: the tables of this page for your machine, with the time of the first call
+as well. <code>--resume</code> goes on with a run that was interrupted.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/transpiler.html"><span class="lbl">Previous</span>The device compiler</a><a class="next" href="../benchmarks/compiler.html"><span class="lbl">Next</span>Device compiler: QNative and Qiskit</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-is-measured">What is measured</a></li><li><a href="#the-machine">The machine</a></li><li><a href="#time-of-the-quantum-part-warm">Time of the quantum part, warm</a></li><li><a href="#time-of-the-whole-process">Time of the whole process</a></li><li><a href="#peak-memory">Peak memory</a></li><li><a href="#what-this-does-not-show">What this does not show</a></li><li><a href="#repeat-it">Repeat it</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

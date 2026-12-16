@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results on quantum hardware · QNative documentation</title>
+<meta name="description" content="Every result on this page comes from a real quantum computer: a job that QNative sent to a device, and the counts the device returned. Nothing here is simulated. Measurements of the simulator are on t">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html" class="active" aria-current="page">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="results-on-quantum-hardware">Results on quantum hardware</h1>
+<p>Every result on this page comes from a real quantum computer: a job that QNative sent to a device, and the counts
+the device returned. Nothing here is simulated. Measurements of the simulator are on
+<a href="simulator.html">their own page</a>, and the two are never mixed in one table.</p>
+<h2 id="how-a-result-is-reported">How a result is reported</h2>
+<ul>
+<li><strong>The device, the date and the number of runs</strong> are given for every result.</li>
+<li><strong>The counts are raw:</strong> what the device returned, with no error mitigation and no runs left out. Where a
+  result is processed, the row says how.</li>
+<li><strong>The ideal answer stands beside it,</strong> so that the device's errors are visible.</li>
+<li><strong>Every result can be repeated</strong> with a release of QNative and an account at the device's provider. A device's
+  errors change from one calibration to the next, so a repeat gives close numbers, not the same ones.</li>
+<li><strong>None of these results shows a quantum advantage.</strong> The circuits are small, and an ordinary computer
+  simulates each of them in a fraction of a second. They show that the whole path works on a real device, and how
+  large the device's errors are.</li>
+</ul>
+<h2 id="ghz-state-on-5-qubits-ibm_fez">GHZ state on 5 qubits, <code>ibm_fez</code></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date</td>
+<td>15 December 2026</td>
+</tr>
+<tr>
+<td>Device</td>
+<td><code>ibm_fez</code>, IBM Quantum (156 qubits, superconducting)</td>
+</tr>
+<tr>
+<td>Sent from</td>
+<td>a Flipper Zero with an ESP32-WROOM board on four wires (<a href="../runtimes/flipper.html">Flipper Zero</a>)</td>
+</tr>
+<tr>
+<td>Circuit</td>
+<td>GHZ on 5 qubits: <code>h</code> on qubit 0, then four <code>cx</code> in a row; every qubit measured</td>
+</tr>
+<tr>
+<td>Runs (shots)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Error mitigation</td>
+<td>none: IBM's Sampler with its default options</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Ideal</th>
+<th><code>ibm_fez</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00000</code></td>
+<td>50 on average</td>
+<td>46</td>
+</tr>
+<tr>
+<td><code>11111</code></td>
+<td>50 on average</td>
+<td>44</td>
+</tr>
+<tr>
+<td>any other</td>
+<td>0</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="The Flipper's screen after the job on ibm_fez: GHZ on 5 qubits, 100 runs, all 0 in 46, all 1 in 44, other 10" src="../images/flipper-ibm-ghz5.png" /></p>
+<p>90 of the 100 runs gave one of the two outcomes of a GHZ state. The other 10 have one or two bits flipped by the
+device's gate and readout errors: <code>00011</code>, <code>00111</code> and <code>11101</code> twice each, and four outcomes once each.</p>
+<p>How to read the 90: it is the share of runs in the two right outcomes, with a statistical uncertainty of about 3
+runs at 100 runs. It is not the fidelity of the state: a measurement of every qubit in one basis does not tell
+a GHZ state from a classical mixture of <code>00000</code> and <code>11111</code>.</p>
+<p><strong>Repeat it.</strong> <a href="../runtimes/flipper.html#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a> has the
+steps, from the IBM account to the result's screen: choose <strong>GHZ</strong>, 5 qubits, 100 runs. The same circuit runs
+without a Flipper from <a href="../runtimes/excel.html">Excel</a> or from any program on the <code>ibm</code> backend
+(<a href="../runtimes/backends.html">Backends</a>).</p></article>
+    <nav class="pager"><a class="prev" href="../benchmarks/compiler.html"><span class="lbl">Previous</span>Device compiler: QNative and Qiskit</a><a class="next" href="../reference/benchmarks.html"><span class="lbl">Next</span>More measurements: CUDA-Q, oracles, the quantum CPU</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#how-a-result-is-reported">How a result is reported</a></li><li><a href="#ghz-state-on-5-qubits-ibm_fez">GHZ state on 5 qubits, ibm_fez</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 528" width="860" height="528" role="img" aria-label="Two-qubit gates after compilation for ibm_fez: QNative against Qiskit level 3, 14 circuits">
+<title>Two-qubit gates after compilation for ibm_fez: QNative against Qiskit level 3, 14 circuits</title>
+<style>
+.t{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328}
+.m{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e}
+.h{font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328}
+.g{stroke:#d1d9e0;stroke-width:1}.ax{stroke:#8c959f;stroke-width:1}
+.s1{stroke:#257de0;fill:#257de0}.s2{stroke:#f47230;fill:#f47230}.ln{fill:none!important;stroke-width:2;stroke-linejoin:round}
+.ring{stroke:#ffffff;stroke-width:2}
+@media (prefers-color-scheme:dark){.t,.h{fill:#e6e8eb}.m{fill:#9aa4af}.g{stroke:#2b313a}.ax{stroke:#6b7480}
+.s1{stroke:#338ced;fill:#338ced}.s2{stroke:#e76624;fill:#e76624}.ring{stroke:#0f1115}}
+</style>
+<text class="m" x="20" y="26">two-qubit gates after compiling for ibm_fez: QNative against Qiskit level 3 (median of 10 seeds); the numbers: QNative / Qiskit</text>
+<text class="m" x="552" y="56" text-anchor="end">← QNative has fewer</text>
+<text class="m" x="568" y="56">QNative has more →</text>
+<line class="g" x1="370.0" x2="370.0" y1="66" y2="490"/>
+<text class="m" x="370.0" y="508" text-anchor="middle">-50%</text>
+<line class="g" x1="465.0" x2="465.0" y1="66" y2="490"/>
+<text class="m" x="465.0" y="508" text-anchor="middle">-25%</text>
+<line class="ax" x1="560.0" x2="560.0" y1="66" y2="490"/>
+<text class="m" x="560.0" y="508" text-anchor="middle">equal</text>
+<line class="g" x1="655.0" x2="655.0" y1="66" y2="490"/>
+<text class="m" x="655.0" y="508" text-anchor="middle">+25%</text>
+<text class="t" x="318" y="89" text-anchor="end">GHZ, 5 qubits</text>
+<text class="m" x="568.0" y="89">4 / 4</text>
+<text class="t" x="318" y="119" text-anchor="end">GHZ, 50 qubits</text>
+<text class="m" x="568.0" y="119">49 / 49</text>
+<text class="t" x="318" y="149" text-anchor="end">Bernstein-Vazirani, 20 qubits</text>
+<rect class="s1" x="376.1" y="136" width="183.9" height="18" rx="3" stroke="none"/>
+<text class="m" x="568.0" y="149">24 / 46.5</text>
+<text class="t" x="318" y="179" text-anchor="end">Ising chain, 12 qubits, 4 Trotter steps</text>
+<text class="m" x="568.0" y="179">88 / 88</text>
+<text class="t" x="318" y="209" text-anchor="end">6 Toffoli gates in a row, 8 qubits</text>
+<rect class="s1" x="560.0" y="196" width="6.7" height="18" rx="3" stroke="none"/>
+<text class="m" x="574.7" y="209">58 / 57</text>
+<text class="t" x="318" y="239" text-anchor="end">Fourier transform, 6 qubits</text>
+<rect class="s1" x="560.0" y="226" width="35.7" height="18" rx="3" stroke="none"/>
+<text class="m" x="603.7" y="239">64 / 58.5</text>
+<text class="t" x="318" y="269" text-anchor="end">Fourier transform, 10 qubits</text>
+<rect class="s1" x="530.4" y="256" width="29.6" height="18" rx="3" stroke="none"/>
+<text class="m" x="568.0" y="269">195 / 211.5</text>
+<text class="t" x="318" y="299" text-anchor="end">QAOA, 3-regular graph, 8 qubits</text>
+<rect class="s1" x="560.0" y="286" width="13.7" height="18" rx="3" stroke="none"/>
+<text class="m" x="581.7" y="299">115 / 111</text>
+<text class="t" x="318" y="329" text-anchor="end">QAOA, 3-regular graph, 12 qubits</text>
+<rect class="s1" x="560.0" y="316" width="46.8" height="18" rx="3" stroke="none"/>
+<text class="m" x="614.8" y="329">164 / 146</text>
+<text class="t" x="318" y="359" text-anchor="end">QAOA, 3-regular graph, 16 qubits</text>
+<rect class="s1" x="543.4" y="346" width="16.6" height="18" rx="3" stroke="none"/>
+<text class="m" x="568.0" y="359">197 / 206</text>
+<text class="t" x="318" y="389" text-anchor="end">QAOA, every pair coupled, 6 qubits</text>
+<rect class="s1" x="560.0" y="376" width="16.5" height="18" rx="3" stroke="none"/>
+<text class="m" x="584.5" y="389">48 / 46</text>
+<text class="t" x="318" y="419" text-anchor="end">QAOA, every pair coupled, 10 qubits</text>
+<rect class="s1" x="523.3" y="406" width="36.7" height="18" rx="3" stroke="none"/>
+<text class="m" x="568.0" y="419">145 / 160.5</text>
+<text class="t" x="318" y="449" text-anchor="end">random pairs, 7 qubits, 40 CX</text>
+<rect class="s1" x="556.4" y="436" width="3.6" height="18" rx="3" stroke="none"/>
+<text class="m" x="568.0" y="449">106 / 107</text>
+<text class="t" x="318" y="479" text-anchor="end">random pairs, 12 qubits, 80 CX</text>
+<rect class="s1" x="560.0" y="466" width="23.2" height="18" rx="3" stroke="none"/>
+<text class="m" x="591.2" y="479">347 / 327</text>
+</svg>
