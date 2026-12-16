@@ -346,10 +346,13 @@ export class Library {
   /** QANNEAL: [[bits, cost, share, mean]], QAOA's cost by simulated annealing (reads: 100); the module has no
    *  connection to a D-Wave annealer, so the backend is exact. */
   QANNEAL(cost, reads, backend) { return this.call("QANNEAL", cost, reads, backend); }
+  /** QRESULT: the result of a job that QCOUNTS sent to IBM with a ticket. The module has no ibm backend, so it has
+   *  no tickets and the call is refused; it is here so that the module has every QNative function. */
+  QRESULT(ticket, outcomes, again) { return this.call("QRESULT", ticket, outcomes, again); }
 }
 
 /** The QNative functions, in the order of bindings/core's enum (QN_F_NATIVE, ...). */
-export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL"];
+export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT"];
 
 /** A Hamiltonian and an ansatz loaded on the backend; close() frees it. */
 export class VQE {
