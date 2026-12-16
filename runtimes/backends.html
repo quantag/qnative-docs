@@ -62,6 +62,18 @@
 <td>yes</td>
 </tr>
 <tr>
+<td><code>iqm</code></td>
+<td>an IQM quantum computer, through IQM Resonance or an IQM Server on site</td>
+<td>libqarm</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>qbraid</code></td>
+<td>the devices of a qBraid account: QPUs of IonQ, IQM, Rigetti, AQT and others, and simulators</td>
+<td>libqarm</td>
+<td>yes</td>
+</tr>
+<tr>
 <td><code>qdmi</code></td>
 <td>any device behind QDMI</td>
 <td>libqarm</td>
@@ -160,6 +172,42 @@ of work is refused with a reason. The report says how many shots had an error an
   qubits. Nothing is simulated on this computer, so the 24 qubits of <code>exact</code> and <code>simulator</code> do not apply.</li>
 </ul>
 <p>The token is personal: keep it in <code>config.json</code> (ignored by git) or in an environment variable (<code>env:VAR</code>).</p>
+<h2 id="iqm">IQM</h2>
+<p>IQM's superconducting quantum computers, through IQM Server's REST API: IQM Resonance (<code>resonance.iqm.tech</code>), or
+the server of an IQM computer on site. What libqarm does on <code>iqm</code>:</p>
+<ul>
+<li><strong>Reads the device:</strong> the qubits by name (<code>QB1</code> ...), where <code>prx</code>, <code>cz</code> and <code>measure</code> are calibrated, and the
+  calibration's errors. A qubit or a pair without a calibrated gate is not used.</li>
+<li><strong>Compiles</strong> to the device's own operations on connected qubits (<a href="transpiler.html">The device compiler</a>): <code>cz</code>, and
+  <code>prx</code>, a rotation about an axis in the XY plane. A rotation about Z costs nothing: it turns the axis of the
+  rotations after it.</li>
+<li><strong>One job per instruction</strong>, with readout correction in the same job, as on <code>ibm</code>.</li>
+<li><strong>Devices with <code>cz</code> between qubits</strong> (Garnet, Emerald). A star-shaped device, whose qubits meet through a
+  resonator (Sirius), is refused with the reason.</li>
+<li><strong>Dynamic circuits</strong> (<code>QDCIRC</code>) are refused with the reason; <code>QCAPS</code> does not list them.</li>
+<li><strong>No sessions:</strong> <code>QSESSION</code> reports that each job queues on its own. <code>"use_timeslot": true</code> sends the jobs to the
+  queue of a reserved timeslot.</li>
+</ul>
+<p>The token is the API token of the Resonance dashboard: keep it in <code>config.json</code> or in the environment (<code>IQM_TOKEN</code>).
+See <a href="libqarm.html#the-iqm-backend">libqarm</a>.</p>
+<h2 id="qbraid">qBraid</h2>
+<p><a href="https://www.qbraid.com" target="_blank" rel="noopener">qBraid</a> is one account and one API key in front of several vendors' devices: QPUs it
+reaches through Amazon Braket, Azure Quantum and Open Quantum, and its own simulators. What libqarm does on <code>qbraid</code>:</p>
+<ul>
+<li><strong>Reads the device</strong> named by its qBraid resource name (<code>"device": "aws:iqm:qpu:garnet"</code>): whether it is a
+  gate-model device, online, how many qubits it has, which program formats it takes, and its price.</li>
+<li><strong>Sends OpenQASM</strong> (3, or 2 where the device takes only that) in <code>cz</code>, <code>rz</code> and <code>rx</code> on the circuit's own qubits.
+  The vendor places the circuit on the device and routes it: libqarm does not choose the qubits here.</li>
+<li><strong>One job per instruction</strong> where the device takes batches; where it does not, one job per circuit.</li>
+<li><strong>Reports the price</strong> before it sends: qBraid bills in credits (100 credits are 1 USD), by the task and by the
+  shot. On a device without batches every circuit is a task, so a <code>QVQE</code> of a hundred circuits is a hundred tasks.
+  <code>"max_credits"</code> refuses a job that would cost more.</li>
+<li><strong>No readout correction:</strong> the vendor chooses each circuit's qubits, so calibration circuits would measure
+  others. <code>"readout_mitigation": true</code> is answered with the reason.</li>
+<li><strong>Dynamic circuits</strong> (<code>QDCIRC</code>) are refused with the reason; <code>QCAPS</code> does not list them. <strong>No sessions.</strong></li>
+</ul>
+<p>The token is the API key of the qBraid account: keep it in <code>config.json</code> or in the environment
+(<code>QBRAID_API_KEY</code>). See <a href="libqarm.html#the-qbraid-backend">libqarm</a>.</p>
 <h2 id="qdmi">QDMI</h2>
 <p>The Quantum Device Management Interface of the Munich Quantum Software Stack. libqarm loads the QDMI driver named in
 the config, reads the device (sites, couplings, gates, fidelities, program formats), compiles to its native gates,
@@ -207,6 +255,14 @@ itself). <a href="../reference/benchmarks.html">Benchmarks</a> compares QISA wit
 <td><code>HARDWARE</code>, <code>MEASURED</code>, <code>ASYNC</code></td>
 </tr>
 <tr>
+<td><code>iqm</code></td>
+<td><code>HARDWARE</code>, <code>MEASURED</code>, <code>ASYNC</code>; no <code>HARDWARE</code> when the config says <code>"hardware": false</code></td>
+</tr>
+<tr>
+<td><code>qbraid</code></td>
+<td><code>MEASURED</code>, <code>ASYNC</code>, plus <code>HARDWARE</code> when the device's name says QPU (<code>:qpu:</code>), or as <code>"hardware"</code> in the config says</td>
+</tr>
+<tr>
 <td><code>qdmi</code></td>
 <td><code>MEASURED</code>, <code>ASYNC</code>, plus <code>HARDWARE</code> when the config says <code>"hardware": true</code></td>
 </tr>
@@ -223,7 +279,7 @@ itself). <a href="../reference/benchmarks.html">Benchmarks</a> compares QISA wit
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#exact-and-simulator">Exact and simulator</a></li><li><a href="#noise-on-the-simulator">Noise on the simulator</a></li><li><a href="#ibm-quantum">IBM Quantum</a></li><li><a href="#qdmi">QDMI</a></li><li><a href="#qrmi">QRMI</a></li><li><a href="#d-wave-annealer">D-Wave (annealer)</a></li><li><a href="#cuda-q">CUDA-Q</a></li><li><a href="#what-each-backend-reports">What each backend reports</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#exact-and-simulator">Exact and simulator</a></li><li><a href="#noise-on-the-simulator">Noise on the simulator</a></li><li><a href="#ibm-quantum">IBM Quantum</a></li><li><a href="#iqm">IQM</a></li><li><a href="#qbraid">qBraid</a></li><li><a href="#qdmi">QDMI</a></li><li><a href="#qrmi">QRMI</a></li><li><a href="#d-wave-annealer">D-Wave (annealer)</a></li><li><a href="#cuda-q">CUDA-Q</a></li><li><a href="#what-each-backend-reports">What each backend reports</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

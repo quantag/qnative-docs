@@ -165,7 +165,7 @@ worksheet functions such as <code>=QAOA(A6:C26)</code>, <code>=QRAND()</code> an
 <tr>
 <th></th>
 <th>on <code>exact</code> and <code>simulator</code></th>
-<th>on <code>ibm</code>, <code>qdmi</code>, <code>qrmi</code></th>
+<th>on <code>ibm</code>, <code>iqm</code>, <code>qbraid</code>, <code>qdmi</code>, <code>qrmi</code></th>
 </tr>
 </thead>
 <tbody>
@@ -184,6 +184,48 @@ worksheet functions such as <code>=QAOA(A6:C26)</code>, <code>=QRAND()</code> an
 <p>A circuit of 100 qubits is placed on the device by the same compiler as a small one; above 24 qubits it searches
 fewer placements (orders grown from 8 qubits, exchanges only between neighbouring qubits), so that a 100-qubit
 circuit takes seconds to compile, not hours.</p>
+<h2 id="the-iqm-backend">The <code>iqm</code> backend</h2>
+<p>IQM's quantum computers take jobs through IQM Server's REST API, the one behind IQM Resonance
+(<a href="https://resonance.iqm.tech" target="_blank" rel="noopener">resonance.iqm.tech</a>) and behind an IQM computer on site. libqarm speaks it in C:</p>
+<ol>
+<li><strong>Sign in</strong> with the API token of the dashboard, sent as a bearer token. Without <code>device</code>, libqarm asks the
+   server for its quantum computers and takes the only one; of several, the message lists their names.</li>
+<li><strong>Read the device:</strong> its dynamic quantum architecture (the qubits by name, and the qubits and pairs each
+   operation is calibrated on, under the current calibration set) and that calibration's quality metrics (readout
+   and CZ errors). Without metrics every qubit and pair counts the same.</li>
+<li><strong>Compile in C</strong> with the same compiler as for IBM (<a href="transpiler.html">The device compiler</a>), to <code>cz</code> and <code>prx</code>.
+   <code>prx(angle, phase)</code> rotates about an axis in the XY plane; a rotation about Z is not sent at all, it is added
+   to the phase of the <code>prx</code> after it.</li>
+<li><strong>Send one job per batch:</strong> IQM's circuits in JSON, on the device's qubit names, bound to the calibration set
+   they were compiled for. A <code>QEXPECTN</code> batch with its two readout calibrations is one job.</li>
+<li><strong>Wait asynchronously</strong> (<code>poll_seconds</code>, default 5) and read the job's measurements.</li>
+</ol>
+<pre><code class="language-json">{ &quot;backend&quot;: &quot;iqm&quot;,
+  &quot;shots&quot;: 1000,
+  &quot;options&quot;: { &quot;token&quot;: &quot;env:IQM_TOKEN&quot;, &quot;device&quot;: &quot;garnet&quot; } }
+</code></pre>
+<p>Not supported yet, and refused with the reason: devices whose qubits are coupled through a resonator (IQM's star
+architecture, with <code>move</code> operations) and dynamic circuits. The options are listed in
+<a href="../reference/configuration.html#iqm">Configuration</a>.</p>
+<h2 id="the-qbraid-backend">The <code>qbraid</code> backend</h2>
+<p>qBraid's REST API (<code>api-v2.qbraid.com</code>) takes jobs for the devices of a qBraid account. libqarm speaks it in C:</p>
+<ol>
+<li><strong>Sign in</strong> with the account's API key, sent as <code>X-API-Key</code>.</li>
+<li><strong>Read the device</strong> by its qBraid resource name: paradigm, status, qubits, the formats it takes, whether it
+   takes batches, the price. An analog, retired or offline device is refused with the reason.</li>
+<li><strong>Compile in C</strong> to <code>cz</code>, <code>rz</code> and <code>rx</code> on the circuit's own qubits, any two of them coupled: the vendor behind
+   qBraid places and routes the circuit on its device.</li>
+<li><strong>Send</strong> OpenQASM 3 (<code>"format": "qasm2"</code> where a device takes both and OpenQASM 2 is wanted). A batch is one job
+   with a list of programs where the device takes batches, otherwise one job per circuit.</li>
+<li><strong>Wait asynchronously</strong> (<code>poll_seconds</code>, default 5) and read the counts.</li>
+</ol>
+<pre><code class="language-json">{ &quot;backend&quot;: &quot;qbraid&quot;,
+  &quot;shots&quot;: 1000,
+  &quot;options&quot;: { &quot;token&quot;: &quot;env:QBRAID_API_KEY&quot;, &quot;device&quot;: &quot;qbraid:qbraid:sim:qir-sv&quot;, &quot;max_credits&quot;: 500 } }
+</code></pre>
+<p>Before each job libqarm reports what the price list says it costs, and with <code>max_credits</code> it does not send a job
+above that. Not supported, and refused or answered with the reason: dynamic circuits, sessions, readout
+correction. The options are listed in <a href="../reference/configuration.html#qbraid">Configuration</a>.</p>
 <h2 id="the-qdmi-backend">The <code>qdmi</code> backend</h2>
 <p>QDMI, the Quantum Device Management Interface
 (<a href="https://github.com/Munich-Quantum-Software-Stack/QDMI" target="_blank" rel="noopener">github.com/Munich-Quantum-Software-Stack/QDMI</a>), is the C
@@ -245,7 +287,7 @@ repository has the quick start.</p>
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#link-it">Link it</a></li><li><a href="#environment">Environment</a></li><li><a href="#as-a-shared-library-for-other-languages">As a shared library, for other languages</a></li><li><a href="#in-javascript-webassembly">In JavaScript: WebAssembly</a></li><li><a href="#on-android">On Android</a></li><li><a href="#on-ios">On iOS</a></li><li><a href="#on-esp32">On ESP32</a></li><li><a href="#on-stm32">On STM32</a></li><li><a href="#in-excel">In Excel</a></li><li><a href="#in-postgresql">In PostgreSQL</a></li><li><a href="#what-it-runs">What it runs</a></li><li><a href="#the-ibm-backend-step-by-step">The ibm backend, step by step</a></li><li><a href="#the-qdmi-backend">The qdmi backend</a></li><li><a href="#the-qrmi-backend">The qrmi backend</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#link-it">Link it</a></li><li><a href="#environment">Environment</a></li><li><a href="#as-a-shared-library-for-other-languages">As a shared library, for other languages</a></li><li><a href="#in-javascript-webassembly">In JavaScript: WebAssembly</a></li><li><a href="#on-android">On Android</a></li><li><a href="#on-ios">On iOS</a></li><li><a href="#on-esp32">On ESP32</a></li><li><a href="#on-stm32">On STM32</a></li><li><a href="#in-excel">In Excel</a></li><li><a href="#in-postgresql">In PostgreSQL</a></li><li><a href="#what-it-runs">What it runs</a></li><li><a href="#the-ibm-backend-step-by-step">The ibm backend, step by step</a></li><li><a href="#the-iqm-backend">The iqm backend</a></li><li><a href="#the-qbraid-backend">The qbraid backend</a></li><li><a href="#the-qdmi-backend">The qdmi backend</a></li><li><a href="#the-qrmi-backend">The qrmi backend</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

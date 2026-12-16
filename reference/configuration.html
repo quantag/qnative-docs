@@ -50,7 +50,7 @@ a config only when one is given (<code>qarm_exec.py --qpu</code> or <code>--conf
 <tbody>
 <tr>
 <td><code>backend</code></td>
-<td><code>simulator</code>: exact simulation. <code>aer</code>: Qiskit Aer, sampled. <code>ibm</code>: IBM Quantum hardware. <code>preview</code>: the noise model of an IBM device (<code>qcpu_run.py</code>, <code>qarm_exec.py</code>). <code>qdmi</code>: a QDMI device (libqarm). <code>qrmi</code>: a QPU scheduled with QRMI (libqarm). <code>cudaq</code>: CUDA-Q (<code>qarm_exec.py</code>). libqarm also takes <code>exact</code></td>
+<td><code>simulator</code>: exact simulation. <code>aer</code>: Qiskit Aer, sampled. <code>ibm</code>: IBM Quantum hardware. <code>preview</code>: the noise model of an IBM device (<code>qcpu_run.py</code>, <code>qarm_exec.py</code>). <code>iqm</code>: an IQM quantum computer (libqarm). <code>qbraid</code>: a device of a qBraid account (libqarm). <code>qdmi</code>: a QDMI device (libqarm). <code>qrmi</code>: a QPU scheduled with QRMI (libqarm). <code>cudaq</code>: CUDA-Q (<code>qarm_exec.py</code>). libqarm also takes <code>exact</code></td>
 </tr>
 <tr>
 <td><code>mode</code></td>
@@ -129,6 +129,84 @@ a config only when one is given (<code>qarm_exec.py --qpu</code> or <code>--conf
 <td><code>cudaq</code></td>
 <td><code>target</code></td>
 <td>a CUDA-Q target, e.g. <code>nvidia</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="iqm"><code>iqm</code></h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td>the API token of the IQM Resonance dashboard, or <code>env:VAR</code> (default: the environment's <code>IQM_TOKEN</code>)</td>
+</tr>
+<tr>
+<td><code>device</code></td>
+<td>the quantum computer, by its alias on the server (<code>garnet</code>, <code>emerald</code>); may be left out when the server has one</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>the server (default <code>https://resonance.iqm.tech</code>)</td>
+</tr>
+<tr>
+<td><code>use_timeslot</code></td>
+<td><code>true</code>: the jobs go to the queue of a reserved timeslot</td>
+</tr>
+<tr>
+<td><code>hardware</code></td>
+<td><code>false</code> when the device is a simulator. By default it is quantum hardware: <code>QCAPS</code> reports it and <code>QRAND</code> vouches for its bytes</td>
+</tr>
+<tr>
+<td><code>poll_seconds</code>, <code>readout_mitigation</code></td>
+<td>as for <code>ibm</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="qbraid"><code>qbraid</code></h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td>the API key of the qBraid account, or <code>env:VAR</code> (default: the environment's <code>QBRAID_API_KEY</code>)</td>
+</tr>
+<tr>
+<td><code>device</code></td>
+<td>the device, by its qBraid resource name (<code>qbraid:qbraid:sim:qir-sv</code>, <code>aws:iqm:qpu:garnet</code>)</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>the API (default <code>https://api-v2.qbraid.com/api/v1</code>)</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>qasm3</code> or <code>qasm2</code>, where the device takes both (default <code>qasm3</code>)</td>
+</tr>
+<tr>
+<td><code>max_credits</code></td>
+<td>a job that would cost more credits by the price list is not sent (100 credits are 1 USD; default: no limit)</td>
+</tr>
+<tr>
+<td><code>bit_order</code></td>
+<td><code>lsb_first</code> for a device whose counts list bit 0 first (default <code>msb_first</code>)</td>
+</tr>
+<tr>
+<td><code>hardware</code></td>
+<td>by default a device whose name says QPU (<code>:qpu:</code>) is quantum hardware: <code>QCAPS</code> reports it and <code>QRAND</code> vouches for its bytes</td>
+</tr>
+<tr>
+<td><code>poll_seconds</code></td>
+<td>as for <code>ibm</code>. <code>readout_mitigation</code> is not available on <code>qbraid</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -373,7 +451,7 @@ a config only when one is given (<code>qarm_exec.py --qpu</code> or <code>--conf
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#configjson">config.json</a></li><li class="h3"><a href="#common-keys">Common keys</a></li><li class="h3"><a href="#backend-options">Backend options</a></li><li class="h3"><a href="#qdmi">qdmi</a></li><li class="h3"><a href="#qrmi">qrmi</a></li><li class="h3"><a href="#quantum-cpu-keys">Quantum-CPU keys</a></li><li><a href="#environment-variables">Environment variables</a></li><li class="h3"><a href="#qisa">QISA</a></li><li class="h3"><a href="#quantum-cpu-programs-built-with-qcpucc">Quantum CPU (programs built with qcpucc)</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#configjson">config.json</a></li><li class="h3"><a href="#common-keys">Common keys</a></li><li class="h3"><a href="#backend-options">Backend options</a></li><li class="h3"><a href="#iqm">iqm</a></li><li class="h3"><a href="#qbraid">qbraid</a></li><li class="h3"><a href="#qdmi">qdmi</a></li><li class="h3"><a href="#qrmi">qrmi</a></li><li class="h3"><a href="#quantum-cpu-keys">Quantum-CPU keys</a></li><li><a href="#environment-variables">Environment variables</a></li><li class="h3"><a href="#qisa">QISA</a></li><li class="h3"><a href="#quantum-cpu-programs-built-with-qcpucc">Quantum CPU (programs built with qcpucc)</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

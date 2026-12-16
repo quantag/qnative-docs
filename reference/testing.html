@@ -209,6 +209,14 @@ counts per outcome); it takes about an hour (<code>--quick</code> for less).</p>
 <td>QNative for ESP32, with ESP-IDF 5.5 and Espressif's QEMU: <code>qnative-esp32.zip</code> built (the component with the library for ESP32, ESP32 with PSRAM, ESP32-S3 and ESP32-C3, no sources), its projects built against it and run in QEMU: every function, 12 qubits in internal RAM and 17 with PSRAM, the refusals above the limits</td>
 </tr>
 <tr>
+<td><code>python3 -m tests.test_iqm</code></td>
+<td>the iqm backend against <code>tests/iqm_mock.py</code>, a stand-in for IQM Server with Garnet's 20 qubits: GHZ, routing, VQE with readout correction, the refusals; with <code>iqm-client</code> installed, every job is checked by IQM's own validation and IQM's client runs against the same stand-in</td>
+</tr>
+<tr>
+<td><code>python3 -m tests.test_qbraid</code></td>
+<td>the qbraid backend against <code>tests/qbraid_mock.py</code>, a stand-in for qBraid's REST API: GHZ, routing, VQE as batches and as a job per circuit, the price and <code>max_credits</code>, the refusals; with <code>qbraid-core</code> and <code>pyqasm</code> installed, every job and answer is checked by qBraid's own models and every program by pyqasm</td>
+</tr>
+<tr>
 <td><code>python3 -m tests.test_qrmi</code></td>
 <td>the qrmi backend through QRMI's own C library and the mock of IBM's API (<code>QRMI_LIBRARY</code>, or built with cargo)</td>
 </tr>
