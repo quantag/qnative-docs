@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debian and Ubuntu (apt) · QNative quantum computing docs</title>
+<meta name="description" content="QNative installs with apt from its own package repository, apt.qnative.site, and is updated with the rest of the system by apt upgrade. For Ubuntu 22.04 and…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/apt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="Debian and Ubuntu (apt) · QNative quantum computing docs">
+<meta property="og:description" content="QNative installs with apt from its own package repository, apt.qnative.site, and is updated with the rest of the system by apt upgrade. For Ubuntu 22.04 and…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/apt.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html" class="active" aria-current="page">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="debian-and-ubuntu-apt">Debian and Ubuntu (apt)</h1>
+<p>QNative installs with <code>apt</code> from its own package repository, <a href="https://apt.qnative.site" target="_blank" rel="noopener">apt.qnative.site</a>, and is
+updated with the rest of the system by <code>apt upgrade</code>. For Ubuntu 22.04 and later and Debian 12 and later, on x86-64
+and ARM64. The packages have the same files as the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">release</a>'s
+tarballs.</p>
+<h2 id="install">Install</h2>
+<pre><code>$ sudo install -d /etc/apt/keyrings
+$ sudo curl -fsSL -o /etc/apt/keyrings/qnative.gpg https://apt.qnative.site/qnative.gpg
+$ echo &quot;deb [signed-by=/etc/apt/keyrings/qnative.gpg] https://apt.qnative.site stable main&quot; | sudo tee /etc/apt/sources.list.d/qnative.list
+$ sudo apt update
+$ sudo apt install qnative
+$ qarm-run --info
+</code></pre>
+<p>The first three lines tell apt where the repository is and which key signs it; they are needed once.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>package</th>
+<th>what it installs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qnative</code></td>
+<td><code>qarm-cc</code> and <code>libqarm</code>: everything below except PostgreSQL</td>
+</tr>
+<tr>
+<td><code>qarm-cc</code></td>
+<td><a href="qarm-run.html"><code>qarm-cc</code> and <code>qarm-run</code></a>, with QEMU's emulators and the examples in <code>/usr/share/qarm/examples</code></td>
+</tr>
+<tr>
+<td><code>libqarm</code></td>
+<td><a href="libqarm.html">libqarm</a> as a shared library, its headers in <code>/usr/include/qarm</code>, and <code>qarm.pc</code> for pkg-config</td>
+</tr>
+<tr>
+<td><code>postgresql-15-qnative</code> ... <code>postgresql-19-qnative</code></td>
+<td>the <a href="postgres.html">PostgreSQL</a> extension for that major version of PostgreSQL</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-first-program">A first program</h2>
+<pre><code>$ qarm-cc /usr/share/qarm/examples/ghz.c -o ghz
+$ qarm-run ./ghz
+GHZ(5): 00000 1016, 11111 984, other 0 of 2000 shots (on the coprocessor)
+</code></pre>
+<p><code>qarm-cc</code> builds an AArch64 Linux program by default, and <code>qarm-run</code> runs it in the emulator, where its quantum
+instructions go to the quantum runtime. On an x86-64 machine this needs the AArch64 compiler, which
+<code>apt install qnative</code> brings (<code>gcc-aarch64-linux-gnu</code>). The rest is on the page
+<a href="qarm-run.html">qarm-run and qarm-cc</a>.</p>
+<h2 id="a-program-of-this-system-with-libqarm">A program of this system, with libqarm</h2>
+<p><code>libqarm</code> alone is enough for a program that runs directly, with no emulator:</p>
+<pre><code>$ sudo apt install libqarm gcc pkg-config
+$ cc prog.c -o prog $(pkg-config --cflags --libs qarm) -lm
+$ ./prog
+</code></pre>
+<p>or <code>qarm-cc --native prog.c -o prog</code>. The library's functions are on the page <a href="libqarm.html">libqarm</a>.</p>
+<h2 id="postgresql">PostgreSQL</h2>
+<p>Install the package for your server's major version, then create the extension in each database that should have
+the functions, as a superuser:</p>
+<pre><code>$ sudo apt install postgresql-17-qnative
+$ sudo -u postgres psql -c &quot;CREATE EXTENSION qnative&quot; -c &quot;SELECT * FROM qcounts('h 0; cx 0 1', 1000)&quot;
+</code></pre>
+<p>It goes into the PostgreSQL of Debian, Ubuntu or <a href="https://apt.postgresql.org" target="_blank" rel="noopener">apt.postgresql.org</a>, and into the
+official Docker image <code>postgres</code>. After an upgrade of the package, a database gets the new functions with
+<code>ALTER EXTENSION qnative UPDATE</code>. The functions are on the page <a href="postgres.html">PostgreSQL</a>.</p>
+<h2 id="updating-and-removing">Updating and removing</h2>
+<pre><code>$ sudo apt update &amp;&amp; sudo apt upgrade         # the latest release
+$ sudo apt remove qnative qarm-cc libqarm     # remove it
+$ sudo rm /etc/apt/sources.list.d/qnative.list /etc/apt/keyrings/qnative.gpg
+</code></pre>
+<p>The repository keeps the last five releases: <code>apt list -a qarm-cc</code> lists them, and
+<code>sudo apt install qarm-cc=&lt;version&gt; libqarm=&lt;version&gt;</code> installs a particular one.</p>
+<h2 id="what-to-know">What to know</h2>
+<ul>
+<li>The packages come under the <a href="../reference/license.html">QNative License</a>, like every release, not under a free-software
+  license; that is why they are in QNative's own repository and not in Debian's or Ubuntu's.</li>
+<li>QEMU's emulators in <code>qarm-cc</code> are unmodified and under the GPL-2.0; where their source is published is in
+  <code>/usr/share/doc/qarm/QEMU-LICENSE.md</code>.</li>
+<li>The oracle instructions (QSEARCH, QMIN, ...) need Python packages that apt does not install:
+  <code>python3 -m pip install qoracle lief capstone numpy</code>. <code>qarm-run --info</code> says whether they are found.</li>
+<li>A package for another system or language (Windows, macOS, Excel, C#, Java, ...) is not in this repository: see
+  <a href="overview.html">Runtimes</a>.</li>
+</ul></article>
+    <nav class="pager"><a class="prev" href="../runtimes/qarm-run.html"><span class="lbl">Previous</span>qarm-run and qarm-cc</a><a class="next" href="../runtimes/qarm-exec.html"><span class="lbl">Next</span>qarm_exec.py: the Python runtime</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install">Install</a></li><li><a href="#a-first-program">A first program</a></li><li><a href="#a-program-of-this-system-with-libqarm">A program of this system, with libqarm</a></li><li><a href="#postgresql">PostgreSQL</a></li><li><a href="#updating-and-removing">Updating and removing</a></li><li><a href="#what-to-know">What to know</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
