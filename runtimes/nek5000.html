@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nek5000 · QNative quantum computing docs</title>
+<meta name="description" content="An initial perturbation made of numbers measured on qubits, for Nek5000. The case shear is two shear layers in a periodic box; what sets them rolling up is a…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/nek5000.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="Nek5000 · QNative quantum computing docs">
+<meta property="og:description" content="An initial perturbation made of numbers measured on qubits, for Nek5000. The case shear is two shear layers in a periodic box; what sets them rolling up is a…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/nek5000.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html" class="active" aria-current="page">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="nek5000">Nek5000</h1>
+<p>An initial perturbation made of numbers measured on qubits, for Nek5000. The case <code>shear</code> is two shear layers in a
+periodic box; what sets them rolling up is a small cross-stream velocity of 8 waves whose amplitudes and phases come
+from <a href="../functions/qrand.html"><code>QRAND</code></a>. The module <code>qnative_scientific</code> gives the numbers to the case's Fortran:</p>
+<pre><code class="language-fortran">      subroutine usrdat3
+      use qnative_scientific
+      ...
+      if (nid.eq.0) call qns_random(r, ok, message=msg)       ! rank 0 draws 16 numbers
+      call bcast(r, 16*wdsize)                                ! and sends them to the other ranks
+</code></pre>
+<p>What it is for: <a href="scientific.html#what-it-is-for">Scientific tools</a>.</p>
+<h2 id="the-case-shear">The case shear</h2>
+<p><code>nek5000/shear</code>: a box of 16 x 16 spectral elements of order 7, periodic both ways, viscosity 1e-4, 1500 steps of
+0.001. Rank 0 draws the numbers, so a run on many processes still makes one job on a quantum computer.</p>
+<p>For Nek5000 v19 with its tools <code>genbox</code> and <code>genmap</code> built (<code>cd tools &amp;&amp; ./maketools genbox genmap</code>), MPI, and the
+package unpacked (<a href="scientific.html#install">Install</a>):</p>
+<pre><code>$ cd qnative-scientific/nek5000/shear
+$ NEK5000=/path/to/Nek5000 ./build.sh
+$ mpirun -np 4 ./nek5000
+ QNative: 16 numbers measured on qubits:
+    0.952130    0.057019    0.935845    0.403592
+ ...
+ cross-stream energy:    100   1.00000E-01   6.73987E-04
+ cross-stream energy:    200   2.00000E-01   8.34222E-04
+</code></pre>
+<p><code>build.sh</code> makes the mesh (<code>genbox</code>, <code>genmap</code>) and compiles the case with <code>makenek</code>, the module and its C part with
+it (<code>makefile_usr.inc</code>). The backend is the one <code>QNATIVE_BACKEND</code> names, else <code>exact</code>:
+<code>QNATIVE_BACKEND=ibm mpirun -np 4 ./nek5000</code> measures the numbers on IBM Quantum hardware. The cross-stream energy
+grows as the layers roll up; the vorticity is written as the temperature field, for ParaView or VisIt.</p>
+<h2 id="in-your-own-case">In your own case</h2>
+<ol>
+<li>Copy <code>makefile_usr.inc</code> of the case into yours, and set <code>USR</code> and <code>USR_LFLAGS</code> as <code>build.sh</code> does.</li>
+<li>In the <code>.usr</code> file, <code>use qnative_scientific</code> in the routine that needs numbers or a solve:
+   <code>qns_random(r, ok)</code>, <code>qns_solve(a, b, x, ok)</code> (<a href="scientific.html#the-fortran-interface">the Fortran interface</a>).</li>
+<li>Draw on one rank and broadcast, as <code>usrdat3</code> above does: each rank drawing its own numbers would give each part of
+   the mesh a different perturbation, and send a job from each rank.</li>
+</ol></article>
+    <nav class="pager"><a class="prev" href="../runtimes/openlb.html"><span class="lbl">Previous</span>OpenLB</a><a class="next" href="../runtimes/webassembly.html"><span class="lbl">Next</span>WebAssembly: browsers and Node.js</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-case-shear">The case shear</a></li><li><a href="#in-your-own-case">In your own case</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

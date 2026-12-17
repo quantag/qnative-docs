@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SU2 · QNative quantum computing docs</title>
+<meta name="description" content="An inflow with fluctuations made of numbers measured on qubits, through SU2&#x27;s Python wrapper. su2/channel.py runs the channel of channel.cfg time step by time…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/su2.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="SU2 · QNative quantum computing docs">
+<meta property="og:description" content="An inflow with fluctuations made of numbers measured on qubits, through SU2&#x27;s Python wrapper. su2/channel.py runs the channel of channel.cfg time step by time…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/su2.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html" class="active" aria-current="page">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="su2">SU2</h1>
+<p>An inflow with fluctuations made of numbers measured on qubits, through SU2's Python wrapper. <code>su2/channel.py</code> runs
+the channel of <code>channel.cfg</code> time step by time step; before each step it sets the velocity at each node of the
+inlet: the parabolic profile of a mean speed of 1 m/s, times 1 + a (2r - 1), where r comes from
+<a href="../functions/qrand.html"><code>QRAND</code></a> and a is the amplitude (0.1).</p>
+<pre><code class="language-python">import pysu2
+import qnative
+
+driver = pysu2.CSinglezoneDriver(&quot;channel.cfg&quot;, 1, comm)
+inlet = driver.GetMarkerIndices()[&quot;x_minus&quot;]
+r = qnative.random(driver.GetNumberMarkerNodes(inlet), backend=&quot;ibm&quot;)    # measured on IBM Quantum hardware
+...
+driver.SetMarkerCustomInletFlowVar1(inlet, node, speed)                    # the velocity at one inlet node
+driver.BoundaryConditionsUpdate()
+</code></pre>
+<p>The same way sets any boundary that SU2's wrapper exposes per node: inlet temperatures, heat fluxes, sources. What
+it is for: <a href="scientific.html#what-it-is-for">Scientific tools</a>.</p>
+<h2 id="install">Install</h2>
+<p>SU2 8.x built with its Python wrapper and MPI (<code>./meson.py setup build -Denable-pywrapper=true</code>, then
+<code>./ninja -C build install</code>), with its <code>bin</code> folder on <code>PYTHONPATH</code>; and QNative for Python:</p>
+<pre><code>$ pip install qnative
+</code></pre>
+<p>The package <code>qnative-scientific</code> (<a href="scientific.html#install">Install</a>) has the case in its folder <code>su2</code>.</p>
+<h2 id="the-case-channel">The case channel</h2>
+<p><code>su2/channel.cfg</code>: an incompressible laminar channel, 4 m x 1 m on a mesh of 41 x 17 nodes that SU2 makes itself
+(<code>MESH_FORMAT= RECTANGLE</code>), a density of 1 and a viscosity of 0.01 (Re = 100), 60 time steps of 0.05 s.</p>
+<pre><code>$ cd qnative-scientific/su2
+$ python3 channel.py
+QNative for Python 1.5 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
+1020 numbers measured on qubits for 17 inlet nodes and 60 time steps
+...
+------------------------- Exit Success (SU2_CFD) ------------------------
+</code></pre>
+<p>All the numbers are drawn before the run, at most 4096 in one call: on a quantum computer the run above is one job.
+<code>Avg_Massflow</code> in the output follows the inflow's fluctuations; <code>channel.vtu</code> and the restart files are written
+every 10 steps.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>option</th>
+<th>what it is</th>
+<th>left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--backend</code></td>
+<td><code>exact</code>, <code>simulator</code>, <code>ibm</code> or <code>qdmi</code></td>
+<td><code>QNATIVE_BACKEND</code>, else <code>exact</code></td>
+</tr>
+<tr>
+<td><code>--amplitude</code></td>
+<td>the fluctuation, a share of the local speed</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td><code>--config</code></td>
+<td>the SU2 configuration</td>
+<td><code>channel.cfg</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>With MPI, <code>mpirun -n 4 python3 channel.py</code> runs SU2 on four processes: the first draws all the numbers and sends each
+process those of its own inlet nodes, so the run still makes one set of jobs.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/openfoam.html"><span class="lbl">Previous</span>OpenFOAM</a><a class="next" href="../runtimes/code-saturne.html"><span class="lbl">Next</span>Code_Saturne</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install">Install</a></li><li><a href="#the-case-channel">The case channel</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

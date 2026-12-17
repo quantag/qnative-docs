@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific tools: CFD codes · QNative quantum computing docs</title>
+<meta name="description" content="QNative inside six open-source CFD codes: OpenFOAM, SU2, Code_Saturne, Elmer, OpenLB and Nek5000. Each one gets QNative through its own way of adding code (a…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/scientific.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="Scientific tools: CFD codes · QNative quantum computing docs">
+<meta property="og:description" content="QNative inside six open-source CFD codes: OpenFOAM, SU2, Code_Saturne, Elmer, OpenLB and Nek5000. Each one gets QNative through its own way of adding code (a…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/scientific.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html" class="active" aria-current="page">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="scientific-tools-cfd-codes">Scientific tools: CFD codes</h1>
+<p>QNative inside six open-source CFD codes: <a href="openfoam.html">OpenFOAM</a>, <a href="su2.html">SU2</a>, <a href="code-saturne.html">Code_Saturne</a>,
+<a href="elmer.html">Elmer</a>, <a href="openlb.html">OpenLB</a> and <a href="nek5000.html">Nek5000</a>. Each one gets QNative through its own way of
+adding code (a linear solver chosen in OpenFOAM's <code>fvSolution</code>, a user function in Elmer's <code>.sif</code> file, a Python
+script around SU2, ...), and each comes with a small case that runs as it is.</p>
+<p>Two things go between the code and the quantum computer:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>what it does</th>
+<th>in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a quantum linear solver</td>
+<td>solves a field's linear system <code>A x = b</code> with the variational quantum linear solver (VQLS): the unknowns become the amplitudes of up to 5 qubits</td>
+<td>OpenFOAM, Code_Saturne, Elmer</td>
+</tr>
+<tr>
+<td>quantum random numbers</td>
+<td>numbers from 0 to 1 made of measured qubits, for inflow fluctuations, initial perturbations and random geometry</td>
+<td>SU2, OpenLB, Nek5000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both run on QNative's backends: <code>exact</code> (the default) and <code>simulator</code> on this computer, <code>ibm</code> on IBM Quantum
+hardware and <code>qdmi</code> on a device behind QDMI (<a href="backends.html">Backends</a>).</p>
+<h2 id="what-it-is-for">What it is for</h2>
+<p>These are bridges for trying quantum methods inside real CFD workflows: in a course, in a paper, or to run a
+solver step on a quantum computer and compare it with the classical one. They do not make a simulation faster. A
+system of 32 unknowns is the most that 5 qubits hold, and a classical solver does it in microseconds; on the
+<code>exact</code> and <code>simulator</code> backends the quantum algorithm is itself simulated on this computer. The cases are small for
+that reason: 32 cells or nodes for the solver, any size for random numbers.</p>
+<h2 id="install">Install</h2>
+<p>The package is
+<a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-scientific-linux-x86_64.tar.gz" target="_blank" rel="noopener">qnative-scientific-linux-x86_64.tar.gz</a>
+(or <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-scientific-linux-aarch64.tar.gz" target="_blank" rel="noopener">-linux-aarch64</a>
+for ARM64) from the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a>. It is for Linux
+with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, RHEL 10 and newer); on Windows, use it in WSL.</p>
+<pre><code>$ curl -fsSL https://github.com/quantag/qnative-releases/releases/latest/download/qnative-scientific-linux-x86_64.tar.gz | tar xz
+$ export QNATIVE=$PWD/qnative-scientific
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>folder</th>
+<th>what is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>include</code>, <code>src</code>, <code>lib</code></td>
+<td>the C and Fortran interface below, and the library it runs on</td>
+</tr>
+<tr>
+<td><code>openfoam</code></td>
+<td>the linear solver <code>qnative</code> for OpenFOAM, and the case <code>plate</code></td>
+</tr>
+<tr>
+<td><code>code_saturne</code></td>
+<td>the linear solver for Code_Saturne, and the case <code>rod</code></td>
+</tr>
+<tr>
+<td><code>elmer</code></td>
+<td>the linear solver for Elmer, and the case <code>fin</code></td>
+</tr>
+<tr>
+<td><code>su2</code></td>
+<td><code>channel.py</code>, an inflow with quantum fluctuations through SU2's Python wrapper</td>
+</tr>
+<tr>
+<td><code>openlb</code></td>
+<td><code>qnative_openlb.h</code>, and the case <code>porous2d</code>: a porous medium drawn from quantum numbers</td>
+</tr>
+<tr>
+<td><code>nek5000</code></td>
+<td>the case <code>shear</code>: two shear layers set off by a quantum perturbation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each code's part is built with the code's own tools on your computer, against the version you have.</p>
+<h2 id="the-backend">The backend</h2>
+<p>A part that names no backend takes the environment variable <code>QNATIVE_BACKEND</code>, and <code>exact</code> when it is not set. So
+one case runs on the simulator or on a quantum computer with no change to its files:</p>
+<pre><code>$ QNATIVE_BACKEND=simulator laplacianFoam
+$ QNATIVE_BACKEND=ibm QARM_CONFIG=$HOME/config.json ElmerSolver fin.sif
+</code></pre>
+<p><code>ibm</code> and <code>qdmi</code> need a <code>config.json</code> with the account and the device, named by <code>QARM_CONFIG</code>
+(<a href="../reference/configuration.html">configuration</a>). Nothing is sent to a quantum computer unless the backend says so.</p>
+<h2 id="the-quantum-linear-solver">The quantum linear solver</h2>
+<p>VQLS finds the state of the qubits whose amplitudes point along the solution x. The matrix becomes a Hamiltonian
+whose lowest state is that direction, and <a href="../functions/qvqe.html"><code>QVQE</code></a> finds it; the length of x is then fitted to
+b. A system of n unknowns takes the qubits of the next power of two (n = 9 to 16: 4 qubits).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>backend</th>
+<th>what happens</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exact</code></td>
+<td>the energies are computed exactly and the optimizer has exact gradients; the solve is repeated on the residual (<code>A d = b - A x</code>, then <code>x + d</code>) until it is below 1e-10</td>
+<td>the classical solution to about 1e-10, up to 32 unknowns</td>
+</tr>
+<tr>
+<td><code>simulator</code></td>
+<td>the energies are measured with shots, the optimizer is SPSA; refined in the same way</td>
+<td>close for a few unknowns (up to about 8); rough beyond</td>
+</tr>
+<tr>
+<td><code>ibm</code>, <code>qdmi</code></td>
+<td>each optimizer step is a job on the device; one solve, no refinement; the step count must be given</td>
+<td>what the device's noise allows</td>
+</tr>
+</tbody>
+</table></div>
+<p>On a device a solve takes many jobs: every step of the optimizer is one. Give the steps (<code>iterations</code>) yourself, and
+start with a system of 2 to 4 unknowns.</p>
+<p>The solver takes one process: a case run on several MPI processes stops with a message. A field of more than 32
+unknowns stops with a message too, naming the limit.</p>
+<h2 id="the-c-interface">The C interface</h2>
+<p><code>include/qnative_scientific.h</code>, for any C or C++ program:</p>
+<pre><code class="language-c">#include &quot;qnative_scientific.h&quot;
+
+double a[9] = {4, -1, 0,  -1, 4, -1,  0, -1, 4};      /* A, row by row */
+double b[3] = {1, 2, 3}, x[3];
+qns_info info;
+char why[600];
+if (!qns_solve(3, a, b, x, &quot;exact&quot;, 0, &amp;info, why, sizeof why))
+    printf(&quot;%s\n&quot;, why);
+printf(&quot;%g %g %g on %d qubits\n&quot;, x[0], x[1], x[2], info.qubits);   /* 0.4643 0.8571 0.9643 on 2 qubits */
+
+double r[100];
+qns_random(100, r, NULL, why, sizeof why);                          /* 100 numbers from measured qubits */
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>function</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qns_solve(n, a, b, x, backend, iterations, info, error, len)</code></td>
+<td>x from A x = b; A is n x n, row by row; n from 1 to 32</td>
+</tr>
+<tr>
+<td><code>qns_solve_csr(n, row_start, column, value, base, b, x, ...)</code></td>
+<td>the same with A in compressed sparse rows, numbered from 0 or 1</td>
+</tr>
+<tr>
+<td><code>qns_random(count, out, backend, error, len)</code></td>
+<td><code>count</code> numbers from 0 to 1</td>
+</tr>
+<tr>
+<td><code>qns_version()</code></td>
+<td>what is loaded, and the backend</td>
+</tr>
+<tr>
+<td><code>qns_host(name)</code></td>
+<td>the program's name in that text</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>backend</code> is <code>NULL</code> for <code>QNATIVE_BACKEND</code> (else <code>exact</code>); <code>iterations</code> is 0 for the optimizer's default and must be
+given on <code>ibm</code> and <code>qdmi</code>. A function returns 1, or 0 with the reason in <code>error</code>. <code>info</code> says what a solve did: its
+qubits, Pauli terms, parameters, solves and the residual <code>|A x - b| / |b|</code>.</p>
+<p>Compile <code>src/qnative_scientific.c</code> with the program and link the library:</p>
+<pre><code>$ cc -I$QNATIVE/include program.c $QNATIVE/src/qnative_scientific.c -L$QNATIVE/lib -lqarm -Wl,-rpath,$QNATIVE/lib -lm
+</code></pre>
+<h2 id="the-fortran-interface">The Fortran interface</h2>
+<p><code>src/qnative_scientific.f90</code> is the module <code>qnative_scientific</code> (Fortran 2003). A is an ordinary Fortran array:</p>
+<pre><code class="language-fortran">use qnative_scientific
+real(8) :: a(3, 3), b(3), x(3), r(100), residual
+logical :: ok
+character(len=300) :: message
+
+call qns_solve(a, b, x, ok, residual=residual)
+call qns_solve(a, b, x, ok, backend='simulator', iterations=200, message=message)
+call qns_random(r, ok)
+print *, qns_version()
+</code></pre>
+<p>Compile the module with the program, and <code>src/qnative_scientific.c</code> with a C compiler:</p>
+<pre><code>$ gfortran -c $QNATIVE/src/qnative_scientific.f90
+$ cc -c -I$QNATIVE/include $QNATIVE/src/qnative_scientific.c -o qns.o
+$ gfortran program.f90 qnative_scientific.o qns.o -L$QNATIVE/lib -lqarm -Wl,-rpath,$QNATIVE/lib
+</code></pre>
+<h2 id="the-codes">The codes</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>code</th>
+<th>version it is made for</th>
+<th>what QNative does there</th>
+<th>page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenFOAM</td>
+<td>v2412 (openfoam.com)</td>
+<td>the linear solver <code>qnative</code>, chosen per field in <code>fvSolution</code></td>
+<td><a href="openfoam.html">OpenFOAM</a></td>
+</tr>
+<tr>
+<td>Code_Saturne</td>
+<td>9.0</td>
+<td>the linear solver of a field, set in <code>cs_user_linear_solvers</code></td>
+<td><a href="code-saturne.html">Code_Saturne</a></td>
+</tr>
+<tr>
+<td>Elmer</td>
+<td>26.2</td>
+<td>the linear solver of a solver section, through <code>Before Linsolve</code></td>
+<td><a href="elmer.html">Elmer</a></td>
+</tr>
+<tr>
+<td>SU2</td>
+<td>8.x, with its Python wrapper</td>
+<td>the inflow, node by node and step by step</td>
+<td><a href="su2.html">SU2</a></td>
+</tr>
+<tr>
+<td>OpenLB</td>
+<td>1.9</td>
+<td>a porous medium drawn from quantum numbers</td>
+<td><a href="openlb.html">OpenLB</a></td>
+</tr>
+<tr>
+<td>Nek5000</td>
+<td>v19</td>
+<td>the initial perturbation of a flow</td>
+<td><a href="nek5000.html">Nek5000</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>QNative's part of each is under the Apache License 2.0, as source: it is compiled against the code you have, and
+the code keeps its own license. The library in <code>lib</code> is under the QNative License (<a href="../reference/license.html">License</a>).</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/go.html"><span class="lbl">Previous</span>Go</a><a class="next" href="../runtimes/matlab.html"><span class="lbl">Next</span>MATLAB</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-it-is-for">What it is for</a></li><li><a href="#install">Install</a></li><li><a href="#the-backend">The backend</a></li><li><a href="#the-quantum-linear-solver">The quantum linear solver</a></li><li><a href="#the-c-interface">The C interface</a></li><li><a href="#the-fortran-interface">The Fortran interface</a></li><li><a href="#the-codes">The codes</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

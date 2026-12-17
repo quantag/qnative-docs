@@ -54,7 +54,14 @@
   <url><loc>https://docs.qnative.site/runtimes/java.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/rust.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/go.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/scientific.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/matlab.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/openfoam.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/su2.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/code-saturne.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/elmer.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/openlb.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/nek5000.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/webassembly.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/android.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/ios.html</loc></url>

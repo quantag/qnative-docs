@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenLB · QNative quantum computing docs</title>
+<meta name="description" content="Random geometry from numbers measured on qubits, for OpenLB&#x27;s lattice Boltzmann flows. openlb/qnative_openlb.h is one C++ header: qnative::random gives…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/openlb.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="OpenLB · QNative quantum computing docs">
+<meta property="og:description" content="Random geometry from numbers measured on qubits, for OpenLB&#x27;s lattice Boltzmann flows. openlb/qnative_openlb.h is one C++ header: qnative::random gives…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/openlb.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html" class="active" aria-current="page">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="openlb">OpenLB</h1>
+<p>Random geometry from numbers measured on qubits, for OpenLB's lattice Boltzmann flows. <code>openlb/qnative_openlb.h</code> is
+one C++ header: <code>qnative::random</code> gives numbers from 0 to 1 made by <a href="../functions/qrand.html"><code>QRAND</code></a>, and
+<code>qnative::grains</code> draws a porous medium from them: circles that do not touch, their places and sizes measured on
+qubits.</p>
+<pre><code class="language-cpp">#include &quot;qnative_openlb.h&quot;
+
+// 14 grains in the box from (0.5, 0.02) to (1.5, 0.48), radii from 0.03 to 0.07, measured on IBM Quantum hardware
+auto grains = qnative::grains(14, {0.5, 0.02}, {1.5, 0.48}, 0.03, 0.07, &quot;ibm&quot;);
+for (const auto&amp; g : grains) {
+    std::shared_ptr&lt;IndicatorF2D&lt;T&gt;&gt; circle = std::make_shared&lt;IndicatorCircle2D&lt;T&gt;&gt;(Vector&lt;T, 2&gt;{g.x, g.y}, g.r);
+    geometry.rename(1, 5, circle);                       // the grain becomes solid: material 5
+}
+</code></pre>
+<p>The header also has <code>qnative::solve</code>, the quantum linear solver for a small system (<a href="scientific.html#the-quantum-linear-solver">Scientific tools</a>).
+What it is for: <a href="scientific.html#what-it-is-for">Scientific tools</a>.</p>
+<h2 id="the-case-porous2d">The case porous2d</h2>
+<p><code>openlb/porous2d</code>: a channel 2 m x 0.5 m with a porous section in its middle, 14 grains drawn from qubits, a
+laminar flow through it (Re = 10) for 100 s, and the section's permeability from Darcy's law. Each run draws a new
+medium.</p>
+<p>For OpenLB 1.9, built (<code>make</code> in its folder), and the package unpacked (<a href="scientific.html#install">Install</a>):</p>
+<pre><code>$ cd qnative-scientific/openlb/porous2d
+$ make OLB_ROOT=/path/to/olb-1.9.0
+$ ./porous2d
+[porous2d] 14 grains from numbers measured on qubits:
+[porous2d]   x 0.801664  y 0.351687  r 0.0556665
+...
+[porous2d] porosity 0.742855, pressure drop 0.0433856 Pa, permeability 0.000368786 m^2
+</code></pre>
+<p><code>./porous2d ibm</code> draws the grains on IBM Quantum hardware (<code>QARM_CONFIG</code> names the <code>config.json</code>); with no argument
+the backend is <code>QNATIVE_BACKEND</code>, else <code>exact</code>. The flow is written to <code>tmp/vtkData</code> for ParaView.</p>
+<h2 id="the-functions">The functions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>C++</th>
+<th>what it returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qnative::random(count, backend)</code></td>
+<td><code>count</code> numbers from 0 to 1, a <code>std::vector&lt;double&gt;</code></td>
+</tr>
+<tr>
+<td><code>qnative::grains(count, low, high, rmin, rmax, backend)</code></td>
+<td>up to <code>count</code> circles <code>{x, y, r}</code> inside the box, none touching another; a place that does not fit is drawn again, up to 200 times for each grain</td>
+</tr>
+<tr>
+<td><code>qnative::solve(a, b, backend, iterations, info)</code></td>
+<td>x from A x = b (A n x n, row by row, n up to 32)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A call that cannot run throws <code>std::runtime_error</code> with the reason. On a quantum computer each call of <code>random</code> is
+one job; <code>grains</code> draws its numbers in batches of 3 x count + 30.</p>
+<p>The Makefile of <code>porous2d</code> shows how to build any OpenLB program with the header: QNative's <code>include</code> and <code>openlb</code>
+folders on the include path, <code>src/qnative_scientific.c</code> compiled, and the library linked.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/elmer.html"><span class="lbl">Previous</span>Elmer</a><a class="next" href="../runtimes/nek5000.html"><span class="lbl">Next</span>Nek5000</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-case-porous2d">The case porous2d</a></li><li><a href="#the-functions">The functions</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFOAM · QNative quantum computing docs</title>
+<meta name="description" content="A quantum linear solver for OpenFOAM: qnative, chosen for a field in system/fvSolution like PCG or GAMG. Each time OpenFOAM solves that field&#x27;s matrix, the…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/openfoam.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="OpenFOAM · QNative quantum computing docs">
+<meta property="og:description" content="A quantum linear solver for OpenFOAM: qnative, chosen for a field in system/fvSolution like PCG or GAMG. Each time OpenFOAM solves that field&#x27;s matrix, the…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/openfoam.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html" class="active" aria-current="page">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="openfoam">OpenFOAM</h1>
+<p>A quantum linear solver for OpenFOAM: <code>qnative</code>, chosen for a field in <code>system/fvSolution</code> like <code>PCG</code> or <code>GAMG</code>.
+Each time OpenFOAM solves that field's matrix, the system goes to the variational quantum linear solver on one of
+QNative's backends, and the solution comes back into the field. Everything else in the case stays as it is.</p>
+<pre><code>T
+{
+    solver      qnative;        // the quantum linear solver: meshes of up to 32 cells
+    backend     exact;          // exact or simulator on this computer; ibm or qdmi on a quantum computer
+    iterations  0;              // the optimizer's steps: 0 for the default (needed on ibm and qdmi)
+    tolerance   1e-06;
+    relTol      0;
+}
+</code></pre>
+<p>The solver is for meshes of up to 32 cells (5 qubits) and one process. What it is for, and what each backend gives:
+<a href="scientific.html#what-it-is-for">Scientific tools</a>.</p>
+<h2 id="build">Build</h2>
+<p>For OpenFOAM v2412 from openfoam.com, with its environment loaded (<code>source /usr/lib/openfoam/openfoam2412/etc/bashrc</code>,
+or the <code>openfoam2412</code> shell), and the package unpacked (<a href="scientific.html#install">Install</a>):</p>
+<pre><code>$ cd qnative-scientific/openfoam
+$ wmake libso
+</code></pre>
+<p>This writes <code>libqnativeFoam.so</code> into <code>$FOAM_USER_LIBBIN</code>. A case loads it with a line in <code>system/controlDict</code>:</p>
+<pre><code>libs            (qnativeFoam);
+</code></pre>
+<h2 id="the-case-plate">The case plate</h2>
+<p><code>openfoam/plate</code>: heat in a plate of 8 x 4 cells, 0.2 m x 0.1 m, its left side at 400 K and its right side at 300 K,
+solved by <code>laplacianFoam</code> for 200 s in steps of 10 s. Each step solves the temperature's 32 unknowns on 5 qubits.</p>
+<pre><code>$ cp -r qnative-scientific/openfoam/plate . &amp;&amp; cd plate
+$ blockMesh
+$ laplacianFoam
+...
+Time = 200
+
+qnative:  Solving for T, Initial residual = 0.008350806646, Final residual = 1.525337317e-10, No Iterations 1
+</code></pre>
+<p>With <code>solver PCG; preconditioner DIC;</code> in place of <code>qnative</code> the case gives the same temperatures. With
+<code>QNATIVE_BACKEND=simulator laplacianFoam</code> (and no <code>backend</code> line) each solve is measured with shots.</p>
+<h2 id="the-settings">The settings</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>keyword</th>
+<th>what it is</th>
+<th>left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solver</code></td>
+<td><code>qnative</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td><code>exact</code>, <code>simulator</code>, <code>ibm</code> or <code>qdmi</code></td>
+<td><code>QNATIVE_BACKEND</code>, else <code>exact</code></td>
+</tr>
+<tr>
+<td><code>iterations</code></td>
+<td>the optimizer's steps; on <code>ibm</code> and <code>qdmi</code> each step is a job</td>
+<td>0: the default (300 on <code>exact</code>, 200 on <code>simulator</code>)</td>
+</tr>
+<tr>
+<td><code>tolerance</code>, <code>relTol</code></td>
+<td>as for any OpenFOAM solver: when the residual is already below them, the system is not solved</td>
+<td></td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>2 also prints the qubits, Pauli terms and parameters of each solve</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The residuals in the log are OpenFOAM's own, before and after: the field's matrix with QNative's solution put in.
+The solver works for symmetric and asymmetric matrices, and with cyclic patches.</p>
+<h2 id="when-it-stops">When it stops</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>message</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T has 128 cells; the quantum solver takes up to 32 unknowns (5 qubits)</code></td>
+<td>the mesh is too fine: make it 32 cells or fewer</td>
+</tr>
+<tr>
+<td><code>T is solved in parallel; the quantum solver takes the whole system</code></td>
+<td>run the case on one process, without <code>-parallel</code></td>
+</tr>
+<tr>
+<td><code>backend "..."</code></td>
+<td>the backend is not one of the four, or <code>QARM_CONFIG</code> names no usable device</td>
+</tr>
+<tr>
+<td><code>QVQE on ibm sends one job for each iteration: give the iterations</code></td>
+<td>set <code>iterations</code> for <code>ibm</code> and <code>qdmi</code></td>
+</tr>
+</tbody>
+</table></div></article>
+    <nav class="pager"><a class="prev" href="../runtimes/matlab.html"><span class="lbl">Previous</span>MATLAB</a><a class="next" href="../runtimes/su2.html"><span class="lbl">Next</span>SU2</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#build">Build</a></li><li><a href="#the-case-plate">The case plate</a></li><li><a href="#the-settings">The settings</a></li><li><a href="#when-it-stops">When it stops</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
