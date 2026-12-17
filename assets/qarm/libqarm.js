@@ -349,10 +349,14 @@ export class Library {
   /** QRESULT: the result of a job that QCOUNTS sent to IBM with a ticket. The module has no ibm backend, so it has
    *  no tickets and the call is refused; it is here so that the module has every QNative function. */
   QRESULT(ticket, outcomes, again) { return this.call("QRESULT", ticket, outcomes, again); }
+  /** QLATTICE: a lattice model's Hamiltonian, [[pauli, coefficient], ...]. model: ising, heisenberg, xy or hubbard;
+   *  lattice: the sites of a chain, "4x3", or bonds [[0, 1], [1, 2], ...]; parameters: "J=1 h=0.5"; options: words
+   *  (periodic, info, "ansatz 2": the circuit for QVQE, an observable such as magnetization) */
+  QLATTICE(model, lattice, parameters, options) { return this.call("QLATTICE", model, lattice, parameters, options); }
 }
 
 /** The QNative functions, in the order of bindings/core's enum (QN_F_NATIVE, ...). */
-export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT"];
+export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE"];
 
 /** A Hamiltonian and an ansatz loaded on the backend; close() frees it. */
 export class VQE {

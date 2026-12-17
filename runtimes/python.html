@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python · QNative quantum computing docs</title>
+<meta name="description" content="Quantum functions for Python, with nothing else to install: solve yes/no optimization problems with QAOA, find the lowest energy of a molecule from its atoms…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/python.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="Python · QNative quantum computing docs">
+<meta property="og:description" content="Quantum functions for Python, with nothing else to install: solve yes/no optimization problems with QAOA, find the lowest energy of a molecule from its atoms…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/python.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html" class="active" aria-current="page">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="python">Python</h1>
+<p>Quantum functions for Python, with nothing else to install: solve yes/no optimization problems with QAOA, find the
+lowest energy of a molecule from its atoms, evolve a quantum system in time, and run quantum circuits. They are the
+functions of QNative's Excel add-in, PostgreSQL extension, C#, Java, Rust and Go packages, with the same arguments
+and the same results: an exact simulator of a quantum computer on this computer, or IBM Quantum hardware.</p>
+<pre><code>pip install qnative
+</code></pre>
+<p>The package is on <a href="https://pypi.org/project/qnative/" target="_blank" rel="noopener">PyPI</a> and, as a wheel for each system
+(<code>qnative-&lt;version&gt;-py3-none-&lt;system&gt;.whl</code>), on each release (from v1.18.0). It has no dependencies: no NumPy, no
+Qiskit.</p>
+<pre><code class="language-python">import qnative
+
+# a Bell pair, measured 1000 times
+qnative.counts(&quot;h 0; cx 0 1&quot;, 1000)            # {'00': 507, '11': 493}
+
+# four projects with values 5, 4, 3, 6, and the team can do exactly two: which two?
+projects = [&quot;Website&quot;, &quot;App&quot;, &quot;Training&quot;, &quot;Shop&quot;]
+value = [5, 4, 3, 6]
+cost = [(i, i, -value[i] - 30) for i in range(4)]                        # a project earns its value
+cost += [(i, j, 20) for i in range(4) for j in range(i + 1, 4)]          # with -30 above: &quot;exactly two&quot;
+best = qnative.qaoa(cost)
+best.chosen(projects)                          # ['Website', 'Shop']
+</code></pre>
+<p>A molecule needs only its atoms: <a href="../functions/qmolecule.html"><code>QMOLECULE</code></a> does the chemistry.</p>
+<pre><code class="language-python">water = qnative.molecule(&quot;O 0 0 0.1173; H 0 0.7572 -0.4692; H 0 -0.7572 -0.4692&quot;, active=(4, 4))   # 8 qubits
+v = qnative.vqe(water.hamiltonian, water.uccsd())
+v.energy                                       # -74.970454 Ha; water.hartree_fock: -74.963023
+</code></pre>
+<h2 id="the-functions">The functions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Python</th>
+<th>QNative function</th>
+<th>returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qnative.qaoa(cost)</code></td>
+<td><a href="../functions/qaoa.html"><code>QAOA</code></a></td>
+<td>the bits with the lowest cost: <code>bits</code>, <code>cost</code>, <code>share</code>, <code>mean</code>, <code>ones</code>, <code>chosen(items)</code></td>
+</tr>
+<tr>
+<td><code>qnative.anneal(cost)</code></td>
+<td><a href="../functions/qanneal.html"><code>QANNEAL</code></a></td>
+<td>the same, by annealing</td>
+</tr>
+<tr>
+<td><code>qnative.molecule(atoms)</code></td>
+<td><a href="../functions/qmolecule.html"><code>QMOLECULE</code></a></td>
+<td>a molecule from its atoms: <code>hamiltonian</code>, <code>hartree_fock</code>, the active space, <code>uccsd()</code></td>
+</tr>
+<tr>
+<td><code>qnative.uccsd(electrons, orbitals)</code></td>
+<td><a href="../functions/quccsd.html"><code>QUCCSD</code></a></td>
+<td>the UCCSD ansatz for a molecule</td>
+</tr>
+<tr>
+<td><code>qnative.vqe(hamiltonian, ansatz)</code></td>
+<td><a href="../functions/qvqe.html"><code>QVQE</code></a></td>
+<td>the lowest <code>energy</code> and its <code>parameters</code></td>
+</tr>
+<tr>
+<td><code>qnative.energy(hamiltonian, ansatz, parameters)</code></td>
+<td><a href="../functions/qenergy.html"><code>QENERGY</code></a></td>
+<td>the energy of the state the ansatz prepares</td>
+</tr>
+<tr>
+<td><code>qnative.energies(hamiltonian, ansatz, rows)</code></td>
+<td><a href="../functions/qenergy.html"><code>QENERGY</code></a></td>
+<td>an energy for each row of parameters</td>
+</tr>
+<tr>
+<td><code>qnative.evolve(hamiltonian, observable, times)</code></td>
+<td><a href="../functions/qevolve.html"><code>QEVOLVE</code></a></td>
+<td>the observable at each time</td>
+</tr>
+<tr>
+<td><code>qnative.qec(code, distance, noise)</code></td>
+<td><a href="../functions/qec.html"><code>QEC</code></a></td>
+<td><code>rate</code> and <code>standard_error</code>: how often a logical qubit in a code still came out wrong</td>
+</tr>
+<tr>
+<td><code>qnative.random(count)</code></td>
+<td><a href="../functions/qrand.html"><code>QRAND</code></a></td>
+<td>numbers from 0 to 1 from measured qubits</td>
+</tr>
+<tr>
+<td><code>qnative.counts(circuit, shots)</code></td>
+<td><a href="../functions/qcounts.html"><code>QCOUNTS</code></a></td>
+<td>each outcome and its count (a dict)</td>
+</tr>
+<tr>
+<td><code>qnative.counts_of(circuit, outcomes, shots)</code></td>
+<td><a href="../functions/qcounts.html"><code>QCOUNTS</code></a></td>
+<td>a count for each outcome asked for</td>
+</tr>
+<tr>
+<td><code>qnative.info()</code></td>
+<td><a href="../functions/qnative.html"><code>QNATIVE</code></a></td>
+<td>the version and the backend</td>
+</tr>
+<tr>
+<td><code>qnative.call(name, *args)</code></td>
+<td>any</td>
+<td>the rows of cells, as Excel and SQL get them</td>
+</tr>
+</tbody>
+</table></div>
+<p>Circuits, Hamiltonians and costs are written as in Excel and SQL: <a href="../functions/language.html">the language</a>. A cost
+and a molecule's atoms may also be rows: <code>[(0, 1, 2), (0, 0, -1)]</code>, <code>[("H", 0, 0, 0), ("H", 0, 0, 0.735)]</code>.
+<code>qnative.hamiltonian([("ZZ", -1), ("XI", 0.5)])</code> makes a Hamiltonian's text from its terms. The optional arguments
+are keywords:</p>
+<pre><code class="language-python">qnative.counts(&quot;h 0; cx 0 1&quot;, 500, backend=&quot;simulator&quot;)
+qnative.qaoa(cost, layers=3, shots=2000)
+qnative.molecule(atoms, mapping=&quot;parity&quot;, basis=&quot;6-31g&quot;)
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>keyword</th>
+<th>for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backend</code></td>
+<td>every function: <code>"exact"</code> (the default), <code>"simulator"</code> (with noise: <code>"simulator 0.01"</code>), <code>"ibm"</code>, <code>"dwave"</code> (<code>anneal</code>), <code>"qdmi"</code></td>
+</tr>
+<tr>
+<td><code>shots</code></td>
+<td><code>counts</code>, <code>qaoa</code>, <code>qec</code>; <code>energy</code> estimated from shots</td>
+</tr>
+<tr>
+<td><code>layers</code>, <code>iterations</code></td>
+<td><code>qaoa</code>; <code>iterations</code> also <code>vqe</code></td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td><code>vqe</code>'s start parameters</td>
+</tr>
+<tr>
+<td><code>initial</code>, <code>accuracy</code></td>
+<td><code>evolve</code></td>
+</tr>
+<tr>
+<td><code>reads</code></td>
+<td><code>anneal</code></td>
+</tr>
+<tr>
+<td><code>rounds</code></td>
+<td><code>qec</code></td>
+</tr>
+<tr>
+<td><code>basis</code>, <code>mapping</code>, <code>charge</code>, <code>multiplicity</code>, <code>active</code>, <code>bohr</code>, <code>frozen_core</code></td>
+<td><code>molecule</code>; <code>mapping</code> and <code>multiplicity</code> also <code>uccsd</code></td>
+</tr>
+<tr>
+<td><code>excitations</code></td>
+<td><code>uccsd</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A call that cannot run raises <code>qnative.QNativeError</code> with the reason. Calls from several threads take turns.</p>
+<h2 id="on-ibm-quantum-hardware">On IBM Quantum hardware</h2>
+<p>The backends <code>exact</code> and <code>simulator</code> run on this computer. <code>ibm</code> sends the circuit to an IBM Quantum computer, set
+up in a <code>config.json</code> that the environment variable <code>QARM_CONFIG</code> names
+(<a href="../reference/configuration.html">configuration</a>):</p>
+<pre><code class="language-python">import os
+os.environ[&quot;QARM_CONFIG&quot;] = &quot;config.json&quot;              # before the first call
+qnative.info(&quot;ibm&quot;)                                    # the device, and whether it can run
+qnative.counts(&quot;h 0; cx 0 1&quot;, 1000, backend=&quot;ibm&quot;)     # a Bell pair on the device
+</code></pre>
+<h2 id="circuits-as-gate-lists">Circuits as gate lists</h2>
+<p><code>qnative.libqarm</code> is the layer below the functions: circuits as lists of gates, dynamic circuits with mid-circuit
+measurements, VQE with gradients, time evolution with error bounds, and oracles.</p>
+<pre><code class="language-python">from qnative import libqarm
+
+q = libqarm.Library()
+q.counts(2, [(&quot;h&quot;, 0), (&quot;cx&quot;, 0, 1)], shots=1000)      # {'00': 507, '11': 493}
+</code></pre>
+<h2 id="systems">Systems</h2>
+<p>Python 3.8 or newer, on Windows x64, Linux x64 and ARM64 (glibc 2.28 or newer: Ubuntu 20.04+, Debian 10+, RHEL 8+),
+and macOS 11 or newer (Apple Silicon and Intel). The wheel carries the QNative library for its system, and pip
+takes the right one. On Linux and macOS the <code>ibm</code> and <code>dwave</code> backends use the system's libcurl, which most systems
+have (<code>apt install libcurl4</code>); everything else runs without it. The environment variable <code>QNATIVE_LIBRARY</code> names
+another library file to load instead.</p>
+<p>QNative is licensed under the <a href="../reference/license.html">QNative License</a>:
+free for personal use, teaching, non-commercial research and a 90-day evaluation by companies. The Python code of
+the package is under the Apache License 2.0.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/postgres.html"><span class="lbl">Previous</span>PostgreSQL extension</a><a class="next" href="../runtimes/dotnet.html"><span class="lbl">Next</span>C# and .NET</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-functions">The functions</a></li><li><a href="#on-ibm-quantum-hardware">On IBM Quantum hardware</a></li><li><a href="#circuits-as-gate-lists">Circuits as gate lists</a></li><li><a href="#systems">Systems</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

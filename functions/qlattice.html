@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QLATTICE: spins and electrons on a lattice · QNative quantum computing docs</title>
+<meta name="description" content="A lattice model&#x27;s Hamiltonian for QVQE and QEVOLVE: rows of a Pauli string and its coefficient.">
+<link rel="canonical" href="https://docs.qnative.site/functions/qlattice.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="QLATTICE: spins and electrons on a lattice · QNative quantum computing docs">
+<meta property="og:description" content="A lattice model&#x27;s Hamiltonian for QVQE and QEVOLVE: rows of a Pauli string and its coefficient.">
+<meta property="og:url" content="https://docs.qnative.site/functions/qlattice.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html" class="active" aria-current="page">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="qlattice-spins-and-electrons-on-a-lattice">QLATTICE: spins and electrons on a lattice</h1>
+<p>A lattice model's Hamiltonian for <a href="qvqe.html"><code>QVQE</code></a> and <a href="qevolve.html"><code>QEVOLVE</code></a>: rows of a Pauli string and its
+coefficient.</p>
+<pre><code>QLATTICE(model, lattice, [parameters], [options])
+</code></pre>
+<p>You name the model and the lattice. The function writes the Hamiltonian: the Ising, Heisenberg and XY models of
+spins, and the Hubbard model of electrons, on a chain, a rectangle, a triangular lattice, or any set of bonds you
+list. It also gives what goes with the Hamiltonian: a circuit for <a href="qvqe.html"><code>QVQE</code></a> to find the ground state, and
+the observables (a magnetization, the number of electrons, the double occupancy) to measure in it.</p>
+<pre><code>=QVQE(QLATTICE(&quot;heisenberg&quot;, 4, , &quot;periodic&quot;), QLATTICE(&quot;heisenberg&quot;, 4, , &quot;periodic ansatz&quot;))     -2: the ring of four spins
+=QEVOLVE(QLATTICE(&quot;ising&quot;, 6, &quot;J=1 h=0.8&quot;), QLATTICE(&quot;ising&quot;, 6, , &quot;magnetization&quot;), A2:A20)       a quench of the Ising chain
+</code></pre>
+<p>These models are the standard test cases of quantum simulation: a material's magnetism in the Heisenberg model, a
+quantum phase transition in the Ising model with a transverse field, electrons that repel each other in the
+Hubbard model, which is the usual model of high-temperature superconductors.</p>
+<h2 id="arguments">Arguments</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>argument</th>
+<th>what it is</th>
+<th>when left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code></td>
+<td><code>ising</code>, <code>heisenberg</code>, <code>xy</code> or <code>hubbard</code>: see <a href="#the-models">The models</a></td>
+<td>it is needed</td>
+</tr>
+<tr>
+<td><code>lattice</code></td>
+<td>the sites of a chain, such as <code>8</code>; lengths, such as <code>"4x3"</code>; or a row for each bond: see <a href="#the-lattice">The lattice</a></td>
+<td>it is needed</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>the model's couplings, as text such as <code>"J=1 h=0.5"</code>, or as rows of a name and a number</td>
+<td>each model's defaults, below</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>words, in any order: <code>periodic</code>, <code>triangular</code>, <code>info</code>, <code>ansatz</code>, an observable, and for <code>hubbard</code> the mapping: see <a href="#options">Options</a></td>
+<td>an open lattice; the Hamiltonian</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-models">The models</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>model</th>
+<th>the Hamiltonian</th>
+<th>parameters and their defaults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ising</code></td>
+<td>H = -J Σ<sub>bonds</sub> Z<sub>i</sub> Z<sub>j</sub> - h Σ<sub>i</sub> X<sub>i</sub> - hz Σ<sub>i</sub> Z<sub>i</sub></td>
+<td><code>J</code> 1, <code>h</code> 1 (the transverse field), <code>hz</code> 0</td>
+</tr>
+<tr>
+<td><code>heisenberg</code></td>
+<td>H = Σ<sub>bonds</sub> (Jx S<sup>x</sup><sub>i</sub> S<sup>x</sup><sub>j</sub> + Jy S<sup>y</sup><sub>i</sub> S<sup>y</sup><sub>j</sub> + Jz S<sup>z</sup><sub>i</sub> S<sup>z</sup><sub>j</sub>) - h Σ<sub>i</sub> S<sup>z</sup><sub>i</sub> - hx Σ<sub>i</sub> S<sup>x</sup><sub>i</sub></td>
+<td><code>J</code> 1; <code>Jx</code>, <code>Jy</code>, <code>Jz</code> each J unless given (<code>Jz</code> alone: the XXZ model); <code>h</code> 0, <code>hx</code> 0</td>
+</tr>
+<tr>
+<td><code>xy</code></td>
+<td>the same with Jz = 0, and Jx = J (1 + gamma), Jy = J (1 - gamma)</td>
+<td><code>J</code> 1, <code>gamma</code> 0, <code>Jz</code> 0, <code>h</code> 0, <code>hx</code> 0</td>
+</tr>
+<tr>
+<td><code>hubbard</code></td>
+<td>H = -t Σ<sub>bonds, spins</sub> (c<sup>†</sup><sub>i</sub> c<sub>j</sub> + c<sup>†</sup><sub>j</sub> c<sub>i</sub>) + U Σ<sub>i</sub> n<sub>i↑</sub> n<sub>i↓</sub> + V Σ<sub>bonds</sub> n<sub>i</sub> n<sub>j</sub> - mu Σ<sub>i</sub> n<sub>i</sub></td>
+<td><code>t</code> 1, <code>U</code> 4, <code>V</code> 0, <code>mu</code> 0; the electrons: <code>up</code>, <code>down</code> or <code>electrons</code> (one for each site, half of each spin)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The signs are the usual ones. In the Ising model a positive J is a ferromagnet, and J = h is its critical point on
+a chain. In the Heisenberg model the spins are spin-1/2 operators, S = σ / 2, and a positive J is an
+antiferromagnet: two spins have the energies -3J/4 (the singlet) and J/4, and a long chain has 1/4 - ln 2 = -0.4431
+J for each site. Written with Pauli matrices, a bond is (J / 4) (XX + YY + ZZ). In the Hubbard model t is the
+hopping of an electron to a neighbouring site and U the repulsion of two electrons on one site. Energies are in the
+units of the couplings you give.</p>
+<p><strong>The qubits.</strong> A spin model has one qubit for each site, with the site's number; the last character of a Pauli
+string is site 0. The Hubbard model has two qubits for each site: the first half of the qubits are the sites with
+spin up, the second half the sites with spin down, as <a href="qmolecule.html"><code>QMOLECULE</code></a> orders a molecule's orbitals.</p>
+<p><strong>The electrons of the Hubbard model.</strong> The Hamiltonian itself holds every number of electrons. <code>up</code> and <code>down</code>
+(or <code>electrons</code>, split evenly) say which you mean: the circuit of the option <code>ansatz</code> has that many, <code>info</code> shows
+them, and the <code>parity</code> mapping needs them. Left out, there is one electron for each site (half filling).</p>
+<h2 id="the-lattice">The lattice</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>lattice</code></th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>8</code></td>
+<td>a chain of 8 sites, numbered 0 to 7, with bonds between neighbours</td>
+</tr>
+<tr>
+<td><code>"4x3"</code></td>
+<td>a rectangle, 4 sites along x and 3 along y; site x + 4 y. Every site is bonded to its neighbours along x and y</td>
+</tr>
+<tr>
+<td><code>"2x2x2"</code></td>
+<td>the same with three lengths</td>
+</tr>
+<tr>
+<td>rows of two sites</td>
+<td>any lattice, as its bonds: each row is the two sites of a bond, counted from 0, and if you like a third number, the bond's weight. In Excel a range of two or three columns; as text <code>"0 1; 1 2; 2 0"</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A bond's weight multiplies its couplings (J, or t and V), so a list of bonds can hold a lattice with two kinds of
+bonds, a ladder with weaker rungs, or random couplings. The sites of a list are 0 up to the largest number in it.
+A heading row is skipped.</p>
+<h2 id="options">Options</h2>
+<p>The fourth argument is words in one text, such as <code>"periodic ansatz 3"</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>word</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>periodic</code></td>
+<td>the lattice closes on itself in every direction: a chain becomes a ring. <code>periodic-x</code>, <code>periodic-y</code>, <code>periodic-z</code> close one direction (a cylinder). A direction of length 2 has one bond either way</td>
+</tr>
+<tr>
+<td><code>triangular</code></td>
+<td>a lattice of two lengths gets one diagonal in each square, from (x, y) to (x + 1, y + 1): the triangular lattice, where antiferromagnetic bonds cannot all be satisfied</td>
+</tr>
+<tr>
+<td><code>info</code></td>
+<td>the result is the model's facts, not the Hamiltonian: see <a href="#result">Result</a></td>
+</tr>
+<tr>
+<td><code>ansatz</code></td>
+<td>the result is a circuit for <a href="qvqe.html"><code>QVQE</code></a> on the Hamiltonian's qubits, of 2 layers; <code>ansatz 4</code> has 4: see <a href="#the-circuit">The circuit</a></td>
+</tr>
+<tr>
+<td><code>magnetization</code>, <code>magnetization-x</code>, <code>staggered</code>, <code>correlation</code></td>
+<td>the result is an observable of a spin model, not the Hamiltonian: see <a href="#observables">Observables</a></td>
+</tr>
+<tr>
+<td><code>number</code>, <code>sz</code>, <code>double</code>, <code>magnetization</code>, <code>staggered</code></td>
+<td>the same for the Hubbard model</td>
+</tr>
+<tr>
+<td><code>jordan-wigner</code>, <code>parity</code>, <code>bravyi-kitaev</code></td>
+<td>for <code>hubbard</code>: how electrons become qubits, as in <a href="qmolecule.html"><code>QMOLECULE</code></a>. <code>parity</code> gives two qubits fewer, for the electrons that <code>up</code> and <code>down</code> say</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="result">Result</h2>
+<p><strong>The Hamiltonian</strong>: a row for each term, a Pauli string and its coefficient. The first row is the identity, as in
+a molecule's Hamiltonian; its coefficient is 0 for a spin model.</p>
+<p><strong>With <code>info</code></strong>: rows of a name and a number.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sites</code>, <code>bonds</code></td>
+<td>the lattice</td>
+</tr>
+<tr>
+<td><code>qubits</code></td>
+<td>the qubits of the Hamiltonian</td>
+</tr>
+<tr>
+<td><code>Pauli terms</code></td>
+<td>its rows</td>
+</tr>
+<tr>
+<td><code>ansatz parameters</code></td>
+<td>the parameters of the circuit, for the layers that <code>ansatz</code> names (2)</td>
+</tr>
+<tr>
+<td><code>spin-up electrons</code>, <code>spin-down electrons</code></td>
+<td>for <code>hubbard</code>: the electrons</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-circuit">The circuit</h2>
+<p>To find a ground state with <a href="qvqe.html"><code>QVQE</code></a> you need a circuit with parameters. With the word <code>ansatz</code>, QLATTICE
+gives one that is built from the model itself (the Hamiltonian variational ansatz): a simple state to start from,
+then layers, and in each layer the terms of the Hamiltonian as rotations.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>model</th>
+<th>it starts from</th>
+<th>a layer rotates by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ising</code></td>
+<td>every spin along the field (|+⟩)</td>
+<td>the bonds' ZZ, then the sites' X: 2 parameters</td>
+</tr>
+<tr>
+<td><code>heisenberg</code>, <code>xy</code></td>
+<td>pairs of neighbouring spins in singlets</td>
+<td>the bonds' XX and YY, and their ZZ, for each group of bonds that share no site</td>
+</tr>
+<tr>
+<td><code>hubbard</code></td>
+<td>pairs of electrons in singlets on neighbouring sites</td>
+<td>hopping, for each such group of bonds, then the repulsion U</td>
+</tr>
+</tbody>
+</table></div>
+<p>The circuit of the Heisenberg model keeps the total spin along z, and that of the Hubbard model keeps the number of
+electrons of each spin and their total spin, so QVQE looks for the lowest state among those: the ground state of
+an antiferromagnet, and of the Hubbard model at the filling you gave.</p>
+<p>More layers reach the ground state more closely and take more parameters. Small lattices are found exactly:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>model and lattice</th>
+<th>layers</th>
+<th>parameters</th>
+<th>QVQE's energy</th>
+<th>the exact ground state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ising</code>, a ring of 8, h = 0.5</td>
+<td>4</td>
+<td>8</td>
+<td>-8.509082</td>
+<td>-8.509082</td>
+</tr>
+<tr>
+<td><code>heisenberg</code>, a ring of 4</td>
+<td>2</td>
+<td>8</td>
+<td>-2</td>
+<td>-2</td>
+</tr>
+<tr>
+<td><code>heisenberg</code>, <code>"3x2"</code></td>
+<td>3</td>
+<td>18</td>
+<td>-3.129385</td>
+<td>-3.129385</td>
+</tr>
+<tr>
+<td><code>hubbard</code>, 2 sites</td>
+<td>1</td>
+<td>2</td>
+<td>-0.828427</td>
+<td>-0.828427</td>
+</tr>
+<tr>
+<td><code>hubbard</code>, a ring of 4</td>
+<td>3</td>
+<td>9</td>
+<td>-2.102748</td>
+<td>-2.102748</td>
+</tr>
+<tr>
+<td><code>hubbard</code>, <code>"2x2"</code>, U = 8</td>
+<td>4</td>
+<td>12</td>
+<td>-1.320235</td>
+<td>-1.320235</td>
+</tr>
+<tr>
+<td><code>heisenberg</code>, a chain of 8</td>
+<td>6</td>
+<td>24</td>
+<td>-3.357</td>
+<td>-3.374933</td>
+</tr>
+<tr>
+<td><code>hubbard</code>, a chain of 6</td>
+<td>6</td>
+<td>18</td>
+<td>-3.017</td>
+<td>-3.092565</td>
+</tr>
+</tbody>
+</table></div>
+<p>On larger lattices the optimizer can stop above the ground state, as the last two rows show: an energy from QVQE
+is an upper bound. More layers, or a start of your own (QVQE's third argument), bring it down.</p>
+<pre><code class="language-js">q.QVQE(q.QLATTICE(&quot;heisenberg&quot;, 4, null, &quot;periodic&quot;), q.QLATTICE(&quot;heisenberg&quot;, 4, null, &quot;periodic ansatz&quot;))[0][0]   // -2.000000000000003
+q.QVQE(q.QLATTICE(&quot;hubbard&quot;, 2), q.QLATTICE(&quot;hubbard&quot;, 2, null, &quot;ansatz 1&quot;))[0][0]                                  // -0.8284271247461903
+q.QVQE(q.QLATTICE(&quot;ising&quot;, 8, &quot;h=0.5&quot;, &quot;periodic&quot;), q.QLATTICE(&quot;ising&quot;, 8, &quot;h=0.5&quot;, &quot;periodic ansatz 4&quot;))[0][0]     // -8.509082235140315
+</code></pre>
+<h2 id="observables">Observables</h2>
+<p>The energy is one number about a state. For others, QLATTICE gives the operator in place of the Hamiltonian, on
+the same qubits, when the options name it. <a href="qenergy.html"><code>QENERGY</code></a> computes its mean in the state of a circuit,
+with the parameters that QVQE found, and <a href="qevolve.html"><code>QEVOLVE</code></a> follows it in time.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>word</th>
+<th>the observable</th>
+<th>models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>magnetization</code></td>
+<td>the mean of Z over the sites, from -1 to 1</td>
+<td>the spin models</td>
+</tr>
+<tr>
+<td><code>magnetization-x</code></td>
+<td>the mean of X over the sites</td>
+<td>the spin models</td>
+</tr>
+<tr>
+<td><code>staggered</code></td>
+<td>the mean of Z with the sign + on one sublattice and - on the other: the order of an antiferromagnet. The lattice must have two sublattices (not <code>triangular</code>, not a ring of an odd length)</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>correlation</code></td>
+<td>the mean of Z<sub>i</sub> Z<sub>j</sub> over the bonds: 1 when neighbours are parallel, -1 when opposite</td>
+<td>the spin models</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>the number of electrons</td>
+<td><code>hubbard</code></td>
+</tr>
+<tr>
+<td><code>sz</code></td>
+<td>the spin along z: half the spin-up electrons minus the spin-down ones</td>
+<td><code>hubbard</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>the share of the sites that hold two electrons, from 0 to 1</td>
+<td><code>hubbard</code></td>
+</tr>
+<tr>
+<td><code>magnetization</code></td>
+<td>the spin-up electrons minus the spin-down ones, for each site</td>
+<td><code>hubbard</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>For the Hubbard model <code>staggered</code> is the same difference of the two spins with the sublattices' signs.</p>
+<pre><code>=QVQE(QLATTICE(&quot;hubbard&quot;, 2), QLATTICE(&quot;hubbard&quot;, 2, , &quot;ansatz 1&quot;))                   G2: the energy -0.8284, H2 and I2: the parameters
+=QENERGY(QLATTICE(&quot;hubbard&quot;, 2, , &quot;double&quot;), QLATTICE(&quot;hubbard&quot;, 2, , &quot;ansatz 1&quot;), H2:I2)      0.0732: the repulsion keeps the electrons apart
+=QENERGY(QLATTICE(&quot;hubbard&quot;, 2, , &quot;number&quot;), QLATTICE(&quot;hubbard&quot;, 2, , &quot;ansatz 1&quot;), H2:I2)      2 electrons
+</code></pre>
+<p>Time evolution needs no circuit: <a href="qevolve.html"><code>QEVOLVE</code></a> takes the Hamiltonian and the observable. All spins of an
+Ising chain start up, the field is switched on, and the magnetization falls:</p>
+<pre><code class="language-js">q.QEVOLVE(q.QLATTICE(&quot;ising&quot;, 6, &quot;J=1 h=0.8&quot;), q.QLATTICE(&quot;ising&quot;, 6, null, &quot;magnetization&quot;), [0, 0.5, 1, 1.5])
+// [[0.9999999999999999, 0.758745393606649, 0.4772530293748891, 0.32730337549636207]]
+</code></pre>
+<h2 id="on-each-platform">On each platform</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>platform</th>
+<th>the call</th>
+<th>the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel</td>
+<td><code>=QLATTICE(model, lattice, parameters, options)</code></td>
+<td>a table of two columns: the Pauli strings and the coefficients; with <code>ansatz</code>, a column of operations</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>SELECT qlattice(model, lattice, parameters, options)</code></td>
+<td>the Hamiltonian, the observable or the circuit as text, as <code>qvqe</code> takes it; <code>qlattice_info(...)</code> for the facts, as rows <code>(name, value)</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QLATTICE(model, lattice, parameters, options)</code></td>
+<td>an array of rows <code>[pauli, coefficient]</code>; with <code>ansatz</code>, rows of one operation</td>
+</tr>
+<tr>
+<td>C#, Java, Rust, Go</td>
+<td>the general call with the function's name, <code>"QLATTICE"</code>, and its arguments</td>
+<td>rows, as in JavaScript</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="excel">Excel</h3>
+<pre><code>=QLATTICE(&quot;ising&quot;, 8)                                     the Ising chain of 8 spins, J = h = 1
+=QLATTICE(&quot;ising&quot;, 8, &quot;J=1 h=0.5&quot;, &quot;periodic&quot;)            a ring, with the field 0.5
+=QLATTICE(&quot;heisenberg&quot;, &quot;4x3&quot;)                            the Heisenberg model on a rectangle
+=QLATTICE(&quot;heisenberg&quot;, A2:C9)                            on the bonds listed in A2:C9: two sites and a weight in each row
+=QLATTICE(&quot;hubbard&quot;, 4, E2:F3)                            the Hubbard chain; E2:F3 holds t, 1 and U, 8
+=QLATTICE(&quot;hubbard&quot;, &quot;2x2&quot;, &quot;U=8&quot;, &quot;info&quot;)                its facts: sites, qubits, terms, electrons
+=QVQE(QLATTICE(&quot;heisenberg&quot;, &quot;3x2&quot;), QLATTICE(&quot;heisenberg&quot;, &quot;3x2&quot;, , &quot;ansatz 3&quot;))      the ground state's energy, in one cell
+</code></pre>
+<p>Parameters in cells make a sweep easy: put h into a cell, name it in the parameters' range, and fill the QVQE
+formula down a column of fields to see the Ising chain go from a magnet to a paramagnet.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>t</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>U</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="postgresql">PostgreSQL</h3>
+<pre><code class="language-sql">SELECT qlattice('ising', '3', 'J=1 h=0.5');
+--  III 0; IZZ -1; ZZI -1; IIX -0.5; IXI -0.5; XII -0.5
+
+SELECT energy FROM qvqe(qlattice('heisenberg', '4', NULL, 'periodic'), qlattice('heisenberg', '4', NULL, 'periodic ansatz'));
+--  -2
+
+SELECT * FROM qlattice_info('hubbard', '2x2', 'U=8');
+--          name         | value
+--  ---------------------+-------
+--   sites               |     4
+--   bonds               |     4
+--   qubits              |     8
+--   Pauli terms         |    29
+--   ansatz parameters   |     6
+--   spin-up electrons   |     2
+--   spin-down electrons |     2
+
+-- the bonds from a table
+SELECT qlattice('heisenberg', string_agg(format('%s %s %s', a, b, weight), '; ')) FROM bonds;
+</code></pre>
+<p>In SQL the lattice is text: <code>'8'</code>, <code>'4x3'</code>, or the bonds. The functions are in version 1.5 of the extension; a
+database that has an earlier one gets them with <code>ALTER EXTENSION qnative UPDATE;</code>.</p>
+<h3 id="javascript">JavaScript</h3>
+<pre><code class="language-js">q.QLATTICE(&quot;ising&quot;, 3, &quot;J=1 h=0.5&quot;)
+// [[&quot;III&quot;, 0], [&quot;IZZ&quot;, -1], [&quot;ZZI&quot;, -1], [&quot;IIX&quot;, -0.5], [&quot;IXI&quot;, -0.5], [&quot;XII&quot;, -0.5]]
+
+q.QLATTICE(&quot;heisenberg&quot;, 2)
+// [[&quot;II&quot;, 0], [&quot;ZZ&quot;, 0.25], [&quot;XX&quot;, 0.25], [&quot;YY&quot;, 0.25]]
+
+q.QLATTICE(&quot;hubbard&quot;, 2, &quot;t=1 U=4&quot;, &quot;parity&quot;)
+// [[&quot;II&quot;, 2], [&quot;ZZ&quot;, -2], [&quot;IX&quot;, -1], [&quot;XI&quot;, -1]]
+
+q.QLATTICE(&quot;ising&quot;, [[0, 1], [1, 2, 0.5], [2, 0, -1]], &quot;h=0&quot;)
+// [[&quot;III&quot;, 0], [&quot;IZZ&quot;, -1], [&quot;ZIZ&quot;, 1], [&quot;ZZI&quot;, -0.5]]
+
+q.QLATTICE(&quot;hubbard&quot;, &quot;4x4&quot;, null, &quot;info&quot;)
+// [[&quot;sites&quot;, 16], [&quot;bonds&quot;, 24], [&quot;qubits&quot;, 32], [&quot;Pauli terms&quot;, 145], [&quot;ansatz parameters&quot;, 10], [&quot;spin-up electrons&quot;, 8], [&quot;spin-down electrons&quot;, 8]]
+
+q.QVQE(q.QLATTICE(&quot;heisenberg&quot;, &quot;3x2&quot;), q.QLATTICE(&quot;heisenberg&quot;, &quot;3x2&quot;, null, &quot;ansatz 3&quot;))[0][0]     // -3.129385241571593
+</code></pre>
+<h2 id="limits">Limits</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sites</td>
+<td>64 for a spin model; 32 for <code>hubbard</code>, which is 64 qubits</td>
+</tr>
+<tr>
+<td>bonds</td>
+<td>512</td>
+</tr>
+<tr>
+<td>layers of the circuit</td>
+<td>64, and at most 256 parameters</td>
+</tr>
+<tr>
+<td>on the exact backend</td>
+<td>24 qubits: 24 spins, or 12 sites of <code>hubbard</code> (13 with <code>parity</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A larger lattice is still a Hamiltonian, for a quantum computer: <a href="qevolve.html"><code>QEVOLVE</code></a> with its steps set by
+hand runs a chain of 64 spins on a device.</p>
+<h2 id="what-can-go-wrong">What can go wrong</h2>
+<pre><code>QLATTICE: model &quot;potts&quot;: ising, heisenberg, xy or hubbard
+QLATTICE: lattice &quot;9x9&quot;: the sites of a chain, such as 8; lengths, such as 4x3 or 2x2x2; or a row for each bond, its two sites. From 2 to 64 sites
+QLATTICE: lattice, bond 3: a row is two different sites, from 0 to 63, and if not 1 the bond's weight
+QLATTICE: parameter &quot;u&quot;: this model's are J, h (the field along x), hz (along z)
+QLATTICE: hubbard on 33 sites is 66 qubits: at most 32 sites
+QLATTICE: 5 spin-up and 2 spin-down electrons do not fit on 4 sites (at most one of each on a site)
+QLATTICE: staggered: this lattice has no two sublattices (a bond joins two sites of one)
+QLATTICE: a mapping is for hubbard: a spin is a qubit as it is
+QLATTICE: an ansatz of 64 layers has 512 parameters, and QVQE takes at most 256: fewer layers
+</code></pre>
+<p>A name in the parameters is written without spaces around its number or with them (<code>J=1</code>, <code>J = 1</code>), and several
+are separated by blanks or commas. As text, a number needs a point as its decimal sign (<code>0.5</code>), whatever the
+sheet's language.</p></article>
+    <nav class="pager"><a class="prev" href="../functions/qresult.html"><span class="lbl">Previous</span>QRESULT: the result of a job sent earlier</a><a class="next" href="../functions/qnative.html"><span class="lbl">Next</span>QNATIVE: what is loaded</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#the-models">The models</a></li><li><a href="#the-lattice">The lattice</a></li><li><a href="#options">Options</a></li><li><a href="#result">Result</a></li><li><a href="#the-circuit">The circuit</a></li><li><a href="#observables">Observables</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#limits">Limits</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

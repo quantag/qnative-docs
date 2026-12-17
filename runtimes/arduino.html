@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino · QNative quantum computing docs</title>
+<meta name="description" content="The QNative functions as an Arduino library for ESP32 and STM32 boards: circuits, energies, VQE, time evolution, QAOA and random numbers are computed on the…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/arduino.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="Arduino · QNative quantum computing docs">
+<meta property="og:description" content="The QNative functions as an Arduino library for ESP32 and STM32 boards: circuits, energies, VQE, time evolution, QAOA and random numbers are computed on the…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/arduino.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html" class="active" aria-current="page">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="arduino">Arduino</h1>
+<p>The QNative functions as an Arduino library for ESP32 and STM32 boards: circuits, energies, VQE, time evolution,
+QAOA and random numbers are computed on the board itself, with no network and no account. A sketch of twenty lines
+puts three qubits into a GHZ state and prints what a measurement gives.</p>
+<p>Download <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-arduino.zip" target="_blank" rel="noopener">qnative-arduino.zip</a>
+from the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a>.</p>
+<pre><code class="language-cpp">#include &lt;QNative.h&gt;
+
+SET_LOOP_TASK_STACK_SIZE(48 * 1024);                    // ESP32 only: the QNative calls need a large stack
+
+void setup() {
+  Serial.begin(115200);
+  qnative_begin();
+
+  qn_cell c[2];
+  qn_arg circuit = qn_text(&amp;c[0], &quot;h 0; cx 0 1; cx 1 2&quot;);
+  qn_arg shots = qn_number(&amp;c[1], 1000);
+  const qn_arg *args[QN_MAX_ARGS] = {&amp;circuit, &amp;shots};
+
+  qn_result r;
+  if (qn_call(QN_F_COUNTS, args, &amp;r))                   // QCOUNTS: a row for each outcome
+    for (int i = 0; i &lt; r.rows; i++) {
+      Serial.print(r.c[i * r.cols].text);               // 000, 111
+      Serial.print(&quot;  &quot;);
+      Serial.println((long)r.c[i * r.cols + 1].num);    // about 500 each
+    }
+  qn_free(&amp;r);
+}
+
+void loop() {}
+</code></pre>
+<p>The library is the same C as the <a href="esp32.html">ESP32</a> and <a href="stm32.html">STM32</a> packages, built for each chip: the
+package has no sources of it, and the Arduino IDE links the one of the board you choose.</p>
+<h2 id="boards-and-qubits">Boards and qubits</h2>
+<p>The simulator keeps the whole state: 2^n complex numbers of double precision for n qubits, 16 bytes each. The
+board's memory sets the limit. A larger circuit is refused with a reason, never cut.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>boards</th>
+<th>core in the Boards Manager</th>
+<th>qubits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32 (ESP-WROOM-32, ESP32 Dev Module), ESP32-S3, ESP32-C3</td>
+<td><strong>esp32</strong> by Espressif Systems, 3.3 or 4.0</td>
+<td>12</td>
+</tr>
+<tr>
+<td>the same with 4 MB of PSRAM (ESP32-WROVER), Tools &gt; PSRAM &gt; Enabled</td>
+<td><strong>esp32</strong> by Espressif Systems</td>
+<td>17</td>
+</tr>
+<tr>
+<td>STM32 with a Cortex-M0+, M3, M4, M7 or M33 and 128 KB of RAM (Nucleo-F446RE, Nucleo-F767ZI)</td>
+<td><strong>STM32 MCU based boards</strong> by STMicroelectronics, 3.1</td>
+<td>11</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Not for the Uno, Nano and Mega.</strong> Their AVR chips have 2 to 8 KB of RAM; the library alone keeps 35 KB.
+  The other ESP32 chips (S2, C6, H2) and the STM32 with a Cortex-M0 have no library in the package either.</li>
+<li><strong>A smaller STM32.</strong> The library keeps 35 KB of RAM, and the state of n qubits takes 2^n * 16 bytes more: 8 KB
+  for 9 qubits, 32 KB for 11. On a chip with less than 128 KB set the limit to what fits, for example
+  <code>qnative_max_qubits(9)</code>, before the first circuit.</li>
+<li><strong>Another limit.</strong> <code>qnative_max_qubits(n)</code> sets the most qubits, and returns the limit in use.</li>
+</ul>
+<h2 id="install">Install</h2>
+<ol>
+<li>In the Arduino IDE, install the core of your board, if it is not there yet: Tools &gt; Board &gt; Boards Manager,
+   then <strong>esp32</strong> or <strong>STM32 MCU based boards</strong>. The STM32 core needs its address in File &gt; Preferences &gt;
+   Additional boards manager URLs first:
+   <code>https://raw.githubusercontent.com/stm32duino/BoardManagerFiles/main/package_stmicroelectronics_index.json</code></li>
+<li>Sketch &gt; Include Library &gt; Add .ZIP Library, and choose <code>qnative-arduino.zip</code>.</li>
+</ol>
+<p>With arduino-cli:</p>
+<pre><code>arduino-cli config set library.enable_unsafe_install true
+arduino-cli lib install --zip-path qnative-arduino.zip
+</code></pre>
+<h2 id="the-first-sketch">The first sketch</h2>
+<ol>
+<li>File &gt; Examples &gt; QNative &gt; GHZ.</li>
+<li>Choose the board and its port in Tools, then Upload.</li>
+<li>Open Tools &gt; Serial Monitor at 115200 baud:</li>
+</ol>
+<pre><code>GHZ on 3 qubits, 1000 shots
+000  503
+111  497
+GHZ DONE
+</code></pre>
+<p>Two outcomes only: the three qubits are all 0 or all 1, never mixed. The counts differ a little from run to run.</p>
+<h2 id="your-own-sketch">Your own sketch</h2>
+<p><code>#include &lt;QNative.h&gt;</code> brings everything. <code>qnative_begin()</code> goes once into <code>setup()</code>. A call is <code>qn_call</code> with the
+function and up to six arguments; <code>qn_text</code> and <code>qn_number</code> make an argument of a text or a number, and an argument
+left out is a <code>NULL</code>. After the call, <code>qn_free</code> the result.</p>
+<pre><code class="language-cpp">qn_cell c;
+qn_arg cost = qn_text(&amp;c, &quot;0 1 2; 0 -2; 1 -1&quot;);         // rows (i, j, w) of a cost
+const qn_arg *args[QN_MAX_ARGS] = {&amp;cost};
+
+qn_result r;
+if (qn_call(QN_F_QAOA, args, &amp;r)) {                     // QAOA: the bits with the lowest cost
+  Serial.print(r.c[0].text);                            // 01
+  Serial.print(&quot;, cost &quot;);
+  Serial.println(r.c[1].num);                           // -2
+} else {
+  Serial.println(r.error);
+}
+qn_free(&amp;r);
+</code></pre>
+<p>On an ESP32 keep the line <code>SET_LOOP_TASK_STACK_SIZE(48 * 1024);</code> outside any function: the sketch's own stack is
+8 KB, and the QNative calls need 48 KB.</p>
+<h2 id="backends">Backends</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>backend</th>
+<th>on the board</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exact</code>, <code>simulator</code></td>
+<td>yes: computed on the board</td>
+</tr>
+<tr>
+<td><code>ibm</code>, <code>qdmi</code>, <code>qrmi</code></td>
+<td>no: refused with a reason</td>
+</tr>
+</tbody>
+</table></div>
+<p>A real quantum computer is not reachable from the library. The <a href="flipper.html">Flipper Zero</a> page shows an ESP32
+board that sends circuits to IBM Quantum with its own firmware.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>what you see</th>
+<th>what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QNative for Arduino has libraries for ESP32 and STM32 boards only</code></td>
+<td>the board in Tools is of another kind (an Uno, a Pico): see <a href="#boards-and-qubits">Boards and qubits</a></td>
+</tr>
+<tr>
+<td><code>undefined reference to `qn_call'</code></td>
+<td>the package has no library for this chip (ESP32-S2, C6, H2; an STM32 with a Cortex-M0)</td>
+</tr>
+<tr>
+<td><code>region RAM overflowed</code></td>
+<td>the STM32 chip has less RAM than the library keeps (35 KB)</td>
+</tr>
+<tr>
+<td><code>uses VFP register arguments, ... libqnative.a does not</code></td>
+<td>the builder took the library of a chip without an FPU: update the Arduino IDE or arduino-cli</td>
+</tr>
+<tr>
+<td>ESP32: <code>Stack canary watchpoint triggered (loopTask)</code>, or a restart in a loop</td>
+<td>the line <code>SET_LOOP_TASK_STACK_SIZE(48 * 1024);</code> is missing</td>
+</tr>
+<tr>
+<td>nothing on the serial monitor</td>
+<td>115200 baud; on a board with its own USB (ESP32-S3, ESP32-C3) turn on Tools &gt; USB CDC On Boot</td>
+</tr>
+<tr>
+<td><code>12 qubits: the state vector takes up to 11</code></td>
+<td>the board's limit: fewer qubits, a board with more memory, or <code>qnative_max_qubits</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-functions">The functions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>function</th>
+<th><code>qn_call</code>'s first argument</th>
+<th>its page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QNATIVE([backend])</code></td>
+<td><code>QN_F_NATIVE</code></td>
+<td><a href="../functions/qnative.html">QNATIVE</a></td>
+</tr>
+<tr>
+<td><code>QRAND([rows], [columns], [backend])</code></td>
+<td><code>QN_F_RAND</code></td>
+<td><a href="../functions/qrand.html">QRAND</a></td>
+</tr>
+<tr>
+<td><code>QCOUNTS(circuit, [shots], [backend], [outcomes], [oracle])</code></td>
+<td><code>QN_F_COUNTS</code></td>
+<td><a href="../functions/qcounts.html">QCOUNTS</a></td>
+</tr>
+<tr>
+<td><code>QENERGY(hamiltonian, ansatz, parameters, [shots], [backend])</code></td>
+<td><code>QN_F_ENERGY</code></td>
+<td><a href="../functions/qenergy.html">QENERGY</a></td>
+</tr>
+<tr>
+<td><code>QVQE(hamiltonian, ansatz, [start], [backend], [iterations])</code></td>
+<td><code>QN_F_VQE</code></td>
+<td><a href="../functions/qvqe.html">QVQE</a></td>
+</tr>
+<tr>
+<td><code>QEVOLVE(hamiltonian, observable, times, [initial], [accuracy], [backend])</code></td>
+<td><code>QN_F_EVOLVE</code></td>
+<td><a href="../functions/qevolve.html">QEVOLVE</a></td>
+</tr>
+<tr>
+<td><code>QAOA(cost, [layers], [shots], [backend], [iterations])</code></td>
+<td><code>QN_F_QAOA</code></td>
+<td><a href="../functions/qaoa.html">QAOA</a></td>
+</tr>
+</tbody>
+</table></div></article>
+    <nav class="pager"><a class="prev" href="../runtimes/roblox.html"><span class="lbl">Previous</span>Roblox</a><a class="next" href="../runtimes/esp32.html"><span class="lbl">Next</span>ESP32</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#boards-and-qubits">Boards and qubits</a></li><li><a href="#install">Install</a></li><li><a href="#the-first-sketch">The first sketch</a></li><li><a href="#your-own-sketch">Your own sketch</a></li><li><a href="#backends">Backends</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#the-functions">The functions</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -36,6 +36,7 @@
   <url><loc>https://docs.qnative.site/functions/qec.html</loc></url>
   <url><loc>https://docs.qnative.site/functions/qanneal.html</loc></url>
   <url><loc>https://docs.qnative.site/functions/qresult.html</loc></url>
+  <url><loc>https://docs.qnative.site/functions/qlattice.html</loc></url>
   <url><loc>https://docs.qnative.site/functions/qnative.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/overview.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/qarm-run.html</loc></url>
@@ -44,8 +45,10 @@
   <url><loc>https://docs.qnative.site/runtimes/libqarm.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/macos.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/freebsd.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/hpc.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/excel.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/postgres.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/python.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/dotnet.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/java.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/rust.html</loc></url>
@@ -57,9 +60,11 @@
   <url><loc>https://docs.qnative.site/runtimes/unity.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/godot.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/roblox.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/arduino.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/esp32.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/stm32.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/flipper.html</loc></url>
+  <url><loc>https://docs.qnative.site/runtimes/fprime.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/mcp.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/backends.html</loc></url>
   <url><loc>https://docs.qnative.site/runtimes/transpiler.html</loc></url>

@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Device compiler: QNative and Qiskit · QNative documentation</title>
-<meta name="description" content="The same circuits compiled for the same device, IBM&#x27;s ibm_fez, by QNative&#x27;s own device compiler and by Qiskit&#x27;s transpiler. This page counts gates. No job was sent to a device, and nothing here is a m">
+<title>Device compiler: QNative and Qiskit · QNative quantum computing docs</title>
+<meta name="description" content="The same circuits compiled for the same device, IBM&#x27;s ibm_fez, by QNative&#x27;s own device compiler and by Qiskit&#x27;s transpiler. This page counts gates. No job was…">
+<link rel="canonical" href="https://docs.qnative.site/benchmarks/compiler.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="Device compiler: QNative and Qiskit · QNative quantum computing docs">
+<meta property="og:description" content="The same circuits compiled for the same device, IBM&#x27;s ibm_fez, by QNative&#x27;s own device compiler and by Qiskit&#x27;s transpiler. This page counts gates. No job was…">
+<meta property="og:url" content="https://docs.qnative.site/benchmarks/compiler.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/analytics.js"></script>
 </head>
@@ -17,7 +25,7 @@
   <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
 </header>
 <div class="layout">
-  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html" class="active" aria-current="page">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html" class="active" aria-current="page">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
   <main>
     <article><h1 id="device-compiler-qnative-and-qiskit">Device compiler: QNative and Qiskit</h1>
 <p>The same circuits compiled for the same device, IBM's <code>ibm_fez</code>, by QNative's own
@@ -25,8 +33,9 @@
 a device,</strong> and nothing here is a measurement on hardware: those are in <a href="hardware.html">Results on quantum hardware</a>.</p>
 <p>The short version: in two-qubit gates, the ones that cost most on a device, QNative is level with Qiskit's highest
 optimization level: fewer on 5 of the 14 circuits, the same on 3, and 2 to 12% more on 6. Its circuits are often
-shallower. It is behind in three things: it leaves about one and a half times as many one-qubit
-gates, it does not choose the device's best qubits as well, and it takes longer on circuits that need much routing.</p>
+shallower. In one-qubit gates and in the estimated success of the circuit the two are also level: within
+3 points of each other on 13 circuits, QNative 6 points ahead on the other. QNative is behind in the time it takes
+on circuits that need much routing.</p>
 <h2 id="two-qubit-gates">Two-qubit gates</h2>
 <p><img alt="Two-qubit gates after compiling for ibm_fez, QNative against Qiskit level 3 on 14 circuits: from 48% fewer on Bernstein-Vazirani to 12% more on QAOA with 12 qubits" src="../images/bench-compile.svg" /></p>
 <p>The number of <code>cz</code> gates in the compiled circuit; fewer is better. Qiskit's result depends on its random seed: the
@@ -183,7 +192,7 @@ table has the median of 10 seeds and the best of them. QNative's compiler gives 
 <td>GHZ, 5 qubits</td>
 <td>4</td>
 <td>4</td>
-<td>18</td>
+<td>9</td>
 <td>9</td>
 <td>0.96</td>
 <td>0.96</td>
@@ -192,43 +201,43 @@ table has the median of 10 seeds and the best of them. QNative's compiler gives 
 <td>GHZ, 50 qubits</td>
 <td>49</td>
 <td>49</td>
-<td>198</td>
 <td>99</td>
-<td>0.48</td>
+<td>99</td>
+<td>0.49</td>
 <td>0.49</td>
 </tr>
 <tr>
 <td>Bernstein-Vazirani, 20 qubits</td>
 <td>24</td>
 <td>46.5</td>
-<td>60</td>
+<td>30</td>
 <td>92</td>
-<td>0.80</td>
+<td>0.81</td>
 <td>0.74</td>
 </tr>
 <tr>
 <td>Ising chain, 12 qubits, 4 Trotter steps</td>
 <td>34</td>
 <td>34</td>
-<td>280</td>
+<td>198</td>
 <td>216</td>
-<td>0.65</td>
+<td>0.67</td>
 <td>0.67</td>
 </tr>
 <tr>
 <td>6 Toffoli gates in a row, 8 qubits</td>
 <td>50</td>
 <td>47</td>
-<td>180</td>
+<td>126</td>
 <td>127</td>
-<td>0.77</td>
+<td>0.78</td>
 <td>0.79</td>
 </tr>
 <tr>
 <td>Fourier transform, 6 qubits</td>
 <td>45</td>
 <td>46.5</td>
-<td>208</td>
+<td>142</td>
 <td>126</td>
 <td>0.77</td>
 <td>0.80</td>
@@ -237,72 +246,72 @@ table has the median of 10 seeds and the best of them. QNative's compiler gives 
 <td>Fourier transform, 10 qubits</td>
 <td>93</td>
 <td>123</td>
-<td>682</td>
+<td>487</td>
 <td>449</td>
-<td>0.45</td>
+<td>0.47</td>
 <td>0.46</td>
 </tr>
 <tr>
 <td>QAOA, 3-regular graph, 8 qubits, 2 layers</td>
 <td>87</td>
 <td>84</td>
-<td>390</td>
+<td>232</td>
 <td>220</td>
-<td>0.56</td>
+<td>0.64</td>
 <td>0.65</td>
 </tr>
 <tr>
 <td>QAOA, 3-regular graph, 12 qubits, 2 layers</td>
 <td>125</td>
 <td>119</td>
-<td>532</td>
+<td>318</td>
 <td>286.5</td>
-<td>0.31</td>
+<td>0.52</td>
 <td>0.55</td>
 </tr>
 <tr>
 <td>QAOA, 3-regular graph, 16 qubits, 2 layers</td>
 <td>133</td>
 <td>142.5</td>
-<td>652</td>
+<td>402</td>
 <td>413</td>
-<td>0.37</td>
+<td>0.44</td>
 <td>0.42</td>
 </tr>
 <tr>
 <td>QAOA, every pair coupled, 6 qubits, 1 layer</td>
 <td>37</td>
 <td>37</td>
-<td>146</td>
+<td>84</td>
 <td>90</td>
-<td>0.80</td>
+<td>0.82</td>
 <td>0.83</td>
 </tr>
 <tr>
 <td>QAOA, every pair coupled, 10 qubits, 1 layer</td>
 <td>62</td>
 <td>91</td>
-<td>520</td>
+<td>272</td>
 <td>311.5</td>
-<td>0.54</td>
+<td>0.57</td>
 <td>0.55</td>
 </tr>
 <tr>
 <td>random pairs, 7 qubits, 40 CX</td>
 <td>75</td>
 <td>82</td>
-<td>382</td>
+<td>251</td>
 <td>255</td>
-<td>0.64</td>
+<td>0.66</td>
 <td>0.67</td>
 </tr>
 <tr>
 <td>random pairs, 12 qubits, 80 CX</td>
 <td>160</td>
 <td>158.5</td>
-<td>1222</td>
+<td>716</td>
 <td>711</td>
-<td>0.09</td>
+<td>0.27</td>
 <td>0.29</td>
 </tr>
 </tbody>
@@ -311,15 +320,14 @@ table has the median of 10 seeds and the best of them. QNative's compiler gives 
 <li><strong>Depth in <code>cz</code></strong> is the length of the longest chain of two-qubit gates: the shorter, the less time qubits wait.
   QNative is shallower on the circuits with many pairs (62 against 91 on the all-pairs QAOA with 10 qubits, 93
   against 123 on the Fourier transform with 10).</li>
-<li><strong>One-qubit gates.</strong> QNative writes every one-qubit step in the general form <code>rz sx rz sx rz</code>, also where one
-  <code>sx</code> would do. Qiskit removes these. An <code>sx</code> has about a tenth of the error of a <code>cz</code>, so this costs less than it
-  looks, but it costs.</li>
+<li><strong>One-qubit gates.</strong> <code>rz</code> is free on these devices, so only <code>sx</code> and <code>x</code> count. The two compilers are level:
+  QNative has fewer on 7 circuits, the same on 2 and up to 13% more on 5.</li>
 <li><strong>Estimated success</strong> is the product of (1 − error) over every <code>cz</code>, <code>sx</code>, <code>x</code> and readout of the compiled
   circuit, with the errors of the device's calibration. It leaves out what happens while a qubit waits, so it
-  compares two compilations and predicts nothing. Qiskit is ahead by one to five points on most circuits, by 9 on QAOA
-  with 8 qubits and by 20 or more on two (QAOA with 12 qubits, the random circuit with 12); QNative is ahead on
-  Bernstein-Vazirani. The gate counts do not explain the large gaps: there the qubits and couplers that QNative
-  chose have larger errors.</li>
+  compares two compilations and predicts nothing. QNative is ahead on 5 circuits (by 6 points on
+  Bernstein-Vazirani, by up to 3 on the others), level on 2, and behind by up to 3 points on 7. Both compilers
+  finish the same way: the routed circuit is moved to the qubits and couplers of the same shape that have the
+  lowest errors.</li>
 </ul>
 <h2 id="time-to-compile">Time to compile</h2>
 <div class="table"><table>
@@ -334,99 +342,99 @@ table has the median of 10 seeds and the best of them. QNative's compiler gives 
 <tbody>
 <tr>
 <td>GHZ, 5 qubits</td>
-<td>0.84 ms</td>
-<td>7.43 ms</td>
-<td>11.5 ms</td>
+<td>0.888 ms</td>
+<td>6.33 ms</td>
+<td>10.8 ms</td>
 </tr>
 <tr>
 <td>GHZ, 50 qubits</td>
-<td>86.9 ms</td>
-<td>10.1 ms</td>
-<td>312 ms</td>
+<td>87.6 ms</td>
+<td>9.84 ms</td>
+<td>293 ms</td>
 </tr>
 <tr>
 <td>Bernstein-Vazirani, 20 qubits</td>
-<td>29.1 ms</td>
-<td>14.3 ms</td>
-<td>18.8 ms</td>
+<td>99 ms</td>
+<td>15 ms</td>
+<td>17.3 ms</td>
 </tr>
 <tr>
 <td>Ising chain, 12 qubits, 4 Trotter steps</td>
-<td>11 ms</td>
-<td>11.9 ms</td>
-<td>23.4 ms</td>
+<td>14.1 ms</td>
+<td>11.6 ms</td>
+<td>21.8 ms</td>
 </tr>
 <tr>
 <td>6 Toffoli gates in a row, 8 qubits</td>
-<td>243 ms</td>
-<td>13.3 ms</td>
-<td>22.6 ms</td>
+<td>238 ms</td>
+<td>13.8 ms</td>
+<td>20.4 ms</td>
 </tr>
 <tr>
 <td>Fourier transform, 6 qubits</td>
-<td>987 ms</td>
-<td>12.2 ms</td>
-<td>19.5 ms</td>
+<td>962 ms</td>
+<td>13.1 ms</td>
+<td>18.5 ms</td>
 </tr>
 <tr>
 <td>Fourier transform, 10 qubits</td>
-<td>1.9 s</td>
-<td>21.1 ms</td>
-<td>39.9 ms</td>
+<td>1.86 s</td>
+<td>19.9 ms</td>
+<td>30.4 ms</td>
 </tr>
 <tr>
 <td>QAOA, 3-regular graph, 8 qubits, 2 layers</td>
-<td>55.2 ms</td>
-<td>15.7 ms</td>
-<td>26.7 ms</td>
+<td>54 ms</td>
+<td>13.8 ms</td>
+<td>24.6 ms</td>
 </tr>
 <tr>
 <td>QAOA, 3-regular graph, 12 qubits, 2 layers</td>
-<td>89.7 ms</td>
-<td>18.8 ms</td>
-<td>29.7 ms</td>
+<td>112 ms</td>
+<td>18.2 ms</td>
+<td>27.1 ms</td>
 </tr>
 <tr>
 <td>QAOA, 3-regular graph, 16 qubits, 2 layers</td>
-<td>257 ms</td>
-<td>22.6 ms</td>
-<td>31.5 ms</td>
+<td>253 ms</td>
+<td>22 ms</td>
+<td>29.5 ms</td>
 </tr>
 <tr>
 <td>QAOA, every pair coupled, 6 qubits, 1 layer</td>
-<td>28.7 ms</td>
-<td>12.8 ms</td>
-<td>20.1 ms</td>
+<td>27.6 ms</td>
+<td>11.6 ms</td>
+<td>18.1 ms</td>
 </tr>
 <tr>
 <td>QAOA, every pair coupled, 10 qubits, 1 layer</td>
-<td>28.6 ms</td>
-<td>20.1 ms</td>
-<td>33.7 ms</td>
+<td>28.7 ms</td>
+<td>16.3 ms</td>
+<td>29.8 ms</td>
 </tr>
 <tr>
 <td>random pairs, 7 qubits, 40 CX</td>
-<td>223 ms</td>
-<td>15.4 ms</td>
-<td>24.3 ms</td>
+<td>216 ms</td>
+<td>14.4 ms</td>
+<td>23 ms</td>
 </tr>
 <tr>
 <td>random pairs, 12 qubits, 80 CX</td>
-<td>565 ms</td>
-<td>23.9 ms</td>
-<td>45.5 ms</td>
+<td>583 ms</td>
+<td>23.5 ms</td>
+<td>43.9 ms</td>
 </tr>
 </tbody>
 </table></div>
-<p>QNative compiles a small circuit in under a millisecond and a chain of 12 qubits in about 10 ms. Where the circuit needs much
-routing or has many two-qubit blocks to rewrite, it takes 0.2 to 2 s; Qiskit stays under 50 ms on all of these but
+<p>QNative compiles a small circuit in under a millisecond and a chain of 12 qubits in about 15 ms. Where the circuit needs much
+routing or has many two-qubit blocks to rewrite, it takes 0.1 to 2 s; Qiskit stays under 50 ms on all of these but
 GHZ on 50 qubits at level 3.</p>
 <h2 id="why-qnative-has-its-own-compiler">Why QNative has its own compiler</h2>
 <p>Not to beat Qiskit. A program built with QNative reaches the device without Python: the compiler is part of
 libqarm, a C library of a few hundred kilobytes, and the same code compiles a circuit inside an Excel add-in, a
 PostgreSQL extension or <a href="../runtimes/flipper.html#on-ibm-quantum-from-the-flipper">an ESP32 board</a>. The measurement
-above says what that costs in the quality of the circuit: little in two-qubit gates, more in one-qubit gates and
-in the choice of qubits.</p>
+above says what that costs in the quality of the circuit: nothing on average, a few percent either way on
+single circuits, and more time to compile the hard ones.</p>
 <h2 id="how-it-was-measured">How it was measured</h2>
 <div class="table"><table>
 <thead>

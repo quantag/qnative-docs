@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC clusters: MPI, Slurm and a QPU · QNative quantum computing docs</title>
+<meta name="description" content="A hybrid job has a classical part and a quantum part. On a cluster the classical part is an ordinary MPI program, and the quantum part is a call into libqarm…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/hpc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="HPC clusters: MPI, Slurm and a QPU · QNative quantum computing docs">
+<meta property="og:description" content="A hybrid job has a classical part and a quantum part. On a cluster the classical part is an ordinary MPI program, and the quantum part is a call into libqarm…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/hpc.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html" class="active" aria-current="page">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="hpc-clusters-mpi-slurm-and-a-qpu">HPC clusters: MPI, Slurm and a QPU</h1>
+<p>A hybrid job has a classical part and a quantum part. On a cluster the classical part is an ordinary MPI program,
+and the quantum part is a call into libqarm, which runs it on a simulator in the same process or sends it to a
+quantum computer. The Linux package has an example of such a job, a Slurm script for it and an Apptainer
+definition, in <code>share/qarm/examples/hpc</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hybrid_vqe.c</code></td>
+<td>the job: VQE for a chain of spins, in C with MPI and libqarm</td>
+</tr>
+<tr>
+<td><code>hybrid_vqe.sbatch</code></td>
+<td>the same as a Slurm job</td>
+</tr>
+<tr>
+<td><code>hybrid_vqe.def</code></td>
+<td>an Apptainer image with libqarm, Open MPI and the example</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-the-example-does">What the example does</h2>
+<p><code>hybrid_vqe</code> looks for the ground state of the transverse-field Ising chain, H = -sum Z<sub>i</sub>Z<sub>i+1</sub> -
+sum X<sub>i</sub>, with a circuit of RY rotations and CZ gates whose angles an optimizer turns step by step. One step
+needs the energy at 2P + 1 settings of the P angles: the current one, and each angle moved up and down (the
+parameter-shift rule gives the gradient from these). With 16 spins and 2 layers that is 97 energies for each step.</p>
+<p>Where these energies are computed decides what MPI is good for:</p>
+<ul>
+<li><strong>On the simulator</strong> every energy is a simulation of its own, so the example divides them among the MPI ranks.
+  Each rank has its own simulator; rank 0 collects the energies and moves the angles. More ranks make a step
+  faster.</li>
+<li><strong>On a quantum computer</strong> rank 0 sends all the circuits of a step as one job and waits for it; the other ranks
+  have nothing to do in that time. There is one quantum computer, it runs one circuit at a time, and most of a
+  step is its queue. More ranks do not make this part faster. They pay off only when the job also has classical
+  work of its own for them, between the quantum steps.</li>
+</ul>
+<p>The example prints which of the two it is doing, the energy as it falls, and at the end the chain's exact ground
+state energy for comparison, which it computes classically.</p>
+<h2 id="build-and-run">Build and run</h2>
+<p>Install the Linux package (<a href="../getting-started.html">Getting started</a>) and an MPI with its compiler wrapper, for
+example <code>sudo apt install libopenmpi-dev openmpi-bin</code>.</p>
+<pre><code>$ cd $QARM/share/qarm/examples/hpc
+$ mpicc -O2 -DQARM_RUNTIME -I$QARM/include/qarm hybrid_vqe.c -o hybrid_vqe \
+        -L$QARM/lib/qarm -lqarm -Wl,-rpath,$QARM/lib/qarm -lm
+$ mpirun -n 4 ./hybrid_vqe 16 2 10
+Ising chain, 16 spins; ansatz of 2 layers, 48 angles; 97 energies in each step
+backend exact: the energies of a step are divided among 4 MPI ranks
+step   1: E = -9.519026
+step  10: E = -18.651221
+E = -19.037716 after 10 steps; the exact ground state is -20.016388 (difference 0.9787, 4.89%)
+4 ranks: 3.43 s in all, 3.43 s of it in the energies
+</code></pre>
+<p>The arguments are the number of spins (2 to 24), the layers of the circuit, the steps of the optimizer and the
+shots for each energy. All four can be left out: 12 spins, 2 layers, 40 steps, exact energies.</p>
+<p>The result does not depend on the number of ranks: 1, 2 and 4 ranks print the same energy to the last digit.
+The time does. The run above, on one virtual machine with 4 cores:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ranks</th>
+<th>time for 10 steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>9.2 s</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5.1 s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3.4 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each rank's simulator can also use threads (OpenMP). Set <code>OMP_NUM_THREADS</code> to the cores each rank has, so that
+ranks times threads is not more than the cores of the node.</p>
+<p>The energy stays a few percent above the exact one however long the optimizer runs: this short circuit cannot
+represent the ground state of the chain at its critical point exactly. More layers come closer and cost more
+energies for each step.</p>
+<h2 id="on-a-quantum-computer">On a quantum computer</h2>
+<p>The backend comes from <code>config.json</code>, as for every program of libqarm (<a href="../reference/configuration.html">Configuration</a>):</p>
+<pre><code>$ QARM_CONFIG=config.json mpirun -n 2 ./hybrid_vqe 6 1 5 2000
+Ising chain, 6 spins; ansatz of 1 layers, 12 angles; 25 energies in each step
+backend ibm: ibm_fez: rank 0 sends each step as one job of 2000 shots for each circuit; 1 rank waits
+</code></pre>
+<p>Each step is one job, and one more job measures the final energy: 5 steps are 6 jobs. A job of this example holds
+two circuits for each energy (one measures the Z terms, one the X terms) and two more that calibrate the readout,
+so the run above sends 52 circuits in each job, with 2000 shots for each. Count the time before you start: on IBM's Open Plan, with 10 minutes of
+quantum time in 28 days, a few steps of a small chain are what fits. Start with the simulator, which runs the
+same program with the same shots: <code>QARM_BACKEND=simulator mpirun -n 4 ./hybrid_vqe 6 1 5 2000</code>.</p>
+<p>libqarm corrects the errors of the readout with the two calibration circuits. The errors of the gates remain:
+they raise the measured energy, and more with every layer.</p>
+<h2 id="as-a-slurm-job">As a Slurm job</h2>
+<p><code>hybrid_vqe.sbatch</code> runs the program with <code>srun</code>:</p>
+<pre><code>$ sbatch hybrid_vqe.sbatch
+$ HYBRID_VQE_ARGS=&quot;20 2 20&quot; sbatch --ntasks=32 hybrid_vqe.sbatch
+</code></pre>
+<p>It sets <code>OMP_NUM_THREADS</code> from <code>--cpus-per-task</code>, and the output goes to <code>hybrid_vqe-&lt;job&gt;.out</code>.</p>
+<p><strong>With a quantum computer of the centre.</strong> Centres that schedule their quantum computers with Slurm use QRMI, the
+Quantum Resource Management Interface, and its Slurm plugin: a job asks for a QPU as it asks for a GPU. In the
+script, take one <code>#</code> off the line <code>##SBATCH --qpu=ibm_fez</code> and write the name the centre gives its QPU. Slurm then
+puts the QPU's name and access into the job's environment, and libqarm's <code>qrmi</code> backend reads them from there. The
+<code>config.json</code> of such a job is one line and holds no key:</p>
+<pre><code class="language-json">{ &quot;backend&quot;: &quot;qrmi&quot; }
+</code></pre>
+<p>See <a href="backends.html#qrmi">QRMI</a> for what the backend takes. Which QPUs a centre offers, and to whom, is the centre's
+decision: ask its support for the resource names and for an allocation.</p>
+<h2 id="in-a-container">In a container</h2>
+<p>Clusters run containers with Apptainer. <code>hybrid_vqe.def</code> builds an image with libqarm from the latest release,
+Open MPI and the example:</p>
+<pre><code>$ apptainer build hybrid_vqe.sif hybrid_vqe.def
+$ mpirun -n 8 apptainer exec hybrid_vqe.sif hybrid_vqe 16 2 40
+$ srun -n 8 apptainer exec hybrid_vqe.sif hybrid_vqe 16 2 40        # in a Slurm job
+</code></pre>
+<p>The MPI of the cluster starts the ranks and the MPI inside the image talks to it, so the two have to be
+compatible. The definition takes Open MPI from Ubuntu 24.04; for a cluster with another MPI, change the base image
+or the packages in the definition to match.</p>
+<h2 id="writing-your-own-hybrid-job">Writing your own hybrid job</h2>
+<p>The pattern of the example carries over to other programs:</p>
+<ol>
+<li>Describe the quantum part once, as a Hamiltonian and a circuit (<code>qarm_hamiltonian</code>, <code>qarm_ansatz</code>), and load
+   it with <code>qarm_rt_load</code>. Its result says whether energies will be exact (0) or measured (1), and
+   <code>qarm_rt_where</code> names the backend.</li>
+<li>Ask for many energies in one call, <code>qarm_rt_expect_n</code>. On a quantum computer the call is one job, and jobs are
+   what you wait for.</li>
+<li>On a simulator, call it on every rank with a share of the work. On a quantum computer, call it on one rank.</li>
+<li>Keep everything else, such as the optimizer, the input and the output, in ordinary MPI code.</li>
+</ol>
+<p>libqarm is not thread-safe: call it from one thread of each process. Different MPI ranks are different processes,
+each with its own libqarm, so they do not disturb each other. The C functions are listed in the
+<a href="../reference/c-api.html">C API</a>.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/freebsd.html"><span class="lbl">Previous</span>FreeBSD</a><a class="next" href="../runtimes/excel.html"><span class="lbl">Next</span>Excel add-in</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-the-example-does">What the example does</a></li><li><a href="#build-and-run">Build and run</a></li><li><a href="#on-a-quantum-computer">On a quantum computer</a></li><li><a href="#as-a-slurm-job">As a Slurm job</a></li><li><a href="#in-a-container">In a container</a></li><li><a href="#writing-your-own-hybrid-job">Writing your own hybrid job</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

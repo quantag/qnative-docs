@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F Prime · QNative quantum computing docs</title>
+<meta name="description" content="F Prime (F´) is NASA&#x27;s open-source flight software framework: components with commands, events, telemetry and parameters, wired into a deployment and operated…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/fprime.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="F Prime · QNative quantum computing docs">
+<meta property="og:description" content="F Prime (F´) is NASA&#x27;s open-source flight software framework: components with commands, events, telemetry and parameters, wired into a deployment and operated…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/fprime.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html" class="active" aria-current="page">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="f-prime">F Prime</h1>
+<p><a href="https://github.com/nasa/fprime" target="_blank" rel="noopener">F Prime</a> (F´) is NASA's open-source flight software framework: components with
+commands, events, telemetry and parameters, wired into a deployment and operated from a ground system. QNative for
+F Prime is a component for it, <code>QNative.Quantum</code>: quantum circuits and QAOA computed on the flight computer by
+QNative's state-vector simulator. The computer needs no network and no account, and nothing leaves it.</p>
+<p>It is built for F Prime 4.4 on Linux, x86-64 and ARM64, and has been run in F Prime's simulation on Linux with the
+F Prime ground system. It has not flown and has not been run on flight hardware.</p>
+<p>Download <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-fprime.zip" target="_blank" rel="noopener">qnative-fprime.zip</a>
+from the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>in the package</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>library.cmake</code></td>
+<td>the F Prime library: a project names the folder in its <code>settings.ini</code></td>
+</tr>
+<tr>
+<td><code>QNative/Quantum/</code></td>
+<td>the component: its FPP model, C++ and design document (<code>docs/sdd.md</code>)</td>
+</tr>
+<tr>
+<td><code>QNative/lib/linux-x86_64</code>, <code>linux-aarch64</code></td>
+<td>the QNative library, built</td>
+</tr>
+<tr>
+<td><code>example/</code></td>
+<td>an F Prime project with the deployment <code>QNativeDemo</code> and its test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="run-the-example">Run the example</h2>
+<p>It needs what F Prime needs: Linux, git, a C++ compiler, CMake and Python 3. Unpack the zip, then:</p>
+<pre><code class="language-bash">cd qnative-fprime/example
+git clone --branch v4.4.2 --recurse-submodules --depth 1 https://github.com/nasa/fprime lib/fprime
+python3 -m venv fprime-venv &amp;&amp; . fprime-venv/bin/activate
+pip install -r lib/fprime/requirements.txt
+fprime-util generate
+cd QNativeDemo
+fprime-util build
+fprime-gds
+</code></pre>
+<p><code>fprime-gds</code> starts the deployment and the ground system, and opens the ground system in the browser
+(http://127.0.0.1:5000). In <strong>Commanding</strong>, send <code>QNativeDemo.qnative.GHZ</code> with 5 qubits and 1000 shots.
+<strong>Events</strong> shows the result:</p>
+<pre><code class="language-text">QNative: QNative for F Prime 1.4 (libqarm 1.0.0, QISA 1.5); backend exact: ...; up to 16 qubits
+Circuit on 5 qubits, 1000 shots: 2 outcomes, most often 11111 (526 times), 0 ms
+Outcome 11111: 526
+Outcome 00000: 474
+</code></pre>
+<p><strong>Channels</strong> shows the telemetry: <code>LastTopOutcome</code>, <code>LastTopCount</code>, <code>Runs</code> and the others.</p>
+<p><code>QNativeDemo</code> is the deployment <code>fprime-util new --deployment</code> makes for Linux, with one instance added.</p>
+<h2 id="add-the-component-to-your-deployment">Add the component to your deployment</h2>
+<ol>
+<li>
+<p>Put the folder <code>qnative-fprime</code> into the project, in <code>lib</code> for example, and name it in the project's
+   <code>settings.ini</code>:</p>
+<p><code>ini
+[fprime]
+library_locations: ./lib/qnative-fprime</code></p>
+</li>
+<li>
+<p>In the deployment's <code>Top/instances.fpp</code>, add an instance. The component is active: its computations run on a
+   thread of its own, so give it a priority below the deployment's control tasks.</p>
+<p><code>text
+instance qnative: QNative.Quantum base id 0x10005000 \
+  queue size 10 \
+  stack size 256 * 1024 \
+  priority 30</code></p>
+</li>
+<li>
+<p>In <code>Top/topology.fpp</code>, add <code>instance qnative</code> to the topology. The pattern connections of a standard deployment
+   (commands, events, telemetry, parameters, time) connect it.</p>
+</li>
+<li>
+<p><code>fprime-util generate</code> again, then <code>fprime-util build</code>.</p>
+</li>
+</ol>
+<h2 id="commands">Commands</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>command</th>
+<th>arguments</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RUN_CIRCUIT</code></td>
+<td>circuit, shots</td>
+<td>runs the circuit on the on-board simulator and measures every qubit</td>
+</tr>
+<tr>
+<td><code>GHZ</code></td>
+<td>qubits, shots</td>
+<td>prepares and measures a GHZ state</td>
+</tr>
+<tr>
+<td><code>QAOA</code></td>
+<td>cost</td>
+<td>finds the bits with a small cost</td>
+</tr>
+<tr>
+<td><code>SELF_CHECK</code></td>
+<td></td>
+<td>runs every QNative function and compares with the result it must give</td>
+</tr>
+<tr>
+<td><code>REQUEST_GROUND_RUN</code></td>
+<td>circuit, shots</td>
+<td>hands a circuit to the ground as an event, with a ticket number</td>
+</tr>
+<tr>
+<td><code>GROUND_RESULT</code></td>
+<td>ticket, device, job, shots, outcome, count</td>
+<td>the ground's answer to a ticket</td>
+</tr>
+</tbody>
+</table></div>
+<p>A circuit and a cost are text, as in every other QNative (<a href="../functions/language.html">the language</a>):
+<code>h 0; cx 0 1; ry 1 pi/2</code> is a circuit, and <code>0 1 2; 0 -2; 1 -1</code> the cost 2·x0·x1 − 2·x0 − x1. A text has up to 200
+characters, a circuit is measured 1 to 100000 times. The circuits are those of <a href="../functions/qcounts.html">QCOUNTS</a>
+on the simulator backend, the cost that of <a href="../functions/qaoa.html">QAOA</a>.</p>
+<p>What the library refuses, an unknown gate or too many qubits, comes back as the event <code>Refused</code> with the reason,
+and the command fails:</p>
+<pre><code class="language-text">RUN_CIRCUIT refused: circuit: unknown gate &quot;warp&quot; (x y z h s sdg t tdg sx rx ry rz cx cz swap ccx qft iqft oracle phase)
+GHZ refused: QCIRC refused: 17 qubits: the state vector takes up to 16
+</code></pre>
+<h2 id="events-and-telemetry">Events and telemetry</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>event</th>
+<th>what it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CircuitResult</code></td>
+<td>qubits, shots, how many different outcomes, the most frequent outcome and its count, milliseconds</td>
+</tr>
+<tr>
+<td><code>CircuitOutcome</code></td>
+<td>one outcome and its count: the eight most frequent, the most frequent first</td>
+</tr>
+<tr>
+<td><code>QaoaResult</code></td>
+<td>the bits, their cost, milliseconds</td>
+</tr>
+<tr>
+<td><code>Refused</code></td>
+<td>the command and the library's reason</td>
+</tr>
+<tr>
+<td><code>SelfCheck</code></td>
+<td>passed or not, milliseconds</td>
+</tr>
+<tr>
+<td><code>GroundRunRequested</code>, <code>GroundResult</code></td>
+<td>a ticket's circuit, and its answer</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last character of an outcome is qubit 0.</p>
+<p>Telemetry channels: <code>Runs</code>, <code>Refusals</code>, <code>LastQubits</code>, <code>LastShots</code>, <code>LastOutcomes</code>, <code>LastTopOutcome</code>,
+<code>LastTopCount</code>, <code>LastMilliseconds</code>, <code>LastQaoaBits</code>, <code>LastQaoaCost</code>, <code>MaxQubits</code>, <code>GroundPending</code>,
+<code>GroundTopOutcome</code>, <code>GroundTopCount</code>, <code>GroundDevice</code>.</p>
+<h2 id="qubits-and-memory">Qubits and memory</h2>
+<p>The parameter <code>MAX_QUBITS</code>, 2 to 24, is the most qubits of the simulator; it is 16 until it is set. The state
+vector of n qubits takes 2^n × 16 bytes of heap while a circuit runs: 1 MB for 16 qubits, 16 MB for 20, 256 MB for
+24. A circuit with more qubits than the limit is refused before any memory is asked for. Set the parameter with
+the command <code>MAX_QUBITS_PRM_SET</code>; it holds from the next command on.</p>
+<h2 id="a-quantum-computer-on-the-ground">A quantum computer on the ground</h2>
+<p>The flight computer simulates; it does not reach a quantum computer. <code>REQUEST_GROUND_RUN</code> is the on-board half of
+a relay: the circuit leaves as the event <code>GroundRunRequested</code> with a ticket number, the ground runs it where it
+chooses, on <a href="backends.html">IBM Quantum</a> with QNative for Linux for example, and sends <code>GROUND_RESULT</code> with the
+ticket, the device, the job's id and the most frequent outcome. Up to 8 tickets wait at once, and a ticket takes
+one answer. The package has no ground program for this: an operator or a script on the ground system answers.</p>
+<h2 id="other-processors">Other processors</h2>
+<p>The package has the library for Linux on x86-64 and ARM64. <code>fprime-util generate -DQNATIVE_LIBRARY=/path/to/libqnative.a</code>
+names another build of it. For microcontrollers without an operating system, see <a href="stm32.html">STM32</a> and
+<a href="esp32.html">ESP32</a>: the same functions as a C library.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/flipper.html"><span class="lbl">Previous</span>Flipper Zero</a><a class="next" href="../runtimes/mcp.html"><span class="lbl">Next</span>AI agents (MCP)</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#run-the-example">Run the example</a></li><li><a href="#add-the-component-to-your-deployment">Add the component to your deployment</a></li><li><a href="#commands">Commands</a></li><li><a href="#events-and-telemetry">Events and telemetry</a></li><li><a href="#qubits-and-memory">Qubits and memory</a></li><li><a href="#a-quantum-computer-on-the-ground">A quantum computer on the ground</a></li><li><a href="#other-processors">Other processors</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
