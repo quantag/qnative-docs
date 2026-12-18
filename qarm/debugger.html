@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The debugger: the quantum state, gate by gate · QNative quantum computing docs</title>
+<title>Quantum debugger for gdb and lldb: step through circuits and see the qubits&#x27; state</title>
 <meta name="description" content="A program built with qarm-cc is an ordinary program, so gdb and lldb debug it as they debug any C program: breakpoints, steps, variables. qarm-debug adds what…">
 <link rel="canonical" href="https://docs.qnative.site/qarm/debugger.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QNative">
-<meta property="og:title" content="The debugger: the quantum state, gate by gate · QNative quantum computing docs">
+<meta property="og:title" content="Quantum debugger for gdb and lldb: step through circuits and see the qubits&#x27; state">
 <meta property="og:description" content="A program built with qarm-cc is an ordinary program, so gdb and lldb debug it as they debug any C program: breakpoints, steps, variables. qarm-debug adds what…">
 <meta property="og:url" content="https://docs.qnative.site/qarm/debugger.html">
 <meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
@@ -25,9 +25,9 @@
   <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
 </header>
 <div class="layout">
-  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/debugger.html" class="active" aria-current="page">The debugger</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/duckdb.html">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/qir.html">QIR export</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../qarm/debugger.html" class="active" aria-current="page">Debugging with gdb and lldb</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/duckdb.html">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/qir.html">QIR export</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
   <main>
-    <article><h1 id="the-debugger-the-quantum-state-gate-by-gate">The debugger: the quantum state, gate by gate</h1>
+    <article><h1 id="debugging-with-gdb-and-lldb-the-quantum-state-gate-by-gate">Debugging with gdb and lldb: the quantum state, gate by gate</h1>
 <p>A program built with <code>qarm-cc</code> is an ordinary program, so gdb and lldb debug it as they debug any C program:
 breakpoints, steps, variables. <code>qarm-debug</code> adds what they lack. It stops the program at every circuit it runs and
 shows the quantum state of that circuit, one gate at a time, forwards and backwards.</p>
@@ -168,11 +168,93 @@ a command's line in the debugger.</p>
 then <code>qopen ghz</code> for a <code>qarm_circuit</code> or <code>qarm_dcircuit</code> named <code>ghz</code>, or <code>qopen ansatz theta</code> for a <code>qarm_ansatz</code>
 and its array of parameters. The session stays until <code>qclose</code>, or until the program runs a circuit.</p>
 <h2 id="in-visual-studio-code">In Visual Studio Code</h2>
-<p><code>qarm-debug --vscode ./ghz &gt; .vscode/launch.json</code> writes a launch configuration: for the C/C++ extension with gdb,
-or with <code>--lldb</code> for the CodeLLDB extension. Breakpoints, stepping and variables are the editor's. The commands
-are typed in the Debug Console: with gdb as <code>-exec qstate</code>, with CodeLLDB as <code>qstate</code>. Other editors that drive
-gdb or lldb work the same way, once they load <code>share/qarm/debug/qnative_debug.py</code> (<code>source</code> in gdb,
-<code>command script import</code> in lldb).</p>
+<p>Visual Studio Code debugs the program through gdb or lldb, with the editor's breakpoints, stepping and variables.
+QNative's commands are typed in its Debug Console.</p>
+<p><strong>1. The extension.</strong> On Linux and FreeBSD, the C/C++ extension (<code>ms-vscode.cpptools</code>), which drives gdb. On macOS,
+CodeLLDB (<code>vadimcn.vscode-lldb</code>), which drives lldb. gdb or lldb must be installed as for <code>qarm-debug</code>.</p>
+<p><strong>2. Build with debug information.</strong> In a terminal in the project's folder:</p>
+<pre><code>$ qarm-cc --debug ghz.c -o ghz
+</code></pre>
+<p><strong>3. The launch configuration.</strong> <code>qarm-debug</code> writes it, with the path to its commands already filled in:</p>
+<pre><code>$ mkdir -p .vscode
+$ qarm-debug --vscode ./ghz &gt; .vscode/launch.json            # gdb, for the C/C++ extension
+$ qarm-debug --vscode --lldb ./ghz &gt; .vscode/launch.json     # lldb, for CodeLLDB (macOS)
+</code></pre>
+<p>For gdb it looks like this (the path is that of your installation):</p>
+<pre><code class="language-json">{
+    &quot;version&quot;: &quot;0.2.0&quot;,
+    &quot;configurations&quot;: [
+        {
+            &quot;name&quot;: &quot;QNative: ghz&quot;,
+            &quot;type&quot;: &quot;cppdbg&quot;,
+            &quot;request&quot;: &quot;launch&quot;,
+            &quot;program&quot;: &quot;/home/me/work/ghz&quot;,
+            &quot;args&quot;: [],
+            &quot;cwd&quot;: &quot;${workspaceFolder}&quot;,
+            &quot;MIMode&quot;: &quot;gdb&quot;,
+            &quot;setupCommands&quot;: [
+                {&quot;text&quot;: &quot;-enable-pretty-printing&quot;, &quot;ignoreFailures&quot;: true},
+                {&quot;text&quot;: &quot;source /opt/qarm/share/qarm/debug/qnative_debug.py&quot;},
+                {&quot;text&quot;: &quot;qbreak&quot;}
+            ]
+        }
+    ]
+}
+</code></pre>
+<p>Arguments for the program go after its name (<code>qarm-debug --vscode ./ghz 100 fast</code>), and <code>--no-break</code> leaves out
+the stop at every circuit. To build before each start, add <code>"preLaunchTask"</code> with a task of <code>.vscode/tasks.json</code>
+that runs <code>qarm-cc --debug</code>.</p>
+<p><strong>4. Start it</strong> with Run and Debug (F5). The program stops at its first circuit, and the Debug Console shows where:</p>
+<pre><code>QCIRC: 5 qubits, 5 gates, 2000 shots; next is gate 0: h q0
+called from main (ghz.c:29)
+</code></pre>
+<p>The editor shows that stop as machine code without a source file: it is inside libqarm, which has no debug
+information. That is expected. The call stack (in the Run and Debug view) shows <code>main</code> one frame below.</p>
+<p><strong>5. The commands, in the Debug Console.</strong> With the C/C++ extension, put <code>-exec</code> before each command. With CodeLLDB,
+type the command as it is:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>C/C++ extension (gdb)</th>
+<th>CodeLLDB (lldb)</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-exec qstep 2</code></td>
+<td><code>qstep 2</code></td>
+<td>the next two gates, and the state after them</td>
+</tr>
+<tr>
+<td><code>-exec qstate</code></td>
+<td><code>qstate</code></td>
+<td>the amplitudes</td>
+</tr>
+<tr>
+<td><code>-exec qqubits</code></td>
+<td><code>qqubits</code></td>
+<td>each qubit alone</td>
+</tr>
+<tr>
+<td><code>-exec qgates</code></td>
+<td><code>qgates</code></td>
+<td>the gates, the next one marked</td>
+</tr>
+<tr>
+<td><code>-exec qreturn</code></td>
+<td><code>qreturn</code></td>
+<td>back into the program's own code</td>
+</tr>
+</tbody>
+</table></div>
+<p>All commands of <a href="#the-commands">the table above</a> work this way. After <code>qreturn</code> the editor shows the program's
+source again at the line that ran the circuit, and its own buttons (Step Over, Continue) go on as always. Continue
+stops at the next circuit.</p>
+<p>To look at a circuit before the program runs it, set an ordinary breakpoint in the editor, for example on the
+line with <code>qarm_run</code>, and when it stops type <code>-exec qopen ghz</code> (CodeLLDB: <code>qopen ghz</code>), then <code>-exec qstep</code>.</p>
+<p>Other editors that drive gdb or lldb work the same way, once they load <code>share/qarm/debug/qnative_debug.py</code>
+(<code>source</code> in gdb, <code>command script import</code> in lldb).</p>
 <h2 id="without-the-commands">Without the commands</h2>
 <p>The commands are a thin layer over functions of libqarm, declared in <code>qarm_rt.h</code>. A debugger without Python can
 call them by hand, and so can a program:</p>
@@ -227,7 +309,7 @@ call them by hand, and so can a program:</p>
   instructions (<code>QSEARCH</code>, <code>QMIN</code> and the others), whose circuits are built from machine code, are not covered.</li>
 <li>Linux, macOS (with Xcode's lldb) and FreeBSD. On Windows the functions above are in <code>qarm.dll</code>, without commands for a debugger.</li>
 </ul></article>
-    <nav class="pager"><a class="prev" href="../qarm/x86-64.html"><span class="lbl">Previous</span>QISA on x86-64</a><a class="next" href="../qarm/v1.html"><span class="lbl">Next</span>QISA v1: gate packets inside the quantum CPU</a></nav>
+    <nav class="pager"><a class="prev" href="../runtimes/libqarm.html"><span class="lbl">Previous</span>libqarm: the native runtime</a><a class="next" href="../runtimes/macos.html"><span class="lbl">Next</span>macOS</a></nav>
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
       <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
       <a href="../reference/privacy.html">Privacy</a> ·
