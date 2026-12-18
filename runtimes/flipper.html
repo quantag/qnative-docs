@@ -47,7 +47,8 @@ outcomes.</p>
 shows the device's answer, for circuits of up to 100 qubits:
 <a href="#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a>. Without the board, the same circuit runs on
 the device from Excel: <a href="#from-excel">From Excel</a>.</p>
-<p>Two Flippers can also play: in <a href="quantgames.html">QuantGames</a> one of them teleports a quantum die to the other.</p>
+<p>Two Flippers can also play: in <a href="quantgames.html">QuantGames</a> one of them teleports a quantum die to the other. All the
+games, with their screens: <a href="#games">Games</a>.</p>
 <p>The app runs circuits. For the other QNative functions (energies, VQE, time evolution, QAOA), use an STM32 board:
 <a href="stm32.html#step-by-step-a-nucleo-board-in-stm32cubeide">STM32</a>.</p>
 <h2 id="install-the-app">Install the app</h2>
@@ -196,6 +197,43 @@ qubit the circuit uses, qubit 0 last.</p>
 </table></div>
 <p>The Fourier transform uses a controlled S and a controlled T, which QNative's circuits write as one statement,
 <code>qft</code>. So its columns have no text for <code>QCOUNTS</code>: the line below shows <code>c-s 1 0</code>.</p>
+<h2 id="games">Games</h2>
+<p>Three games show the strangest parts of quantum mechanics on the Flipper's screen. The screens below are drawn on a
+computer with the display library and the fonts of the Flipper's firmware.</p>
+<h3 id="quantum-die-two-flippers">Quantum die (two Flippers)</h3>
+<p>The app <strong>QuantGames</strong> plays a die that has not been thrown yet. Alice's die is three qubits with all six faces at
+once. She teleports it to Bob: three entangled pairs, her measurement, and six bits that go to Bob's Flipper by
+the Flippers' own Sub-GHz radio. Bob's three qubits are noise until her bits come; then the die lands on his screen.</p>
+<p><img alt="A game on two Flippers, Alice's on the left and Bob's on the right: the menu, where one chooses Alice and the other Bob; the die spins at Alice while Bob waits; Alice measures, her die falls apart and Bob's qubits read as noise; her six bits fly to Bob; the die has landed at Bob on face 3, with the count of each face below" src="../images/flipper-game-die.png" /></p>
+<ul>
+<li><strong>Two Flippers</strong>, one as Alice and one as Bob, side by side. Only the six bits travel between them.</li>
+<li><strong>Simulator or IBM Quantum:</strong> the third line of the menu. With a <a href="#on-ibm-quantum-from-the-flipper">WiFi board</a> on
+  Alice's Flipper the 9 qubits of the die's circuit run on a quantum computer of IBM Quantum, 100 dice in one job.</li>
+<li><strong>Bob's screen shows the arithmetic</strong>, such as <code>000 xor 010 = 010: face 3</code>, and how often each face has come.</li>
+</ul>
+<p>Install, buttons and the game step by step: <a href="quantgames.html#on-two-flipper-zeros">QuantGames</a>. One Flipper, or none:
+the same game <a href="https://docs.qnative.site/quantgames/" target="_blank" rel="noopener">in the browser</a>.</p>
+<h3 id="teleportation-one-flipper">Teleportation (one Flipper)</h3>
+<p>In the app QNative, <strong>Teleportation</strong> in the menu of examples. The 1 of q0 arrives on q2 through a Bell pair of q1
+and q2. The two corrections are controlled gates here, so all three qubits are on one Flipper.</p>
+<p><img alt="Teleportation in the app QNative: the menu, the circuit of three qubits, and 100 runs: 100, 110, 111 and 101, about 25 each" src="../images/flipper-teleportation.png" /></p>
+<ul>
+<li><strong>The result:</strong> q2, the first bit, is always 1. Alice's two bits, q1 and q0, are random: <code>100</code>, <code>101</code>, <code>110</code>,
+  <code>111</code>, 25% each.</li>
+<li><strong>Change it:</strong> move the cursor to q0's X and press OK until the cell is empty. q0 then starts as 0, and q2 is
+  always 0.</li>
+</ul>
+<h3 id="bell-pair-one-flipper">Bell pair (one Flipper)</h3>
+<p>The first example. Two qubits give 0 or 1 at random, and always the same bit. It is the pair behind teleportation
+and behind the CHSH game, in which two players who share such pairs win more often than any classical plan allows.</p>
+<p><img alt="The Bell pair in the app QNative: the menu, the circuit H and cx, and 100 runs: 00 52 times, 11 48 times" src="../images/flipper-bell-pair.png" /></p>
+<ul>
+<li><strong>The result:</strong> <code>00</code> and <code>11</code>, 50% each; never <code>01</code> or <code>10</code>.</li>
+<li><strong>On IBM Quantum:</strong> hold OK on the result with the WiFi board; a real device also gives some <code>01</code> and <code>10</code>, its
+  errors.</li>
+</ul>
+<p>Install the app QNative: <a href="#install-the-app">Install the app</a>. Each game is also in the browser, with the theory
+behind it, at <a href="https://learn.qnative.site/games.html" target="_blank" rel="noopener">learn.qnative.site</a>.</p>
 <h2 id="on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</h2>
 <p>With a WiFi board, the Flipper runs circuits on a quantum computer of IBM Quantum by itself:
 the app sends the circuit to the board, the board joins your WiFi, sends a job to IBM, waits for it, and the Flipper's
@@ -496,7 +534,7 @@ other QNative with the <code>ibm</code> backend: <a href="backends.html#ibm-quan
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install-the-app">Install the app</a></li><li><a href="#use-it">Use it</a></li><li><a href="#the-examples">The examples</a></li><li><a href="#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a></li><li class="h3"><a href="#1-put-qnatives-firmware-on-the-board">1. Put QNative's firmware on the board</a></li><li class="h3"><a href="#1-with-an-esp32-board-on-four-wires">1. With an ESP32 board on four wires</a></li><li class="h3"><a href="#2-an-ibm-quantum-account-its-key-and-its-instance">2. An IBM Quantum account, its key and its instance</a></li><li class="h3"><a href="#3-the-settings-on-the-flipper">3. The settings on the Flipper</a></li><li class="h3"><a href="#4-run">4. Run</a></li><li class="h3"><a href="#back-to-the-boards-own-firmware">Back to the board's own firmware</a></li><li><a href="#from-excel">From Excel</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install-the-app">Install the app</a></li><li><a href="#use-it">Use it</a></li><li><a href="#the-examples">The examples</a></li><li><a href="#games">Games</a></li><li class="h3"><a href="#quantum-die-two-flippers">Quantum die (two Flippers)</a></li><li class="h3"><a href="#teleportation-one-flipper">Teleportation (one Flipper)</a></li><li class="h3"><a href="#bell-pair-one-flipper">Bell pair (one Flipper)</a></li><li><a href="#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a></li><li class="h3"><a href="#1-put-qnatives-firmware-on-the-board">1. Put QNative's firmware on the board</a></li><li class="h3"><a href="#1-with-an-esp32-board-on-four-wires">1. With an ESP32 board on four wires</a></li><li class="h3"><a href="#2-an-ibm-quantum-account-its-key-and-its-instance">2. An IBM Quantum account, its key and its instance</a></li><li class="h3"><a href="#3-the-settings-on-the-flipper">3. The settings on the Flipper</a></li><li class="h3"><a href="#4-run">4. Run</a></li><li class="h3"><a href="#back-to-the-boards-own-firmware">Back to the board's own firmware</a></li><li><a href="#from-excel">From Excel</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
