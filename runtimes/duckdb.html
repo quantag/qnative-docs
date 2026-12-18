@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuckDB extension · QNative quantum computing docs</title>
+<meta name="description" content="QNative for DuckDB puts quantum computing into DuckDB&#x27;s SQL: on a laptop, in a notebook, in a data pipeline. The extension, qnative, is one file with libqarm…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/duckdb.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="DuckDB extension · QNative quantum computing docs">
+<meta property="og:description" content="QNative for DuckDB puts quantum computing into DuckDB&#x27;s SQL: on a laptop, in a notebook, in a data pipeline. The extension, qnative, is one file with libqarm…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/duckdb.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/duckdb.html" class="active" aria-current="page">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="duckdb-extension">DuckDB extension</h1>
+<p>QNative for DuckDB puts quantum computing into DuckDB's SQL: on a laptop, in a notebook, in a data pipeline. The
+extension, <code>qnative</code>, is one file with libqarm built into it. A query such as <code>SELECT qaoa_agg(i, j, w) FROM cost</code>
+takes the rows of a cost, runs the quantum optimization algorithm QAOA and returns the best choice: which projects
+to fund, which assets to hold. The functions are the same as in the <a href="excel.html">Excel add-in</a> and the
+<a href="postgres.html">PostgreSQL extension</a>, with the same names, arguments and results.</p>
+<pre><code class="language-sql">FROM qcounts('h 0; cx 0 1', shots := 1000);              -- a circuit measured: outcome, count
+SELECT qaoa_agg(i, j, w) FROM cost;                      -- the bits that make a cost smallest (QAOA), from rows
+SELECT qrand();                                          -- a random number from 0 to 1
+FROM qevolve('X 1', 'Z', [0, 0.25, 0.5]);                -- an observable at each time
+SELECT qnative();                                        -- what is loaded
+</code></pre>
+<p>It works wherever DuckDB does: the command line, Python, R, Node.js, Java, and tools built on DuckDB. Data that a
+quantum algorithm works on can come from anything DuckDB reads: a Hamiltonian can be a Parquet or CSV file, and a
+result is rows that join with the rest.</p>
+<p><strong>A real quantum computer from a query.</strong> The backend is an argument of each function, so the same query runs on
+an IBM quantum computer when it says <code>ibm</code>:</p>
+<pre><code class="language-sql">FROM qrand(16, backend := 'ibm');                        -- random numbers from qubits measured on IBM hardware
+</code></pre>
+<p>Every function runs on your computer's own processor by default. A quantum computer is used only when a call names
+it and you have given your API key: see <a href="#quick-start-ibm-quantum-from-duckdb">IBM Quantum from DuckDB</a>.</p>
+<h2 id="download-and-load">Download and load</h2>
+<p>One package for each system, from the latest release. Each serves DuckDB 1.3 and every later version.
+<code>PRAGMA platform;</code> shows the name DuckDB has for your system.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>system</th>
+<th>DuckDB's platform</th>
+<th>package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux x86-64</td>
+<td><code>linux_amd64</code></td>
+<td><a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-duckdb-linux_amd64.tar.gz" target="_blank" rel="noopener">qnative-duckdb-linux_amd64.tar.gz</a></td>
+</tr>
+<tr>
+<td>Linux ARM64</td>
+<td><code>linux_arm64</code></td>
+<td><a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-duckdb-linux_arm64.tar.gz" target="_blank" rel="noopener">qnative-duckdb-linux_arm64.tar.gz</a></td>
+</tr>
+<tr>
+<td>macOS, Apple silicon</td>
+<td><code>osx_arm64</code></td>
+<td><a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-duckdb-osx_arm64.tar.gz" target="_blank" rel="noopener">qnative-duckdb-osx_arm64.tar.gz</a></td>
+</tr>
+<tr>
+<td>macOS, Intel</td>
+<td><code>osx_amd64</code></td>
+<td><a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-duckdb-osx_amd64.tar.gz" target="_blank" rel="noopener">qnative-duckdb-osx_amd64.tar.gz</a></td>
+</tr>
+<tr>
+<td>Windows x64</td>
+<td><code>windows_amd64</code></td>
+<td><a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative-duckdb-windows_amd64.zip" target="_blank" rel="noopener">qnative-duckdb-windows_amd64.zip</a></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Download and unpack</strong> the package for your system. On Linux and macOS:</li>
+</ol>
+<p><code>curl -fsSLO https://github.com/quantag/qnative-releases/releases/latest/download/qnative-duckdb-linux_amd64.tar.gz
+   tar xzf qnative-duckdb-linux_amd64.tar.gz</code></p>
+<p>The folder has <code>qnative.duckdb_extension</code>, a <code>README.txt</code> and <code>examples</code>. Keep the file's name: DuckDB reads the
+   extension's name from it.</p>
+<ol start="2">
+<li><strong>Start DuckDB so that it loads extensions from files.</strong> DuckDB loads an extension that is not from its own
+   catalogs only when it is told to at the start:</li>
+</ol>
+<p><code>duckdb -unsigned</code></p>
+<p>In Python:</p>
+<p><code>python
+   import duckdb
+   con = duckdb.connect(config={"allow_unsigned_extensions": True})</code></p>
+<p>Other clients have the same setting, <code>allow_unsigned_extensions</code>, among the options of a connection.</p>
+<ol start="3">
+<li><strong>Load the extension</strong>, in each session, with the path of the file:</li>
+</ol>
+<p><code>sql
+   LOAD 'qnative-duckdb-linux_amd64/qnative.duckdb_extension';</code></p>
+<ol start="4">
+<li><strong>Try it:</strong></li>
+</ol>
+<p><code>sql
+   SELECT qnative();
+   -- QNative for DuckDB 1.5 (libqarm 1.0.0, QISA 1.5); backend exact: exact results on this computer; config: none
+   SELECT r.bits, r.cost FROM (SELECT qaoa('0 1 2; 0 -2; 1 -1') AS r);    -- QAOA: the bits with the lowest cost
+   --  bits | cost
+   --  01   | -2.0</code></p>
+<p><strong>Linux.</strong> The packages are built on Ubuntu 22.04: for Ubuntu 22.04 or later, Debian 12 or later, and other systems
+with glibc 2.35. They need libcurl, which most systems have (<code>sudo apt install libcurl4</code>). There is no package for
+Alpine Linux.</p>
+<p><strong>macOS.</strong> A file downloaded with a browser is in quarantine, and macOS refuses to load it. Take that off once:
+<code>xattr -d com.apple.quarantine qnative.duckdb_extension</code>. A file fetched with <code>curl</code> has no quarantine.</p>
+<p><strong>Windows.</strong> The file needs only DLLs that are part of Windows.</p>
+<h2 id="the-functions">The functions</h2>
+<p>Each function has a page of its own, with its arguments and its defaults: <a href="../functions/overview.html">QNative functions</a>.
+In DuckDB a function that gives one value is called in <code>SELECT</code>, and a function that gives rows in <code>FROM</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>in <code>SELECT</code></th>
+<th>returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qnative([backend])</code></td>
+<td>text: the version, the backend, the config file in use</td>
+</tr>
+<tr>
+<td><code>qrand([backend])</code></td>
+<td>one number from 0 to 1, a new one for each row</td>
+</tr>
+<tr>
+<td><code>qenergy(hamiltonian, ansatz, [parameters], [shots], [backend])</code></td>
+<td>one energy</td>
+</tr>
+<tr>
+<td><code>qvqe(hamiltonian, ansatz, [start], [backend], [iterations])</code></td>
+<td><code>{energy, parameters}</code></td>
+</tr>
+<tr>
+<td><code>qaoa(cost, [layers], [shots], [backend], [iterations])</code></td>
+<td><code>{bits, cost, share, mean, ones}</code></td>
+</tr>
+<tr>
+<td><code>qaoa_agg(i, j, w)</code>, an aggregate</td>
+<td>the same, for the cost whose terms are the rows of a query</td>
+</tr>
+<tr>
+<td><code>qanneal(cost, [reads], [backend])</code></td>
+<td>the same, by annealing: simulated on your computer, or on a D-Wave annealer (<code>'dwave'</code>)</td>
+</tr>
+<tr>
+<td><code>qmolecule(geometry, [options], [charge], [multiplicity], [electrons], [orbitals])</code></td>
+<td>text: a molecule's Hamiltonian from its atoms, as <code>qvqe</code> takes it</td>
+</tr>
+<tr>
+<td><code>qmolecule_agg(atom, x, y, z)</code>, an aggregate</td>
+<td>the same, for the molecule whose atoms are the rows of a query</td>
+</tr>
+<tr>
+<td><code>quccsd(electrons, orbitals, [mapping], [multiplicity], [excitations])</code></td>
+<td>text: the UCCSD ansatz for a molecule</td>
+</tr>
+<tr>
+<td><code>qlattice(model, lattice, [parameters], [options])</code></td>
+<td>text: the Hamiltonian of the Ising, Heisenberg, XY or Hubbard model on a lattice, an observable of it, or its circuit for <code>qvqe</code> (<code>options</code> <code>'ansatz 2'</code>)</td>
+</tr>
+<tr>
+<td><code>qec(code, distance, [rounds], [noise], [shots], [backend])</code></td>
+<td><code>{rate, standard_error}</code>: the logical error rate of a qubit kept in a code on the simulator with noise</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>in <code>FROM</code></th>
+<th>rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qrand(n, [backend := ])</code></td>
+<td><code>n</code> numbers, from one call of the backend</td>
+</tr>
+<tr>
+<td><code>qcounts(circuit, [shots := ], [backend := ], [outcomes := ], [oracle := ])</code></td>
+<td><code>(outcome, count)</code>; <code>shots</code> is 1000</td>
+</tr>
+<tr>
+<td><code>qresult(ticket, [outcomes := ])</code></td>
+<td>the result of a job sent without waiting, by its ticket: as <code>qcounts</code>; see <a href="../functions/qresult.html">QRESULT</a></td>
+</tr>
+<tr>
+<td><code>qevolve(hamiltonian, observable, times, [initial := ], [accuracy := ], [backend := ])</code></td>
+<td><code>(t, value)</code></td>
+</tr>
+<tr>
+<td><code>qlattice_info(model, lattice, [parameters := ], [options := ])</code></td>
+<td><code>(name, value)</code>: sites, bonds, qubits, Pauli terms, ...</td>
+</tr>
+<tr>
+<td><code>qmolecule_info(geometry, [options := ], [charge := ], [multiplicity := ], [electrons := ], [orbitals := ])</code></td>
+<td><code>(name, value)</code>: electrons, qubits, the Hartree-Fock energy, ...</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Optional arguments.</strong> In <code>SELECT</code> they are given in order, and <code>NULL</code> takes the default:
+<code>qenergy(h, ansatz, [0.5], NULL, 'simulator')</code>. In <code>FROM</code> they are given by name:
+<code>qcounts('h 0', shots := 100, backend := 'simulator')</code>.</p>
+<p><strong>A result with several values</strong> is a STRUCT. Take one field with a dot, or make columns of all of them:</p>
+<pre><code class="language-sql">SELECT (qvqe('ZZ 1; XI 0.5', 'ry 0 p0; ry 1 p1')).energy;
+SELECT r.* FROM (SELECT qaoa('0 1 2; 0 -2; 1 -1') AS r);
+--  bits | cost | share | mean | ones
+--  01   | -2.0 |   1.0 | -2.0 | [0]
+</code></pre>
+<p>Write the call once, as here: a call written twice runs twice.</p>
+<p>What differs from PostgreSQL:</p>
+<ul>
+<li>The aggregates are <code>qaoa_agg</code> and <code>qmolecule_agg</code>: in DuckDB an aggregate cannot have the name of another
+  function.</li>
+<li><code>qvqe</code>, <code>qaoa</code>, <code>qanneal</code> and <code>qec</code> give a STRUCT in <code>SELECT</code>, not a row in <code>FROM</code>.</li>
+<li>A list is written <code>[0, 0.5, 1]</code>. An oracle with several functions is a list of rows: <code>[[0, 1], [1, 1], [1, 0], [0, 0]]</code>.</li>
+<li>The settings are functions: see <a href="#backends-and-settings">Backends and settings</a>.</li>
+</ul>
+<h2 id="circuits-and-hamiltonians-from-text-and-from-tables">Circuits and Hamiltonians, from text and from tables</h2>
+<p>They are written as in every QNative host: see <a href="../functions/language.html">The language</a>. A statement ends at a
+semicolon or a new line. The last character of a Pauli string, and of an outcome, is qubit 0.</p>
+<pre><code class="language-sql">FROM qcounts('h 0; cx 0 1; ry 1 pi/2');
+SELECT qenergy('II -1.0524; IZ 0.3979; ZI -0.3979; ZZ -0.0113; XX 0.1809; II 0.7200',   -- H2
+               'ry 0 p0; x 1; cx 0 1', [-2.9184]);
+</code></pre>
+<p>A Hamiltonian that is a table becomes that text with <code>string_agg</code>. In <code>SELECT</code>, a subquery gives it:</p>
+<pre><code class="language-sql">CREATE TABLE h2 (pauli VARCHAR, coeff DOUBLE);
+SELECT r.* FROM (SELECT qvqe((SELECT string_agg(pauli || ' ' || coeff, '; ') FROM h2), 'ry 0 p0; x 1; cx 0 1') AS r);
+--        energy        |      parameters
+--  -1.1373060357534008 | [-2.9180556553221355]
+
+SELECT theta, qenergy((SELECT string_agg(pauli || ' ' || coeff, '; ') FROM h2), 'ry 0 p0; x 1; cx 0 1', [theta])
+FROM (SELECT -3.2 + 0.1 * i AS theta FROM range(7) t(i));          -- the energy curve, a row for each angle
+</code></pre>
+<p>In <code>FROM</code>, DuckDB takes no subquery as an argument. Put the text into a variable first:</p>
+<pre><code class="language-sql">SET VARIABLE h = (SELECT string_agg(pauli || ' ' || coeff, '; ') FROM h2);
+FROM qevolve(getvariable('h'), 'ZI', [0, 0.5, 1]);
+</code></pre>
+<p>A molecule from a table of atoms, and its ground state:</p>
+<pre><code class="language-sql">CREATE TABLE atoms AS FROM (VALUES ('H', 0.0, 0.0, 0.0), ('H', 0.0, 0.0, 0.74)) t(atom, x, y, z);
+SELECT (qvqe(qmolecule_agg(atom, x, y, z), quccsd(2, 2))).energy FROM atoms;
+--  -1.1372838344885212
+</code></pre>
+<h2 id="quick-start-ibm-quantum-from-duckdb">Quick start: IBM Quantum from DuckDB</h2>
+<ol>
+<li><strong>Load the extension</strong> as in <a href="#download-and-load">Download and load</a>.</li>
+<li><strong>Get an API key.</strong> On IBM Quantum Platform (quantum.cloud.ibm.com), create an API key, and copy your instance's
+   CRN or name.</li>
+<li><strong>Write it into a <code>config.json</code></strong> that only you can read, since it holds the key:</li>
+</ol>
+<p><code>json
+   {
+     "shots": 1024,
+     "ibm": {
+       "ibm_token": "your API key",
+       "instance": "your instance (CRN or name)",
+       "device": "ibm_fez"
+     }
+   }</code></p>
+<ol start="4">
+<li><strong>Name the file</strong>, in the session:</li>
+</ol>
+<p><code>sql
+   SELECT qnative_config('/home/you/.qnative/config.json');</code></p>
+<ol start="5">
+<li><strong>Check, then run.</strong> <code>SELECT qnative('ibm')</code> shows <code>backend ibm: ibm ibm_fez, quantum hardware</code>, and no job is
+   sent yet. Then:</li>
+</ol>
+<p><code>sql
+   FROM qrand(8, backend := 'ibm');</code></p>
+<p>DuckDB sends a circuit to IBM, waits for the job, and returns 8 random numbers measured on real qubits. On
+   Windows the request goes through WinHTTP, which is part of Windows, so Windows' proxy settings apply.</p>
+<p>Each call is a job that uses your account's time on the device. The same file takes a <code>"dwave"</code> section for
+<code>qanneal(cost, reads, 'dwave')</code>: see <a href="backends.html">Backends</a>.</p>
+<h2 id="backends-and-settings">Backends and settings</h2>
+<p>The backend is an argument of each function: <code>exact</code> (the default), <code>simulator</code>, <code>ibm</code> or <code>qdmi</code>; <code>qanneal</code> takes
+<code>exact</code> or <code>dwave</code>. <strong>Nothing goes to a quantum computer unless a call, or <code>qnative_backend</code>, names one.</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>setting</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT qnative_backend('simulator')</code></td>
+<td>the backend of the calls that name none, from now on; <code>qnative_backend()</code> shows it. The aggregates use it</td>
+</tr>
+<tr>
+<td><code>SELECT qnative_config('/path/config.json')</code></td>
+<td>the <code>config.json</code> with the devices and their API keys; <code>qnative_config()</code> shows it, <code>qnative_config('')</code> takes it away</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both hold for the whole process, for every connection in it, until it ends. The environment variable <code>QARM_CONFIG</code>
+names the <code>config.json</code> too, before DuckDB starts. The file is the one of the Excel add-in; its own <code>"backend"</code> is
+not used.</p>
+<h2 id="what-to-know">What to know</h2>
+<ul>
+<li><strong>A call waits for its result.</strong> A job on a quantum computer can wait in a queue for minutes, and the query waits
+  with it. An interrupt takes effect when the call returns.</li>
+<li><strong>A function in <code>SELECT</code> runs for each row.</strong> On <code>ibm</code> that is a job for each row. <code>qrand(n)</code> gets <code>n</code> numbers
+  with one job.</li>
+<li><strong>DuckDB runs a query on many threads; QNative's functions run one at a time.</strong> A query that calls them for many
+  rows is as fast as on one thread.</li>
+<li><strong><code>qvqe</code> needs its <code>iterations</code></strong> on <code>ibm</code> and <code>qdmi</code>, where each step of the optimizer is a job.</li>
+<li>On <code>exact</code> and <code>simulator</code>, a circuit has up to 24 qubits.</li>
+<li><strong>Unsigned.</strong> The extension is not in DuckDB's catalogs, so DuckDB has to be started with <code>-unsigned</code> (or
+  <code>allow_unsigned_extensions</code>), and <code>INSTALL qnative</code> does not find it. Services that host DuckDB for you and do
+  not allow unsigned extensions cannot load it.</li>
+<li>A session cannot unload an extension: after a new release, start DuckDB again and load the new file.</li>
+</ul>
+<h2 id="examples">Examples</h2>
+<p><a href="https://docs.qnative.site/examples/duckdb/first_steps.sql" target="_blank" rel="noopener">first_steps.sql</a>, also in the package's folder <code>examples</code>: one qubit,
+superposition, interference, entanglement, a circuit that a query writes, quantum random numbers, the hydrogen
+molecule from a table and from its atoms, a spin in a field, a seating plan with QAOA, error correction. Each query
+has its result in a comment. In the command line: <code>.read examples/first_steps.sql</code>.</p>
+<p>The SQL of <a href="https://docs.qnative.site/postgres/" target="_blank" rel="noopener">Quantum in SQL</a> is written for PostgreSQL; the circuits, the
+Hamiltonians and the costs in it are the same text in DuckDB.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/postgres.html"><span class="lbl">Previous</span>PostgreSQL extension</a><a class="next" href="../runtimes/python.html"><span class="lbl">Next</span>Python</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#download-and-load">Download and load</a></li><li><a href="#the-functions">The functions</a></li><li><a href="#circuits-and-hamiltonians-from-text-and-from-tables">Circuits and Hamiltonians, from text and from tables</a></li><li><a href="#quick-start-ibm-quantum-from-duckdb">Quick start: IBM Quantum from DuckDB</a></li><li><a href="#backends-and-settings">Backends and settings</a></li><li><a href="#what-to-know">What to know</a></li><li><a href="#examples">Examples</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
