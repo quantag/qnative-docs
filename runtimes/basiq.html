@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASIQ · QNative quantum computing docs</title>
+<meta name="description" content="BASIQ is a quantum BASIC for learning. It is classic BASIC, with PRINT, INPUT, IF, FOR and GOTO, plus qubits, gates and measurements. A program is one text…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/basiq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="BASIQ · QNative quantum computing docs">
+<meta property="og:description" content="BASIQ is a quantum BASIC for learning. It is classic BASIC, with PRINT, INPUT, IF, FOR and GOTO, plus qubits, gates and measurements. A program is one text…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/basiq.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../qarm/debugger.html">Debugging with gdb and lldb</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/duckdb.html">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/basiq.html" class="active" aria-current="page">BASIQ</a></li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/qir.html">QIR export</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.6 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="basiq">BASIQ</h1>
+<p>BASIQ is a quantum BASIC for learning. It is classic BASIC, with <code>PRINT</code>, <code>INPUT</code>, <code>IF</code>, <code>FOR</code> and <code>GOTO</code>, plus
+qubits, gates and measurements. A program is one text file with the extension <code>.baq</code>. The same program runs on the
+simulator and on a quantum computer of IBM Quantum.</p>
+<pre><code class="language-basic">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 MEASURE 0 INTO A
+50 MEASURE 1 INTO B
+60 PRINT &quot;Alice: &quot;; A; &quot;  Bob: &quot;; B
+70 IF A = B THEN PRINT &quot;Twins!&quot;
+80 RUN 1000 TIMES
+</code></pre>
+<pre><code class="language-text">1000 runs on the simulator:
+   509 x  Alice: 0  Bob: 0 / Twins!
+   491 x  Alice: 1  Bob: 1 / Twins!
+</code></pre>
+<p>BASIQ runs in three places:</p>
+<ul>
+<li><strong>In a browser:</strong> <a href="https://docs.qnative.site/basiq/" target="_blank" rel="noopener">BASIQ</a>, with an editor, examples, Bloch spheres and a run
+  on IBM Quantum. Nothing to install.</li>
+<li><strong>On a computer:</strong> the program <code>basiq</code> of the Linux release, an interpreter and a compiler.</li>
+<li><strong>In your own page or app:</strong> BASIQ is open source (Apache-2.0) at
+  <a href="https://github.com/quantag/basiq" target="_blank" rel="noopener">github.com/quantag/basiq</a>. Its core is one C file without a C library, and
+  runs wherever C runs, WebAssembly included.</li>
+</ul>
+<p>To learn it from the start, read the <a href="https://learn.qnative.site/bq-first.html" target="_blank" rel="noopener">BASIQ tutorial</a>. Every statement,
+with its syntax and examples, is in the <a href="https://learn.qnative.site/bq-reference.html" target="_blank" rel="noopener">BASIQ reference</a>.</p>
+<h2 id="a-first-program">A first program</h2>
+<pre><code class="language-basic">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO C
+40 IF C = 0 THEN PRINT &quot;Heads&quot; ELSE PRINT &quot;Tails&quot;
+50 RUN 100 TIMES
+</code></pre>
+<p><code>QUBITS 1</code> makes one qubit in the state 0. <code>H 0</code> puts it into a superposition of 0 and 1, a coin in the air.
+<code>MEASURE 0 INTO C</code> looks at it: <code>C</code> becomes 0 or 1, each with the probability one half. <code>RUN 100 TIMES</code> runs the
+lines before it 100 times and counts what they printed:</p>
+<pre><code class="language-text">100 runs on the simulator:
+   54 x  Tails
+   46 x  Heads
+</code></pre>
+<p>Without <code>RUN</code> a program runs once, line by line, like any BASIC program.</p>
+<h2 id="the-statements">The statements</h2>
+<p>Keywords are written in any case. Line numbers are optional; <code>GOTO</code> needs them, and they grow from top to bottom. Angles are in degrees. <code>:</code>
+separates statements on one line, and <code>REM</code> or <code>'</code> starts a remark.</p>
+<h3 id="quantum">Quantum</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QUBITS n</code></td>
+<td>A new register of n qubits, all in the state 0 (the simulator takes up to 12, a device up to 64)</td>
+<td><code>QUBITS 3</code></td>
+</tr>
+<tr>
+<td><code>H q</code></td>
+<td>Hadamard: a coin in the air</td>
+<td><code>H 0</code></td>
+</tr>
+<tr>
+<td><code>X q</code>, <code>Y q</code>, <code>Z q</code></td>
+<td>The Pauli gates: a flip, a flip with a phase, a phase</td>
+<td><code>X 1</code></td>
+</tr>
+<tr>
+<td><code>S q</code>, <code>T q</code></td>
+<td>A phase of 90 and of 45 degrees</td>
+<td><code>T 0</code></td>
+</tr>
+<tr>
+<td><code>RX q, angle</code>, <code>RY q, angle</code>, <code>RZ q, angle</code></td>
+<td>A rotation by the angle in degrees</td>
+<td><code>RY 0, 60</code></td>
+</tr>
+<tr>
+<td><code>CNOT c, t</code> or <code>CX c, t</code></td>
+<td>Controlled NOT: flips t where c is 1</td>
+<td><code>CNOT 0, 1</code></td>
+</tr>
+<tr>
+<td><code>CZ a, b</code></td>
+<td>Controlled phase</td>
+<td><code>CZ 0, 1</code></td>
+</tr>
+<tr>
+<td><code>SWAP a, b</code></td>
+<td>Exchanges two qubits</td>
+<td><code>SWAP 0, 2</code></td>
+</tr>
+<tr>
+<td><code>MEASURE q INTO v</code></td>
+<td>Measures qubit q; the variable v becomes 0 or 1</td>
+<td><code>MEASURE 0 INTO A</code></td>
+</tr>
+<tr>
+<td><code>RESET q</code></td>
+<td>Puts qubit q back into 0</td>
+<td><code>RESET 1</code></td>
+</tr>
+<tr>
+<td><code>SHOW q</code></td>
+<td>The Bloch sphere of qubit q (in a browser drawn, as text everywhere)</td>
+<td><code>SHOW 0</code></td>
+</tr>
+<tr>
+<td><code>SHOW</code></td>
+<td>The probabilities of the whole register, as bars</td>
+<td><code>SHOW</code></td>
+</tr>
+<tr>
+<td><code>RUN n TIMES [ON IBM]</code></td>
+<td>Runs the lines before it n times and counts what they printed</td>
+<td><code>RUN 1000 TIMES</code></td>
+</tr>
+<tr>
+<td><code>CONFIG name=value, ...</code></td>
+<td>Where <code>RUN</code> runs, and with which account</td>
+<td>see below</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qubits are numbered from 0. Variables may be named <code>X</code>, <code>Y</code>, <code>Z</code>, <code>H</code>, <code>S</code> or <code>T</code> too: <code>X = 1</code> assigns, <code>X 0</code> is the
+gate.</p>
+<h3 id="classic-basic">Classic BASIC</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LET</code> (the word may be left out)</td>
+<td><code>SCORE = SCORE + 1</code></td>
+</tr>
+<tr>
+<td><code>PRINT</code> with texts and values; <code>;</code> joins, <code>,</code> moves to the next column, a <code>;</code> at the end keeps the line</td>
+<td><code>PRINT "Alice: "; A</code></td>
+</tr>
+<tr>
+<td><code>INPUT ["question";] v</code>: asks for a number</td>
+<td><code>INPUT "Flip? (1/0)"; F</code></td>
+</tr>
+<tr>
+<td><code>IF condition THEN statements [ELSE statements]</code>, on one line; <code>THEN 100</code> jumps</td>
+<td><code>IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"</code></td>
+</tr>
+<tr>
+<td><code>FOR v = a TO b [STEP s]</code> and <code>NEXT [v]</code></td>
+<td><code>FOR I = 1 TO 5</code></td>
+</tr>
+<tr>
+<td><code>GOTO line</code></td>
+<td><code>GOTO 40</code></td>
+</tr>
+<tr>
+<td><code>END</code></td>
+<td><code>END</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Expressions have <code>+ - * / ^ MOD</code>, the comparisons <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code> (1 for true, 0 for false), <code>AND</code>, <code>OR</code>, <code>NOT</code>,
+and the functions <code>RND</code> (a number from 0 to 1; <code>RND(6)</code> a whole number from 1 to 6), <code>INT</code>, <code>ABS</code>, <code>SQR</code>, <code>SIN</code> and
+<code>COS</code> (of degrees), and <code>PI</code>.</p>
+<h3 id="run">RUN</h3>
+<p><code>RUN n TIMES</code> stands alone on its line, once in a program. The lines before it are one run (a "shot"). Each run
+starts again with every variable 0 and a new register. What a run prints becomes one line of the table, and the
+table shows how often each came, most frequent first. <code>INPUT</code> asks in the first run only, and the other runs take
+the same answer. <code>SHOW</code> draws in the first run only. After the table the lines after <code>RUN</code> run once.</p>
+<p><code>RUN</code> alone runs 1000 times, or as many as <code>CONFIG SHOTS=n</code> says.</p>
+<h2 id="on-ibm-quantum">On IBM Quantum</h2>
+<p>One line at the top of the program sends <code>RUN</code> to a quantum computer of IBM Quantum:</p>
+<pre><code class="language-basic">10 CONFIG QPU=IBM, KEY=&quot;your IBM Quantum API key&quot;, CRN=&quot;crn:v1:bluemix:public:quantum-computing:us-east:a/...::&quot;
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT &quot;arrived&quot; ELSE PRINT &quot;lost&quot;
+120 RUN 1000 TIMES
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QPU</code></td>
+<td><code>IBM</code> for IBM Quantum, <code>SIM</code> for the simulator (the default)</td>
+</tr>
+<tr>
+<td><code>KEY</code></td>
+<td>Your IBM Cloud API key (<a href="https://quantum.cloud.ibm.com" target="_blank" rel="noopener">IBM Quantum Platform</a>, API key)</td>
+</tr>
+<tr>
+<td><code>CRN</code></td>
+<td>The CRN of your instance, which also gives its region</td>
+</tr>
+<tr>
+<td><code>DEVICE</code></td>
+<td>The device, for example <code>"ibm_fez"</code> (the default) or <code>"ibm_marrakesh"</code></td>
+</tr>
+<tr>
+<td><code>SHOTS</code></td>
+<td>Runs for <code>RUN</code> without a number (1000)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The values are names, numbers or texts in quotes; the parentheses of <code>CONFIG (QPU=IBM, ...)</code> may be written or not.
+<code>RUN 1000 TIMES ON IBM</code> is <code>QPU=IBM</code> for that run, and <code>ON "ibm_marrakesh"</code> also names the device. The key goes only
+to IBM: from the browser to iam.cloud.ibm.com and quantum.cloud.ibm.com, from <code>basiq</code> directly. libqarm only compiles the circuit for the device.</p>
+<p>On a device the gates run as one QISA dynamic circuit (QDCIRC): the measurements happen in the middle of the
+circuit, and <code>IF M2 = 1 THEN X 2</code> becomes a gate that the device applies or not while the qubits are still coherent
+(feed-forward, OpenQASM 3 on IBM). What the program prints with the results is computed afterwards, for each run,
+from the bits the device measured. The table names the device and the job:</p>
+<pre><code class="language-text">1000 runs on IBM Quantum (ibm_fez, job d1a2b3c4e5f6):
+   962 x  arrived
+    38 x  lost
+</code></pre>
+<p>Results that the simulator says never happen are the device's noise. A job may wait in IBM's queue for minutes.</p>
+<p>For that, the lines before <code>RUN</code> follow three rules on a device, and the error names the line when one is broken:</p>
+<ul>
+<li><strong>A gate depends on measurements only through <code>IF</code>:</strong> <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code>, or
+  <code>IF A = 1 AND B = 0 THEN ...</code> on variables measured one after the other. The <code>THEN</code> part holds gates only;
+  <code>ELSE</code> with gates is allowed for a condition on one variable.</li>
+<li><strong><code>IF</code> on measurements either chooses gates or prints, not both, and does not jump.</strong> <code>PRINT</code> and calculations
+  with measured values are free.</li>
+<li><strong>Qubit numbers, angles, <code>FOR</code> and <code>GOTO</code> do not depend on measurements</strong>, and <code>MEASURE</code> does not stand inside
+  <code>IF</code> on a measurement.</li>
+</ul>
+<p>Everything else of BASIC works as on the simulator, <code>INPUT</code> and <code>FOR</code> loops of gates included.</p>
+<h2 id="the-basiq-program">The basiq program</h2>
+<p>The Linux release has <code>bin/basiq</code>:</p>
+<pre><code class="language-bash">basiq prog.baq                 # run it: the simulator, or IBM Quantum with CONFIG QPU=IBM
+basiq -c prog.baq -o prog.c    # compile it
+basiq --seed 7 prog.baq        # the same random numbers every time
+</code></pre>
+<p><strong>The compiler</strong> translates the program's quantum part into QISA: one dynamic circuit (QDCIRC) as a C table, with a
+<code>main</code> that runs it and counts what the measured variables read. Build it with <code>qarm-cc</code>, or with any C compiler and
+QNative's <code>include/</code>:</p>
+<pre><code class="language-bash">basiq -c teleport.baq -o teleport.c
+qarm-cc teleport.c -o teleport
+qarm-run ./teleport            # the Q-ARM runtime: its simulator, or the backend of its config.json
+</code></pre>
+<pre><code class="language-text">1000 runs, on the coprocessor:
+    246 x M1 = 0  M2 = 0  BOB = 0
+    255 x M1 = 1  M2 = 0  BOB = 0
+    242 x M1 = 0  M2 = 1  BOB = 0
+    257 x M1 = 1  M2 = 1  BOB = 0
+</code></pre>
+<p>The compiler follows the rules of a device, and the values of <code>INPUT</code> must be in the program (with <code>LET</code>): the
+interpreter is for programs that ask. In the browser, <strong>Compile to QISA</strong> lists the same circuit.</p>
+<h2 id="examples">Examples</h2>
+<p>The browser has these examples, and the release has them in <code>share/qarm/examples/basiq</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coin.baq</code></td>
+<td>Superposition and a measurement</td>
+</tr>
+<tr>
+<td><code>interference.baq</code></td>
+<td>H twice: the coin always lands heads; two Bloch spheres</td>
+</tr>
+<tr>
+<td><code>twins.baq</code></td>
+<td>An entangled pair: Alice and Bob read the same</td>
+</tr>
+<tr>
+<td><code>penny.baq</code></td>
+<td>A game: the quantum player always wins the penny flip, whatever you do</td>
+</tr>
+<tr>
+<td><code>teleport.baq</code></td>
+<td>Teleportation with corrections fed forward</td>
+</tr>
+<tr>
+<td><code>grover.baq</code></td>
+<td>Grover's search finds one card of four in one look</td>
+</tr>
+<tr>
+<td><code>ibm.baq</code></td>
+<td>The CONFIG line for IBM Quantum</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The simulator in <code>basiq</code> and in the browser takes up to 12 qubits; a device up to 64 qubits and 64
+  measurements, and 2048 gates.</li>
+<li>Variables are numbers. Texts appear only in <code>PRINT</code> and <code>INPUT</code>'s question.</li>
+<li>There are no subroutines (<code>GOSUB</code>), arrays (<code>DIM</code>) or text variables.</li>
+<li><code>RUN</code> may come once in a program, alone on its line.</li>
+</ul></article>
+    <nav class="pager"><a class="prev" href="../runtimes/duckdb.html"><span class="lbl">Previous</span>DuckDB extension</a><a class="next" href="../runtimes/python.html"><span class="lbl">Next</span>Python</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#a-first-program">A first program</a></li><li><a href="#the-statements">The statements</a></li><li class="h3"><a href="#quantum">Quantum</a></li><li class="h3"><a href="#classic-basic">Classic BASIC</a></li><li class="h3"><a href="#run">RUN</a></li><li><a href="#on-ibm-quantum">On IBM Quantum</a></li><li><a href="#the-basiq-program">The basiq program</a></li><li><a href="#examples">Examples</a></li><li><a href="#limits">Limits</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
