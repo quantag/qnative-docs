@@ -47,12 +47,12 @@ Try it now on the <a href="../playground.html">Playground</a>, which is this mod
 <p>It is for web pages that show or teach quantum computing, for interactive demos and notebooks, for Node.js services
 and tools, and for any place where a native library cannot go.</p>
 <h2 id="install-with-npm">Install with npm</h2>
-<pre><code>npm install qnative
+<pre><code>npm install qnative-js
 </code></pre>
-<p>The package <a href="https://www.npmjs.com/package/qnative" target="_blank" rel="noopener">qnative</a> on npm (from v1.18.0; also <code>qnative-&lt;version&gt;.tgz</code> on
+<p>The package <a href="https://www.npmjs.com/package/qnative-js" target="_blank" rel="noopener">qnative-js</a> on npm (from v1.18.0; also <code>qnative-&lt;version&gt;.tgz</code> on
 each release) is the three files below with no dependencies, for Node.js 18 or newer and for web pages built with a
 bundler (Vite, webpack 5):</p>
-<pre><code class="language-js">import { Library } from &quot;qnative&quot;;
+<pre><code class="language-js">import { Library } from &quot;qnative-js&quot;;
 const q = await Library.load();
 q.QCOUNTS(&quot;h 0; cx 0 1&quot;, 1000);                  // [[&quot;00&quot;, 507], [&quot;11&quot;, 493]]: a Bell pair, measured 1000 times
 q.QAOA([[0, 1, 2], [0, 0, -1], [1, 1, -1]]);     // [[&quot;10&quot;, -1, 0.508, -1]]: the bits with the lowest cost
