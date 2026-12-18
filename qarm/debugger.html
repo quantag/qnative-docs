@@ -255,6 +255,29 @@ stops at the next circuit.</p>
 line with <code>qarm_run</code>, and when it stops type <code>-exec qopen ghz</code> (CodeLLDB: <code>qopen ghz</code>), then <code>-exec qstep</code>.</p>
 <p>Other editors that drive gdb or lldb work the same way, once they load <code>share/qarm/debug/qnative_debug.py</code>
 (<code>source</code> in gdb, <code>command script import</code> in lldb).</p>
+<h2 id="debug-circuit-in-quantag-studio">Debug Circuit in Quantag Studio</h2>
+<p>The Quantag Studio extension for VS Code debugs a C program with QNative circuits the way it debugs OpenQASM and
+Qiskit: open the <code>.c</code> file and press <strong>Debug Circuit</strong>. The program is built and run on the Quantag Studio
+server, every circuit it runs is collected, and the debugger steps through their gates one by one, with the line
+of the program highlighted: the gate's own line in a <code>qarm_gate</code> table, or the line that ran the circuit when the
+gates were built at run time. The state is shown after every step.</p>
+<p>The same collection works on your computer, for any tool that simulates OpenQASM itself:</p>
+<pre><code>qarm-debug --qasm [--runs N] program.c [compiler options]
+</code></pre>
+<p>It builds <code>program.c</code> with <code>qarm-cc --debug</code>, runs it in gdb to its end and prints JSON: every circuit the program
+ran (at most <code>N</code>, 64 by default) as one OpenQASM 2.0 program, the qubits reset between two circuits, and for each
+line of it the line of <code>program.c</code> it comes from (0 for declarations and comments). A VQE problem's ansatz comes
+with the parameters of that run.</p>
+<pre><code class="language-json">{&quot;status&quot;: 0, &quot;qasm&quot;: &quot;OPENQASM 2.0;\n...&quot;, &quot;lines&quot;: [0, 0, 0, 17, 17, ...],
+ &quot;runs&quot;: [{&quot;kind&quot;: &quot;QCIRC&quot;, &quot;name&quot;: &quot;ghz_gates&quot;, &quot;qubits&quot;: 5, &quot;gates&quot;: 5, &quot;line&quot;: 29, ...}],
+ &quot;notes&quot;: [], &quot;output&quot;: &quot;what the program printed&quot;}
+</code></pre>
+<p>On an error (the program does not compile, runs no circuit, or does not end within <code>QARM_QASM_TIMEOUT</code> seconds,
+60 by default): <code>{"status": 1, "error": "..."}</code>.</p>
+<p>OpenQASM 2.0 compares a whole classical register in a condition, so the bits that conditions read together become
+one register (<code>c0_2[2]</code> for bits 0 and 1), and every other bit is a register of its own (<code>c3[1]</code>). Some gates have
+no OpenQASM 2.0 statement: table oracles, <code>PARITY</code>, and a condition on bits that another condition reads only in
+part. They stay in the program as comments, and <code>notes</code> says which circuits have them.</p>
 <h2 id="without-the-commands">Without the commands</h2>
 <p>The commands are a thin layer over functions of libqarm, declared in <code>qarm_rt.h</code>. A debugger without Python can
 call them by hand, and so can a program:</p>
@@ -285,7 +308,7 @@ call them by hand, and so can a program:</p>
 </tr>
 <tr>
 <td><code>qarm_lib_debug_text(what, limit)</code></td>
-<td>text to print: 0 the state, 1 the probabilities, 2 the qubits, 3 the gates, 4 where, 5 the last step, 6 the last error</td>
+<td>text to print: 0 the state, 1 the probabilities, 2 the qubits, 3 the gates, 4 where, 5 the last step, 6 the last error, 7 the circuit as OpenQASM 2.0</td>
 </tr>
 <tr>
 <td><code>qarm_lib_debug_state(&amp;re, &amp;im, &amp;clbits)</code></td>
@@ -315,7 +338,7 @@ call them by hand, and so can a program:</p>
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#a-session">A session</a></li><li><a href="#the-commands">The commands</a></li><li><a href="#what-the-program-stops-at">What the program stops at</a></li><li><a href="#in-visual-studio-code">In Visual Studio Code</a></li><li><a href="#without-the-commands">Without the commands</a></li><li><a href="#what-it-shows-and-what-it-does-not">What it shows, and what it does not</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#a-session">A session</a></li><li><a href="#the-commands">The commands</a></li><li><a href="#what-the-program-stops-at">What the program stops at</a></li><li><a href="#in-visual-studio-code">In Visual Studio Code</a></li><li><a href="#debug-circuit-in-quantag-studio">Debug Circuit in Quantag Studio</a></li><li><a href="#without-the-commands">Without the commands</a></li><li><a href="#what-it-shows-and-what-it-does-not">What it shows, and what it does not</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
