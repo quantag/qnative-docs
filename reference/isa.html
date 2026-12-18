@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QISA 1.7 reference · QNative quantum computing docs</title>
-<meta name="description" content="The compact reference of QISA, the QNative instruction set, version 1.7 (2026-12-18). The normative text is docs/qarm_isa.md; the constants and layouts are…">
+<title>QISA 1.8 reference · QNative quantum computing docs</title>
+<meta name="description" content="The compact reference of QISA, the QNative instruction set, version 1.8 (2026-12-18). The normative text is docs/qarm_isa.md; the constants and layouts are…">
 <link rel="canonical" href="https://docs.qnative.site/reference/isa.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QNative">
-<meta property="og:title" content="QISA 1.7 reference · QNative quantum computing docs">
-<meta property="og:description" content="The compact reference of QISA, the QNative instruction set, version 1.7 (2026-12-18). The normative text is docs/qarm_isa.md; the constants and layouts are…">
+<meta property="og:title" content="QISA 1.8 reference · QNative quantum computing docs">
+<meta property="og:description" content="The compact reference of QISA, the QNative instruction set, version 1.8 (2026-12-18). The normative text is docs/qarm_isa.md; the constants and layouts are…">
 <meta property="og:url" content="https://docs.qnative.site/reference/isa.html">
 <meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,14 +25,14 @@
   <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
 </header>
 <div class="layout">
-  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../fundamentals.html">Fundamentals</a></li><li><a href="../faq.html">FAQ: questions a sceptic asks</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/riscv.html">QISA on RISC-V</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../qarm/debugger.html">Debugging with gdb and lldb</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/duckdb.html">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/basiq.html">BASIQ</a></li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/qir.html">QIR export</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html" class="active" aria-current="page">QISA 1.7 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../fundamentals.html">Fundamentals</a></li><li><a href="../faq.html">FAQ: questions a sceptic asks</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/riscv.html">QISA on RISC-V</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../qarm/debugger.html">Debugging with gdb and lldb</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/duckdb.html">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/basiq.html">BASIQ</a></li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/qir.html">QIR export</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html" class="active" aria-current="page">QISA 1.8 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
   <main>
-    <article><h1 id="qisa-17-reference">QISA 1.7 reference</h1>
-<p>The compact reference of QISA, the QNative instruction set, version 1.7 (2026-12-18). The normative text is
+    <article><h1 id="qisa-18-reference">QISA 1.8 reference</h1>
+<p>The compact reference of QISA, the QNative instruction set, version 1.8 (2026-12-18). The normative text is
 <code>docs/qarm_isa.md</code>; the constants and layouts are <code>include/qarm_isa.h</code> (C99, self-contained). The specification is
 open source (Apache-2.0): it is published with the headers, the conformance program, a minimal runtime and examples at
 <a href="https://github.com/quantag/qnative" target="_blank" rel="noopener">github.com/quantag/qnative</a>.</p>
-<p>QNative's runtimes and packages support ISA 1.6's tables and RISC-V (1.7) from release v1.20.0; v1.19.0 and earlier
+<p>QNative's runtimes and packages support ISA 1.6's tables, RISC-V (1.7) and the algorithm instructions (1.8) from release v1.20.0; v1.19.0 and earlier
 refuse those tables and run AArch64 and x86-64 programs only.</p>
 <h2 id="roles">Roles</h2>
 <div class="table"><table>
@@ -316,9 +316,14 @@ older runtime.</p>
 <td>2097152</td>
 <td><code>QDCIRC</code> tables of up to 256 qubits and classical bits (1.6)</td>
 </tr>
+<tr>
+<td><code>QARM_F_ALGO</code></td>
+<td>4194304</td>
+<td><code>QPE</code>, <code>QLCU</code>, <code>QWALK</code> in <code>QDCIRC</code> programs (1.8)</td>
+</tr>
 </tbody>
 </table></div>
-<p>Bits 22–31 are reserved. A runtime that returns <code>W0 = 1</code> with <code>W1 = 0</code> predates feature bits and is treated as
+<p>Bits 23–31 are reserved. A runtime that returns <code>W0 = 1</code> with <code>W1 = 0</code> predates feature bits and is treated as
 <code>QARM_F_SEARCH</code> only.</p>
 <h2 id="instructions">Instructions</h2>
 <div class="table"><table>
@@ -682,9 +687,36 @@ condition (<code>QARM_IF</code>, <code>QARM_IF_NOT</code>).</p>
 <td><a href="../qarm/dynamic-circuits.html#programs-isa-16">Dynamic circuits</a></td>
 </tr>
 <tr>
+<td>30</td>
+<td><strong><code>QPE</code></strong></td>
+<td>phase estimation of a block: H, the block 2^j times controlled by counting qubit j, inverse QFT</td>
+<td>block <code>q0</code>, counting qubits from <code>q1</code>, b = <code>q2</code> (1–31)</td>
+<td><code>QDCIRC</code></td>
+<td>1.8</td>
+<td><a href="../qarm/dynamic-circuits.html#algorithms-isa-18">Dynamic circuits</a></td>
+</tr>
+<tr>
+<td>31</td>
+<td><strong><code>QLCU</code></strong></td>
+<td>block encoding of a Hamiltonian, PREP† · SELECT · PREP: ⟨0|U|0⟩ = H/λ</td>
+<td>ancillas from <code>q0</code>, system from <code>q1</code>, operator <code>h[q2]</code></td>
+<td><code>QDCIRC</code></td>
+<td>1.8</td>
+<td><a href="../qarm/dynamic-circuits.html#algorithms-isa-18">Dynamic circuits</a></td>
+</tr>
+<tr>
+<td>32</td>
+<td><strong><code>QWALK</code></strong></td>
+<td>continuous-time quantum walk on a weighted graph, H = Σ w(XX + YY)/2, by a product formula</td>
+<td>vertices from <code>q0</code>, graph <code>w[q1]</code>, t = <code>angle</code></td>
+<td><code>QDCIRC</code></td>
+<td>1.8</td>
+<td><a href="../qarm/dynamic-circuits.html#algorithms-isa-18">Dynamic circuits</a></td>
+</tr>
+<tr>
 <td>+128</td>
 <td>parameterized (<code>QARM_PGATE</code>)</td>
-<td>RX, RY, RZ, RZZ, CP, CRZ, QPHASE with angle · θ[point][k]</td>
+<td>RX, RY, RZ, RZZ, CP, CRZ, QPHASE, QWALK with angle · θ[point][k]</td>
 <td>k in <code>q2</code> and bits 16–23 of <code>reserved</code></td>
 <td><code>QDCIRC</code></td>
 <td>1.6</td>
@@ -692,7 +724,7 @@ condition (<code>QARM_IF</code>, <code>QARM_IF_NOT</code>).</p>
 </tr>
 </tbody>
 </table></div>
-<p>QNative's runtimes support the 1.6 kinds from release v1.20.0.</p>
+<p>QNative's runtimes support the 1.6 and 1.8 kinds from release v1.20.0.</p>
 <h2 id="guarantees-and-checks">Guarantees and checks</h2>
 <div class="table"><table>
 <thead>
@@ -903,9 +935,14 @@ within the budget, not that nothing exists.</p>
 <td><code>QDCIRC</code> tables of up to 256 qubits and classical bits</td>
 <td>2097152</td>
 </tr>
+<tr>
+<td>Algorithms (1.8)</td>
+<td><code>QPE</code>, <code>QLCU</code>, <code>QWALK</code> in <code>QDCIRC</code> programs</td>
+<td>4194304</td>
+</tr>
 </tbody>
 </table></div>
-<p><code>qarm_exec.py</code> and the QEMU plugin with its oracle helper implement all thirteen (Table on their simulators). Without the helper, the plugin
+<p><code>qarm_exec.py</code> and the QEMU plugin with its oracle helper implement all fourteen (Table on their simulators). Without the helper, the plugin
 implements all but Oracle. <code>runtime/minimal</code> implements Core and Circuit.</p>
 <h2 id="library-obligations">Library obligations</h2>
 <ul>
@@ -967,6 +1004,11 @@ implements all but Oracle. <code>runtime/minimal</code> implements Core and Circ
 <td>gates <code>RZZ</code>, <code>CP</code>, <code>CRZ</code>, <code>MCX</code>, <code>MCZ</code>, <code>BARRIER</code> (Gates); <code>qarm_xcircuit</code>: parameters and points, blocks with <code>QCONTROL</code> and <code>QADJOINT</code>, <code>QPHASE</code>, <code>QARM_IF_NOT</code> (Program); up to 256 qubits and classical bits (Wide)</td>
 </tr>
 <tr>
+<td>1.8</td>
+<td>2026-12-18</td>
+<td><code>QPE</code> (kind 30), <code>QLCU</code> (31), <code>QWALK</code> (32) in <code>QDCIRC</code> programs; flags <code>QARM_DC_ALGO</code> and the <code>qarm_acircuit</code> table with operators and graphs (Algorithms)</td>
+</tr>
+<tr>
 <td>1.7</td>
 <td>2026-12-18</td>
 <td>RISC-V: RV64 programs, the packet behind <code>J .+32</code>, X0–X5 in a0–a5, D0, D1 in fa0, fa1; oracle instructions may be declined there; no new opcode or layout</td>
@@ -975,7 +1017,7 @@ implements all but Oracle. <code>runtime/minimal</code> implements Core and Circ
 </table></div>
 <p>Minor versions add instructions on reserved opcodes and feature bits; programs and runtimes of different minor
 versions work together. Major versions change the packet format byte. <code>include/qarm_isa.h</code> has
-<code>QARM_ISA_VERSION_MAJOR</code>, <code>QARM_ISA_VERSION_MINOR</code> and <code>QARM_ISA_PACKET_FORMAT</code>. Tags <code>isa-v1.0</code> … <code>isa-v1.7</code>
+<code>QARM_ISA_VERSION_MAJOR</code>, <code>QARM_ISA_VERSION_MINOR</code> and <code>QARM_ISA_PACKET_FORMAT</code>. Tags <code>isa-v1.0</code> … <code>isa-v1.8</code>
 mark the published versions.</p></article>
     <nav class="pager"><a class="prev" href="../runtimes/writing-a-runtime.html"><span class="lbl">Previous</span>Writing a QISA runtime</a><a class="next" href="../reference/c-api.html"><span class="lbl">Next</span>C API</a></nav>
     <footer>Copyright 2026 Quantag IT Solutions GmbH ·
