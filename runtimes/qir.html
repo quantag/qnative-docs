@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QIR export · QNative quantum computing docs</title>
+<meta name="description" content="QNative writes its circuits as QIR, the Quantum Intermediate Representation of the QIR Alliance: LLVM IR that Azure Quantum and other QIR tools take. A…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/qir.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="QIR export · QNative quantum computing docs">
+<meta property="og:description" content="QNative writes its circuits as QIR, the Quantum Intermediate Representation of the QIR Alliance: LLVM IR that Azure Quantum and other QIR tools take. A…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/qir.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/duckdb.html">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/qir.html" class="active" aria-current="page">QIR export</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="qir-export">QIR export</h1>
+<p>QNative writes its circuits as <a href="https://github.com/qir-alliance/qir-spec" target="_blank" rel="noopener">QIR</a>, the Quantum Intermediate
+Representation of the QIR Alliance: LLVM IR that Azure Quantum and other QIR tools take. A circuit built in Excel,
+in SQL or in a C program can then be run where QNative has no backend of its own.</p>
+<h2 id="every-circuit-of-a-program">Every circuit of a program</h2>
+<p>Set <code>QARM_QIR_DIR</code> to an existing folder. Each <code>QCIRC</code> and <code>QDCIRC</code> the program runs (in Excel and PostgreSQL: each
+<code>QCOUNTS</code>) is also written there, as <code>qnative-0001.ll</code>, <code>qnative-0002.ll</code> and so on. A run never writes over a file
+that is already there: it takes the next free number. The program itself runs as before, on its backend.</p>
+<pre><code class="language-bash">$ QARM_QIR_DIR=qir qarm-run ./ghz
+[qarm: QCIRC: QIR written to qir/qnative-0001.ll]
+[qarm: QCIRC: 5 qubits, 5 gates (4 multi-qubit), 2000 shots on the state vector]
+</code></pre>
+<p>The same in <code>config.json</code>, for Excel (the file beside the add-in) and PostgreSQL:</p>
+<pre><code class="language-json">{
+  &quot;backend&quot;: &quot;exact&quot;,
+  &quot;qir&quot;: { &quot;dir&quot;: &quot;C:\\Users\\me\\qir&quot;, &quot;version&quot;: 1 }
+}
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th><code>config.json</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QARM_QIR_DIR</code></td>
+<td><code>"qir": {"dir": ...}</code></td>
+<td>the folder; not set: no files</td>
+</tr>
+<tr>
+<td><code>QARM_QIR_VERSION</code></td>
+<td><code>"qir": {"version": ...}</code></td>
+<td><code>1</code>: QIR 1.0, typed pointers (<code>%Qubit*</code>), the form Azure Quantum takes (default). <code>2</code>: QIR 2.0, opaque pointers (<code>ptr</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The environment goes before the file. From another language, <code>qarm_lib_set("QARM_QIR_DIR", ...)</code> sets it too.</p>
+<h2 id="from-c-and-python">From C and Python</h2>
+<pre><code class="language-c">qarm_circuit c = {2, 2, bell};
+int len = qarm_rt_circuit_qir(&amp;c, 1, NULL, 0);    /* the length of the text */
+char *text = malloc(len + 1);
+qarm_rt_circuit_qir(&amp;c, 1, text, len + 1);        /* QIR 1.0 */
+</code></pre>
+<p><code>qarm_rt_dcircuit_qir</code> does the same for a <code>qarm_dcircuit</code>. Both return the text's length, as <code>snprintf</code> does, or
+−1 with the reason in <code>qarm_lib_last_message()</code>. Version 0 means the settings' version. In Python, with
+<code>libqarm.py</code>:</p>
+<pre><code class="language-python">ir = q.qir(2, [(&quot;h&quot;, 0), (&quot;cx&quot;, 0, 1)])                      # QCIRC
+ir = q.qir(2, [(&quot;h&quot;, 0), (&quot;measure&quot;, 0, 0),
+               (&quot;x&quot;, 1, {&quot;if&quot;: (0, 1, 1)}), (&quot;measure&quot;, 1, 1)], clbits=2)   # QDCIRC
+</code></pre>
+<h2 id="what-a-file-holds">What a file holds</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Circuit</th>
+<th>QIR profile</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QCIRC</code></td>
+<td>Base Profile: the gates, then every qubit measured</td>
+<td>one array of results, result q = qubit q</td>
+</tr>
+<tr>
+<td><code>QDCIRC</code></td>
+<td>Adaptive Profile: measurements in the middle, <code>RESET</code>, conditions as branches</td>
+<td>one array of results, result k = classical bit k</td>
+</tr>
+</tbody>
+</table></div>
+<p>The entry point is <code>qnative_circuit</code>. The gates are QIR's standard ones: <code>x</code>, <code>y</code>, <code>z</code>, <code>h</code>, <code>s</code>, <code>s__adj</code>, <code>t</code>,
+<code>t__adj</code>, <code>rx</code>, <code>ry</code>, <code>rz</code>, <code>cnot</code>, <code>cz</code>, <code>swap</code>, <code>ccx</code>. <code>SX</code> is written as <code>rx(π/2)</code>, the same gate up to a global
+phase. Angles keep every bit of the circuit's.</p>
+<p>A <code>QDCIRC</code> uses only what every Adaptive Profile device must have: no integer arithmetic. So:</p>
+<ul>
+<li>a condition on several bits (<code>QARM_IF(lo, n, v)</code>) is one branch per bit;</li>
+<li><code>PARITY</code> uses one more qubit: it is reset, flipped once for each set bit, and measured into the destination;</li>
+<li>a classical bit that may be read before anything is written to it starts at 0, by measuring that extra qubit.</li>
+</ul>
+<p>A program that uses <code>PARITY</code>, or reads a bit it has not written, therefore needs one qubit more than it has.</p>
+<h2 id="what-is-not-written">What is not written</h2>
+<ul>
+<li>Table oracles (<code>ORACLE</code>, <code>PHASE</code>): the circuit is refused with the reason, as on the hardware backends.</li>
+<li>The energies of <code>QENERGY</code>, <code>QVQE</code>, <code>QAOA</code>, <code>QEVOLVE</code> and the other variational functions, and <code>QANNEAL</code>.</li>
+</ul>
+<h2 id="running-a-file">Running a file</h2>
+<p>Locally, with the QIR Alliance's simulator <a href="https://github.com/qir-alliance/qir-runner" target="_blank" rel="noopener">qir-runner</a>:</p>
+<pre><code class="language-bash">$ pip install qirrunner
+$ python -c &quot;import qirrunner; qirrunner.run('qir/qnative-0001.ll', shots=10)&quot;
+</code></pre>
+<p>On Azure Quantum, with the <code>azure-quantum</code> package, the text as it is:</p>
+<pre><code class="language-python">from azure.quantum import Workspace
+workspace = Workspace(resource_id=&quot;...&quot;, location=&quot;...&quot;)
+target = workspace.get_targets(name=&quot;ionq.simulator&quot;)
+job = target.submit(input_data=open(&quot;qir/qnative-0001.ll&quot;).read(), input_data_format=&quot;qir.v1&quot;,
+                    output_data_format=&quot;microsoft.quantum-results.v1&quot;, name=&quot;qnative&quot;,
+                    input_params={&quot;entryPoint&quot;: &quot;qnative_circuit&quot;, &quot;arguments&quot;: [], &quot;count&quot;: 100})
+print(job.get_results())
+</code></pre>
+<p>A tool that wants bitcode gets it from <code>llvm-as qnative-0001.ll</code> or from
+<a href="https://github.com/qir-alliance/pyqir" target="_blank" rel="noopener">PyQIR</a>: <code>pyqir.Module.from_ir(pyqir.Context(), text).bitcode</code>.</p></article>
+    <nav class="pager"><a class="prev" href="../runtimes/transpiler.html"><span class="lbl">Previous</span>The device compiler</a><a class="next" href="../benchmarks/simulator.html"><span class="lbl">Next</span>Simulator: QNative and Qiskit Aer</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#every-circuit-of-a-program">Every circuit of a program</a></li><li><a href="#from-c-and-python">From C and Python</a></li><li><a href="#what-a-file-holds">What a file holds</a></li><li><a href="#what-is-not-written">What is not written</a></li><li><a href="#running-a-file">Running a file</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
