@@ -197,6 +197,10 @@ counts per outcome); it takes about an hour (<code>--quick</code> for less).</p>
 <td>the hybrid job of <code>examples/hpc</code> under MPI: 1, 2 and 4 ranks give the same energy, within 2% of the chain's exact ground state; on a stand-in for IBM each step is one job from rank 0; with a Slurm on the machine, <code>hybrid_vqe.sbatch</code> as a job, and with QRMI's Slurm plugin the job with <code>--qpu</code></td>
 </tr>
 <tr>
+<td><code>python3 -m tests.test_floquet</code></td>
+<td>Dynamics on a device: QLATTICE's heavy-hex lattice against IBM's definition, a spin model's rows grouped by bonds that share no site, QEVOLVE's Floquet cycles against the cycle unitaries applied to a vector (kicked Ising chain, heavy hex of 12 sites, Heisenberg from a Neel state), the words of <code>accuracy</code>; on ibm_fez's calibrated errors (the IBM stand-in with Aer), zero-noise extrapolation closer to the exact values than the raw ones, CZ run 1, 3 and 5 times with barriers, and heavy hex with no SWAP</td>
+</tr>
+<tr>
 <td><code>python3 -m tests.test_lattice</code></td>
 <td>QLATTICE against exact diagonalization: 96 spin Hamiltonians (Ising, Heisenberg, XY; chains, rectangles, periodic, triangular, weighted bonds) as matrices; the Ising ring and the XY chain against their free-fermion energies; the Hubbard model's whole spectrum from the electrons' operators with their signs, in the three mappings; the observables; every circuit run gate by gate (the electrons and the total spin kept); QVQE to the exact energy of ten small lattices; QEVOLVE of a quench</td>
 </tr>

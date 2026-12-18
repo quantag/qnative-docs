@@ -173,6 +173,9 @@ of work is refused with a reason. The report says how many shots had an error an
   all of <code>QSEARCH</code>'s iteration counts.</li>
 <li><strong>Readout correction</strong> in the same job (all-0 and all-1 calibration on the same qubits); off with
   <code>"readout_mitigation": false</code>.</li>
+<li><strong>Zero-noise extrapolation</strong> when asked for (<code>"zne": "1,3,5"</code>, <code>QARM_ZNE</code>, or <code>zne</code> in
+  <a href="../functions/qevolve.html#zero-noise-extrapolation"><code>QEVOLVE</code></a>): every circuit also with each two-qubit gate run 3 and
+  5 times, in the same job, and the values extrapolated to no noise.</li>
 <li><strong>Sessions</strong> with <code>QSESSION</code> where the plan allows them.</li>
 <li><strong>Dynamic circuits</strong> as OpenQASM 3 with <code>if</code> and classical XOR.</li>
 <li><strong>Before submitting</strong>, an oracle larger than the device is refused with the numbers.</li>

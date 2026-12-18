@@ -66,7 +66,7 @@ does the magnetization of these spins change after the field is switched on?".</
 </tr>
 <tr>
 <td><code>accuracy</code></td>
-<td>the largest error allowed in each value: a number above 0. Or, as text, <a href="#steps-set-by-hand">the steps set by hand</a>: <code>"steps 4"</code>, <code>"steps 4 shots 2000"</code></td>
+<td>the largest error allowed in each value: a number above 0. Or words, as text: <a href="#steps-set-by-hand">the steps set by hand</a> <code>"steps 4"</code>, <a href="#floquet-cycles">Floquet cycles</a> <code>"floquet"</code>, and with either <code>shots 2000</code> and <a href="#zero-noise-extrapolation"><code>zne</code></a>: <code>"steps 4 shots 2000 zne"</code></td>
 <td>0.001</td>
 </tr>
 <tr>
@@ -96,13 +96,41 @@ evolution is exactly four steps of the second-order (Strang) formula instead, wh
 to judge: compare with more steps, or with a shorter chain on <code>exact</code>.</p>
 <pre><code>=QEVOLVE(A6:B132, D6:E69, G8:G17, , &quot;steps 4 shots 2000&quot;, &quot;ibm&quot;)
 </code></pre>
-<p>A step applies the Hamiltonian's terms in the order of its rows, and back. On a device, list the terms that share no
+<p>A step applies the Hamiltonian's terms in the order of its rows, and back. <a href="qlattice.html"><code>QLATTICE</code></a> writes a spin
+model's rows in the order a device runs best. On a device, list the terms that share no
 qubit together (for a chain: the fields, then the even bonds, then the odd bonds): they then run side by side, and
 the steps join where one ends and the next begins. For the Ising chain of 64 spins that is about 570 two-qubit gates
 in 18 layers for four steps, where the rows in the order of the chain give a staircase about 1,000 gates deep. The
 workbook <a href="../runtimes/excel.html#the-hardware-workbook"><code>QNative-ibm-hardware.xlsx</code></a> does this. In Excel from the
-release after v1.16.0 on; the text is read by the hosts that pass <code>accuracy</code> as a cell (Excel), and the other
-platforms take a number.</p>
+release after v1.16.0 on. The words are read by Excel and JavaScript, which pass <code>accuracy</code> as it is; PostgreSQL's
+<code>accuracy</code> is a number. In C, <code>qarm_evolve</code> takes the same as fields: <code>QARM_EV_PRODUCT</code>, the order and the steps
+(Floquet cycles: order 1, as many steps as cycles, and the time equal to the cycles).</p>
+<h2 id="floquet-cycles">Floquet cycles</h2>
+<p>With the word <code>floquet</code>, the times are numbers of cycles, whole numbers from 0 to 10000, and the Hamiltonian's rows
+are one cycle: each row <code>P c</code> turns the qubits by exp(-i c P), once, in the order of the rows. The values are the
+observable after each number of cycles. This is a Floquet circuit, a system kicked again and again by the same
+pulses, which is what quantum computers run at the edge of classical simulation: the kicked Ising model, where every
+bond turns by the same ZZ angle and every spin by the same X angle in each cycle.</p>
+<pre><code>=QEVOLVE(A2:B30, D2:E14, G2:G12, , &quot;floquet shots 4000&quot;, &quot;ibm&quot;)
+</code></pre>
+<p>On a device each number of cycles is one job (its circuits for the observable's bases, and the readout calibrations);
+a number that appears twice runs once, and 0 cycles is the initial state's value, which needs no job. Unlike <code>steps</code>,
+there is no time step: the error is the device's alone, and on <code>exact</code> the values are exactly those of the cycles.</p>
+<h2 id="zero-noise-extrapolation">Zero-noise extrapolation</h2>
+<p>On a device (<code>ibm</code>, <code>qdmi</code>) the word <code>zne</code> sends every circuit three times: as it is, with each two-qubit gate run
+three times, and run five times, with a barrier between the copies so that the device runs them all. A two-qubit gate
+is its own inverse, so the copies do nothing but add their noise: the circuits measure the same values with one,
+three and five times the two-qubit gates' noise. The value at no noise is then extrapolated from the three
+(Richardson's extrapolation, the parabola through the three points at noise 0), and kept within the observable's
+range.</p>
+<pre><code>=QEVOLVE(A2:B30, D2:E14, G2:G12, , &quot;floquet shots 4000 zne&quot;, &quot;ibm&quot;)
+=QEVOLVE(A6:B132, D6:E69, G8:G17, , &quot;steps 4 shots 2000 zne&quot;, &quot;ibm&quot;)
+</code></pre>
+<p>It costs nine times the two-qubit gates of the circuits run once (1 + 3 + 5), in one job, and the shot noise of the
+extrapolated value is about 2.2 times that of one circuit: use more shots. It removes most of the error of the
+two-qubit gates when the circuits are shallow enough that the signal survives five times the noise; on deeper ones
+the extrapolation can overshoot. In C, set <code>QARM_ZNE</code> to the numbers of times, such as <code>1,3,5</code>, or <code>"zne": "1,3,5"</code>
+in <code>config.json</code>'s options: every job on a device then does the same.</p>
 <h2 id="on-each-platform">On each platform</h2>
 <div class="table"><table>
 <thead>
@@ -174,7 +202,10 @@ are <code>exact</code> and <code>simulator</code>.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <pre><code>QEVOLVE: the observable has 2 qubits, the Hamiltonian 1
 QEVOLVE: initial: a pattern of up to 1 bits, such as 0101
-QEVOLVE: accuracy, a number above 0, or the steps: &quot;steps 4&quot;
+QEVOLVE: accuracy, a number above 0, or words: &quot;steps 4&quot;, &quot;floquet&quot;, &quot;shots 2000&quot;, &quot;zne&quot; (&quot;steps 4 shots 2000 zne&quot;)
+QEVOLVE: floquet or steps, not both: with floquet the times are the cycles
+QEVOLVE: floquet: the times are numbers of cycles, whole numbers from 0 to 10000 (cell 3)
+QEVOLVE: zne is for a device (backend ibm or qdmi): exact has no noise to take away
 QEVOLVE: times, 1 to 4096 of them
 </code></pre></article>
     <nav class="pager"><a class="prev" href="../functions/qvqe.html"><span class="lbl">Previous</span>QVQE: the lowest energy</a><a class="next" href="../functions/qaoa.html"><span class="lbl">Next</span>QAOA: the bits with the lowest cost</a></nav>
@@ -183,7 +214,7 @@ QEVOLVE: times, 1 to 4096 of them
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#steps-set-by-hand">Steps set by hand</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#arguments">Arguments</a></li><li><a href="#result">Result</a></li><li><a href="#steps-set-by-hand">Steps set by hand</a></li><li><a href="#floquet-cycles">Floquet cycles</a></li><li><a href="#zero-noise-extrapolation">Zero-noise extrapolation</a></li><li><a href="#on-each-platform">On each platform</a></li><li class="h3"><a href="#excel">Excel</a></li><li class="h3"><a href="#postgresql">PostgreSQL</a></li><li class="h3"><a href="#javascript">JavaScript</a></li><li><a href="#what-can-go-wrong">What can go wrong</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

@@ -124,6 +124,11 @@ a config only when one is given (<code>qarm_exec.py --qpu</code> or <code>--conf
 </tr>
 <tr>
 <td></td>
+<td><code>zne</code></td>
+<td>zero-noise extrapolation: the numbers of times each two-qubit gate runs, such as <code>"1,3,5"</code> (two to four odd numbers up to 9; default off; libqarm, also on <code>qdmi</code>, <code>qrmi</code> and <code>iqm</code>)</td>
+</tr>
+<tr>
+<td></td>
 <td><code>poll_seconds</code></td>
 <td>how often a job is polled (default 5; libqarm)</td>
 </tr>
@@ -376,6 +381,11 @@ a config only when one is given (<code>qarm_exec.py --qpu</code> or <code>--conf
 <td><code>QARM_SEED</code></td>
 <td>libqarm</td>
 <td>repeatable <code>simulator</code> runs</td>
+</tr>
+<tr>
+<td><code>QARM_ZNE</code></td>
+<td>libqarm</td>
+<td>zero-noise extrapolation on a device, such as <code>1,3,5</code>; overrides config.json's <code>"zne"</code></td>
 </tr>
 <tr>
 <td><code>QARM_NOISE</code></td>

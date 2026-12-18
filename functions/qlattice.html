@@ -33,8 +33,8 @@ coefficient.</p>
 <pre><code>QLATTICE(model, lattice, [parameters], [options])
 </code></pre>
 <p>You name the model and the lattice. The function writes the Hamiltonian: the Ising, Heisenberg and XY models of
-spins, and the Hubbard model of electrons, on a chain, a rectangle, a triangular lattice, or any set of bonds you
-list. It also gives what goes with the Hamiltonian: a circuit for <a href="qvqe.html"><code>QVQE</code></a> to find the ground state, and
+spins, and the Hubbard model of electrons, on a chain, a rectangle, a triangular lattice, the heavy-hex lattice of
+IBM's quantum computers, or any set of bonds you list. It also gives what goes with the Hamiltonian: a circuit for <a href="qvqe.html"><code>QVQE</code></a> to find the ground state, and
 the observables (a magnetization, the number of electrons, the double occupancy) to measure in it.</p>
 <pre><code>=QVQE(QLATTICE(&quot;heisenberg&quot;, 4, , &quot;periodic&quot;), QLATTICE(&quot;heisenberg&quot;, 4, , &quot;periodic ansatz&quot;))     -2: the ring of four spins
 =QEVOLVE(QLATTICE(&quot;ising&quot;, 6, &quot;J=1 h=0.8&quot;), QLATTICE(&quot;ising&quot;, 6, , &quot;magnetization&quot;), A2:A20)       a quench of the Ising chain
@@ -69,7 +69,7 @@ Hubbard model, which is the usual model of high-temperature superconductors.</p>
 </tr>
 <tr>
 <td><code>options</code></td>
-<td>words, in any order: <code>periodic</code>, <code>triangular</code>, <code>info</code>, <code>ansatz</code>, an observable, and for <code>hubbard</code> the mapping: see <a href="#options">Options</a></td>
+<td>words, in any order: <code>periodic</code>, <code>triangular</code>, <code>heavy-hex</code>, <code>info</code>, <code>ansatz</code>, an observable, and for <code>hubbard</code> the mapping: see <a href="#options">Options</a></td>
 <td>an open lattice; the Hamiltonian</td>
 </tr>
 </tbody>
@@ -145,6 +145,13 @@ them, and the <code>parity</code> mapping needs them. Left out, there is one ele
 </tr>
 </tbody>
 </table></div>
+<p>With the option <code>heavy-hex</code>, two lengths are IBM's lattice: <code>"15x3"</code> is 3 rows of 15 sites. Each row is a chain, and
+between two rows a bridge site joins the sites above and below it, under every fourth column (columns 0, 4, 8, ...
+below the first row, 2, 6, 10, ... below the second, and so on). The sites are numbered as IBM numbers a device's
+qubits: a row, then the bridges under it, then the next row. <code>"15x3"</code> has 53 sites and 58 bonds; <code>"5x2"</code>, the
+smallest with a hexagon, 12 and 12. Every site has at most three bonds, and the lattice is a piece of the device
+itself, so on IBM's computers its circuits need no SWAP: this is the lattice of IBM's own experiments at the edge of
+what classical computers can follow.</p>
 <p>A bond's weight multiplies its couplings (J, or t and V), so a list of bonds can hold a lattice with two kinds of
 bonds, a ladder with weaker rungs, or random couplings. The sites of a list are 0 up to the largest number in it.
 A heading row is skipped.</p>
@@ -165,6 +172,10 @@ A heading row is skipped.</p>
 <tr>
 <td><code>triangular</code></td>
 <td>a lattice of two lengths gets one diagonal in each square, from (x, y) to (x + 1, y + 1): the triangular lattice, where antiferromagnetic bonds cannot all be satisfied</td>
+</tr>
+<tr>
+<td><code>heavy-hex</code></td>
+<td>a lattice of two lengths is IBM's heavy-hex lattice, a row's sites and the rows: see <a href="#the-lattice">The lattice</a></td>
 </tr>
 <tr>
 <td><code>info</code></td>
@@ -191,6 +202,10 @@ A heading row is skipped.</p>
 <h2 id="result">Result</h2>
 <p><strong>The Hamiltonian</strong>: a row for each term, a Pauli string and its coefficient. The first row is the identity, as in
 a molecule's Hamiltonian; its coefficient is 0 for a spin model.</p>
+<p>For a spin model the rows are in the order a quantum computer runs best: the identity, the fields, then the bonds in
+groups that share no site (two groups on a chain, three on heavy hex). <a href="qevolve.html"><code>QEVOLVE</code></a> applies the rows in
+their order, so on a device the bonds of a group run side by side, and a step of the evolution is two or three layers
+of two-qubit gates instead of a staircase down the chain. The order changes nothing on the exact backend.</p>
 <p><strong>With <code>info</code></strong>: rows of a name and a number.</p>
 <div class="table"><table>
 <thead>
@@ -396,6 +411,13 @@ Ising chain start up, the field is switched on, and the magnetization falls:</p>
 <pre><code class="language-js">q.QEVOLVE(q.QLATTICE(&quot;ising&quot;, 6, &quot;J=1 h=0.8&quot;), q.QLATTICE(&quot;ising&quot;, 6, null, &quot;magnetization&quot;), [0, 0.5, 1, 1.5])
 // [[0.9999999999999999, 0.758745393606649, 0.4772530293748891, 0.32730337549636207]]
 </code></pre>
+<p>The kicked Ising model on IBM's lattice, the experiment of IBM's quantum computers at the edge of classical
+simulation: each cycle turns every bond by the same ZZ angle and every spin by the same X angle, and the
+magnetization is measured after 0 to 20 cycles. In Excel, on a device, with zero-noise extrapolation:</p>
+<pre><code>=QEVOLVE(QLATTICE(&quot;ising&quot;, &quot;15x3&quot;, &quot;J=0.785398 h=0.4&quot;, &quot;heavy-hex&quot;), QLATTICE(&quot;ising&quot;, &quot;15x3&quot;, , &quot;heavy-hex magnetization&quot;), A2:A12, , &quot;floquet shots 4000 zne&quot;, &quot;ibm&quot;)
+</code></pre>
+<p><code>QEVOLVE</code>'s <a href="qevolve.html#floquet-cycles">Floquet cycles</a> take the rows as each cycle's angles, and A2:A12 holds the
+numbers of cycles.</p>
 <h2 id="on-each-platform">On each platform</h2>
 <div class="table"><table>
 <thead>
@@ -462,7 +484,7 @@ formula down a column of fields to see the Ising chain go from a magnet to a par
 </table></div>
 <h3 id="postgresql">PostgreSQL</h3>
 <pre><code class="language-sql">SELECT qlattice('ising', '3', 'J=1 h=0.5');
---  III 0; IZZ -1; ZZI -1; IIX -0.5; IXI -0.5; XII -0.5
+--  III 0; IIX -0.5; IXI -0.5; XII -0.5; IZZ -1; ZZI -1
 
 SELECT energy FROM qvqe(qlattice('heisenberg', '4', NULL, 'periodic'), qlattice('heisenberg', '4', NULL, 'periodic ansatz'));
 --  -2
@@ -485,7 +507,7 @@ SELECT qlattice('heisenberg', string_agg(format('%s %s %s', a, b, weight), '; ')
 database that has an earlier one gets them with <code>ALTER EXTENSION qnative UPDATE;</code>.</p>
 <h3 id="javascript">JavaScript</h3>
 <pre><code class="language-js">q.QLATTICE(&quot;ising&quot;, 3, &quot;J=1 h=0.5&quot;)
-// [[&quot;III&quot;, 0], [&quot;IZZ&quot;, -1], [&quot;ZZI&quot;, -1], [&quot;IIX&quot;, -0.5], [&quot;IXI&quot;, -0.5], [&quot;XII&quot;, -0.5]]
+// [[&quot;III&quot;, 0], [&quot;IIX&quot;, -0.5], [&quot;IXI&quot;, -0.5], [&quot;XII&quot;, -0.5], [&quot;IZZ&quot;, -1], [&quot;ZZI&quot;, -1]]
 
 q.QLATTICE(&quot;heisenberg&quot;, 2)
 // [[&quot;II&quot;, 0], [&quot;ZZ&quot;, 0.25], [&quot;XX&quot;, 0.25], [&quot;YY&quot;, 0.25]]
@@ -494,7 +516,7 @@ q.QLATTICE(&quot;hubbard&quot;, 2, &quot;t=1 U=4&quot;, &quot;parity&quot;)
 // [[&quot;II&quot;, 2], [&quot;ZZ&quot;, -2], [&quot;IX&quot;, -1], [&quot;XI&quot;, -1]]
 
 q.QLATTICE(&quot;ising&quot;, [[0, 1], [1, 2, 0.5], [2, 0, -1]], &quot;h=0&quot;)
-// [[&quot;III&quot;, 0], [&quot;IZZ&quot;, -1], [&quot;ZIZ&quot;, 1], [&quot;ZZI&quot;, -0.5]]
+// [[&quot;III&quot;, 0], [&quot;IZZ&quot;, -1], [&quot;ZZI&quot;, -0.5], [&quot;ZIZ&quot;, 1]]
 
 q.QLATTICE(&quot;hubbard&quot;, &quot;4x4&quot;, null, &quot;info&quot;)
 // [[&quot;sites&quot;, 16], [&quot;bonds&quot;, 24], [&quot;qubits&quot;, 32], [&quot;Pauli terms&quot;, 145], [&quot;ansatz parameters&quot;, 10], [&quot;spin-up electrons&quot;, 8], [&quot;spin-down electrons&quot;, 8]]
@@ -529,7 +551,7 @@ q.QVQE(q.QLATTICE(&quot;heisenberg&quot;, &quot;3x2&quot;), q.QLATTICE(&quot;hei
 </tbody>
 </table></div>
 <p>A larger lattice is still a Hamiltonian, for a quantum computer: <a href="qevolve.html"><code>QEVOLVE</code></a> with its steps set by
-hand runs a chain of 64 spins on a device.</p>
+hand, or as Floquet cycles, runs a chain of 64 spins or a heavy-hex lattice of 53 on a device.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>
 <pre><code>QLATTICE: model &quot;potts&quot;: ising, heisenberg, xy or hubbard
 QLATTICE: lattice &quot;9x9&quot;: the sites of a chain, such as 8; lengths, such as 4x3 or 2x2x2; or a row for each bond, its two sites. From 2 to 64 sites
@@ -539,6 +561,8 @@ QLATTICE: hubbard on 33 sites is 66 qubits: at most 32 sites
 QLATTICE: 5 spin-up and 2 spin-down electrons do not fit on 4 sites (at most one of each on a site)
 QLATTICE: staggered: this lattice has no two sublattices (a bond joins two sites of one)
 QLATTICE: a mapping is for hubbard: a spin is a qubit as it is
+QLATTICE: heavy-hex: a lattice of two lengths, the sites of a row and the rows, such as 15x3; open
+QLATTICE: heavy-hex 15x4: more than 64 sites with its bridges
 QLATTICE: an ansatz of 64 layers has 512 parameters, and QVQE takes at most 256: fewer layers
 </code></pre>
 <p>A name in the parameters is written without spaces around its number or with them (<code>J=1</code>, <code>J = 1</code>), and several
