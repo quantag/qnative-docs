@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantGames · QNative quantum computing docs</title>
+<meta name="description" content="QuantGames are games in which the qubits do the playing. The first one is the quantum die: Alice holds a die that has not been thrown, three qubits with all…">
+<link rel="canonical" href="https://docs.qnative.site/runtimes/quantgames.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="QuantGames · QNative quantum computing docs">
+<meta property="og:description" content="QuantGames are games in which the qubits do the playing. The first one is the quantum die: Alice holds a die that has not been thrown, three qubits with all…">
+<meta property="og:url" content="https://docs.qnative.site/runtimes/quantgames.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html" class="active" aria-current="page">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.5 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="quantgames">QuantGames</h1>
+<p>QuantGames are games in which the qubits do the playing. The first one is the <strong>quantum die</strong>: Alice holds a die that
+has not been thrown, three qubits with all six faces at once, and teleports it to Bob. The die is thrown at Bob.</p>
+<p>It plays in two places:</p>
+<ul>
+<li><strong>In a browser:</strong> <a href="https://docs.qnative.site/quantgames/" target="_blank" rel="noopener">QuantGames</a>, both players on one page. Nothing to
+  install.</li>
+<li><strong>On two Flipper Zeros:</strong> the app <code>quantgames.fap</code>. One Flipper is Alice, the other is Bob, and Alice's bits go
+  to Bob by the Flippers' Sub-GHz radio. With a WiFi board the die's circuit runs on a quantum computer of IBM
+  Quantum.</li>
+</ul>
+<p><img alt="Six moments of a game, Alice's screen on the left and Bob's on the right: the die spins at Alice; three entangled pairs grow; Alice measures and her die falls apart while Bob's qubits read as noise; her bits fly to Bob; the die tumbles at Bob; it lands on face 5" src="../images/quantgames-die.png" /></p>
+<p><em>A game from Alice's OK to the face at Bob, as the browser draws the two screens.</em></p>
+<h2 id="the-quantum-die">The quantum die</h2>
+<ol>
+<li><strong>Alice's die spins.</strong> It is three qubits that count from 0 to 5 in binary, all six numbers at once, each with
+   the probability 1/6. Nobody has thrown it yet, and no face is hidden inside.</li>
+<li><strong>Alice presses OK.</strong> Three entangled pairs are made, one for each qubit of the die. Of each pair Alice keeps
+   one qubit and Bob the other.</li>
+<li><strong>Alice measures.</strong> She measures each die qubit together with her qubit of its pair. Her die is gone: what she
+   gets is six bits, and they are random. They say nothing about a face.</li>
+<li><strong>Bob's three qubits hold the die now</strong>, but in a scrambled form. Measured, they give three random bits: the
+   screen shows them as noise.</li>
+<li><strong>Alice's six bits go to Bob</strong> by radio. Bob flips his three bits where three of Alice's bits say so, and the
+   result is the face, minus one, in binary. The die has landed at Bob.</li>
+</ol>
+<p>Bob's screen shows the arithmetic, for example <code>001 xor 101 = 100: face 5</code>, and under it how often each face has come
+so far.</p>
+<p>What the game shows about teleportation:</p>
+<ul>
+<li><strong>The die is never in two places.</strong> When Alice measures, hers is gone. A state of qubits cannot be copied.</li>
+<li><strong>Nothing arrives without the six bits.</strong> Until they come, Bob has noise. So nothing travels faster than the
+  radio does.</li>
+<li><strong>The six bits are not the die.</strong> They are random, the same for every face. Someone who listens to the radio
+  learns nothing about the throw.</li>
+</ul>
+<h2 id="in-the-browser">In the browser</h2>
+<p>Open <a href="https://docs.qnative.site/quantgames/" target="_blank" rel="noopener">QuantGames</a>. Alice's screen is on the left, Bob's on the right, each
+128 by 64 points as on a Flipper. Press <strong>OK</strong> under Alice's screen and watch both. OK again teleports the next
+die.</p>
+<p><strong>Jam the radio</strong> keeps Alice's bits from Bob: his screen stays on the noise.</p>
+<p>In the browser the circuit of 9 qubits runs on a simulator inside the page, and the screens say <strong>Simulator</strong>.</p>
+<h2 id="on-two-flipper-zeros">On two Flipper Zeros</h2>
+<p>You need two Flipper Zeros, each with an SD card and the current release firmware. The radio is the Flippers' own.</p>
+<h3 id="install-the-app">Install the app</h3>
+<p>On each Flipper:</p>
+<ol>
+<li>Download <strong><a href="https://github.com/quantag/qnative-releases/releases/latest/download/quantgames.fap" target="_blank" rel="noopener">quantgames.fap</a></strong>
+   from the latest release.</li>
+<li>Connect the Flipper by USB and open <a href="https://flipperzero.one/update" target="_blank" rel="noopener">qFlipper</a> on the computer.</li>
+<li>In qFlipper's file manager, open <code>SD Card/apps/Games</code> and drop <code>quantgames.fap</code> there.</li>
+</ol>
+<p>The app is then on the Flipper under Apps &gt; Games &gt; QuantGames.</p>
+<h3 id="play">Play</h3>
+<ol>
+<li>On Bob's Flipper: open QuantGames, choose <strong>Quantum die: Bob</strong>, OK. The screen says "Waiting for Alice's die".</li>
+<li>On Alice's Flipper: open QuantGames. The third line of the menu says where the qubits are; for a first game set
+   it to <strong>Qubits: simulator</strong> with OK. Then choose <strong>Quantum die: Alice</strong>, OK. Her die spins.</li>
+<li>Put the two Flippers side by side, Alice's on the left.</li>
+<li>On Alice's Flipper, press <strong>OK</strong>. Her die falls apart, the bits leave her screen to the right and come into
+   Bob's from the left, and the die lands at Bob.</li>
+<li>OK on Alice's Flipper for the next die. Back leaves the game.</li>
+</ol>
+<p>The radio works at 433.92 MHz, across a room. In a region where a Flipper may not send at this frequency, the app
+says so and does not send.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Menu</th>
+<th>Alice</th>
+<th>Bob</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up, Down</td>
+<td>the line</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>OK</td>
+<td>start; on the third line, switch between IBM Quantum and the simulator</td>
+<td>teleport the die; then the next die</td>
+<td></td>
+</tr>
+<tr>
+<td>Back</td>
+<td>leave the app</td>
+<td>the menu</td>
+<td>the menu</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="on-a-real-quantum-computer">On a real quantum computer</h3>
+<p>With a WiFi board on Alice's Flipper, the die's circuit runs on a quantum computer of IBM Quantum. Bob's Flipper
+needs no board.</p>
+<ol>
+<li>Set up the board, the IBM Quantum account and the settings file as for the QNative app:
+   <a href="flipper.html#on-ibm-quantum-from-the-flipper">On IBM Quantum from the Flipper</a>. QuantGames reads the same file,
+   <code>SD Card/apps_data/qnative/ibm.txt</code>, and needs the board's firmware from the same release as the app.</li>
+<li>On Alice's Flipper, set the menu's third line to <strong>Qubits: IBM Quantum</strong> and start <strong>Quantum die: Alice</strong>.</li>
+<li>Press OK. While the three pairs grow on the screen, the board sends the circuit to the device and waits for it,
+   from under a minute to much longer when the device's queue is long. The top right corner says
+   <strong>Connected to IBM</strong> once IBM Quantum has answered, and Bob's screen names the device, such as <code>ibm_fez</code>.</li>
+</ol>
+<p>One job is 100 runs of the circuit, and each run is one die: the first OK waits for the job, and the next 99 dice
+come at once. After the hundredth, OK sends a new job.</p>
+<p>A real device makes errors. Now and then Bob's bits give 110 or 111, which is no face: the screen says
+"no face (a device error)" and counts nothing for it. The simulator never does this.</p>
+<h2 id="how-it-is-made-and-what-it-is-not">How it is made, and what it is not</h2>
+<p>The circuit has 9 qubits in a line: for each of the die's three qubits, the die qubit, Alice's qubit of the pair
+and Bob's qubit of the pair. It is written in <a href="../functions/language.html">QNative's circuit language</a>:</p>
+<pre><code class="language-text">ry 2 1.9106332; ry 3 -0.7853982; cz 2 3; ry 3 0.7853982; x 2; h 6;
+h 1; cx 1 0; h 4; cx 4 5; h 7; cx 7 8;
+cx 2 1; h 2; cx 3 4; h 3; cx 6 7; h 6
+</code></pre>
+<p>The first line makes the die on qubits 2, 3 and 6, the second the three pairs, the third Alice's measurement. On
+<code>ibm_fez</code> it takes 7 two-qubit gates.</p>
+<p>To keep the picture honest:</p>
+<ul>
+<li><strong>All nine qubits are on one chip.</strong> Alice's and Bob's qubits are neighbours on the same quantum computer, or in
+  the same simulator. Between the two Flippers only ordinary bits travel. The Flippers have no qubits.</li>
+<li><strong>Bob's correction is arithmetic.</strong> In a textbook Bob applies gates to his qubits when Alice's bits arrive. Here
+  his qubits are measured in the same run as Alice's, and his Flipper flips the measured bits. For a measurement
+  of 0 and 1 the two give the same result. Of Alice's six bits, the three of her pair qubits do the flipping; the
+  other three would matter only if Bob measured in another way.</li>
+<li><strong>A job's dice are thrown at the device before they are shown.</strong> The 100 runs are measured when the job runs.
+  Alice's Flipper holds the results and hands them out one die at a time: Bob's measured bits first, her own bits
+  when the die flies.</li>
+<li><strong>One die does not prove teleportation.</strong> A single face looks the same as a die thrown anywhere. The proof is in
+  the numbers over many dice: Bob's bits alone are evenly spread over all eight values, Alice's bits are evenly
+  spread too, and only together do they give six faces and never a seventh.</li>
+</ul>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<ul>
+<li><strong>Bob keeps waiting.</strong> Start Bob's game before Alice presses OK, and keep the Flippers within a few metres. Each
+  message is sent twice; if both are lost, press OK on Alice's Flipper for the next die.</li>
+<li><strong>"The Sub-GHz radio did not start".</strong> Another app is using the radio. Close it and open QuantGames again.</li>
+<li><strong>"No answer from the WiFi board".</strong> The board is not connected, or it has older firmware. Put the firmware of
+  the latest release on it: <a href="flipper.html#1-put-qnatives-firmware-on-the-board">the board's firmware</a>.</li>
+<li><strong>"Fill in SD Card/apps_data/qnative/ibm.txt".</strong> The settings file is missing a line:
+  <a href="flipper.html#3-the-settings-on-the-flipper">the settings on the Flipper</a>.</li>
+<li><strong>A long wait on "Entangling 3 pairs".</strong> The job is in the device's queue. Back stops the waiting; the job goes on
+  at IBM.</li>
+</ul></article>
+    <nav class="pager"><a class="prev" href="../runtimes/roblox.html"><span class="lbl">Previous</span>Roblox</a><a class="next" href="../runtimes/arduino.html"><span class="lbl">Next</span>Arduino</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-quantum-die">The quantum die</a></li><li><a href="#in-the-browser">In the browser</a></li><li><a href="#on-two-flipper-zeros">On two Flipper Zeros</a></li><li class="h3"><a href="#install-the-app">Install the app</a></li><li class="h3"><a href="#play">Play</a></li><li class="h3"><a href="#on-a-real-quantum-computer">On a real quantum computer</a></li><li><a href="#how-it-is-made-and-what-it-is-not">How it is made, and what it is not</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
