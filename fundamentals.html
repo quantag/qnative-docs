@@ -185,6 +185,54 @@ the marked number from 1/8 to sin²(5·arcsin(1/√8)) ≈ 0.945, which is what 
      9 x  Found: 6
      ...
 </code></pre>
+<h3 id="oracles-how-a-classical-problem-enters-a-quantum-computer">Oracles: how a classical problem enters a quantum computer</h3>
+<p>Step 2 of the recipe needs the problem inside the quantum computer. For most algorithms the problem is a classical
+function f: a check whether x is a solution, a cost, a^x mod N. A quantum computer cannot call f the way a program
+calls a function, because its gates must be reversible and must act on a superposition of all x at once. The circuit
+that does this is the <strong>oracle</strong>. There are two kinds:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Action</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bit (compute) oracle</strong></td>
+<td>|x⟩|y⟩ → |x⟩|y ⊕ f(x)⟩: f(x) is added into an output register; x is kept, so the map is reversible</td>
+<td>period finding, Simon, minimum finding, collisions, amplitude estimation</td>
+</tr>
+<tr>
+<td><strong>Phase oracle</strong></td>
+<td>|x⟩ → (−1)<sup>f(x)</sup>|x⟩ for f(x) ∈ {0, 1}; more generally |x⟩ → e<sup>iθ·f(x)</sup>|x⟩</td>
+<td>Grover's search, counting, Deutsch–Jozsa, Bernstein–Vazirani</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two are related by <strong>phase kickback</strong>: a bit oracle whose output qubit is prepared in (|0⟩ − |1⟩)/√2 acts as a
+phase oracle. A phase oracle writes the answer where measurement does not see it, into the phase; this is why it
+needs interference afterwards.</p>
+<p><strong>The cost of the oracle decides everything.</strong> The speedups in the classification below are counted in <strong>queries</strong>:
+how many times the oracle is applied. Grover's search needs about √N queries instead of N. The real cost is the
+number of queries times the cost of one query, and one query can be expensive:</p>
+<ul>
+<li>A classical computation of g operations becomes a reversible circuit of order g gates, plus extra qubits for
+  intermediate results, plus the same circuit run backwards to erase them ("uncomputation"), since leftover garbage
+  would destroy interference. On a device, every Toffoli gate of such a circuit is several two-qubit gates.</li>
+<li>An oracle written out as a table of all 2ⁿ values of f costs of order 2ⁿ gates in general. Then nothing is gained:
+  writing the table is already a classical pass over all N inputs. A quantum speedup over a classical function
+  exists only when f has a <strong>compact circuit</strong>, much smaller than its table.</li>
+<li>The same holds for data. An algorithm that needs a large data set in superposition needs a circuit that loads it,
+  and that circuit is usually as large as the data.</li>
+</ul>
+<p><strong>Where oracles come from in real problems.</strong> A useful oracle is a function that is cheap to compute but hard to
+invert or to optimize: the constraints of a scheduling or satisfiability problem (is this assignment valid?), a
+cost function compared with a threshold (is this solution better than the best so far?), the clues of a puzzle, a
+cryptographic function (is x a preimage?), the modular arithmetic of Shor's algorithm. In simulation and phase
+estimation the role of the oracle is played by the time evolution e<sup>−iHt</sup> of a Hamiltonian; in amplitude
+estimation for Monte Carlo problems, by a circuit that loads a probability distribution and computes a payoff.</p>
 <h3 id="where-a-speedup-can-come-from-and-where-it-cannot">Where a speedup can come from, and where it cannot</h3>
 <p>Interference helps only when the problem has a structure that phases can express: a marked element, a period, a
 hidden string, the energy levels of a physical system. For a problem without such structure there is nothing to make
@@ -511,6 +559,53 @@ gates of a particular simulator or quantum computer.</p>
 </tr>
 </tbody>
 </table></div>
+<h3 id="oracles-in-qisa">Oracles in QISA</h3>
+<p>QISA has four ways to put a classical function into a quantum program. They differ in where f comes from and where
+the result can run:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Where f comes from</th>
+<th>Commands</th>
+<th>Where it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Table oracle</strong></td>
+<td>the values of f, one per input, up to 24 input bits</td>
+<td><code>ORACLE</code> (bit oracle), <code>PHASE</code> (phase oracle) in <a href="qarm/circuits.html#table-oracles-oracle-and-phase"><code>QCIRC</code> and <code>QDCIRC</code></a>; in Excel and SQL a column of values for <code>oracle</code> and <code>phase</code> in the <a href="functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">circuit language</a></td>
+<td>simulators. On a device a table first has to become a reversible circuit, which is not done yet</td>
+</tr>
+<tr>
+<td><strong>Condition</strong></td>
+<td>an expression of X, such as <code>X * X MOD 15 = 4</code></td>
+<td>BASIQ's <a href="runtimes/basiq.html"><code>PHASE ... WHERE</code></a></td>
+<td>simulators, and on devices as ordinary gates, up to 12 qubits</td>
+</tr>
+<tr>
+<td><strong>Phase table</strong></td>
+<td>a table of f and an angle θ: |x⟩ → e<sup>iθ·f(x)</sup>|x⟩</td>
+<td><code>QPHASE</code> (<a href="qarm/dynamic-circuits.html#programs-isa-16">programs</a>)</td>
+<td>simulators, and on devices as exact gates (a diagonal unitary), up to 16 qubits</td>
+</tr>
+<tr>
+<td><strong>Compiled oracle</strong></td>
+<td>the machine code of an ordinary C function <code>int f(int x)</code></td>
+<td><a href="qarm/oracles.html"><code>QSEARCH</code>, <code>QMIN</code>, <code>QCOUNT</code>, <code>QAMPEST</code>, <code>QCOLLISION</code>, <code>QPERIOD</code>, <code>QSIMON</code>, <code>QBV</code></a></td>
+<td>simulators, and devices large enough for the circuit</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three enumerate f, so their size grows as 2ⁿ: they are exact and simple, and suit small problems, learning
+and functions known only by their values. The <strong>compiled oracle</strong> is the one that can scale. The runtime translates
+the function's machine code into a reversible circuit (qoracle), with uncomputation, and verifies the circuit against
+the function on every input before using it; a bit oracle or a phase oracle is built as the instruction needs. Its
+size follows the size of the code, not 2ⁿ. It is still large by today's standards: the 8-bit predicate of the
+<a href="qarm/overview.html">code-breaking example</a> becomes a 1,066-qubit, 4,349-gate oracle, and a device that has fewer
+qubits than an oracle needs refuses the job before anything is sent. In every case the program checks each quantum
+answer by calling f itself, so a wrong answer from noise is never returned as a result.</p>
 <h3 id="the-structural-code-in-qisa">The structural code in QISA</h3>
 <p>The same nine-part code shows which QISA commands carry each feature of an algorithm:</p>
 <div class="table"><table>
@@ -657,7 +752,7 @@ machine, the same program runs on every simulator and quantum computer that has 
       <a href="reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#1-what-a-quantum-system-is">1. What a quantum system is</a></li><li class="h3"><a href="#the-state-a-vector-of-amplitudes">The state: a vector of amplitudes</a></li><li class="h3"><a href="#superposition">Superposition</a></li><li class="h3"><a href="#phase">Phase</a></li><li class="h3"><a href="#interference">Interference</a></li><li class="h3"><a href="#entanglement">Entanglement</a></li><li class="h3"><a href="#measurement">Measurement</a></li><li class="h3"><a href="#reversibility-and-no-cloning">Reversibility and no-cloning</a></li><li class="h3"><a href="#summary">Summary</a></li><li><a href="#2-why-quantum-algorithms-exist">2. Why quantum algorithms exist</a></li><li class="h3"><a href="#one-pattern">One pattern</a></li><li class="h3"><a href="#where-a-speedup-can-come-from-and-where-it-cannot">Where a speedup can come from, and where it cannot</a></li><li class="h3"><a href="#classification-of-quantum-algorithms">Classification of quantum algorithms</a></li><li class="h3"><a href="#a-finer-classification-the-structural-code">A finer classification: the structural code</a></li><li><a href="#3-qnatives-answer-qisa-a-language-of-quantum-algorithms">3. QNative's answer: QISA, a language of quantum algorithms</a></li><li class="h3"><a href="#the-level-is-the-problem">The level is the problem</a></li><li class="h3"><a href="#three-levels">Three levels</a></li><li class="h3"><a href="#each-quantum-property-has-its-commands">Each quantum property has its commands</a></li><li class="h3"><a href="#each-family-of-algorithms-has-its-commands">Each family of algorithms has its commands</a></li><li class="h3"><a href="#the-structural-code-in-qisa">The structural code in QISA</a></li><li class="h3"><a href="#one-algorithm-at-two-levels">One algorithm at two levels</a></li><li class="h3"><a href="#what-the-commands-change-and-what-they-do-not">What the commands change, and what they do not</a></li><li><a href="#further-reading">Further reading</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#1-what-a-quantum-system-is">1. What a quantum system is</a></li><li class="h3"><a href="#the-state-a-vector-of-amplitudes">The state: a vector of amplitudes</a></li><li class="h3"><a href="#superposition">Superposition</a></li><li class="h3"><a href="#phase">Phase</a></li><li class="h3"><a href="#interference">Interference</a></li><li class="h3"><a href="#entanglement">Entanglement</a></li><li class="h3"><a href="#measurement">Measurement</a></li><li class="h3"><a href="#reversibility-and-no-cloning">Reversibility and no-cloning</a></li><li class="h3"><a href="#summary">Summary</a></li><li><a href="#2-why-quantum-algorithms-exist">2. Why quantum algorithms exist</a></li><li class="h3"><a href="#one-pattern">One pattern</a></li><li class="h3"><a href="#oracles-how-a-classical-problem-enters-a-quantum-computer">Oracles: how a classical problem enters a quantum computer</a></li><li class="h3"><a href="#where-a-speedup-can-come-from-and-where-it-cannot">Where a speedup can come from, and where it cannot</a></li><li class="h3"><a href="#classification-of-quantum-algorithms">Classification of quantum algorithms</a></li><li class="h3"><a href="#a-finer-classification-the-structural-code">A finer classification: the structural code</a></li><li><a href="#3-qnatives-answer-qisa-a-language-of-quantum-algorithms">3. QNative's answer: QISA, a language of quantum algorithms</a></li><li class="h3"><a href="#the-level-is-the-problem">The level is the problem</a></li><li class="h3"><a href="#three-levels">Three levels</a></li><li class="h3"><a href="#each-quantum-property-has-its-commands">Each quantum property has its commands</a></li><li class="h3"><a href="#each-family-of-algorithms-has-its-commands">Each family of algorithms has its commands</a></li><li class="h3"><a href="#oracles-in-qisa">Oracles in QISA</a></li><li class="h3"><a href="#the-structural-code-in-qisa">The structural code in QISA</a></li><li class="h3"><a href="#one-algorithm-at-two-levels">One algorithm at two levels</a></li><li class="h3"><a href="#what-the-commands-change-and-what-they-do-not">What the commands change, and what they do not</a></li><li><a href="#further-reading">Further reading</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "";</script>
 <script src="assets/search-index.js"></script>
