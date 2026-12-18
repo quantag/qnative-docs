@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: questions a sceptic asks · QNative quantum computing docs</title>
+<meta name="description" content="Short, direct answers. The ideas behind them are on the Fundamentals page.">
+<link rel="canonical" href="https://docs.qnative.site/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="FAQ: questions a sceptic asks · QNative quantum computing docs">
+<meta property="og:description" content="Short, direct answers. The ideas behind them are on the Fundamentals page.">
+<meta property="og:url" content="https://docs.qnative.site/faq.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="index.html">Home</a></li><li><a href="fundamentals.html">Fundamentals</a></li><li><a href="faq.html" class="active" aria-current="page">FAQ: questions a sceptic asks</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="concepts.html">Concepts</a></li><li><a href="chemistry.html">Chemistry</a></li><li><a href="playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="excel-web/">Quantum in Excel</a></li><li><a href="postgres/">Quantum in SQL</a></li><li><a href="csharp/">Quantum in C#</a></li><li><a href="java/">Quantum in Java</a></li><li><a href="rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="quantum-cpu/machine.html">The machine</a></li><li><a href="quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="qarm/overview.html">QISA overview</a></li><li><a href="qarm/oracles.html">Oracle instructions</a></li><li><a href="qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="qarm/evolution.html">Time evolution</a></li><li><a href="qarm/async.html">Asynchronous execution</a></li><li><a href="qarm/auto.html">QArmAuto</a></li><li><a href="qarm/patch.html">Patching built binaries</a></li><li><a href="qarm/x86-64.html">QISA on x86-64</a></li><li><a href="qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="functions/overview.html">QNative functions</a></li><li><a href="functions/language.html">Circuits and Hamiltonians</a></li><li><a href="functions/qrand.html">QRAND</a></li><li><a href="functions/qcounts.html">QCOUNTS</a></li><li><a href="functions/qenergy.html">QENERGY</a></li><li><a href="functions/qvqe.html">QVQE</a></li><li><a href="functions/qevolve.html">QEVOLVE</a></li><li><a href="functions/qaoa.html">QAOA</a></li><li><a href="functions/qmolecule.html">QMOLECULE</a></li><li><a href="functions/quccsd.html">QUCCSD</a></li><li><a href="functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="functions/qanneal.html">QANNEAL</a></li><li><a href="functions/qresult.html">QRESULT</a></li><li><a href="functions/qlattice.html">QLATTICE</a></li><li><a href="functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="runtimes/overview.html">Runtimes</a></li><li><a href="runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="runtimes/qemu.html">The QEMU plugin</a></li><li><a href="runtimes/libqarm.html">libqarm</a></li><li><a href="qarm/debugger.html">Debugging with gdb and lldb</a></li><li><a href="runtimes/macos.html">macOS</a></li><li><a href="runtimes/freebsd.html">FreeBSD</a></li><li><a href="runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="runtimes/excel.html">Excel add-in</a></li><li><a href="runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="runtimes/duckdb.html">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="runtimes/basiq.html">BASIQ</a></li><li><a href="runtimes/python.html">Python</a></li><li><a href="runtimes/dotnet.html">C# and .NET</a></li><li><a href="runtimes/java.html">Java</a></li><li><a href="runtimes/rust.html">Rust</a></li><li><a href="runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="runtimes/scientific.html">Scientific tools</a></li><li><a href="runtimes/matlab.html">MATLAB</a></li><li><a href="runtimes/openfoam.html">OpenFOAM</a></li><li><a href="runtimes/su2.html">SU2</a></li><li><a href="runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="runtimes/elmer.html">Elmer</a></li><li><a href="runtimes/openlb.html">OpenLB</a></li><li><a href="runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="runtimes/webassembly.html">WebAssembly</a></li><li><a href="runtimes/android.html">Android</a></li><li><a href="runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="runtimes/unity.html">Unity</a></li><li><a href="runtimes/godot.html">Godot</a></li><li><a href="runtimes/roblox.html">Roblox</a></li><li><a href="runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="runtimes/arduino.html">Arduino</a></li><li><a href="runtimes/esp32.html">ESP32</a></li><li><a href="runtimes/stm32.html">STM32</a></li><li><a href="runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="runtimes/backends.html">Backends</a></li><li><a href="runtimes/transpiler.html">The device compiler</a></li><li><a href="runtimes/qir.html">QIR export</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="benchmarks/simulator.html">Simulator</a></li><li><a href="benchmarks/compiler.html">Device compiler</a></li><li><a href="benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="reference/isa.html">QISA 1.6 reference</a></li><li><a href="reference/c-api.html">C API</a></li><li><a href="reference/cli.html">Command-line tools</a></li><li><a href="reference/configuration.html">Configuration</a></li><li><a href="reference/examples.html">Examples</a></li><li><a href="reference/testing.html">Testing</a></li><li><a href="reference/status.html">Status and limits</a></li><li><a href="reference/releases.html">Releases</a></li><li><a href="reference/prior-work.html">Prior work</a></li><li><a href="reference/glossary.html">Glossary</a></li><li><a href="reference/license.html">License</a></li><li><a href="reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="faq-questions-a-sceptic-asks">FAQ: questions a sceptic asks</h1>
+<p>Short, direct answers. The ideas behind them are on the <a href="fundamentals.html">Fundamentals</a> page.</p>
+<h2 id="what-is-qnative">What is QNative?</h2>
+<p>A small set of quantum commands, QISA, and a runtime that executes them. The same commands exist in C and C++, in
+spreadsheets and SQL databases, in Python, JavaScript, C#, Java, Rust and Go, on phones, in game engines, on
+microcontrollers, and as a language of their own, <a href="runtimes/basiq.html">BASIQ</a>. A program written with them runs on a
+simulator or on a real quantum computer, and on an ordinary computer without any quantum runtime it computes the
+same answer classically.</p>
+<h2 id="why-does-it-exist">Why does it exist?</h2>
+<p>Because today a quantum algorithm is usually written as a separate quantum program, gate by gate, in a specialist
+tool, and then wired to the rest of the software by hand. QNative starts from the other end: the software people
+already have. A quantum step becomes one command inside a formula, a query or a C function, with the classical
+function of the problem given as ordinary code or data.</p>
+<h2 id="so-what-is-the-point">So what is the point?</h2>
+<p>Three things:</p>
+<ul>
+<li><strong>The level.</strong> A command says what the algorithm does, <em>search</em>, <em>find the minimum</em>, <em>find the period</em>,
+  <em>evolve in time</em>, instead of listing thousands of gates. See <a href="fundamentals.html#3-qnatives-answer-qisa-a-language-of-quantum-algorithms">Fundamentals</a>.</li>
+<li><strong>The place.</strong> The command lives where the data and the program already are: a cell, a SQL query, a firmware loop.</li>
+<li><strong>The check.</strong> Every answer that can be checked is checked against the program's own function before it is
+  returned, and the classical path takes over when no quantum runtime is there. A program never depends on a
+  quantum runtime being available.</li>
+</ul>
+<h2 id="isnt-this-just-another-library">Isn't this just another library?</h2>
+<p>The library is one of three forms. The core is an <strong>instruction set</strong>: a specified, versioned list of commands with a
+conformance program, like a processor's instruction set. A library implements it in each language; a QISA packet
+puts it into compiled AArch64 and x86-64 programs, which an ordinary CPU skips and a quantum runtime
+executes; BASIQ writes it as a language. Anyone may implement QISA in another runtime, emulator or device: the
+<a href="reference/isa.html">specification</a> is open.</p>
+<h2 id="where-is-the-speedup">Where is the speedup?</h2>
+<p>QNative does not make anything faster by itself. A quantum speedup comes from the algorithm and from the hardware:
+the algorithm decides how much faster it can be in principle (<a href="fundamentals.html#classification-of-quantum-algorithms">the classification</a>),
+and the hardware decides whether that is reached in practice. At the sizes today's simulators and devices can run,
+a classical loop is faster. What QNative gives is simplicity and portability: when the hardware is ready for a
+problem, the program that uses it already exists and already runs everywhere.</p>
+<h2 id="what-exactly-is-simpler">What exactly is simpler?</h2>
+<ul>
+<li>One line instead of a circuit: <code>qarm_search(is_key, 12, &amp;x)</code> in C, <code>=QCOUNTS(...)</code> in a spreadsheet,
+  <code>PHASE 0 TO 2 WHERE X = 5</code> in BASIQ.</li>
+<li>No quantum SDK, no second code base and no separate language to learn in order to call a quantum algorithm.</li>
+<li>The oracle, the hardest part of many algorithms, comes from the program: from a C function's machine code, a
+  column of values or a condition (<a href="fundamentals.html#oracles-in-qisa">Oracles</a>).</li>
+<li>The runtime does the device's work: it translates the commands into the device's gates, places and routes them,
+  and sends the job.</li>
+<li>One program for every target: change the backend, not the code.</li>
+</ul>
+<h2 id="how-is-this-different-from-a-quantum-sdk-in-python">How is this different from a quantum SDK in Python?</h2>
+<p>A quantum SDK is a toolkit for people who build circuits: it gives gates, circuits, transpilers and device access, in
+one language, and the program is a quantum program. QNative is for programs that are not quantum programs: a C
+service, a spreadsheet, a database, a firmware. It gives algorithm-level commands with a classical fallback, in many
+languages and platforms at once. The two can meet: QNative exports circuits as <a href="runtimes/qir.html">QIR</a>, sends OpenQASM 3 to devices, and its
+<a href="runtimes/transpiler.html">device compiler</a> does the same placement and routing work an SDK does.</p>
+<h2 id="do-i-need-a-quantum-computer">Do I need a quantum computer?</h2>
+<p>No. Without one, programs run on the built-in simulators, exactly or with sampling, and on a computer without any
+quantum runtime they take the classical path. A quantum computer is one more backend: the same program is sent to it
+by changing a setting.</p>
+<h2 id="does-it-run-on-real-quantum-hardware">Does it run on real quantum hardware?</h2>
+<p>Yes. Circuits, dynamic circuits with mid-circuit measurement, and the variational and time-evolution commands run
+on real quantum computers through the runtime's <a href="runtimes/backends.html">backends</a>, including from Excel and from a
+microcontroller; measured results are on <a href="benchmarks/hardware.html">Results on quantum hardware</a>. Today's devices are
+small and noisy, so large oracles do not fit them: a device that has fewer qubits than a circuit needs refuses the
+job before it is sent.</p>
+<h2 id="what-is-open-and-what-is-closed">What is open and what is closed?</h2>
+<p>Open, under the Apache License 2.0: the QISA specification, its headers, the conformance program, the minimal
+runtime, the bindings, the examples, BASIQ, and the course material. Closed: the engine inside the packages (the
+simulators, the oracle compiler, the device compiler), under the QNative License. Details on <a href="reference/license.html">License</a>.</p>
+<h2 id="what-does-it-cost">What does it cost?</h2>
+<p>Downloading and trying it is free for everyone. It stays free for personal projects, for teaching and learning, and
+for non-commercial research. A company may evaluate it free for 90 days; production use and products for others
+need a commercial license. Running on a quantum computer is billed by the hardware provider, not by QNative.
+See <a href="reference/license.html">License</a>.</p>
+<h2 id="who-is-it-useful-for-right-now">Who is it useful for right now?</h2>
+<p>Honestly, today mostly for <strong>learning and preparing</strong>:</p>
+<ul>
+<li>students and teachers, who can run real quantum algorithms from a spreadsheet, a browser or BASIQ, on a simulator
+  and on hardware (<a href="https://edu.qnative.site/" target="_blank" rel="noopener">the course</a>);</li>
+<li>developers who want to try a quantum algorithm inside their existing C, SQL or spreadsheet workflow without
+  learning a quantum SDK;</li>
+<li>research and HPC groups that need quantum steps inside existing numerical codes and clusters;</li>
+<li>hardware and platform builders who need an open, testable instruction set for their device.</li>
+</ul>
+<p>No production workload today runs faster because of a quantum computer, with QNative or without it.</p>
+<h2 id="is-the-quantum-part-correct-when-the-hardware-is-noisy">Is the quantum part correct when the hardware is noisy?</h2>
+<p>Noise changes which answers are measured, not what is returned. Search, collision and similar answers are checked
+by calling the program's own function; an answer that fails the check is discarded, and the classical path answers
+instead. Estimates such as counts, means and energies cannot be checked that way; they come with the statistical
+error of the method and the noise of the device, and error mitigation can reduce it.</p>
+<h2 id="how-do-i-start">How do I start?</h2>
+<p>Download the <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">latest release</a>, or try it in the
+browser: the <a href="playground.html">Playground</a> and <a href="https://docs.qnative.site/excel-web/" target="_blank" rel="noopener">Quantum in Excel</a> need no
+installation. Then <a href="getting-started.html">Getting started</a> and the page for your platform.</p></article>
+    <nav class="pager"><a class="prev" href="fundamentals.html"><span class="lbl">Previous</span>Fundamentals: from quantum physics to a language of quantum algorithms</a><a class="next" href="getting-started.html"><span class="lbl">Next</span>Getting started</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-is-qnative">What is QNative?</a></li><li><a href="#why-does-it-exist">Why does it exist?</a></li><li><a href="#so-what-is-the-point">So what is the point?</a></li><li><a href="#isnt-this-just-another-library">Isn't this just another library?</a></li><li><a href="#where-is-the-speedup">Where is the speedup?</a></li><li><a href="#what-exactly-is-simpler">What exactly is simpler?</a></li><li><a href="#how-is-this-different-from-a-quantum-sdk-in-python">How is this different from a quantum SDK in Python?</a></li><li><a href="#do-i-need-a-quantum-computer">Do I need a quantum computer?</a></li><li><a href="#does-it-run-on-real-quantum-hardware">Does it run on real quantum hardware?</a></li><li><a href="#what-is-open-and-what-is-closed">What is open and what is closed?</a></li><li><a href="#what-does-it-cost">What does it cost?</a></li><li><a href="#who-is-it-useful-for-right-now">Who is it useful for right now?</a></li><li><a href="#is-the-quantum-part-correct-when-the-hardware-is-noisy">Is the quantum part correct when the hardware is noisy?</a></li><li><a href="#how-do-i-start">How do I start?</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
