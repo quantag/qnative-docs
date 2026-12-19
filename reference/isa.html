@@ -774,17 +774,17 @@ condition (<code>QARM_IF</code>, <code>QARM_IF_NOT</code>).</p>
 <tr>
 <td><code>QPERIOD</code></td>
 <td>r &gt; 0 is the least period</td>
-<td>f(i) = f(i + r), i = 0…3</td>
+<td>f(x) = f(x + r) for every x with x + r &lt; 2ᵇⁱᵗˢ, no smaller r</td>
 </tr>
 <tr>
 <td><code>QSIMON</code></td>
 <td>f(x) = f(x ⊕ s) for every x</td>
-<td>f(i) = f(i ⊕ s), i = 0…3</td>
+<td>f(x) = f(x ⊕ s) for every x &lt; 2ᵇⁱᵗˢ</td>
 </tr>
 <tr>
 <td><code>QBV</code></td>
 <td>f(x) = s·x ⊕ c if f has that form</td>
-<td>four probe inputs</td>
+<td>f on the basis inputs 2ⁱ, and four probe inputs</td>
 </tr>
 <tr>
 <td><code>QCOLLISION</code></td>

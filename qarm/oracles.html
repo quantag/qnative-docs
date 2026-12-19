@@ -154,22 +154,22 @@ the library takes the classical path. A check establishes only what it tests:</p
 </tr>
 <tr>
 <td><code>QPERIOD</code></td>
-<td>f(i) = f(i + r), i = 0…3</td>
-<td>r agrees with f on four inputs</td>
-<td>that r is a period everywhere, and the least</td>
+<td>f(x) = f(x + r) for every x with x + r &lt; 2ᵇⁱᵗˢ, and for no smaller r</td>
+<td>r is the least period</td>
+<td>—</td>
 <td>none found</td>
 </tr>
 <tr>
 <td><code>QSIMON</code></td>
-<td>f(i) = f(i ⊕ s), i = 0…3</td>
-<td>s agrees on four inputs</td>
-<td>that f(x) = f(x ⊕ s) for every x (the reference runtimes verify every input)</td>
+<td>f(x) = f(x ⊕ s) for every x &lt; 2ᵇⁱᵗˢ</td>
+<td>s is a hidden shift</td>
+<td>—</td>
 <td>no shift found</td>
 </tr>
 <tr>
 <td><code>QBV</code></td>
-<td>f agrees with s·x ⊕ c at four inputs</td>
-<td>s agrees there</td>
+<td>f(2ⁱ) ⊕ f(0) = sᵢ for every bit i, and four more inputs</td>
+<td>s is the only answer if f has that form</td>
 <td>that f has that form everywhere</td>
 <td>—</td>
 </tr>

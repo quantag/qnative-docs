@@ -138,17 +138,17 @@
 <tr>
 <td><code>int qarm_period(f, bits, int *r)</code></td>
 <td><code>QPERIOD</code></td>
-<td>1 and the least period r (probed on f(0..3)); 0: none found</td>
+<td>1 and the least period r (checked on the whole domain); 0: none found</td>
 </tr>
 <tr>
 <td><code>int qarm_simon(f, bits, int *s)</code></td>
 <td><code>QSIMON</code></td>
-<td>1 and s ≠ 0 with f(x) = f(x ⊕ s) (probed); 0: none</td>
+<td>1 and s ≠ 0 with f(x) = f(x ⊕ s) (checked on every x); 0: none</td>
 </tr>
 <tr>
 <td><code>int qarm_bv(f, bits, int *s)</code></td>
 <td><code>QBV</code></td>
-<td>1 and s with f(x) = s·x mod 2 (+ c), one query (probed)</td>
+<td>1 and s with f(x) = s·x mod 2 (+ c), one query (s checked on the basis inputs, the form probed)</td>
 </tr>
 <tr>
 <td><code>int qarm_collision(f, bits, int *x, int *y)</code></td>

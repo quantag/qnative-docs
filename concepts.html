@@ -136,7 +136,7 @@ simulator, IBM Quantum (REST from C, or Qiskit from Python), a QDMI device, CUDA
 <p>Quantum answers are probabilistic. Each instruction states what is guaranteed:</p>
 <ul>
 <li><strong>Checked completely</strong> by the library: a search answer (f(x) = 1), a collision (x ≠ y, f(x) = f(y)).</li>
-<li><strong>Checked in part:</strong> a minimum's cost is x's own; a period, shift or hidden string is probed on four inputs.</li>
+<li><strong>Checked in part:</strong> a minimum's cost is x's own; a period and a hidden shift are verified on the whole domain; a hidden string is fixed by the basis inputs 2ⁱ and probed on four more.</li>
 <li><strong>Guaranteed with a stated probability:</strong> the optimality of a minimum, the error bound of a count or mean.</li>
 <li><strong>Proven:</strong> the error bound of time evolution.</li>
 </ul>
