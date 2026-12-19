@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QISA intrinsics for C: quantum instructions in C, like NEON and SSE intrinsics</title>
+<meta name="description" content="qisa.h writes QISA instructions in C the way &lt;arm_neon.h&gt; writes NEON instructions and &lt;immintrin.h&gt; writes SSE and AVX: one __qisa_* intrinsic per…">
+<link rel="canonical" href="https://docs.qnative.site/qarm/intrinsics.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="QISA intrinsics for C: quantum instructions in C, like NEON and SSE intrinsics">
+<meta property="og:description" content="qisa.h writes QISA instructions in C the way &lt;arm_neon.h&gt; writes NEON instructions and &lt;immintrin.h&gt; writes SSE and AVX: one __qisa_* intrinsic per…">
+<meta property="og:url" content="https://docs.qnative.site/qarm/intrinsics.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../fundamentals.html">Fundamentals</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/intrinsics.html" class="active" aria-current="page">QISA intrinsics for C</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/riscv.html">QISA on RISC-V</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../qarm/debugger.html">Debugging with gdb and lldb</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/duckdb.html">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/basiq.html">BASIQ</a></li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/qir.html">QIR export</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.8 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="qisa-intrinsics-for-c">QISA intrinsics for C</h1>
+<p><code>qisa.h</code> writes QISA instructions in C the way <code>&lt;arm_neon.h&gt;</code> writes NEON instructions and <code>&lt;immintrin.h&gt;</code> writes
+SSE and AVX: one <code>__qisa_*</code> intrinsic per instruction, inlined by the compiler. In the binary there is no call to a
+library, only the QISA instruction itself: the 32-byte packet of <a href="overview.html">the overview</a>, with its operands in
+the registers the ISA names. A plain CPU jumps over it; a QISA runtime executes it.</p>
+<p>The header works with GCC and clang on AArch64, x86-64 and RV64 (RISC-V), needs no compiler plugin, and is part of every QNative
+package (<code>include/qarm/qisa.h</code>). It is under the Apache License 2.0.</p>
+<pre><code class="language-c">#include &quot;qisa.h&quot;
+
+uint64_t shots[1000];
+QISA_KERNEL(2) {                    /* a kernel of 2 qubits */
+    __qisa_h(0);
+    __qisa_cx(0, 1);
+    __qisa_run(1000, shots);        /* one QISA instruction: QCIRC */
+}
+</code></pre>
+<pre><code>$ qarm-cc examples/qarm/intrinsics.c -o intrinsics
+$ qarm-run ./intrinsics              # the instructions run on the configured backend
+$ ./intrinsics                       # on a plain CPU (AArch64): every instruction is jumped over
+</code></pre>
+<h2 id="gates-in-c-kernels">Gates in C: kernels</h2>
+<p>A quantum state lives only inside one QISA instruction, so a gate on its own is not an instruction: a kernel
+collects the gates, and <code>__qisa_run</code> is the instruction that executes them all as one circuit.</p>
+<ul>
+<li><code>QISA_KERNEL(n) { ... }</code> opens a kernel of <code>n</code> qubits (1 to 256). Inside it, every gate intrinsic writes one gate,
+  in order, into a table on the stack (up to <code>QISA_MAX_GATES</code>, 256 unless defined before the header).</li>
+<li><code>__qisa_run(shots, out)</code> executes the kernel:</li>
+<li>only gates: <code>QCIRC</code>. Every qubit is measured at the end; bit q of <code>out[s]</code> is qubit q of shot s (up to 64
+    qubits).</li>
+<li>with <code>__qisa_measure</code>, <code>__qisa_reset</code> or <code>QISA_IF</code>: <code>QDCIRC</code>, a <a href="dynamic-circuits.html">dynamic circuit</a>.
+    <code>out[s]</code> holds the classical bits of shot s.</li>
+</ul>
+<p>With optimization the compiler sees which one it is and keeps only that instruction.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Intrinsic</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__qisa_x(q)</code>, <code>y</code>, <code>z</code>, <code>h</code>, <code>s</code>, <code>sdg</code>, <code>t</code>, <code>tdg</code>, <code>sx</code></td>
+<td>one-qubit gates</td>
+</tr>
+<tr>
+<td><code>__qisa_rx(q, angle)</code>, <code>ry</code>, <code>rz</code></td>
+<td>exp(−i·angle·σ/2)</td>
+</tr>
+<tr>
+<td><code>__qisa_cx(a, b)</code>, <code>__qisa_cz(a, b)</code></td>
+<td>controlled X and Z, control <code>a</code>, target <code>b</code></td>
+</tr>
+<tr>
+<td><code>__qisa_swap(a, b)</code></td>
+<td>swap</td>
+</tr>
+<tr>
+<td><code>__qisa_ccx(a, b, t)</code></td>
+<td>Toffoli: controls <code>a</code>, <code>b</code>, target <code>t</code></td>
+</tr>
+<tr>
+<td><code>__qisa_rzz(a, b, angle)</code>, <code>__qisa_cp(a, b, angle)</code>, <code>__qisa_crz(a, b, angle)</code></td>
+<td>QISA 1.6 two-qubit rotations</td>
+</tr>
+<tr>
+<td><code>__qisa_barrier()</code></td>
+<td>no reordering across it (QISA 1.6)</td>
+</tr>
+<tr>
+<td><code>__qisa_measure(q, c)</code></td>
+<td>qubit <code>q</code> in the Z basis into classical bit <code>c</code></td>
+</tr>
+<tr>
+<td><code>__qisa_reset(q)</code></td>
+<td>qubit <code>q</code> to |0⟩</td>
+</tr>
+<tr>
+<td><code>QISA_IF_BIT(c, v) { ... }</code>, <code>QISA_IF(lo, n, v) { ... }</code></td>
+<td>the gates inside apply when classical bit <code>c</code> is <code>v</code> (or bits <code>lo</code> … <code>lo+n−1</code>, read as a number, equal <code>v</code>)</td>
+</tr>
+<tr>
+<td><code>__qisa_table()</code></td>
+<td>the kernel's table, a <code>const qarm_dcircuit *</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Gates take ordinary C values: loop variables, function arguments, computed angles.</p>
+<pre><code class="language-c">QISA_KERNEL(n) {                                    /* a GHZ state on n qubits */
+    __qisa_h(0);
+    for (int i = 0; i + 1 &lt; n; i++) __qisa_cx(i, i + 1);
+    __qisa_run(shots, out);
+}
+
+QISA_KERNEL(3) {                                    /* teleportation, corrected by what was measured */
+    __qisa_ry(0, theta);
+    __qisa_h(1); __qisa_cx(1, 2);
+    __qisa_cx(0, 1); __qisa_h(0);
+    __qisa_measure(0, 0); __qisa_measure(1, 1);
+    QISA_IF_BIT(1, 1) __qisa_x(2);
+    QISA_IF_BIT(0, 1) __qisa_z(2);
+    __qisa_measure(2, 2);
+    __qisa_run(shots, out);
+}
+</code></pre>
+<h3 id="errors-while-compiling">Errors while compiling</h3>
+<p>The compiler stops at a gate it can prove is wrong:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>GCC (with <code>-O1</code> or more, as <code>qarm-cc</code> compiles)</th>
+<th>clang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a two-qubit gate on the same qubit twice, <code>__qisa_cx(1, 1)</code></td>
+<td>yes</td>
+<td>yes, also at <code>-O0</code></td>
+</tr>
+<tr>
+<td>a qubit or classical bit over 255, <code>__qisa_h(300)</code></td>
+<td>yes</td>
+<td>yes, also at <code>-O0</code></td>
+</tr>
+<tr>
+<td>a qubit outside the kernel, <code>__qisa_cx(0, 2)</code> in <code>QISA_KERNEL(2)</code></td>
+<td>yes</td>
+<td>at run time</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>error: call to 'qisa__compile_error_outside' declared with attribute error: QISA: a qubit outside the kernel
+</code></pre>
+<p><code>-DQISA_NO_COMPILE_CHECKS</code> turns these off. A mistake that only shows at run time (a qubit from a variable outside
+the kernel, a full table) is remembered by the kernel, and <code>__qisa_run</code> returns it without executing anything:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><code>__qisa_run</code> returns</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QISA_E_QUBIT</code> (−1)</td>
+<td>a qubit outside the kernel</td>
+</tr>
+<tr>
+<td><code>QISA_E_CLBIT</code> (−2)</td>
+<td>a classical bit over 255</td>
+</tr>
+<tr>
+<td><code>QISA_E_SAME</code> (−3)</td>
+<td>a gate on the same qubit twice</td>
+</tr>
+<tr>
+<td><code>QISA_E_FULL</code> (−4)</td>
+<td>more than <code>QISA_MAX_GATES</code> gates</td>
+</tr>
+<tr>
+<td><code>QISA_E_NESTED_IF</code> (−5)</td>
+<td>a <code>QISA_IF</code> inside another</td>
+</tr>
+<tr>
+<td><code>QISA_E_SIZE</code> (−6)</td>
+<td>a kernel of 0 or over 256 qubits, or over 64 qubits without <code>__qisa_measure</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="one-intrinsic-per-instruction">One intrinsic per instruction</h2>
+<p>These are raw, like <code>_mm_*</code>: each returns the status <code>W0</code> and nothing else. There is no classical path and no check
+of the answer; on a plain CPU they return <code>QISA_NOT_EXECUTED</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QISA_NOT_EXECUTED</code></td>
+<td>0</td>
+<td>a plain CPU, or a runtime that declined</td>
+</tr>
+<tr>
+<td><code>QISA_DONE</code></td>
+<td>1</td>
+<td>executed, the outputs are valid</td>
+</tr>
+<tr>
+<td><code>QISA_NEGATIVE</code></td>
+<td>2</td>
+<td>the instruction's negative result (none found), or refused</td>
+</tr>
+<tr>
+<td><code>QISA_SIMULATED</code></td>
+<td>3</td>
+<td><code>__qisa_qrand</code> only: the bytes came from a simulator</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Intrinsic</th>
+<th>Instruction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__qisa_qavail(&amp;features)</code></td>
+<td><code>QAVAIL</code>: a runtime, and its feature bits <code>QARM_F_*</code></td>
+</tr>
+<tr>
+<td><code>__qisa_qcaps(&amp;caps)</code></td>
+<td><code>QCAPS</code>: the coprocessor's qubits, backend and flags</td>
+</tr>
+<tr>
+<td><code>__qisa_qrand(buf, n)</code></td>
+<td><code>QRAND</code>: n random bytes</td>
+</tr>
+<tr>
+<td><code>__qisa_qcirc(&amp;circuit, shots, out)</code></td>
+<td><code>QCIRC</code>: a circuit table (<a href="circuits.html">Circuits</a>)</td>
+</tr>
+<tr>
+<td><code>__qisa_qdcirc(&amp;dcircuit, shots, out)</code></td>
+<td><code>QDCIRC</code>: a dynamic circuit table (<a href="dynamic-circuits.html">Dynamic circuits</a>)</td>
+</tr>
+<tr>
+<td><code>__qisa_qsearch(f, bits, &amp;x)</code></td>
+<td><code>QSEARCH</code>: an x with f(x) = 1 (<a href="oracles.html">Oracles</a>)</td>
+</tr>
+<tr>
+<td><code>__qisa_qmin(cost, bits, &amp;x, &amp;cost_x)</code></td>
+<td><code>QMIN</code>: an x of least cost</td>
+</tr>
+<tr>
+<td><code>__qisa_qcount(f, bits, &amp;m, &amp;eps)</code></td>
+<td><code>QCOUNT</code>: how many x have f(x) = 1, ± eps</td>
+</tr>
+<tr>
+<td><code>__qisa_qampest(g, bits, k, &amp;mu, &amp;eps)</code></td>
+<td><code>QAMPEST</code>: the mean of g, ± eps</td>
+</tr>
+<tr>
+<td><code>__qisa_qperiod(f, bits, &amp;r)</code></td>
+<td><code>QPERIOD</code>: the period of f</td>
+</tr>
+<tr>
+<td><code>__qisa_qsimon(f, bits, &amp;s)</code></td>
+<td><code>QSIMON</code>: the hidden shift of f</td>
+</tr>
+<tr>
+<td><code>__qisa_qbv(f, bits, &amp;s)</code></td>
+<td><code>QBV</code>: the hidden string of f</td>
+</tr>
+<tr>
+<td><code>__qisa_qcollision(f, bits, &amp;x, &amp;y)</code></td>
+<td><code>QCOLLISION</code>: x ≠ y with f(x) = f(y)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The oracle functions <code>f</code> follow the rules of <a href="oracles.html">Oracles</a>: leaf functions <code>int f(int)</code> without vector code,
+compiled with optimization. A raw intrinsic does not check the answer; check it with <code>f</code> yourself:</p>
+<pre><code class="language-c">int x;
+if (__qisa_qsearch(secret, 10, &amp;x) != QISA_DONE || !secret(x))
+    for (x = 0; x &lt; 1024 &amp;&amp; !secret(x); x++) {}       /* the classical path */
+</code></pre>
+<h2 id="the-classical-path-qisa_run">The classical path: <code>qisa_run</code></h2>
+<p><code>qarm.h</code>'s functions (<code>qarm_run</code>, <code>qarm_search</code>, …) do what the raw intrinsics leave out: they check the answer and
+compute it on the CPU when no runtime executed the instruction. Include <code>qarm.h</code> before <code>qisa.h</code> and a kernel gets
+the same with <code>qisa_run(shots, out)</code>: on a plain CPU it simulates the kernel. It returns as <code>qarm_run</code>: 1 when the
+coprocessor ran it, 0 when it was simulated here, −1 refused.</p>
+<pre><code class="language-c">#include &quot;qarm.h&quot;
+#include &quot;qisa.h&quot;
+
+QISA_KERNEL(2) {
+    __qisa_h(0);
+    __qisa_cx(0, 1);
+    int where = qisa_run(1000, shots);     /* 1 coprocessor, 0 simulated here */
+}
+</code></pre>
+<h2 id="where-it-runs">Where it runs</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Build</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qarm-cc</code> (AArch64), <code>qarm-cc --x86-64</code>, <code>qarm-cc --riscv64</code></td>
+<td>the packets in the code; <code>qarm-run</code> executes them, a plain CPU jumps over them</td>
+</tr>
+<tr>
+<td><code>qarm-cc --native</code></td>
+<td>no emulator: kernels, <code>__qisa_qcirc</code>, <code>__qisa_qdcirc</code>, <code>__qisa_qrand</code> and <code>__qisa_qcaps</code> go to libqarm, linked in; the oracle intrinsics return <code>QISA_NOT_EXECUTED</code></td>
+</tr>
+<tr>
+<td>another compiler or CPU</td>
+<td>every intrinsic returns <code>QISA_NOT_EXECUTED</code>; kernels still build their tables</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full example, with QAVAIL, a Bell pair, teleportation, QSEARCH and QRAND, is <code>examples/qarm/intrinsics.c</code> in the
+package's examples.</p></article>
+    <nav class="pager"><a class="prev" href="../qarm/overview.html"><span class="lbl">Previous</span>QISA overview</a><a class="next" href="../qarm/oracles.html"><span class="lbl">Next</span>Oracle instructions</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#gates-in-c-kernels">Gates in C: kernels</a></li><li class="h3"><a href="#errors-while-compiling">Errors while compiling</a></li><li><a href="#one-intrinsic-per-instruction">One intrinsic per instruction</a></li><li><a href="#the-classical-path-qisa_run">The classical path: qisa_run</a></li><li><a href="#where-it-runs">Where it runs</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
