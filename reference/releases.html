@@ -49,6 +49,53 @@ source (<code>qemu-10.2.4.tar.xz</code>, for the GPL). Published ISA versions ar
 <a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a>.</p>
 <p>What each release includes is listed below, newest first. The same list is the file <code>CHANGELOG.md</code> of every
 release, from v1.14.0.</p>
+<h2 id="v1200-2026-12-19-qisa-18">v1.20.0 (2026-12-19), QISA 1.8</h2>
+<ul>
+<li><strong>QISA 1.6, programs:</strong> a circuit can now say "this part, controlled", "this part, undone", "this part 2^k
+  times", "the same circuit at many angles", "else", and use more than 64 qubits. New gates <code>RZZ</code>, <code>CP</code>, <code>CRZ</code>,
+  <code>MCX</code>, <code>MCZ</code> and <code>BARRIER</code>; blocks applied by <code>CALL</code> with the modifiers <code>QCONTROL</code> and <code>QADJOINT</code>; <code>QPHASE</code>, a
+  phase by a table; parameters with many points in one call; an else branch for conditions; up to 256 qubits and
+  classical bits. No new instruction: three new profiles (Gates, Program, Wide). On a device, every new form is
+  lowered exactly to its native gates and all points go in one job. See <a href="../qarm/dynamic-circuits.html#programs-isa-16">Programs (ISA 1.6)</a>.</li>
+<li><strong>QISA 1.7, RISC-V:</strong> the same QISA programs build for RISC-V (RV64, Linux) with gcc or clang, unchanged.
+  <code>qarm-cc --riscv64</code> builds them, <code>qarm-run</code> runs them, and the Linux tarballs carry <code>qemu-riscv64</code>. Oracle
+  instructions written in C are not available on RISC-V; programs use table oracles there. See
+  <a href="../qarm/riscv.html">QISA on RISC-V</a>.</li>
+<li><strong>QISA 1.8, algorithms:</strong> three instructions of the new Algorithms profile: <code>QPE</code> (phase estimation of a block),
+  <code>QLCU</code> (a block encoding of a Hamiltonian, PREP† · SELECT · PREP) and <code>QWALK</code> (a continuous-time quantum walk on a
+  weighted graph). Each is written out exactly in gates, so it works inside blocks, under <code>QCONTROL</code> and <code>QADJOINT</code>
+  and with conditions, and runs on devices. See <a href="../qarm/dynamic-circuits.html#algorithms-isa-18">Algorithms (ISA 1.8)</a>.</li>
+<li><strong>QISA intrinsics for C:</strong> <code>qisa.h</code> writes QISA instructions in C the way <code>&lt;arm_neon.h&gt;</code> writes NEON: one
+  <code>__qisa_*</code> intrinsic per instruction, inlined by the compiler, and <code>QISA_KERNEL</code> blocks of gates that run as one
+  circuit. GCC and clang on AArch64, x86-64 and RV64, no compiler plugin; in every package as
+  <code>include/qarm/qisa.h</code>, under the Apache License 2.0. See <a href="../qarm/intrinsics.html">QISA intrinsics for C</a>.</li>
+<li><strong>Dynamics on IBM's lattice:</strong> <code>QLATTICE</code> gets the option <code>heavy-hex</code>, IBM's own lattice (up to 64 sites), and
+  writes a spin model's terms in the order a device runs best: identity, fields, then bonds in groups that share no
+  site. The order of the rows in <code>QLATTICE</code>'s output changes; the Hamiltonian is the same. <code>QEVOLVE</code> gets Floquet
+  cycles (<code>"floquet"</code>: the kicked Ising model, cycle by cycle) and zero-noise extrapolation on a device (<code>"zne"</code>:
+  every circuit also with its two-qubit gates run 3 and 5 times, the values extrapolated to no noise). On the
+  calibrated noise model of an IBM device, <code>zne</code> cut the mean error of a kicked Ising chain of 6 from 0.021 to
+  0.007; not yet run on hardware. See <a href="../functions/qevolve.html#floquet-cycles">Floquet cycles</a> and
+  <a href="../functions/qevolve.html#zero-noise-extrapolation">Zero-noise extrapolation</a>.</li>
+<li><strong>BASIQ:</strong> the quantum BASIC is part of QNative. <code>basiq</code> runs <code>.baq</code> programs on the simulator or on IBM Quantum,
+  with dynamic circuits (measurement inside the program, <code>IF</code> on the outcome) compiled for the device; ranges,
+  <code>PHASE ... WHERE</code> and <code>BLOCK</code>/<code>CALL</code>. In the Linux packages (<code>bin/basiq</code>, with examples), and as an editor in
+  the browser. Not yet run on IBM hardware. See <a href="../runtimes/basiq.html">BASIQ</a>.</li>
+<li><strong>Debug Circuit for C programs:</strong> <code>qarm-debug --qasm source.c</code> runs a C program with QNative circuits to its end
+  and gives every circuit it ran as OpenQASM 2.0, with the source line of each gate, for Quantag Studio's Debug
+  Circuit. See <a href="../qarm/debugger.html#debug-circuit-in-quantag-studio">Debug Circuit in Quantag Studio</a>.</li>
+<li><strong>Documentation:</strong> new pages <a href="../fundamentals.html">Fundamentals</a> (from quantum physics to a language of quantum
+  algorithms, with oracles and the four ways QISA builds them) and <a href="../faq.html">FAQ</a>, with a section on errors and
+  error correction. QISA's thesis and what its specified semantics promise; how <code>QCOUNT</code> and <code>QAMPEST</code> are simulated;
+  the accuracy of <code>QWALK</code> by steps and order; the cost of a compiled oracle.</li>
+<li><strong>Oracle check in qarm_exec.py:</strong> <code>QARM_ORACLE_CHECK=all|sample[:N]|off</code> sets how a new oracle is checked (default
+  <code>all</code>, as before). See <a href="../runtimes/qarm-exec.html">qarm_exec.py</a>.</li>
+<li><strong>Fix, qarm.h:</strong> the checks of a quantum answer to <code>QPERIOD</code>, <code>QSIMON</code> and <code>QBV</code>, and <code>qarm_period</code>'s classical
+  path, looked at the first few values of f only: a function of period 8 got period 1 with status success, and a
+  wrong Bernstein–Vazirani answer could pass. They now check f on the whole domain (<code>QBV</code> on the basis inputs).</li>
+<li><strong>npm:</strong> a failed npm publication no longer stops the release's apt repository.</li>
+</ul>
+<p>The QNative functions are version 1.5; the PostgreSQL extension 1.5.</p>
 <h2 id="v1190-2026-12-18-qisa-15">v1.19.0 (2026-12-18), QISA 1.5</h2>
 <ul>
 <li><strong>A debugger for the quantum state:</strong> <code>qarm-cc --debug</code> builds a program with debug information, and
@@ -477,7 +524,7 @@ the exact sparse simulator.</p></article>
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1190-2026-12-18-qisa-15">v1.19.0 (2026-12-18), QISA 1.5</a></li><li><a href="#v1180-2026-12-17-qisa-15">v1.18.0 (2026-12-17), QISA 1.5</a></li><li><a href="#v1170-2026-12-16-qisa-15">v1.17.0 (2026-12-16), QISA 1.5</a></li><li><a href="#v1160-2026-12-15-qisa-15">v1.16.0 (2026-12-15), QISA 1.5</a></li><li><a href="#v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1200-2026-12-19-qisa-18">v1.20.0 (2026-12-19), QISA 1.8</a></li><li><a href="#v1190-2026-12-18-qisa-15">v1.19.0 (2026-12-18), QISA 1.5</a></li><li><a href="#v1180-2026-12-17-qisa-15">v1.18.0 (2026-12-17), QISA 1.5</a></li><li><a href="#v1170-2026-12-16-qisa-15">v1.17.0 (2026-12-16), QISA 1.5</a></li><li><a href="#v1160-2026-12-15-qisa-15">v1.16.0 (2026-12-15), QISA 1.5</a></li><li><a href="#v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>
