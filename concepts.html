@@ -94,8 +94,9 @@ takes a classical path. QISA applies this to a quantum coprocessor.</p>
   result, or refused) or 3 (QRAND from a simulator). If <code>W0</code> is still 0, nothing ran, and the library computes
   the answer classically.</li>
 <li><strong>Operands are C functions and tables</strong>, never a circuit language. <code>qarm_search(f, bits, &amp;x)</code> passes the
-  address of <code>int f(int x)</code>. The runtime builds the oracle from <code>f</code>'s machine code with qoracle, verifies it on
-  every input, and the library checks each answer by calling <code>f</code>.</li>
+  address of <code>int f(int x)</code>. The runtime builds the oracle from <code>f</code>'s machine code with qoracle, checks it on
+  every input (by default; see <a href="qarm/oracles.html#what-a-compiled-oracle-costs">its cost</a>), and the library checks
+  each answer by calling <code>f</code>.</li>
 <li><strong>Profiles</strong> group instructions: Core, Oracle, Variational, Circuit, Async, Dynamics, Open, Dynamic, Parity, Table,
   Gates, Program, Wide, Algorithms. A runtime claims the profiles it implements, and the conformance program says whether it is right.</li>
 </ul>

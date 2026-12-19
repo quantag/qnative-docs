@@ -68,7 +68,9 @@ profile of ISA 1.6 and is the reference for the Qiskit and CUDA-Q backends.</p>
 </table></div>
 <p>With none of <code>--qpu</code>, <code>--config</code> or <code>--backend</code>, the exact simulator is used, so no run spends QPU time unless
 asked. <code>QCPU_SEED=n</code> makes the simulator's measurements repeatable. Built oracles are cached per process, keyed by a
-hash of the function's code and the data segments; <code>QARM_ORACLE_CACHE=DIR</code> keeps them across runs.</p>
+hash of the function's code and the data segments; <code>QARM_ORACLE_CACHE=DIR</code> keeps them across runs.
+<code>QARM_ORACLE_CHECK=sample</code> (or <code>sample:N</code>, <code>off</code>) checks a new oracle on a sample of inputs instead of every input:
+see <a href="../qarm/oracles.html#what-a-compiled-oracle-costs">what a compiled oracle costs</a>.</p>
 <pre><code>$ python3 $QARM/share/qarm/qarm_exec.py tiny_search                     # the exact simulator
 $ python3 $QARM/share/qarm/qarm_exec.py --backend preview tiny_search   # IBM's noise model of Fez, no account
 $ python3 $QARM/share/qarm/qarm_exec.py --qpu tiny_search               # config.json: &quot;ibm&quot; is a real device

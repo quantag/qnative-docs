@@ -33,6 +33,7 @@ properties a computer can use. Second, why quantum algorithms exist at all, and 
 algorithm is a way of using those properties. Third, QNative's answer: a small set of commands, QISA, in which each
 command stands for one of those properties or for one whole algorithm, so that quantum algorithms are written in
 the terms they are made of.</p>
+<p>In one sentence: <strong>QISA is an algorithm-oriented quantum instruction set that exposes reusable quantum computational primitives and preserves their specified semantics across heterogeneous execution backends.</strong></p>
 <p>The programs on this page are written in <a href="runtimes/basiq.html">BASIQ</a>, the quantum BASIC of QNative, and in C. The
 results printed below them are what they print.</p>
 <h2 id="1-what-a-quantum-system-is">1. What a quantum system is</h2>
@@ -432,6 +433,9 @@ it works:</p>
 amplitudes), <strong>U</strong> and <strong>I</strong> are step 3 (interfere), <strong>M</strong> is step 4, and <strong>S</strong> says what structure there must be for
 any of it to help.</p>
 <h2 id="3-qnatives-answer-qisa-a-language-of-quantum-algorithms">3. QNative's answer: QISA, a language of quantum algorithms</h2>
+<p><strong>QISA is an algorithm-oriented quantum instruction set that exposes reusable quantum computational primitives and preserves their specified semantics across heterogeneous execution backends.</strong> The rest of this section explains the words of that sentence: <em>algorithm-oriented</em> and <em>primitives</em> (the
+level of the commands), <em>reusable</em> (each command serves many algorithms), and <em>specified semantics</em> (what a command
+promises on every backend).</p>
 <h3 id="the-level-is-the-problem">The level is the problem</h3>
 <p>Quantum algorithms are usually written at the level of <strong>gates</strong>: H, CNOT, rotations by an angle. A gate is to a
 quantum algorithm what a single logic gate is to a classical program. Every algorithm can be built from a few gate
@@ -605,12 +609,23 @@ the result can run:</p>
 </table></div>
 <p>The first three enumerate f, so their size grows as 2ⁿ: they are exact and simple, and suit small problems, learning
 and functions known only by their values. The <strong>compiled oracle</strong> is the one that can scale. The runtime translates
-the function's machine code into a reversible circuit (qoracle), with uncomputation, and verifies the circuit against
-the function on every input before using it; a bit oracle or a phase oracle is built as the instruction needs. Its
-size follows the size of the code, not 2ⁿ. It is still large by today's standards: the 8-bit predicate of the
-<a href="qarm/overview.html">code-breaking example</a> becomes a 1,066-qubit, 4,349-gate oracle, and a device that has fewer
-qubits than an oracle needs refuses the job before anything is sent. In every case the program checks each quantum
-answer by calling f itself, so a wrong answer from noise is never returned as a result.</p>
+the function's machine code into a reversible circuit (qoracle), with uncomputation, without writing out a table of
+f; a bit oracle or a phase oracle is built as the instruction needs. Two costs remain, and both have to be counted:</p>
+<ul>
+<li><strong>The size of the circuit</strong> follows the computation as it runs, not the length of the code: every loop is unrolled
+  to its largest number of iterations, and every read from a table becomes a lookup circuit over that table. A short
+  function with a long loop or a large table gives a large circuit. It is large by today's standards anyway: the
+  8-bit predicate of the <a href="qarm/overview.html">code-breaking example</a> becomes a 1,066-qubit, 4,349-gate oracle, and a
+  device that has fewer qubits than an oracle needs refuses the job before anything is sent.</li>
+<li><strong>The preparation.</strong> By default the runtime checks the circuit against the function on every input before using
+  it: 2ⁿ runs of f, the same as a classical search through all inputs, while Grover's search then needs only about
+  √(2ⁿ) queries. At the widths the runtimes accept today (up to 16 input bits) a classical loop over all inputs is
+  therefore cheaper than preparing the oracle: the compiled oracle gives convenience and a checked circuit, not a
+  speedup. The check can be reduced to a sample or switched off, and a built oracle is cached for every later call;
+  see <a href="qarm/oracles.html#what-a-compiled-oracle-costs">what a compiled oracle costs</a>.</li>
+</ul>
+<p>In every case the program checks each quantum answer by calling f itself, so a wrong answer from noise is never
+returned as a result.</p>
 <h3 id="the-structural-code-in-qisa">The structural code in QISA</h3>
 <p>The same nine-part code shows which QISA commands carry each feature of an algorithm:</p>
 <div class="table"><table>
@@ -740,8 +755,9 @@ answer by calling f itself, so a wrong answer from noise is never returned as a 
 </tbody>
 </table></div>
 <p>ISA 1.8 (release v1.20.0) gave phase estimation (U3), quantum walks (U5), linear combinations of unitaries (U10) and
-block encodings (R8) commands of their own: <code>QPE</code>, <code>QWALK</code> and <code>QLCU</code>, each an exact circuit that also runs on
-devices. Quantum signal processing and singular value transformation (U9, U11) and qubitization (U18) are still
+block encodings (R8) commands of their own: <code>QPE</code>, <code>QWALK</code> and <code>QLCU</code>, each a circuit fixed gate by gate by the
+specification that also runs on devices. <code>QPE</code> and <code>QLCU</code> are exact; <code>QWALK</code> is exact for the product formula it
+names, which approximates the walk (see <a href="#what-the-commands-promise-specified-semantics">specified semantics</a>). Quantum signal processing and singular value transformation (U9, U11) and qubitization (U18) are still
 written with gates, from <code>QLCU</code> in a block, <code>QADJOINT</code> and <code>MCZ</code>; they are the next candidates for words of the
 language.</p>
 <h3 id="one-algorithm-at-two-levels">One algorithm at two levels</h3>
@@ -759,6 +775,78 @@ simulator or a quantum computer, and checks the answer by calling <code>marked</
 same program searches classically and prints the same answer. The same commands exist with the same names on every
 platform: in C, in <a href="functions/overview.html">Excel and SQL</a>, in Python and JavaScript, on microcontrollers, and in
 <a href="runtimes/basiq.html">BASIQ</a>.</p>
+<h3 id="what-the-commands-promise-specified-semantics">What the commands promise: specified semantics</h3>
+<p>Every QISA command has a meaning written in the specification, the same for every backend that runs it: a
+simulator, a QPU, a microcontroller, a spreadsheet or the classical path of a plain CPU. "Preserves its specified
+semantics" means that each backend delivers that meaning, within limits the specification also states:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What the specification defines</th>
+<th>What a backend returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>an exact operation: a gate, a block, <code>QPE</code>, <code>QLCU</code>, an oracle</td>
+<td>an exact simulator: the operation itself, to double precision. A quantum computer: the same operation, up to the device's noise</td>
+</tr>
+<tr>
+<td>a measured result: counts, samples, a search answer</td>
+<td>the distribution the specification defines, sampled; on a device, up to its noise. Answers that can be checked (a search, a period, a collision) are checked by the program's own function before they are returned</td>
+</tr>
+<tr>
+<td>an estimate with a stated error: <code>QCOUNT</code>, <code>QAMPEST</code>, energies</td>
+<td>a value within the stated error, with the stated probability; on a device, plus its noise</td>
+</tr>
+<tr>
+<td>an evolution by a product formula: <code>QWALK</code>, and <code>QEVOLVE</code> when it uses one</td>
+<td>exactly the circuit of that formula, which approximates e<sup>−iHt</sup> with the formula's own (Trotter) error. More steps, or a higher order, bring it closer; <code>QEVOLVE</code> chooses the steps for the accuracy you ask</td>
+</tr>
+</tbody>
+</table></div>
+<p>So "the same result everywhere" is never claimed in a stronger form: noise and Trotter error are part of the
+contract, and the specification says how large they may be. An example of the Trotter error: a walk of one excitation
+on a path of three vertices (weights 1, t = π/2), from the first vertex to the last:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the exact e<sup>−iHt</sup></td>
+<td>64.46%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 1 step, order 1</td>
+<td>100.00%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 1 step, order 2</td>
+<td>50.00%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 10 steps, order 1</td>
+<td>71.26%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 10 steps, order 2</td>
+<td>64.38%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 100 steps, order 2</td>
+<td>64.46%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every row of <code>QWALK</code> is the exact result of its circuit. Only the last rows are close to the physical walk.</p>
+<p>The simulators also take shortcuts the specification allows, because only the result is specified. For example,
+the reference simulators compute <code>QCOUNT</code>'s count and <code>QAMPEST</code>'s mean exactly first and then draw the quantum
+algorithm's outcome around it, so their answers show the algorithm's error and number of queries, not a speedup.
+See <a href="qarm/oracles.html#how-the-runtimes-simulate-them">how the runtimes simulate them</a>.</p>
 <h3 id="what-the-commands-change-and-what-they-do-not">What the commands change, and what they do not</h3>
 <p>The commands do not change physics: an algorithm written in QISA has the speedup of its family in the table of
 section 2, no more. What they change is the level at which algorithms are written and read. A program says
@@ -780,7 +868,7 @@ machine, the same program runs on every simulator and quantum computer that has 
       <a href="reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#1-what-a-quantum-system-is">1. What a quantum system is</a></li><li class="h3"><a href="#the-state-a-vector-of-amplitudes">The state: a vector of amplitudes</a></li><li class="h3"><a href="#superposition">Superposition</a></li><li class="h3"><a href="#phase">Phase</a></li><li class="h3"><a href="#interference">Interference</a></li><li class="h3"><a href="#entanglement">Entanglement</a></li><li class="h3"><a href="#measurement">Measurement</a></li><li class="h3"><a href="#reversibility-and-no-cloning">Reversibility and no-cloning</a></li><li class="h3"><a href="#summary">Summary</a></li><li><a href="#2-why-quantum-algorithms-exist">2. Why quantum algorithms exist</a></li><li class="h3"><a href="#one-pattern">One pattern</a></li><li class="h3"><a href="#oracles-how-a-classical-problem-enters-a-quantum-computer">Oracles: how a classical problem enters a quantum computer</a></li><li class="h3"><a href="#where-a-speedup-can-come-from-and-where-it-cannot">Where a speedup can come from, and where it cannot</a></li><li class="h3"><a href="#classification-of-quantum-algorithms">Classification of quantum algorithms</a></li><li class="h3"><a href="#a-finer-classification-the-structural-code">A finer classification: the structural code</a></li><li><a href="#3-qnatives-answer-qisa-a-language-of-quantum-algorithms">3. QNative's answer: QISA, a language of quantum algorithms</a></li><li class="h3"><a href="#the-level-is-the-problem">The level is the problem</a></li><li class="h3"><a href="#three-levels">Three levels</a></li><li class="h3"><a href="#each-quantum-property-has-its-commands">Each quantum property has its commands</a></li><li class="h3"><a href="#each-family-of-algorithms-has-its-commands">Each family of algorithms has its commands</a></li><li class="h3"><a href="#oracles-in-qisa">Oracles in QISA</a></li><li class="h3"><a href="#the-structural-code-in-qisa">The structural code in QISA</a></li><li class="h3"><a href="#one-algorithm-at-two-levels">One algorithm at two levels</a></li><li class="h3"><a href="#what-the-commands-change-and-what-they-do-not">What the commands change, and what they do not</a></li><li><a href="#further-reading">Further reading</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#1-what-a-quantum-system-is">1. What a quantum system is</a></li><li class="h3"><a href="#the-state-a-vector-of-amplitudes">The state: a vector of amplitudes</a></li><li class="h3"><a href="#superposition">Superposition</a></li><li class="h3"><a href="#phase">Phase</a></li><li class="h3"><a href="#interference">Interference</a></li><li class="h3"><a href="#entanglement">Entanglement</a></li><li class="h3"><a href="#measurement">Measurement</a></li><li class="h3"><a href="#reversibility-and-no-cloning">Reversibility and no-cloning</a></li><li class="h3"><a href="#summary">Summary</a></li><li><a href="#2-why-quantum-algorithms-exist">2. Why quantum algorithms exist</a></li><li class="h3"><a href="#one-pattern">One pattern</a></li><li class="h3"><a href="#oracles-how-a-classical-problem-enters-a-quantum-computer">Oracles: how a classical problem enters a quantum computer</a></li><li class="h3"><a href="#where-a-speedup-can-come-from-and-where-it-cannot">Where a speedup can come from, and where it cannot</a></li><li class="h3"><a href="#classification-of-quantum-algorithms">Classification of quantum algorithms</a></li><li class="h3"><a href="#a-finer-classification-the-structural-code">A finer classification: the structural code</a></li><li><a href="#3-qnatives-answer-qisa-a-language-of-quantum-algorithms">3. QNative's answer: QISA, a language of quantum algorithms</a></li><li class="h3"><a href="#the-level-is-the-problem">The level is the problem</a></li><li class="h3"><a href="#three-levels">Three levels</a></li><li class="h3"><a href="#each-quantum-property-has-its-commands">Each quantum property has its commands</a></li><li class="h3"><a href="#each-family-of-algorithms-has-its-commands">Each family of algorithms has its commands</a></li><li class="h3"><a href="#oracles-in-qisa">Oracles in QISA</a></li><li class="h3"><a href="#the-structural-code-in-qisa">The structural code in QISA</a></li><li class="h3"><a href="#one-algorithm-at-two-levels">One algorithm at two levels</a></li><li class="h3"><a href="#what-the-commands-promise-specified-semantics">What the commands promise: specified semantics</a></li><li class="h3"><a href="#what-the-commands-change-and-what-they-do-not">What the commands change, and what they do not</a></li><li><a href="#further-reading">Further reading</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "";</script>
 <script src="assets/search-index.js"></script>

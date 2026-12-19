@@ -182,8 +182,10 @@ every refusal.</p>
 <h2 id="algorithms-isa-18">Algorithms (ISA 1.8)</h2>
 <p>QNative's runtimes support ISA 1.8 from release v1.20.0 (<code>QARM_F_ALGO</code>). Three instructions name the building
 blocks that most quantum algorithms share, so a program states the algorithm and the runtime builds the circuit.
-Each is an exact unitary written out in gates, so it can sit in a block, under <code>QCONTROL</code> and <code>QADJOINT</code>, and be
-conditioned; on a device it is lowered like any block.</p>
+Each is a unitary written out in gates exactly as the specification defines it, so it can sit in a block, under
+<code>QCONTROL</code> and <code>QADJOINT</code>, and be conditioned; on a device it is lowered like any block. <code>QPE</code> and <code>QLCU</code> are exact.
+<code>QWALK</code> is the exact circuit <strong>for its product formula</strong> (Trotter), which approximates the walk e<sup>−iHt</sup>; see
+<a href="#accuracy-of-qwalk">its accuracy</a>.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -228,6 +230,60 @@ qarm_gate g[] = {{QARM_G_X, 3}, QARM_QPE(0, 0, 3, 0),             /* counting qu
 qarm_acircuit a = {{8, n, 7, QARM_DC_EXT | QARM_DC_ALGO, g, 0, 1, NULL, 1, 0, b, NULL}, 0, 1, NULL, w};
 qarm_drun((const qarm_dcircuit *)&amp;a, 100, out);
 </code></pre>
+<h3 id="accuracy-of-qwalk">Accuracy of <code>QWALK</code></h3>
+<p><code>QWALK</code> implements the product formula the graph names, not e<sup>−iHt</sup> itself. Every runtime gives exactly that
+formula's result; how close it is to the physical walk depends on <code>steps</code> and <code>order</code>. The error of order 1 falls
+roughly as t²/steps, that of order 2 (symmetric, Strang) as t³/steps². One excitation on a path of three vertices,
+weights 1, t = π/2, probability of reaching the last vertex:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Steps</th>
+<th>Order 1</th>
+<th>Order 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100.00%</td>
+<td>50.00%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>91.61%</td>
+<td>62.19%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>80.26%</td>
+<td>63.97%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>71.26%</td>
+<td>64.38%</td>
+</tr>
+<tr>
+<td>20</td>
+<td>67.93%</td>
+<td>64.44%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>65.16%</td>
+<td>64.46%</td>
+</tr>
+<tr>
+<td>exact e<sup>−iHt</sup></td>
+<td>64.46%</td>
+<td>64.46%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use order 2 and enough steps that doubling them no longer changes the result you need. More steps mean a longer
+circuit, which costs more on a device than the formula error it removes; on a device choose the fewest steps that
+are accurate enough.</p>
 <p><code>QLCU</code> is the step before qubitization: U is Hermitian, so reflecting about the ancillas' |0⟩ and applying U
 again walks with eigenphases arccos(E/λ). QISA 1.8 has no <code>QUBITIZE</code> or <code>QSVT</code> instruction yet; build them from
 <code>QLCU</code> in a block, <code>QADJOINT</code> and <code>MCZ</code>. The definitions (the exact PREP tree, the order of the edges) are in the
@@ -292,7 +348,7 @@ trajectories), <code>qarm_sv_dwork</code> (a cost estimate) and <code>qarm_sv_pa
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-table">The table</a></li><li><a href="#example-teleportation">Example: teleportation</a></li><li><a href="#parity-inside-the-shot">Parity inside the shot</a></li><li><a href="#programs-isa-16">Programs (ISA 1.6)</a></li><li><a href="#algorithms-isa-18">Algorithms (ISA 1.8)</a></li><li><a href="#refused-tables">Refused tables</a></li><li><a href="#where-it-runs">Where it runs</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-table">The table</a></li><li><a href="#example-teleportation">Example: teleportation</a></li><li><a href="#parity-inside-the-shot">Parity inside the shot</a></li><li><a href="#programs-isa-16">Programs (ISA 1.6)</a></li><li><a href="#algorithms-isa-18">Algorithms (ISA 1.8)</a></li><li class="h3"><a href="#accuracy-of-qwalk">Accuracy of QWALK</a></li><li><a href="#refused-tables">Refused tables</a></li><li><a href="#where-it-runs">Where it runs</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

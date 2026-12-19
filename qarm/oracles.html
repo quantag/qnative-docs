@@ -96,7 +96,8 @@ simulate up to about 16 to 24 bits).</p>
 <h2 id="what-the-function-may-contain">What the function may contain</h2>
 <p>The oracle is built by <a href="https://github.com/quantag/qoracle" target="_blank" rel="noopener">qoracle</a>, which executes <code>f</code>'s instructions
 symbolically for an argument of <code>bits</code> bits, at the program's own addresses, and checks the circuit against
-<code>f</code>'s machine code on every input. The function must be:</p>
+<code>f</code>'s machine code before it is used: on every input by default (see
+<a href="#what-a-compiled-oracle-costs">what a compiled oracle costs</a>). The function must be:</p>
 <ul>
 <li><strong>a leaf:</strong> no calls, no system calls. Mark helpers <code>static inline __attribute__((always_inline))</code>;</li>
 <li><strong>free of stores</strong> outside its own stack frame;</li>
@@ -191,8 +192,8 @@ if (qarm_search(is_key, 12, &amp;x)) use(x);        /* 1: x with is_key(x) = 1; 
 </code></pre>
 <p>The runtime:</p>
 <ol>
-<li><strong>builds the phase oracle</strong> from <code>f</code>'s machine code, checked on every input. That <code>f</code> returns only 0 or 1 is
-   proven, or checked on every input;</li>
+<li><strong>builds the phase oracle</strong> from <code>f</code>'s machine code, checked on every input (or as <code>QARM_ORACLE_CHECK</code> says).
+   That <code>f</code> returns only 0 or 1 is proven, or checked on the same inputs;</li>
 <li><strong>runs Grover's search</strong> for an unknown number of solutions: rounds of a random number of iterations, each
    ending in a measurement;</li>
 <li><strong>checks each measured answer by running <code>f</code> itself.</strong> Only a checked answer is returned. After about 4.5·√N
@@ -230,6 +231,89 @@ if (qarm_search(is_key, 12, &amp;x)) use(x);        /* 1: x with is_key(x) = 1; 
 (f's code, the code segment, every data segment, the width): a second <code>QSEARCH</code> on the same function and memory
 skips qoracle. With <code>QARM_ORACLE_CACHE=&lt;directory&gt;</code> the oracles persist across runs. The QEMU plugin caches per
 function and the hash of the data segments.</p>
+<h2 id="what-a-compiled-oracle-costs">What a compiled oracle costs</h2>
+<p>A compiled oracle avoids writing out a table of f, but it is not free. Count three costs before you expect a
+speedup from it.</p>
+<p><strong>The circuit's size.</strong> qoracle unrolls the computation as it runs. Every loop becomes as many copies of its body as
+its largest number of iterations, and every read from a table becomes a lookup circuit over the table, with
+uncomputation for each. So the size follows the unrolled work and the memory reads, not the length of the code: a
+five-line function with a 100-iteration loop or a 256-entry table gives a large circuit. For a loop whose number of
+iterations depends on x, the bound is found by running f on every input (up to 16 bits), which is part of building.</p>
+<p><strong>The check before use.</strong> By default the runtime checks the circuit against f's machine code on <strong>every</strong> input:
+2ⁿ runs of f on a CPU emulator, and 2ⁿ runs of the circuit. That is Ω(2ⁿ) work before the first quantum query, as
+much as a classical search through all inputs, while Grover's search needs about √(2ⁿ) queries. At the widths the
+reference runtimes accept (up to 16 input bits), a classical loop over all inputs is cheaper than preparing the
+oracle. What the compiled oracle gives there is convenience and a checked circuit, not a speedup.</p>
+<p><strong>The simulation.</strong> A simulator applies the oracle to all 2ⁿ inputs at once (see below), so a simulated run never
+shows a quantum speedup either.</p>
+<p>A 16-bit hash predicate, as measured with <code>qarm_exec.py</code>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Every input checked (default)</th>
+<th><code>QARM_ORACLE_CHECK=sample</code></th>
+<th><code>QARM_ORACLE_CHECK=off</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>oracle built and checked</td>
+<td>5.9 s</td>
+<td>0.11 s</td>
+<td>0.05 s</td>
+</tr>
+<tr>
+<td>oracle simulated on every input</td>
+<td>0.24 s</td>
+<td>0.24 s</td>
+<td>0.24 s</td>
+</tr>
+<tr>
+<td>Grover's search</td>
+<td>0.03 s</td>
+<td>0.03 s</td>
+<td>0.03 s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Making preparation cheaper:</strong></p>
+<ul>
+<li><strong>The cache.</strong> An oracle is built and checked once; every later call on the same function and memory reuses it
+  (<code>QARM_ORACLE_CACHE</code> keeps it across runs). Programs that query one function many times pay the preparation once.</li>
+<li><strong><code>QARM_ORACLE_CHECK</code></strong> sets how the circuit is checked:</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>The check</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all</code> (default)</td>
+<td>every input</td>
+<td>a circuit known to match f on all inputs</td>
+</tr>
+<tr>
+<td><code>sample</code>, <code>sample:N</code></td>
+<td>f's edge values (0, 1, the largest, the top bit) and random inputs, N in all (1,024 by default); every input when there are no more than N</td>
+<td>large widths, quick iterations</td>
+</tr>
+<tr>
+<td><code>off</code></td>
+<td>none</td>
+<td>trusted functions, timing the rest of the run</td>
+</tr>
+</tbody>
+</table></div>
+<p>With <code>sample</code> or <code>off</code>, answers are still checked by calling f, as in <a href="#what-the-checks-establish">the table above</a>:
+a wrong circuit can make <code>QSEARCH</code>, <code>QMIN</code> or <code>QCOLLISION</code> miss an answer but not return a wrong one, while for
+<code>QPERIOD</code>, <code>QSIMON</code> and <code>QBV</code> only what their check tests is established. <code>QCOUNT</code> and <code>QAMPEST</code> have no check: with a
+wrong circuit their estimates are wrong. The report line
+says how each new oracle was checked.</p>
 <p><strong>On a QPU</strong> <code>QSEARCH</code> sends one job holding Grover's circuit for every iteration count j = 0 … ⌊π/4·√(2^bits)⌋,
 because adaptive rounds would queue once per round. The measured answers of all circuits are pooled and checked,
 most frequent first. Noise changes which answers are measured, never what <code>QSEARCH</code> returns. An oracle larger
@@ -249,7 +333,9 @@ than the device is refused before anything is submitted. See <a href="../runtime
 <li>phase estimation of the Grover operator, whose eigenphases are ±2θ with sin²θ = M/N;</li>
 <li>t = ⌈bits/2⌉ + 3 precision qubits and 2ᵗ − 1 controlled Grover iterations per run;</li>
 <li>one run's error bound, 2π√(M(N−M))/2ᵗ + π²N/4ᵗ, holds with probability at least 8/π² ≈ 0.81. The runtimes return
-  the median of 5 runs, for which it holds with probability about 0.98.</li>
+  the median of 5 runs, for which it holds with probability about 0.98;</li>
+<li>the simulators count M exactly first, then draw the algorithm's outcomes around it (see
+  <a href="#how-the-runtimes-simulate-them">how the runtimes simulate them</a>).</li>
 </ul>
 <p><code>examples/qarm/partition.c</code> is number partitioning, a classic NP-hard QUBO, as ordinary C:</p>
 <pre><code>$ python3 qarm_exec.py partition
@@ -268,7 +354,8 @@ splits within 3 of balance: about 33 (+- 4.4; QCOUNT)
 </ul>
 <p><code>examples/qarm/pi.c</code> estimates π from the share of a 64 × 64 grid inside a quarter circle: 3.17 ± 0.05 from 2,555
 queries, where Monte Carlo would need about 6,600 samples. The grid's exact value, which the plain CPU computes,
-is 3.1475.</p>
+is 3.1475. The 2,555 queries are those the algorithm would make on a quantum computer; the simulator itself
+evaluated g on all 4,096 points to find the mean first.</p>
 <h2 id="qperiod-qsimon-and-qbv"><code>QPERIOD</code>, <code>QSIMON</code> and <code>QBV</code></h2>
 <p>These find hidden structure in a function of the program.</p>
 <ul>
@@ -303,7 +390,12 @@ tags: the example shows the instruction, not a speedup, which needs functions wh
 many qubits the oracle has. The oracle's phases (or values) come from running its gates on all basis inputs at
 once (bit planes), checking that every work qubit returns to 0. So a 1,120-qubit oracle costs no more than its
 2^bits inputs. <code>QCPU_SEED=n</code> makes the measurements repeatable under <code>qarm_exec.py</code>.</p>
-<p>Measured outcomes of <code>QCOUNT</code> and <code>QAMPEST</code> are drawn from their exact distributions.</p>
+<p><code>QCOUNT</code> and <code>QAMPEST</code> are simulated analytically. The simulator first computes the answer classically, from
+the oracle's values on every input: <code>QCOUNT</code> counts the x with f(x) = 1, <code>QAMPEST</code> takes the exact mean of g. It
+then draws the outcomes of phase estimation from the distribution the quantum algorithm has for that answer, and
+returns their median with the algorithm's error bound and number of queries. The result therefore shows the
+algorithm's accuracy and query count, but it is not evidence of a speedup: computing the exact answer already took
+a pass over all inputs. Their circuits do not run on a device yet.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -375,7 +467,7 @@ once (bit planes), checking that every work qubit returns to 0. So a 1,120-qubit
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-the-function-may-contain">What the function may contain</a></li><li><a href="#what-the-checks-establish">What the checks establish</a></li><li><a href="#qsearch-grovers-search">QSEARCH: Grover's search</a></li><li><a href="#qmin-and-qcount">QMIN and QCOUNT</a></li><li><a href="#qampest-the-quantum-replacement-for-monte-carlo">QAMPEST: the quantum replacement for Monte Carlo</a></li><li><a href="#qperiod-qsimon-and-qbv">QPERIOD, QSIMON and QBV</a></li><li><a href="#qcollision">QCOLLISION</a></li><li><a href="#how-the-runtimes-simulate-them">How the runtimes simulate them</a></li><li><a href="#examples">Examples</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-the-function-may-contain">What the function may contain</a></li><li><a href="#what-the-checks-establish">What the checks establish</a></li><li><a href="#qsearch-grovers-search">QSEARCH: Grover's search</a></li><li><a href="#what-a-compiled-oracle-costs">What a compiled oracle costs</a></li><li><a href="#qmin-and-qcount">QMIN and QCOUNT</a></li><li><a href="#qampest-the-quantum-replacement-for-monte-carlo">QAMPEST: the quantum replacement for Monte Carlo</a></li><li><a href="#qperiod-qsimon-and-qbv">QPERIOD, QSIMON and QBV</a></li><li><a href="#qcollision">QCOLLISION</a></li><li><a href="#how-the-runtimes-simulate-them">How the runtimes simulate them</a></li><li><a href="#examples">Examples</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

@@ -34,6 +34,22 @@ open source (Apache-2.0): it is published with the headers, the conformance prog
 <a href="https://github.com/quantag/qnative" target="_blank" rel="noopener">github.com/quantag/qnative</a>.</p>
 <p>QNative's runtimes and packages support ISA 1.6's tables, RISC-V (1.7) and the algorithm instructions (1.8) from release v1.20.0; v1.19.0 and earlier
 refuse those tables and run AArch64 and x86-64 programs only.</p>
+<h2 id="what-the-specification-promises">What the specification promises</h2>
+<p>QISA is an algorithm-oriented quantum instruction set that exposes reusable quantum computational primitives and
+preserves their specified semantics across heterogeneous execution backends. <em>Specified semantics</em> means that each
+instruction's result is defined here, not by a backend, and every conforming runtime delivers it within the limits
+stated here:</p>
+<ul>
+<li>exact operations (gates, blocks, <code>QPE</code>, <code>QLCU</code>, oracles) are exact on an exact simulator and hold up to the
+  device's noise on a QPU;</li>
+<li>measured results follow the defined distribution; answers that can be checked are checked by the program's own
+  function before they are returned;</li>
+<li>estimates (<code>QCOUNT</code>, <code>QAMPEST</code>, energies) hold within their stated error bound with the stated probability;</li>
+<li>product formulas (<code>QWALK</code>, <code>QEVOLVE</code> by a product formula) are exact for the formula named; its Trotter error
+  against e<sup>−iHt</sup> is part of the definition, not a fault of the runtime.</li>
+</ul>
+<p>A runtime may compute a result any way that meets its definition; the reference simulators, for example, compute
+<code>QCOUNT</code> and <code>QAMPEST</code> from the exact answer and the algorithm's outcome distribution.</p>
 <h2 id="roles">Roles</h2>
 <div class="table"><table>
 <thead>
@@ -1025,7 +1041,7 @@ mark the published versions.</p></article>
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#roles">Roles</a></li><li><a href="#the-packet">The packet</a></li><li><a href="#registers">Registers</a></li><li><a href="#status-w0">Status: W0</a></li><li><a href="#feature-bits">Feature bits</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#gate-kinds">Gate kinds</a></li><li><a href="#guarantees-and-checks">Guarantees and checks</a></li><li><a href="#operands">Operands</a></li><li><a href="#profiles">Profiles</a></li><li><a href="#library-obligations">Library obligations</a></li><li><a href="#versions">Versions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-the-specification-promises">What the specification promises</a></li><li><a href="#roles">Roles</a></li><li><a href="#the-packet">The packet</a></li><li><a href="#registers">Registers</a></li><li><a href="#status-w0">Status: W0</a></li><li><a href="#feature-bits">Feature bits</a></li><li><a href="#instructions">Instructions</a></li><li><a href="#gate-kinds">Gate kinds</a></li><li><a href="#guarantees-and-checks">Guarantees and checks</a></li><li><a href="#operands">Operands</a></li><li><a href="#profiles">Profiles</a></li><li><a href="#library-obligations">Library obligations</a></li><li><a href="#versions">Versions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

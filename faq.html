@@ -62,6 +62,10 @@ the algorithm decides how much faster it can be in principle (<a href="fundament
 and the hardware decides whether that is reached in practice. At the sizes today's simulators and devices can run,
 a classical loop is faster. What QNative gives is simplicity and portability: when the hardware is ready for a
 problem, the program that uses it already exists and already runs everywhere.</p>
+<p>For search and the other oracle algorithms, count the oracle too. The circuit built from a C function is checked
+on every input before its first use (2ⁿ runs of the function), and on a device each query runs the whole circuit,
+whose size follows the function's unrolled loops and table reads. At the widths that run today, a classical loop
+over all inputs is cheaper than preparing the oracle. See <a href="qarm/oracles.html#what-a-compiled-oracle-costs">what a compiled oracle costs</a>.</p>
 <h2 id="what-exactly-is-simpler">What exactly is simpler?</h2>
 <ul>
 <li>One line instead of a circuit: <code>qarm_search(is_key, 12, &amp;x)</code> in C, <code>=QCOUNTS(...)</code> in a spreadsheet,

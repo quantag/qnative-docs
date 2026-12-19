@@ -164,7 +164,7 @@ the runtime, and every other instruction falls back to the program's classical p
   <code>QEXPECT</code>, <code>QEXPECTN</code> and <code>QGRAD</code> are energies and an adjoint gradient: <code>qarm_sv_prepare</code>, <code>qarm_sv_energy</code>,
   <code>qarm_sv_grad</code>. On a QPU, send each batch as one job.</li>
 <li><strong>Oracle.</strong> The operand is the address of a C function in the program. Build the oracle from its machine code:
-  qoracle (github.com/quantag/qoracle) does that for AArch64 and x86-64 and verifies it on every input;
+  qoracle (github.com/quantag/qoracle) does that for AArch64 and x86-64 and verifies it (every input up to 16 bits, a sample above);
   <code>tools/qarm_oracle.py</code> is the command line that <code>runtime/qemu</code> calls. If you cannot build the oracle exactly,
   <strong>decline</strong> (<code>W0 = 0</code>); never use an approximate one.</li>
 <li><strong>Async.</strong> Copy the request's inputs at <code>QSUBMIT</code>. Complete it then, or later from a job, writing the outputs into

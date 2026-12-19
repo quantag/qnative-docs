@@ -51,12 +51,17 @@ does the same from C#, and AI agents get the same functions through an <a href="
 and the <a href="reference/releases.html">releases</a>.</p>
 <p><img alt="The QNative platform: your software, the toolchain, one binary, the runtimes and the quantum backends" src="images/platform.svg" /></p>
 <h2 id="the-idea">The idea</h2>
+<p><strong>In one sentence: QISA is an algorithm-oriented quantum instruction set that exposes reusable quantum computational primitives and preserves their specified semantics across heterogeneous execution backends.</strong></p>
+<p>Each instruction means one thing, written in the specification, on every backend: a simulator returns that result
+exactly or with the statistical error the specification states, a quantum computer returns it up to its noise, and an
+instruction defined by a product formula is exact for that formula. See
+<a href="fundamentals.html#what-the-commands-promise-specified-semantics">what the commands promise</a>.</p>
 <p>Quantum computers are reached today through separate quantum programs: a circuit, a kernel or a quantum language,
 written by specialists and wired to the rest of the software by hand. QNative starts from the other end, from code
 that already exists:</p>
 <ul>
 <li><strong>The quantum part comes from the program itself.</strong> An oracle for Grover's search, for minimum finding or for period
-  finding is built from the machine code of an ordinary C function, and verified against it on every input. A
+  finding is built from the machine code of an ordinary C function, and checked against it before use. A
   Hamiltonian, an ansatz or a circuit is a C table in the program's memory. Nobody writes the circuit by hand.</li>
 <li><strong>One binary for every machine.</strong> A quantum instruction is a short packet that an ordinary CPU jumps over. The same
   file runs on a laptop, in CI, under an emulator with a simulator, and on a runtime backed by a QPU.</li>
