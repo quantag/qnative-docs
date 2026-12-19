@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>site.qnative</groupId>
+  <artifactId>qnative</artifactId>
+  <version>1.20.0</version>
+  <packaging>jar</packaging>
+  <name>QNative</name>
+  <description>Quantum functions for Java: run quantum circuits, find molecular ground states with VQE, evolve quantum systems in time, and solve yes/no optimization problems with QAOA. The same functions as QNative's Excel add-in, PostgreSQL extension and C# package, on an exact simulator on this computer, or on IBM Quantum hardware. The jar has the native library for Windows x64, Linux x64 and ARM64, and macOS.</description>
+  <url>https://docs.qnative.site/runtimes/java.html</url>
+  <licenses>
+    <license>
+      <name>QNative License</name>
+      <url>https://docs.qnative.site/runtimes/java.html#license</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <organization>
+    <name>Quantag IT Solutions GmbH</name>
+    <url>https://quantag-it.com</url>
+  </organization>
+  <developers>
+    <developer>
+      <name>Sergii Salata</name>
+      <email>sergii.salata@quantag-it.com</email>
+      <organization>Quantag IT Solutions GmbH</organization>
+    </developer>
+  </developers>
+  <scm>
+    <url>https://github.com/quantag/qnative-releases</url>
+    <connection>scm:git:https://github.com/quantag/qnative-releases.git</connection>
+  </scm>
+</project>
