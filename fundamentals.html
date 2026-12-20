@@ -804,7 +804,39 @@ predicate written as a formula in x:</p>
 </tr>
 </tbody>
 </table></div>
-<p><a href="functions/qmin.html">QMIN</a>, <a href="functions/qcount.html">QCOUNT</a> and <a href="functions/qperiod.html">QPERIOD</a> take the same formulas.</p>
+<p>Shor's algorithm is the same: <a href="functions/qperiod.html">QPERIOD</a> finds the period of a formula in x, and the factors
+follow with one greatest common divisor.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Shor: the period of 7^x mod 15, so 15 = 3 × 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BASIQ</td>
+<td><code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code></td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>=QPERIOD("7^x mod 15", 8)</code></td>
+</tr>
+<tr>
+<td>SQL</td>
+<td><code>SELECT qperiod('7^x mod 15', 8);</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>qnative.period("7^x mod 15", 8)</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QPERIOD("7^x mod 15", 8)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="functions/qmin.html">QMIN</a> and <a href="functions/qcount.html">QCOUNT</a> take the same formulas.</p>
 <h3 id="what-the-commands-promise-specified-semantics">What the commands promise: specified semantics</h3>
 <p>Every QISA command has a meaning written in the specification, the same for every backend that runs it: a
 simulator, a QPU, a microcontroller, a spreadsheet or the classical path of a plain CPU. "Preserves its specified

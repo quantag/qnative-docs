@@ -127,6 +127,11 @@ separates statements on one line, and <code>REM</code> or <code>'</code> starts 
 <td><code>SEARCH 0 TO 2 WHERE X = 5 INTO N</code></td>
 </tr>
 <tr>
+<td><code>PERIOD a TO b OF f INTO v</code></td>
+<td>Shor's period finding (QPERIOD) of a function f of X on qubits a to b; v gets the period, or 0 when the shot missed</td>
+<td><code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code></td>
+</tr>
+<tr>
 <td><code>PHASE a TO b WHERE condition</code></td>
 <td>The oracle: flips the phase where the condition on X is true</td>
 <td><code>PHASE 0 TO 2 WHERE X = 5</code></td>
@@ -206,7 +211,7 @@ gate.</p>
 </table></div>
 <p>Expressions have <code>+ - * / ^ MOD</code>, the comparisons <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code> (1 for true, 0 for false), <code>AND</code>, <code>OR</code>, <code>NOT</code>,
 and the functions <code>RND</code> (a number from 0 to 1; <code>RND(6)</code> a whole number from 1 to 6), <code>INT</code>, <code>ABS</code>, <code>SQR</code>, <code>SIN</code> and
-<code>COS</code> (of degrees), and <code>PI</code>.</p>
+<code>COS</code> (of degrees), <code>GCD(a, b)</code>, and <code>PI</code>. <code>a ^ b MOD m</code> is worked out exactly.</p>
 <h3 id="run">RUN</h3>
 <p><code>RUN n TIMES</code> stands alone on its line, once in a program. The lines before it are one run (a "shot"). Each run
 starts again with every variable 0 and a new register. What a run prints becomes one line of the table, and the
@@ -343,6 +348,10 @@ interpreter is for programs that ask. In the browser, <strong>Compile to QISA</s
 <tr>
 <td><code>grover-steps.baq</code></td>
 <td>Inside <code>SEARCH</code>: the oracle and the diffusion with <code>PHASE</code>, <code>BLOCK</code> and <code>CALL</code></td>
+</tr>
+<tr>
+<td><code>shor.baq</code></td>
+<td>Shor's algorithm with <code>PERIOD</code>: the period 4 of 7^X MOD 15, and 15 = 3 x 5</td>
 </tr>
 <tr>
 <td><code>ibm.baq</code></td>

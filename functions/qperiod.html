@@ -90,6 +90,21 @@ and gcd(50, 15) = 5.</p>
 <td><code>qnative.period(f, bits)</code></td>
 <td>an <code>int</code></td>
 </tr>
+<tr>
+<td>DuckDB</td>
+<td><code>SELECT qperiod(f, bits)</code></td>
+<td>a number</td>
+</tr>
+<tr>
+<td>BASIQ</td>
+<td><code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code> (<a href="../runtimes/basiq.html">BASIQ</a>): one shot of Shor's circuit, also on a device</td>
+<td>R, or 0 when the shot missed</td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>qarm_period(f, bits, &amp;r)</code> with f a C function (<a href="../qarm/oracles.html">oracles</a>)</td>
+<td>1 and <code>r</code></td>
+</tr>
 </tbody>
 </table></div>
 <h3 id="excel">Excel</h3>
