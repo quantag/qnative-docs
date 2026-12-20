@@ -5,10 +5,10 @@
 </defs>
 <rect width="1200" height="830" fill="#161D50"/>
 <text x="60" y="52" font-size="13" fill="#F5C451" text-anchor="start" font-weight="600" letter-spacing="3">CLASSIC</text>
-<text x="60" y="78" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Every algorithm is written by hand as thousands of gates</text>
+<text x="60" y="78" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Each algorithm is its own circuit, built in a quantum SDK for the QPU</text>
 <rect x="60" y="110" width="230" height="200" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)"/>
 <text x="175.0" y="210.0" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">Algorithm</text>
-<text x="175.0" y="234.0" font-size="12.5" fill="rgba(255,255,255,.55)" text-anchor="middle" font-weight="400" letter-spacing="0">written gate by gate</text>
+<text x="175.0" y="234.0" font-size="12.5" fill="rgba(255,255,255,.55)" text-anchor="middle" font-weight="400" letter-spacing="0">built as a circuit</text>
 <rect x="880" y="110" width="260" height="200" rx="16" fill="url(#qpu)" stroke="#30C7DB" stroke-opacity=".55"/>
 <text x="1010.0" y="144" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">QPU</text>
 <line x1="898" y1="178.0" x2="1122" y2="178.0" stroke="rgba(255,255,255,.18)"/>
