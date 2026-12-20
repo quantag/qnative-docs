@@ -70,6 +70,7 @@ h2:hover .anchor,h3:hover .anchor{visibility:visible}
 .btn:hover{text-decoration:none;filter:brightness(1.08)}.btn.alt{background:var(--soft);color:var(--fg);border:1px solid var(--line)}
 .ver{color:var(--muted);font-size:13.5px;margin-left:6px}
 article img[src$="platform.svg"]{display:block;margin:8px 0 10px;width:100%;background:none}
+article img[src$="commands-not-gates.svg"]{display:block;margin:8px 0 18px;width:100%;background:none;border-radius:12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0 0 18px}
 .card{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--fg);background:var(--bg)}
 .card:hover{border-color:var(--accent);text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.06)}
