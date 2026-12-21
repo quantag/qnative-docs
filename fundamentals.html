@@ -759,9 +759,16 @@ returned as a result.</p>
 <p>ISA 1.8 (release v1.20.0) gave phase estimation (U3), quantum walks (U5), linear combinations of unitaries (U10) and
 block encodings (R8) commands of their own: <code>QPE</code>, <code>QWALK</code> and <code>QLCU</code>, each a circuit fixed gate by gate by the
 specification that also runs on devices. <code>QPE</code> and <code>QLCU</code> are exact; <code>QWALK</code> is exact for the product formula it
-names, which approximates the walk (see <a href="#what-the-commands-promise-specified-semantics">specified semantics</a>). Quantum signal processing and singular value transformation (U9, U11) and qubitization (U18) are still
-written with gates, from <code>QLCU</code> in a block, <code>QADJOINT</code> and <code>MCZ</code>; they are the next candidates for words of the
-language.</p>
+names, which approximates the walk (see <a href="#what-the-commands-promise-specified-semantics">specified semantics</a>).</p>
+<p>Quantum singular value transformation (QSVT, U9, U11) needs no command of its own: it is already a short program in
+QISA 1.8. Martyn, Rossi, Tan and Chuang showed that search, phase estimation, Hamiltonian simulation and matrix
+inversion are all one construction, a block encoding and a sequence of phase angles
+(<a href="https://arxiv.org/abs/2105.02859" target="_blank" rel="noopener">A Grand Unification of Quantum Algorithms</a>, 2021). In QISA the block encoding
+is <code>QLCU</code> in a block, U and U† are <code>CALL</code> and <code>QADJOINT</code> of it, and each phase on the projector is an <code>MCX</code> and a
+parameterized <code>RZ</code>; the angles are the program's parameters, computed classically beforehand. A QSVT of degree d is
+d calls of <code>QLCU</code> and 9 gates per phase, the cost of the original algorithm. <code>examples/qarm/qsvt.c</code> simulates
+e^(−iHt) this way, and <code>tests/test_qsvt_qisa.py</code> checks QSVT against exact numerics for any angles, for search and for
+Hamiltonian simulation. A <code>QSVT</code> command would only shorten the table; qubitization (U18) is the same construction.</p>
 <h3 id="one-algorithm-at-two-levels">One algorithm at two levels</h3>
 <p>Grover's search for the number 5, written with building blocks, is the BASIQ program of section 2: the superposition,
 the phase, the interference and the measurement are each one line. Written as one instruction, it is a single call,

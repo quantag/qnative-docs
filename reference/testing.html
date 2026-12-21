@@ -261,6 +261,10 @@ counts per outcome); it takes about an hour (<code>--quick</code> for less).</p>
 <td>QISA 1.8: <code>QPE</code>, <code>QLCU</code> and <code>QWALK</code> as full unitaries against numpy (phase estimation, the block encoding ⟨0|U|0⟩ = H/λ, the walk's product formula and its error against exp(−iHt)), in libqarm's engine and in <code>qarm_exec.py</code>, and their refusals</td>
 </tr>
 <tr>
+<td><code>python3 -m tests.test_qsvt_qisa</code></td>
+<td>QSVT written in QISA 1.8 (<code>QLCU</code> in a block, <code>QADJOINT</code>, projector phases by <code>MCX</code> and parameters) against exact numerics: any angles, search, Hamiltonian simulation; libqarm, <code>qarm_exec.py</code> and <code>examples/qarm/qsvt.c</code></td>
+</tr>
+<tr>
 <td><code>python3 -m tests.test_qarm_riscv</code></td>
 <td>QISA on RV64 (1.7): packets on a plain RISC-V CPU, the plugin and the minimal runtime in <code>qemu-riscv64</code></td>
 </tr>

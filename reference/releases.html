@@ -49,6 +49,38 @@ source (<code>qemu-10.2.4.tar.xz</code>, for the GPL). Published ISA versions ar
 <a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a>.</p>
 <p>What each release includes is listed below, newest first. The same list is the file <code>CHANGELOG.md</code> of every
 release, from v1.14.0.</p>
+<h2 id="v1210-2026-12-20-qisa-181">v1.21.0 (2026-12-20), QISA 1.8.1</h2>
+<ul>
+<li><strong>Algorithms without gates, on every platform:</strong> eight QISA algorithms are now functions that take a formula in
+  x, such as <code>"x = 5"</code>, <code>"x mod 7 = 3 and x &gt; 20"</code> or <code>"7^x mod 15"</code>, or a table of f's values, and need no
+  circuit: <code>QSEARCH</code> (Grover's search), <code>QMIN</code> (the minimum), <code>QCOUNT</code> (how many x satisfy f), <code>QPERIOD</code> (the
+  period, the heart of Shor's algorithm), <code>QAMPEST</code> (the mean of g by amplitude estimation, with its error bound),
+  <code>QCOLLISION</code> (two x with the same f), <code>QSIMON</code> (Simon's hidden string) and <code>QBV</code> (Bernstein–Vazirani's hidden
+  string). QNative builds the oracle from the formula and runs the algorithm on the simulator; the answers of
+  <code>QSEARCH</code>, <code>QPERIOD</code>, <code>QBV</code>, <code>QCOLLISION</code> and <code>QSIMON</code> are checked on f. In Excel, PostgreSQL (extension 1.6),
+  DuckDB, JavaScript (<code>q.QSEARCH</code> and the others) and Python (<code>qnative.search</code>, <code>minimum</code>, <code>count</code>, <code>period</code>,
+  <code>mean</code>, <code>collision</code>, <code>simon</code>, <code>bv</code>). Formulas gain <code>popcount</code>, <code>min</code> and <code>max</code>. The Excel add-in for the web
+  gets them with its next Marketplace listing. See <a href="https://docs.qnative.site/functions/qsearch.html" target="_blank" rel="noopener">QSEARCH</a> and the pages beside it.</li>
+<li><strong>QISA 1.8.1, kinds of result:</strong> every answer is one of five kinds, and QNative always says which: a
+  measurement, a verified answer, an estimate, not found (the budget was spent) or a classical answer. An answer
+  taken from a shot is checked first; "not found" is never replaced by a classical answer in silence. The functions
+  check every answer on f's values on every platform and say "not found ..., so try again" apart from "none exists
+  (checked classically)"; <code>QPERIOD</code> and <code>QSIMON</code> no longer say "f has no period" when the quantum queries only
+  missed. In C, <code>qarm_min_how</code>, <code>qarm_count_how</code>, <code>qarm_mean_how</code>, <code>qarm_period_how</code>, <code>qarm_simon_how</code>,
+  <code>qarm_bv_how</code> and <code>qarm_collision_how</code> give the kind with the answer. No change to the encodings. See
+  <a href="https://docs.qnative.site/fundamentals.html#five-kinds-of-result" target="_blank" rel="noopener">Five kinds of result</a>.</li>
+<li><strong>BASIQ:</strong> <code>SEARCH a TO b WHERE condition INTO v</code> is Grover's search in one statement, <code>PERIOD a TO b OF f INTO R</code>
+  is Shor's period finding in one statement (with <code>GCD()</code> and an exact <code>a ^ b MOD m</code>), and <code>BV</code> finds a
+  Bernstein–Vazirani string. Each shot of <code>SEARCH</code>, <code>PERIOD</code> and <code>BV</code> is checked, and a miss gives −1. The
+  examples <code>grover.baq</code> and <code>grover3.baq</code> use <code>SEARCH</code>. See
+  <a href="https://docs.qnative.site/runtimes/basiq.html" target="_blank" rel="noopener">BASIQ</a>.</li>
+<li><strong>QSVT in QISA 1.8:</strong> the quantum singular value transformation is a short QISA program, with no new
+  instruction: the block encoding is <code>QLCU</code> in a block, called with <code>CALL</code> and <code>QADJOINT</code>, and each phase costs 9
+  gates. <code>examples/qarm/qsvt.c</code> builds e^(−iHt) by QSVT. See <a href="https://docs.qnative.site/qarm/dynamic-circuits.html" target="_blank" rel="noopener">Dynamic circuits</a>.</li>
+<li><strong>Documentation:</strong> Fundamentals shows Shor's algorithm on every platform; each new function has its page; the
+  demo workbook has a sheet Search.</li>
+</ul>
+<p>The QNative functions are version 1.6; the PostgreSQL extension 1.6 (<code>ALTER EXTENSION qnative UPDATE</code> from 1.5).</p>
 <h2 id="v1200-2026-12-19-qisa-18">v1.20.0 (2026-12-19), QISA 1.8</h2>
 <ul>
 <li><strong>QISA 1.6, programs:</strong> a circuit can now say "this part, controlled", "this part, undone", "this part 2^k
@@ -514,6 +546,31 @@ and the packaging test checks it. Programs, runtimes and the ISA (1.4) are as in
 <td>2026-12-02</td>
 <td><code>PARITY</code>, the Parity profile</td>
 </tr>
+<tr>
+<td><code>isa-v1.5</code></td>
+<td>2026-12-12</td>
+<td>table oracles</td>
+</tr>
+<tr>
+<td><code>isa-v1.6</code></td>
+<td>2026-12-18</td>
+<td>programs: blocks, <code>CALL</code> with <code>QCONTROL</code> and <code>QADJOINT</code>, <code>QPHASE</code>, parameters with many points, else, up to 256 qubits; profiles Gates, Program, Wide</td>
+</tr>
+<tr>
+<td><code>isa-v1.7</code></td>
+<td>2026-12-18</td>
+<td>RISC-V (RV64)</td>
+</tr>
+<tr>
+<td><code>isa-v1.8</code></td>
+<td>2026-12-18</td>
+<td><code>QPE</code>, <code>QLCU</code>, <code>QWALK</code>, the Algorithms profile</td>
+</tr>
+<tr>
+<td><code>isa-v1.8.1</code></td>
+<td>2026-12-20</td>
+<td>the five kinds of result (text only, no change to the encodings)</td>
+</tr>
 </tbody>
 </table></div>
 <p>The tag <code>arm-baseline</code> (2026-11-20) marks the quantum CPU before the ISA layer: Grover with compiled C predicates and
@@ -524,7 +581,7 @@ the exact sparse simulator.</p></article>
       <a href="../reference/privacy.html">Privacy</a> ·
       <button type="button" data-consent-open>Cookie settings</button></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1200-2026-12-19-qisa-18">v1.20.0 (2026-12-19), QISA 1.8</a></li><li><a href="#v1190-2026-12-18-qisa-15">v1.19.0 (2026-12-18), QISA 1.5</a></li><li><a href="#v1180-2026-12-17-qisa-15">v1.18.0 (2026-12-17), QISA 1.5</a></li><li><a href="#v1170-2026-12-16-qisa-15">v1.17.0 (2026-12-16), QISA 1.5</a></li><li><a href="#v1160-2026-12-15-qisa-15">v1.16.0 (2026-12-15), QISA 1.5</a></li><li><a href="#v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#v1210-2026-12-20-qisa-181">v1.21.0 (2026-12-20), QISA 1.8.1</a></li><li><a href="#v1200-2026-12-19-qisa-18">v1.20.0 (2026-12-19), QISA 1.8</a></li><li><a href="#v1190-2026-12-18-qisa-15">v1.19.0 (2026-12-18), QISA 1.5</a></li><li><a href="#v1180-2026-12-17-qisa-15">v1.18.0 (2026-12-17), QISA 1.5</a></li><li><a href="#v1170-2026-12-16-qisa-15">v1.17.0 (2026-12-16), QISA 1.5</a></li><li><a href="#v1160-2026-12-15-qisa-15">v1.16.0 (2026-12-15), QISA 1.5</a></li><li><a href="#v1150-2026-12-14-qisa-15">v1.15.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1140-2026-12-14-qisa-15">v1.14.0 (2026-12-14), QISA 1.5</a></li><li><a href="#v1120-2026-12-13-qisa-15">v1.12.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1110-2026-12-13-qisa-15">v1.11.0 (2026-12-13), QISA 1.5</a></li><li><a href="#v1101-2026-12-13-qisa-15">v1.10.1 (2026-12-13), QISA 1.5</a></li><li><a href="#v1100-2026-12-12-qisa-15">v1.10.0 (2026-12-12), QISA 1.5</a></li><li><a href="#v190-2026-12-12">v1.9.0 (2026-12-12)</a></li><li><a href="#v180-2026-12-12">v1.8.0 (2026-12-12)</a></li><li><a href="#v170-2026-12-11">v1.7.0 (2026-12-11)</a></li><li><a href="#v160-2026-12-10">v1.6.0 (2026-12-10)</a></li><li><a href="#v150-2026-12-10">v1.5.0 (2026-12-10)</a></li><li><a href="#v141-2026-12-02">v1.4.1 (2026-12-02)</a></li><li><a href="#v140-2026-12-02-qisa-14">v1.4.0 (2026-12-02), QISA 1.4</a></li><li><a href="#v130-2026-11-29-qisa-13">v1.3.0 (2026-11-29), QISA 1.3</a></li><li><a href="#the-isa-versions">The ISA versions</a></li></ul></nav>
 </div>
 <script>window.QDOCS_ROOT = "../";</script>
 <script src="../assets/search-index.js"></script>

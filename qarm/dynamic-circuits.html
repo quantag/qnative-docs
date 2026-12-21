@@ -285,8 +285,14 @@ weights 1, t = π/2, probability of reaching the last vertex:</p>
 circuit, which costs more on a device than the formula error it removes; on a device choose the fewest steps that
 are accurate enough.</p>
 <p><code>QLCU</code> is the step before qubitization: U is Hermitian, so reflecting about the ancillas' |0⟩ and applying U
-again walks with eigenphases arccos(E/λ). QISA 1.8 has no <code>QUBITIZE</code> or <code>QSVT</code> instruction yet; build them from
-<code>QLCU</code> in a block, <code>QADJOINT</code> and <code>MCZ</code>. The definitions (the exact PREP tree, the order of the edges) are in the
+again walks with eigenphases arccos(E/λ).</p>
+<p><strong>QSVT from these instructions.</strong> Quantum singular value transformation of degree d is d applications of the block
+encoding, U and U† in turn, with a phase e^(iφ(2Π − I)) on the projector Π = "the ancillas are 0" between them. In
+QISA 1.8: <code>QLCU</code> in a block, <code>CALL</code> and <code>QADJOINT</code> of it, and for each phase X on the ancillas, <code>MCX</code> onto one phase
+qubit, <code>QARM_PGATE(QARM_G_RZ, phase qubit, 0, k, 2.0, 0)</code> (φ = θ[k]), <code>MCX</code> and X back: 9 gates. Then
+⟨0|U_Φ|0⟩ = P_Φ(H/λ), the polynomial of the angles. <a href="../reference/examples.html"><code>examples/qarm/qsvt.c</code></a> simulates
+e^(−iHt) with QSVT of degree 10 (cos) and 11 (sin), an <code>RZZ</code> that flips the phases' sign for their real parts, and
+<code>QCONTROL</code> to combine them; one shot in four is kept. The angles are computed classically, once. The definitions (the exact PREP tree, the order of the edges) are in the
 specification, section 5.12, so every runtime produces the same unitary; <code>tests/test_qarm_algo.py</code> checks them
 against dense matrices in numpy, in libqarm and in <code>qarm_exec.py</code>.</p>
 <h2 id="refused-tables">Refused tables</h2>
