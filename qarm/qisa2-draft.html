@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QISA 2.0 draft: a quantum instruction set of two letters, derived from MR(O)</title>
+<meta name="description" content="QISA 2.0 is the next instruction set of QNative, derived from MR(O). MR(O) is the idea, a language of quantum programs with two letters and one seal; QISA 2.0…">
+<link rel="canonical" href="https://docs.qnative.site/qarm/qisa2-draft.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="QISA 2.0 draft: a quantum instruction set of two letters, derived from MR(O)">
+<meta property="og:description" content="QISA 2.0 is the next instruction set of QNative, derived from MR(O). MR(O) is the idea, a language of quantum programs with two letters and one seal; QISA 2.0…">
+<meta property="og:url" content="https://docs.qnative.site/qarm/qisa2-draft.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Search the docs" aria-label="Search" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Start</div><ul><li><a href="../index.html">Home</a></li><li><a href="../fundamentals.html">Fundamentals</a></li><li><a href="../faq.html">FAQ</a></li><li><a href="../getting-started.html">Getting started</a></li><li><a href="../concepts.html">Concepts</a></li><li><a href="../chemistry.html">Chemistry</a></li><li><a href="../playground.html">Playground</a></li></ul></div><div class="nav-section"><div class="nav-title">Dedicated sites</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Course: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Quantum CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html">Running binaries on the quantum CPU</a></li><li><a href="../quantum-cpu/machine.html">The machine</a></li><li><a href="../quantum-cpu/grover-shor.html">Grover and Shor with compiled C</a></li><li><a href="../quantum-cpu/qcpucc.html">__qcpu__ functions and qcpucc</a></li><li><a href="../quantum-cpu/export-and-search.html">Oracles for quantum programs</a></li><li><a href="../quantum-cpu/qcpu-run.html">On a real quantum computer</a></li><li><a href="../quantum-cpu/dll.html">QPU libraries</a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html">QISA overview</a></li><li><a href="../qarm/qisa2-draft.html" class="active" aria-current="page">QISA 2.0, the draft</a></li><li><a href="../qarm/intrinsics.html">QISA intrinsics for C</a></li><li><a href="../qarm/oracles.html">Oracle instructions</a></li><li><a href="../qarm/circuits.html">Circuits, random bytes and capabilities</a></li><li><a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></li><li><a href="../qarm/vqe.html">VQE, QAOA and molecules</a></li><li><a href="../qarm/evolution.html">Time evolution</a></li><li><a href="../qarm/async.html">Asynchronous execution</a></li><li><a href="../qarm/auto.html">QArmAuto</a></li><li><a href="../qarm/patch.html">Patching built binaries</a></li><li><a href="../qarm/x86-64.html">QISA on x86-64</a></li><li><a href="../qarm/riscv.html">QISA on RISC-V</a></li><li><a href="../qarm/v1.html">QISA v1</a></li></ul></div><div class="nav-section"><div class="nav-title">Functions</div><ul><li><a href="../functions/overview.html">QNative functions</a></li><li><a href="../functions/language.html">Circuits and Hamiltonians</a></li><li><a href="../functions/qsearch.html">QSEARCH</a></li><li><a href="../functions/qmin.html">QMIN</a></li><li><a href="../functions/qcount.html">QCOUNT</a></li><li><a href="../functions/qperiod.html">QPERIOD</a></li><li><a href="../functions/qampest.html">QAMPEST</a></li><li><a href="../functions/qcollision.html">QCOLLISION</a></li><li><a href="../functions/qsimon.html">QSIMON</a></li><li><a href="../functions/qbv.html">QBV: Bernstein-Vazirani</a></li><li><a href="../functions/qrand.html">QRAND</a></li><li><a href="../functions/qcounts.html">QCOUNTS</a></li><li><a href="../functions/qenergy.html">QENERGY</a></li><li><a href="../functions/qvqe.html">QVQE</a></li><li><a href="../functions/qevolve.html">QEVOLVE</a></li><li><a href="../functions/qaoa.html">QAOA</a></li><li><a href="../functions/qmolecule.html">QMOLECULE</a></li><li><a href="../functions/quccsd.html">QUCCSD</a></li><li><a href="../functions/qec.html">QEC: a logical qubit and its errors</a></li><li><a href="../functions/qanneal.html">QANNEAL</a></li><li><a href="../functions/qresult.html">QRESULT</a></li><li><a href="../functions/qlattice.html">QLATTICE</a></li><li><a href="../functions/qnative.html">QNATIVE</a></li></ul></div><div class="nav-section"><div class="nav-title">Runtimes</div><ul><li class="nav-group">Core runtimes</li><li><a href="../runtimes/overview.html">Runtimes</a></li><li><a href="../runtimes/qarm-run.html">qarm-run and qarm-cc</a></li><li><a href="../runtimes/apt.html">Debian and Ubuntu (apt)</a></li><li><a href="../runtimes/qarm-exec.html">qarm_exec.py</a></li><li><a href="../runtimes/qemu.html">The QEMU plugin</a></li><li><a href="../runtimes/libqarm.html">libqarm</a></li><li><a href="../qarm/debugger.html">Debugging with gdb and lldb</a></li><li><a href="../runtimes/macos.html">macOS</a></li><li><a href="../runtimes/freebsd.html">FreeBSD</a></li><li><a href="../runtimes/hpc.html">HPC clusters</a></li><li class="nav-group">Office and data</li><li><a href="../runtimes/excel.html">Excel add-in</a></li><li><a href="../runtimes/postgres.html">PostgreSQL extension</a></li><li><a href="../runtimes/duckdb.html">DuckDB extension</a></li><li class="nav-group">Languages</li><li><a href="../runtimes/basiq.html">BASIQ</a></li><li><a href="../runtimes/python.html">Python</a></li><li><a href="../runtimes/dotnet.html">C# and .NET</a></li><li><a href="../runtimes/java.html">Java</a></li><li><a href="../runtimes/rust.html">Rust</a></li><li><a href="../runtimes/go.html">Go</a></li><li class="nav-group">Scientific Tools</li><li><a href="../runtimes/scientific.html">Scientific tools</a></li><li><a href="../runtimes/matlab.html">MATLAB</a></li><li><a href="../runtimes/openfoam.html">OpenFOAM</a></li><li><a href="../runtimes/su2.html">SU2</a></li><li><a href="../runtimes/code-saturne.html">Code_Saturne</a></li><li><a href="../runtimes/elmer.html">Elmer</a></li><li><a href="../runtimes/openlb.html">OpenLB</a></li><li><a href="../runtimes/nek5000.html">Nek5000</a></li><li class="nav-group">Web and mobile</li><li><a href="../runtimes/webassembly.html">WebAssembly</a></li><li><a href="../runtimes/android.html">Android</a></li><li><a href="../runtimes/ios.html">iOS</a></li><li class="nav-group">GameDev</li><li><a href="../runtimes/unity.html">Unity</a></li><li><a href="../runtimes/godot.html">Godot</a></li><li><a href="../runtimes/roblox.html">Roblox</a></li><li><a href="../runtimes/quantgames.html">QuantGames</a></li><li class="nav-group">IoT and embedded</li><li><a href="../runtimes/arduino.html">Arduino</a></li><li><a href="../runtimes/esp32.html">ESP32</a></li><li><a href="../runtimes/stm32.html">STM32</a></li><li><a href="../runtimes/flipper.html">Flipper Zero</a></li><li class="nav-group">Space</li><li><a href="../runtimes/fprime.html">F Prime</a></li><li class="nav-group">AI</li><li><a href="../runtimes/mcp.html">AI agents (MCP)</a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html">Backends</a></li><li><a href="../runtimes/transpiler.html">The device compiler</a></li><li><a href="../runtimes/qir.html">QIR export</a></li></ul></div><div class="nav-section"><div class="nav-title">Benchmarks</div><ul><li><a href="../benchmarks/simulator.html">Simulator</a></li><li><a href="../benchmarks/compiler.html">Device compiler</a></li><li><a href="../benchmarks/hardware.html">Results on quantum hardware</a></li><li><a href="../reference/benchmarks.html">More measurements</a></li></ul></div><div class="nav-section"><div class="nav-title">For hardware vendors</div><ul><li><a href="../runtimes/writing-a-runtime.html">Writing a QISA runtime</a></li></ul></div><div class="nav-section"><div class="nav-title">Reference</div><ul><li><a href="../reference/isa.html">QISA 1.8.1 reference</a></li><li><a href="../reference/c-api.html">C API</a></li><li><a href="../reference/cli.html">Command-line tools</a></li><li><a href="../reference/configuration.html">Configuration</a></li><li><a href="../reference/examples.html">Examples</a></li><li><a href="../reference/testing.html">Testing</a></li><li><a href="../reference/status.html">Status and limits</a></li><li><a href="../reference/releases.html">Releases</a></li><li><a href="../reference/prior-work.html">Prior work</a></li><li><a href="../reference/glossary.html">Glossary</a></li><li><a href="../reference/license.html">License</a></li><li><a href="../reference/privacy.html">Privacy</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="qisa-20-the-draft">QISA 2.0, the draft</h1>
+<p>QISA 2.0 is the next instruction set of QNative, derived from <a href="https://mrolang.org" target="_blank" rel="noopener">MR(O)</a>. MR(O) is the idea,
+a language of quantum programs with two letters and one seal; QISA 2.0 is its machine form. This page describes
+the draft. The released instruction set is QISA 1.8, which <a href="overview.html">the overview</a> and the pages after it
+describe; QISA 2.0 arrives in a release of its own.</p>
+<p>The draft is published in the open repository, under the Apache License 2.0:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/quantag/qnative/blob/main/docs/qisa2_draft.md" target="_blank" rel="noopener">The specification</a></td>
+<td>The letters, the text and its entries, the vocabulary with its expansions, the oracle, the packets, the kinds of result</td>
+</tr>
+<tr>
+<td><a href="https://github.com/quantag/qnative/blob/main/include/qisa2.h" target="_blank" rel="noopener"><code>include/qisa2.h</code></a></td>
+<td>The constants and layouts, normative and self-contained (C99)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/quantag/qnative/blob/main/include/qisa2_packet.h" target="_blank" rel="noopener"><code>include/qisa2_packet.h</code></a></td>
+<td>The packets of a C program: one function for each instruction</td>
+</tr>
+<tr>
+<td><a href="https://github.com/quantag/qnative/tree/main/runtime/qisa2" target="_blank" rel="noopener"><code>runtime/qisa2</code></a></td>
+<td>The reference runtime in Python: a text executed letter by letter</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="two-letters-and-one-seal">Two letters and one seal</h2>
+<p>Every quantum program is a sequence of two letters:</p>
+<ul>
+<li><strong>R(P, t)</strong> = exp(-i t P), a turn by the angle t about the Pauli string P;</li>
+<li><strong>M(P)</strong>, the measurement of the Pauli string P, whose answer is one classical bit.</li>
+</ul>
+<p>The seal <strong>O</strong> is a classical function of the program, <code>int f(int)</code>, taken into the quantum text: the runtime
+lifts it from the program's machine code, or takes it by its table.</p>
+<h2 id="one-table">One table</h2>
+<p>A program hands the runtime one structure, the text: its words, its oracles and its rows of parameters. Every word
+is a table of entries of 32 bytes, and an entry is one of five kinds.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R</code></td>
+<td>the letter R(P, t); with a parameter, the angle is t · theta</td>
+</tr>
+<tr>
+<td><code>M</code></td>
+<td>the letter M(P); its answer goes to a classical bit</td>
+</tr>
+<tr>
+<td><code>O</code></td>
+<td>an oracle of the text, in phase form, bit form or angle form</td>
+</tr>
+<tr>
+<td><code>W</code></td>
+<td>a word: one of the vocabulary, or a word of the text, with a power, inverted, under a control</td>
+</tr>
+<tr>
+<td><code>IF</code></td>
+<td>a condition on classical bits: equal to a value, a parity, or a rule the CPU evaluates</td>
+</tr>
+</tbody>
+</table></div>
+<p>The vocabulary gives the familiar words their numbers and their exact meaning in letters: X, Y, Z, H, S, T, SX, P,
+SWAP, MCX, MCZ, SPREAD, ZERO_MARK, REFLECT, QFT, IQFT, EVOLVE, QPE, LCU, READ and RESET. A Hamiltonian is a word:
+the entry R(P, c) stands for the term c·P, and the same word serves EVOLVE, LCU and the mean.</p>
+<h2 id="the-instructions">The instructions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Instructions</th>
+<th><code>qisa2_packet.h</code></th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery</td>
+<td><code>QAVAIL</code>, <code>QCAPS</code></td>
+<td><code>qisa_avail</code></td>
+<td>the version and the feature bits of the runtime</td>
+</tr>
+<tr>
+<td>Texts</td>
+<td><code>QRUN</code></td>
+<td><code>qisa_run</code></td>
+<td>the classical bits of each run of a text</td>
+</tr>
+<tr>
+<td>Means</td>
+<td><code>QMEAN</code></td>
+<td><code>qisa_mean</code>, <code>qisa_mean_grad</code></td>
+<td>the mean of an observable, its standard error, and its gradient in the parameters</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td><code>QCOST</code></td>
+<td><code>qisa_cost_of</code></td>
+<td>the text as the backend would run it now: gates, two-qubit gates, qubits</td>
+</tr>
+<tr>
+<td>Async</td>
+<td><code>QSUBMIT</code>, <code>QPOLL</code>, <code>QWAIT</code></td>
+<td><code>qisa_submit</code>, <code>qisa_poll</code>, <code>qisa_wait</code></td>
+<td>a request that runs while the program goes on</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td><code>QSEARCH</code>, <code>QMIN</code>, <code>QCOUNT</code>, <code>QAMPEST</code>, <code>QPERIOD</code>, <code>QSIMON</code>, <code>QBV</code>, <code>QCOLLISION</code></td>
+<td><code>qisa_search</code></td>
+<td>the fifth level of MR(O): a dialogue of the CPU and the QPU, closed by a check on the CPU</td>
+</tr>
+<tr>
+<td>Dynamics</td>
+<td><code>QEVOLVE</code></td>
+<td></td>
+<td>time evolution with its error bound</td>
+</tr>
+</tbody>
+</table></div>
+<p>The packet is the packet of QISA 1.x with format 3, so one binary runs on a plain CPU, under a 1.x runtime and
+under a 2.0 runtime, and <code>QAVAIL</code> tells the program which path it is on.</p>
+<h2 id="a-first-program">A first program</h2>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &quot;qisa2_packet.h&quot;
+
+#define STD(word, x, p) {QISA_W, QISA_STD, word, 0, p, 0, x, 0}
+
+int main(void)
+{
+    unsigned features;
+    if (!qisa_avail(&amp;features)) { puts(&quot;a plain CPU: the program takes its own path&quot;); return 0; }
+
+    /* a GHZ state on three qubits: H on qubit 0, X on qubits 1 and 2 where qubit 0 is 1, read all */
+    qisa_entry m[] = {STD(QISA_H, 1, 0), {QISA_W, QISA_STD | QISA_CTRL, QISA_X, 0, 0, 0, 6, 0}, STD(QISA_READ, 7, 0)};
+    qisa_word w[] = {{3, 0, m}};
+    qisa_text t = {3, 3, 1, 0, 0, 0, 1, 0, w, NULL, NULL, NULL};
+    uint64_t out[100];
+    if (qisa_run(&amp;t, 0, 100, out) == 1)
+        for (int s = 0; s &lt; 100; s++) printf(&quot;%llu &quot;, (unsigned long long)out[s]);      /* 0 and 7 */
+    return 0;
+}
+</code></pre>
+<h2 id="the-same-text-in-python">The same text in Python</h2>
+<pre><code class="language-python">import qisa2 as q
+from qisa2 import Entry, Text, W, STD, CTRL
+
+ghz = Text(3, 3, [[
+    Entry(W, STD, q.H, x=1),
+    Entry(W, STD | CTRL, q.X, c=0, x=6),
+    Entry(W, STD, q.READ, x=7, p=0),
+]])
+print(q.QRUN(ghz, shots=10, seed=1)[0])
+</code></pre>
+<p>The reference runtime needs numpy alone. It expands every word, control, power and oracle into the two letters
+and applies each letter to a state vector, so it is the meaning of a text.</p></article>
+    <nav class="pager"><a class="prev" href="../qarm/overview.html"><span class="lbl">Previous</span>QISA overview</a><a class="next" href="../qarm/intrinsics.html"><span class="lbl">Next</span>QISA intrinsics for C</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacy</a> ·
+      <button type="button" data-consent-open>Cookie settings</button></footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#two-letters-and-one-seal">Two letters and one seal</a></li><li><a href="#one-table">One table</a></li><li><a href="#the-instructions">The instructions</a></li><li><a href="#a-first-program">A first program</a></li><li><a href="#the-same-text-in-python">The same text in Python</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
