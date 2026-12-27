@@ -121,4 +121,5 @@ html[dir=rtl] .toc li.h3 a{padding-right:22px}html[dir=rtl] .toc a.on{border-rig
 html[dir=rtl] .pager .next{text-align:left}html[dir=rtl] .langmenu__list{right:auto;left:0}
 html[dir=rtl] pre,html[dir=rtl] code,html[dir=rtl] .pg,html[dir=rtl] svg{direction:ltr;unicode-bidi:isolate}
 html[dir=rtl] pre{text-align:left}
+html[dir=rtl] bdi{white-space:nowrap}
 html[dir=rtl] .sidebar a,html[dir=rtl] .toc a,html[dir=rtl] .pager a{unicode-bidi:plaintext;text-align:right}

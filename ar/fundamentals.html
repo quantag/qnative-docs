@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسس: من الفيزياء الكمومية إلى لغة للخوارزميات الكمومية · QNative docs</title>
+<meta name="description" content="تشرح هذه الصفحة الفكرة الكامنة وراء QNative في ثلاث خطوات. أولًا: ما النظام الكمومي، وأيّ خصائصه يستطيع الحاسوب أن يستفيد منها. ثانيًا: لماذا توجد الخوارزميات…">
+<link rel="canonical" href="https://docs.qnative.site/ar/fundamentals.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="الأسس: من الفيزياء الكمومية إلى لغة للخوارزميات الكمومية · QNative docs">
+<meta property="og:description" content="تشرح هذه الصفحة الفكرة الكامنة وراء QNative في ثلاث خطوات. أولًا: ما النظام الكمومي، وأيّ خصائصه يستطيع الحاسوب أن يستفيد منها. ثانيًا: لماذا توجد الخوارزميات…">
+<meta property="og:url" content="https://docs.qnative.site/ar/fundamentals.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://docs.qnative.site/fundamentals.html">
+<link rel="alternate" hreflang="uk" href="https://docs.qnative.site/uk/fundamentals.html">
+<link rel="alternate" hreflang="de" href="https://docs.qnative.site/de/fundamentals.html">
+<link rel="alternate" hreflang="fr" href="https://docs.qnative.site/fr/fundamentals.html">
+<link rel="alternate" hreflang="es" href="https://docs.qnative.site/es/fundamentals.html">
+<link rel="alternate" hreflang="ar" href="https://docs.qnative.site/ar/fundamentals.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.qnative.site/fundamentals.html">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="القائمة" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="ابحث في التوثيق" aria-label="ابحث في التوثيق" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">تنزيل</a>
+  <details class="langmenu"><summary title="اللغة: العربية" aria-label="اللغة: العربية"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#007A3D"/><text x="1.5" y="1.55" font-size="1.5" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic, Tahoma, sans-serif">ع</text></svg><span class="langmenu__arrow" aria-hidden="true">▾</span></summary><div class="langmenu__list"><a href="../fundamentals.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 19 13" width="22" height="15" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><rect y="0" width="19" height="1" fill="#B22234"/><rect y="2" width="19" height="1" fill="#B22234"/><rect y="4" width="19" height="1" fill="#B22234"/><rect y="6" width="19" height="1" fill="#B22234"/><rect y="8" width="19" height="1" fill="#B22234"/><rect y="10" width="19" height="1" fill="#B22234"/><rect y="12" width="19" height="1" fill="#B22234"/><rect width="8" height="7" fill="#3C3B6E"/><circle cx="1.3" cy="1.4" r=".45" fill="#fff"/><circle cx="3.1" cy="1.4" r=".45" fill="#fff"/><circle cx="4.9" cy="1.4" r=".45" fill="#fff"/><circle cx="6.7" cy="1.4" r=".45" fill="#fff"/><circle cx="1.3" cy="3.5" r=".45" fill="#fff"/><circle cx="3.1" cy="3.5" r=".45" fill="#fff"/><circle cx="4.9" cy="3.5" r=".45" fill="#fff"/><circle cx="6.7" cy="3.5" r=".45" fill="#fff"/><circle cx="1.3" cy="5.6" r=".45" fill="#fff"/><circle cx="3.1" cy="5.6" r=".45" fill="#fff"/><circle cx="4.9" cy="5.6" r=".45" fill="#fff"/><circle cx="6.7" cy="5.6" r=".45" fill="#fff"/></svg><span>English</span></a><a href="../uk/fundamentals.html" hreflang="uk" lang="uk"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="1" fill="#0057B7"/><rect y="1" width="3" height="1" fill="#FFD700"/></svg><span>Українська</span></a><a href="../de/fundamentals.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 5 3" width="22" height="15" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="../fr/fundamentals.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg><span>Français</span></a><a href="../es/fundamentals.html" hreflang="es" lang="es"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span>Español</span></a><a class="on" aria-current="true" href="fundamentals.html" hreflang="ar" lang="ar"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#007A3D"/><text x="1.5" y="1.55" font-size="1.5" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic, Tahoma, sans-serif">ع</text></svg><span>العربية</span></a></div></details>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">البداية</div><ul><li><a href="index.html">الرئيسية</a></li><li><a href="fundamentals.html" class="active" aria-current="page">الأسس</a></li><li><a href="faq.html">الأسئلة الشائعة</a></li><li><a href="getting-started.html">الخطوات الأولى</a></li><li><a href="concepts.html">المفاهيم</a></li><li><a href="../chemistry.html" hreflang="en" title="بالإنجليزية">Chemistry <span class="en">EN</span></a></li><li><a href="playground.html">ساحة التجربة</a></li></ul></div><div class="nav-section"><div class="nav-title">مواقع مخصصة</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/ar/" target="_blank" rel="noopener">مقرر: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">المعالج الكمومي</div><ul><li><a href="../quantum-cpu/running-binaries.html" hreflang="en" title="بالإنجليزية">Running binaries on the quantum CPU <span class="en">EN</span></a></li><li><a href="../quantum-cpu/machine.html" hreflang="en" title="بالإنجليزية">The machine <span class="en">EN</span></a></li><li><a href="../quantum-cpu/grover-shor.html" hreflang="en" title="بالإنجليزية">Grover and Shor with compiled C <span class="en">EN</span></a></li><li><a href="../quantum-cpu/qcpucc.html" hreflang="en" title="بالإنجليزية">__qcpu__ functions and qcpucc <span class="en">EN</span></a></li><li><a href="../quantum-cpu/export-and-search.html" hreflang="en" title="بالإنجليزية">Oracles for quantum programs <span class="en">EN</span></a></li><li><a href="../quantum-cpu/qcpu-run.html" hreflang="en" title="بالإنجليزية">On a real quantum computer <span class="en">EN</span></a></li><li><a href="../quantum-cpu/dll.html" hreflang="en" title="بالإنجليزية">QPU libraries <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html" hreflang="en" title="بالإنجليزية">QISA overview <span class="en">EN</span></a></li><li><a href="../qarm/qisa2-draft.html" hreflang="en" title="بالإنجليزية">QISA 2.0, the draft <span class="en">EN</span></a></li><li><a href="../qarm/intrinsics.html" hreflang="en" title="بالإنجليزية">QISA intrinsics for C <span class="en">EN</span></a></li><li><a href="../qarm/oracles.html" hreflang="en" title="بالإنجليزية">Oracle instructions <span class="en">EN</span></a></li><li><a href="../qarm/circuits.html" hreflang="en" title="بالإنجليزية">Circuits, random bytes and capabilities <span class="en">EN</span></a></li><li><a href="../qarm/dynamic-circuits.html" hreflang="en" title="بالإنجليزية">Dynamic circuits <span class="en">EN</span></a></li><li><a href="../qarm/vqe.html" hreflang="en" title="بالإنجليزية">VQE, QAOA and molecules <span class="en">EN</span></a></li><li><a href="../qarm/evolution.html" hreflang="en" title="بالإنجليزية">Time evolution <span class="en">EN</span></a></li><li><a href="../qarm/async.html" hreflang="en" title="بالإنجليزية">Asynchronous execution <span class="en">EN</span></a></li><li><a href="../qarm/auto.html" hreflang="en" title="بالإنجليزية">QArmAuto <span class="en">EN</span></a></li><li><a href="../qarm/patch.html" hreflang="en" title="بالإنجليزية">Patching built binaries <span class="en">EN</span></a></li><li><a href="../qarm/x86-64.html" hreflang="en" title="بالإنجليزية">QISA on x86-64 <span class="en">EN</span></a></li><li><a href="../qarm/riscv.html" hreflang="en" title="بالإنجليزية">QISA on RISC-V <span class="en">EN</span></a></li><li><a href="../qarm/v1.html" hreflang="en" title="بالإنجليزية">QISA v1 <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">الدوال</div><ul><li><a href="../functions/overview.html" hreflang="en" title="بالإنجليزية">QNative functions <span class="en">EN</span></a></li><li><a href="../functions/language.html" hreflang="en" title="بالإنجليزية">Circuits and Hamiltonians <span class="en">EN</span></a></li><li><a href="../functions/qsearch.html" hreflang="en" title="بالإنجليزية">QSEARCH <span class="en">EN</span></a></li><li><a href="../functions/qmin.html" hreflang="en" title="بالإنجليزية">QMIN <span class="en">EN</span></a></li><li><a href="../functions/qcount.html" hreflang="en" title="بالإنجليزية">QCOUNT <span class="en">EN</span></a></li><li><a href="../functions/qperiod.html" hreflang="en" title="بالإنجليزية">QPERIOD <span class="en">EN</span></a></li><li><a href="../functions/qampest.html" hreflang="en" title="بالإنجليزية">QAMPEST <span class="en">EN</span></a></li><li><a href="../functions/qcollision.html" hreflang="en" title="بالإنجليزية">QCOLLISION <span class="en">EN</span></a></li><li><a href="../functions/qsimon.html" hreflang="en" title="بالإنجليزية">QSIMON <span class="en">EN</span></a></li><li><a href="../functions/qbv.html" hreflang="en" title="بالإنجليزية">QBV: Bernstein-Vazirani <span class="en">EN</span></a></li><li><a href="../functions/qrand.html" hreflang="en" title="بالإنجليزية">QRAND <span class="en">EN</span></a></li><li><a href="../functions/qcounts.html" hreflang="en" title="بالإنجليزية">QCOUNTS <span class="en">EN</span></a></li><li><a href="../functions/qenergy.html" hreflang="en" title="بالإنجليزية">QENERGY <span class="en">EN</span></a></li><li><a href="../functions/qvqe.html" hreflang="en" title="بالإنجليزية">QVQE <span class="en">EN</span></a></li><li><a href="../functions/qevolve.html" hreflang="en" title="بالإنجليزية">QEVOLVE <span class="en">EN</span></a></li><li><a href="../functions/qaoa.html" hreflang="en" title="بالإنجليزية">QAOA <span class="en">EN</span></a></li><li><a href="../functions/qmolecule.html" hreflang="en" title="بالإنجليزية">QMOLECULE <span class="en">EN</span></a></li><li><a href="../functions/quccsd.html" hreflang="en" title="بالإنجليزية">QUCCSD <span class="en">EN</span></a></li><li><a href="../functions/qec.html" hreflang="en" title="بالإنجليزية">QEC: a logical qubit and its errors <span class="en">EN</span></a></li><li><a href="../functions/qanneal.html" hreflang="en" title="بالإنجليزية">QANNEAL <span class="en">EN</span></a></li><li><a href="../functions/qresult.html" hreflang="en" title="بالإنجليزية">QRESULT <span class="en">EN</span></a></li><li><a href="../functions/qlattice.html" hreflang="en" title="بالإنجليزية">QLATTICE <span class="en">EN</span></a></li><li><a href="../functions/qnative.html" hreflang="en" title="بالإنجليزية">QNATIVE <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">بيئات التشغيل</div><ul><li class="nav-group">الأساسية</li><li><a href="../runtimes/overview.html" hreflang="en" title="بالإنجليزية">Runtimes <span class="en">EN</span></a></li><li><a href="../runtimes/qarm-run.html" hreflang="en" title="بالإنجليزية">qarm-run and qarm-cc <span class="en">EN</span></a></li><li><a href="../runtimes/apt.html" hreflang="en" title="بالإنجليزية">Debian and Ubuntu (apt) <span class="en">EN</span></a></li><li><a href="../runtimes/qarm-exec.html" hreflang="en" title="بالإنجليزية">qarm_exec.py <span class="en">EN</span></a></li><li><a href="../runtimes/qemu.html" hreflang="en" title="بالإنجليزية">The QEMU plugin <span class="en">EN</span></a></li><li><a href="../runtimes/libqarm.html" hreflang="en" title="بالإنجليزية">libqarm <span class="en">EN</span></a></li><li><a href="../qarm/debugger.html" hreflang="en" title="بالإنجليزية">Debugging with gdb and lldb <span class="en">EN</span></a></li><li><a href="../runtimes/macos.html" hreflang="en" title="بالإنجليزية">macOS <span class="en">EN</span></a></li><li><a href="../runtimes/freebsd.html" hreflang="en" title="بالإنجليزية">FreeBSD <span class="en">EN</span></a></li><li><a href="../runtimes/hpc.html" hreflang="en" title="بالإنجليزية">HPC clusters <span class="en">EN</span></a></li><li class="nav-group">المكتب والبيانات</li><li><a href="../runtimes/excel.html" hreflang="en" title="بالإنجليزية">Excel add-in <span class="en">EN</span></a></li><li><a href="../runtimes/postgres.html" hreflang="en" title="بالإنجليزية">PostgreSQL extension <span class="en">EN</span></a></li><li><a href="../runtimes/duckdb.html" hreflang="en" title="بالإنجليزية">DuckDB extension <span class="en">EN</span></a></li><li class="nav-group">لغات البرمجة</li><li><a href="../runtimes/basiq.html" hreflang="en" title="بالإنجليزية">BASIQ <span class="en">EN</span></a></li><li><a href="../runtimes/python.html" hreflang="en" title="بالإنجليزية">Python <span class="en">EN</span></a></li><li><a href="../runtimes/dotnet.html" hreflang="en" title="بالإنجليزية">C# and .NET <span class="en">EN</span></a></li><li><a href="../runtimes/java.html" hreflang="en" title="بالإنجليزية">Java <span class="en">EN</span></a></li><li><a href="../runtimes/rust.html" hreflang="en" title="بالإنجليزية">Rust <span class="en">EN</span></a></li><li><a href="../runtimes/go.html" hreflang="en" title="بالإنجليزية">Go <span class="en">EN</span></a></li><li class="nav-group">أدوات علمية</li><li><a href="../runtimes/scientific.html" hreflang="en" title="بالإنجليزية">Scientific tools <span class="en">EN</span></a></li><li><a href="../runtimes/matlab.html" hreflang="en" title="بالإنجليزية">MATLAB <span class="en">EN</span></a></li><li><a href="../runtimes/openfoam.html" hreflang="en" title="بالإنجليزية">OpenFOAM <span class="en">EN</span></a></li><li><a href="../runtimes/su2.html" hreflang="en" title="بالإنجليزية">SU2 <span class="en">EN</span></a></li><li><a href="../runtimes/code-saturne.html" hreflang="en" title="بالإنجليزية">Code_Saturne <span class="en">EN</span></a></li><li><a href="../runtimes/elmer.html" hreflang="en" title="بالإنجليزية">Elmer <span class="en">EN</span></a></li><li><a href="../runtimes/openlb.html" hreflang="en" title="بالإنجليزية">OpenLB <span class="en">EN</span></a></li><li><a href="../runtimes/nek5000.html" hreflang="en" title="بالإنجليزية">Nek5000 <span class="en">EN</span></a></li><li class="nav-group">الويب والجوال</li><li><a href="../runtimes/webassembly.html" hreflang="en" title="بالإنجليزية">WebAssembly <span class="en">EN</span></a></li><li><a href="../runtimes/android.html" hreflang="en" title="بالإنجليزية">Android <span class="en">EN</span></a></li><li><a href="../runtimes/ios.html" hreflang="en" title="بالإنجليزية">iOS <span class="en">EN</span></a></li><li class="nav-group">الألعاب</li><li><a href="../runtimes/unity.html" hreflang="en" title="بالإنجليزية">Unity <span class="en">EN</span></a></li><li><a href="../runtimes/godot.html" hreflang="en" title="بالإنجليزية">Godot <span class="en">EN</span></a></li><li><a href="../runtimes/roblox.html" hreflang="en" title="بالإنجليزية">Roblox <span class="en">EN</span></a></li><li><a href="../runtimes/quantgames.html" hreflang="en" title="بالإنجليزية">QuantGames <span class="en">EN</span></a></li><li class="nav-group">إنترنت الأشياء والأنظمة المدمجة</li><li><a href="../runtimes/arduino.html" hreflang="en" title="بالإنجليزية">Arduino <span class="en">EN</span></a></li><li><a href="../runtimes/esp32.html" hreflang="en" title="بالإنجليزية">ESP32 <span class="en">EN</span></a></li><li><a href="../runtimes/stm32.html" hreflang="en" title="بالإنجليزية">STM32 <span class="en">EN</span></a></li><li><a href="../runtimes/flipper.html" hreflang="en" title="بالإنجليزية">Flipper Zero <span class="en">EN</span></a></li><li class="nav-group">الفضاء</li><li><a href="../runtimes/fprime.html" hreflang="en" title="بالإنجليزية">F Prime <span class="en">EN</span></a></li><li class="nav-group">الذكاء الاصطناعي</li><li><a href="../runtimes/mcp.html" hreflang="en" title="بالإنجليزية">AI agents (MCP) <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">الواجهات الخلفية</div><ul><li><a href="../runtimes/backends.html" hreflang="en" title="بالإنجليزية">Backends <span class="en">EN</span></a></li><li><a href="../runtimes/transpiler.html" hreflang="en" title="بالإنجليزية">The device compiler <span class="en">EN</span></a></li><li><a href="../runtimes/qir.html" hreflang="en" title="بالإنجليزية">QIR export <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">قياسات الأداء</div><ul><li><a href="../benchmarks/simulator.html" hreflang="en" title="بالإنجليزية">Simulator <span class="en">EN</span></a></li><li><a href="../benchmarks/compiler.html" hreflang="en" title="بالإنجليزية">Device compiler <span class="en">EN</span></a></li><li><a href="../benchmarks/hardware.html" hreflang="en" title="بالإنجليزية">Results on quantum hardware <span class="en">EN</span></a></li><li><a href="../reference/benchmarks.html" hreflang="en" title="بالإنجليزية">More measurements <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">لمصنّعي العتاد</div><ul><li><a href="../runtimes/writing-a-runtime.html" hreflang="en" title="بالإنجليزية">Writing a QISA runtime <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">المرجع</div><ul><li><a href="../reference/isa.html" hreflang="en" title="بالإنجليزية">QISA 1.8.1 reference <span class="en">EN</span></a></li><li><a href="../reference/c-api.html" hreflang="en" title="بالإنجليزية">C API <span class="en">EN</span></a></li><li><a href="../reference/cli.html" hreflang="en" title="بالإنجليزية">Command-line tools <span class="en">EN</span></a></li><li><a href="../reference/configuration.html" hreflang="en" title="بالإنجليزية">Configuration <span class="en">EN</span></a></li><li><a href="../reference/examples.html" hreflang="en" title="بالإنجليزية">Examples <span class="en">EN</span></a></li><li><a href="../reference/testing.html" hreflang="en" title="بالإنجليزية">Testing <span class="en">EN</span></a></li><li><a href="../reference/status.html" hreflang="en" title="بالإنجليزية">Status and limits <span class="en">EN</span></a></li><li><a href="../reference/releases.html" hreflang="en" title="بالإنجليزية">Releases <span class="en">EN</span></a></li><li><a href="../reference/prior-work.html" hreflang="en" title="بالإنجليزية">Prior work <span class="en">EN</span></a></li><li><a href="../reference/glossary.html" hreflang="en" title="بالإنجليزية">Glossary <span class="en">EN</span></a></li><li><a href="../reference/license.html" hreflang="en" title="بالإنجليزية">License <span class="en">EN</span></a></li><li><a href="reference/privacy.html">الخصوصية</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="الأسس-من-الفيزياء-الكمومية-إلى-لغة-للخوارزميات-الكمومية">الأسس: من الفيزياء الكمومية إلى لغة للخوارزميات الكمومية</h1>
+<p>تشرح هذه الصفحة الفكرة الكامنة وراء QNative في ثلاث خطوات. أولًا: ما النظام الكمومي، وأيّ خصائصه يستطيع الحاسوب
+أن يستفيد منها. ثانيًا: لماذا توجد الخوارزميات الكمومية أصلًا، وكيف تُصنَّف، فكل خوارزمية طريقة لاستخدام تلك الخصائص.
+ثالثًا: جواب QNative، وهو مجموعة صغيرة من الأوامر تُسمّى QISA، يمثّل فيها كل أمر إحدى تلك الخصائص أو خوارزمية
+كاملة، فتُكتب الخوارزميات الكمومية بالمفردات التي تتكوّن منها.</p>
+<p>في جملة واحدة: <strong>QISA مجموعة تعليمات كمومية موجّهة نحو الخوارزميات، تقدّم بدائيات حسابية كمومية قابلة لإعادة الاستخدام، وتحافظ على دلالتها المحدَّدة في المواصفة عبر بيئات تنفيذ غير متجانسة.</strong></p>
+<p>البرامج في هذه الصفحة مكتوبة بلغة <a href="../runtimes/basiq.html">BASIQ</a>، وهي BASIC الكمومية من QNative، وبلغة C. والنتائج
+المعروضة تحتها هي ما تطبعه فعلًا.</p>
+<h2 id="1-what-a-quantum-system-is">1. ما النظام الكمومي</h2>
+<h3 id="the-state-a-vector-of-amplitudes">الحالة: متّجه من السعات</h3>
+<p>البت الكلاسيكي إمّا 0 أو 1. أمّا <strong>الكيوبت</strong> فيوصف بعددين مركّبين هما <strong>سعتاه</strong>:</p>
+<p dir="ltr">|ψ⟩ = α|0⟩ + β|1⟩,  |α|² + |β|² = 1</p>
+
+<p>ويوصف سجلّ من n كيوبت بـ 2ⁿ سعة، سعة لكل سلسلة من n بت:</p>
+<p dir="ltr">|ψ⟩ = Σₓ αₓ |x⟩,  x = 0 … 2ⁿ − 1,  Σₓ |αₓ|² = 1</p>
+
+<p>لعشرة كيوبتات 1024 سعة، ولخمسين كيوبتًا نحو 10¹⁵. ولهذا تكلّف محاكاة حاسوب كمومي على حاسوب كلاسيكي وقتًا وذاكرة
+ينموان أُسّيًّا مع عدد الكيوبتات، ولهذا يُتوقَّع من الحاسوب الكمومي أن يفعل ما لا تستطيعه الحواسيب الكلاسيكية.</p>
+<p>لا تتغيّر الحالة إلا بعمليات <strong>أحادية</strong> (unitary) تُسمّى <strong>البوابات</strong>: دورانات لهذا المتّجه تحافظ على طوله. ويسمّي
+باقي هذا القسم خصائص هذا الوصف التي تستخدمها الخوارزميات.</p>
+<h3 id="superposition">التراكب</h3>
+<p>الحالة التي لها أكثر من سعة واحدة غير صفرية هي <strong>تراكب</strong>. تحوّل بوابة هادامار H الحالة <bdi dir="ltr">|0⟩</bdi>
+إلى <bdi dir="ltr">(|0⟩ + |1⟩)/√2</bdi>؛ وإذا طُبّقت على كل واحد من n كيوبت أعطت الأعداد الـ 2ⁿ كلها بسعات متساوية.
+وعندئذ تعمل البوابة على السعات الـ 2ⁿ كلها دفعة واحدة، وهذا مصدر التوازي الكمومي.</p>
+<p>التراكب وحده ليس تسريعًا. فالقياس يعيد عددًا <strong>واحدًا</strong> من الأعداد الـ 2ⁿ، لا جميعها (انظر <em>القياس</em> أدناه). الحاسوب
+الكمومي لا «يجرّب كل الإجابات ثم يختار الصحيحة».</p>
+<h3 id="phase">الطور</h3>
+<p>السعة عدد مركّب، <bdi dir="ltr">α = r·e<sup>iφ</sup></bdi>: مقدار r و<strong>طور</strong> φ. والقياس في الأساس الحسابي لا يرى إلا
+المقادير، <bdi dir="ltr">|α|² = r²</bdi>. فالطور إذن غير مرئي لمثل هذا القياس، ومع ذلك يحدّد ما يحدث بعده، بسبب
+التداخل.</p>
+<p>ينبغي التمييز بين نوعين من الطور. <strong>الطور الشامل</strong>، أي العامل نفسه على كل السعات، لا يغيّر شيئًا قابلًا للرصد. أمّا
+<strong>الطور النسبي</strong> بين السعات فهو فيزيائي: <bdi dir="ltr">(|0⟩ + |1⟩)/√2</bdi> و<bdi dir="ltr">(|0⟩ − |1⟩)/√2</bdi>
+يعطيان الاحتمالات نفسها، ½ و½، لكنهما حالتان مختلفتان، وبوابة H واحدة تحوّلهما إلى <bdi dir="ltr">|0⟩</bdi>
+و<bdi dir="ltr">|1⟩</bdi>.</p>
+<h3 id="interference">التداخل</h3>
+<p>تجمع البوابات السعات جمعًا خطيًا، فالسعات <strong>تتجمّع</strong>: السعات ذات الطور الواحد يقوّي بعضها بعضًا (تداخل بنّاء)،
+والسعات ذات الأطوار المتعاكسة يلغي بعضها بعضًا (تداخل هدّام). والتداخل هو الطريقة التي يصير بها الطور النسبي،
+غير المرئي في ذاته، احتمالًا يمكن قياسه.</p>
+<p>البرنامج أدناه يصنع تراكبًا، ويغيّر الطور وحده، ثم يُحدث تداخلًا. لولا الطور (السطر 40) لطبع 0 في كل مرة؛ ومعه يطبع
+1 في كل مرة.</p>
+<pre><code class="language-basic">10 REM The same probabilities, a different phase
+20 QUBITS 1
+30 H 0          ' superposition: P(0) = P(1) = 1/2
+40 Z 0          ' phase -1 on the |1&gt; part: P(0), P(1) unchanged
+50 H 0          ' interference turns the phase into an answer
+60 MEASURE 0 INTO C
+70 PRINT C
+80 RUN 100 TIMES
+</code></pre>
+<pre><code>100 runs on the simulator:
+  100 x  1
+</code></pre>
+<h3 id="entanglement">التشابك</h3>
+<p>تكون حالة كيوبتين <strong>متشابكة</strong> إذا تعذّر كتابتها على أنها حالة الكيوبت الأول مضروبة في حالة الكيوبت الثاني. وحالة
+بِل <bdi dir="ltr">(|00⟩ + |11⟩)/√2</bdi> هي المثال المعتاد: كل كيوبت وحده يعطي 0 أو 1 عشوائيًا، لكن النتيجتين
+تتطابقان دائمًا. ولا يمكن إعادة إنتاج ارتباطات الحالات المتشابكة بعشوائية كلاسيكية محلية (مبرهنة بِل). والتشابك هو
+ما يتيح لبوابة على جزء من السجلّ أن تعتمد على جزء آخر، فكل بوابة متحكَّم بها (CNOT، CZ، طور متحكَّم به) يمكن أن
+تولّده. وفي الحسابات على الحالات النقية، يلزم تشابك ينمو مع حجم المسألة لتحقيق تسريع أُسّي (جوجا ولِندن): فمن
+دونه يستطيع حاسوب كلاسيكي أن يحاكي الحساب بكفاءة.</p>
+<pre><code class="language-basic">10 REM An entangled pair: Alice and Bob always read the same
+20 QUBITS 2
+30 H 0
+40 CNOT 0, 1
+50 MEASURE 0 INTO A
+60 MEASURE 1 INTO B
+70 PRINT &quot;Alice: &quot;; A; &quot;  Bob: &quot;; B
+80 IF A = B THEN PRINT &quot;Twins!&quot;
+90 RUN 1000 TIMES
+</code></pre>
+<pre><code>1000 runs on the simulator:
+   518 x  Alice: 1  Bob: 1 / Twins!
+   482 x  Alice: 0  Bob: 0 / Twins!
+</code></pre>
+<h3 id="measurement">القياس</h3>
+<p>قياس n كيوبت يعيد سلسلة واحدة x من n بت باحتمال <bdi dir="ltr">|αₓ|²</bdi> (<strong>قاعدة بورن</strong>)، ويترك السجلّ في الحالة
+<bdi dir="ltr">|x⟩</bdi>: لقد زال التراكب. والتشغيلة الواحدة، وتُسمّى <strong>لقطة</strong> (shot)، تعطي n بت كلاسيكية مهما كان عدد
+سعات الحالة. وتُقدَّر الاحتمالات بتكرار التشغيل؛ والتقدير من N لقطة له خطأ إحصائي من رتبة <bdi dir="ltr">1/√N</bdi>.
+ويمكن أيضًا لقياس في منتصف الدارة أن يوجّه ما يليه (<strong>دارة ديناميكية</strong>)، وهذا لازم للنقل الآني وتصحيح الأخطاء.</p>
+<h3 id="reversibility-and-no-cloning">العكوسية وامتناع الاستنساخ</h3>
+<p>البوابات الأحادية عكوسة: لكل بوابة معكوس هو <strong>مرافقها</strong>. ولهذا نتيجتان تحدّدان شكل البرامج الكمومية. لا يمكن
+استخدام دالة كلاسيكية f داخل خوارزمية كمومية إلا على شكل دارة عكوسة، أي <strong>عرّاف</strong> (oracle)، يحوّل
+<bdi dir="ltr">|x⟩|y⟩</bdi> إلى <bdi dir="ltr">|x⟩|y ⊕ f(x)⟩</bdi>، ويجب التراجع عن حساباتها الوسيطة («إلغاء الحساب»)
+كي لا تُفسد التداخل. ولا يمكن نسخ حالة كمومية مجهولة (<strong>مبرهنة امتناع الاستنساخ</strong>)، فلا يستطيع البرنامج الكمومي
+أن يفحص حالته في منتصف الطريق كما يطبع البرنامج الكلاسيكي متغيّرًا.</p>
+<h3 id="summary">الخلاصة</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>ما تعطيه للخوارزمية</th>
+<th>ما تكلّفه أو تقيّده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التراكب</td>
+<td>بوابة واحدة تعمل على 2ⁿ سعة</td>
+<td>القياس يعيد واحدة منها فقط</td>
+</tr>
+<tr>
+<td>الطور</td>
+<td>معلومات مخزّنة حيث لا يرى القياس</td>
+<td>يجب تحويلها إلى احتمالات بالتداخل</td>
+</tr>
+<tr>
+<td>التداخل</td>
+<td>الإجابات الخاطئة تُلغى والصحيحة تتجمّع</td>
+<td>يحتاج إلى بنية في المسألة يمكن استغلالها</td>
+</tr>
+<tr>
+<td>التشابك</td>
+<td>ارتباطات بين أجزاء السجلّ، وعمليات متحكَّم بها</td>
+<td>هشّ: الضجيج يدمّره أولًا</td>
+</tr>
+<tr>
+<td>القياس</td>
+<td>الجواب الكلاسيكي، والتغذية الراجعة داخل اللقطة</td>
+<td>يدمّر التراكب؛ n بت لكل لقطة</td>
+</tr>
+<tr>
+<td>العكوسية</td>
+<td>يمكن التراجع عن كل عملية بدقة</td>
+<td>يجب جعل الدوال الكلاسيكية عكوسة؛ لا نسخ</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-why-quantum-algorithms-exist">2. لماذا توجد الخوارزميات الكمومية</h2>
+<h3 id="one-pattern">نمط واحد</h3>
+<p>تفسّر الخصائص السابقة لماذا تبدو الخوارزميات الكمومية على ما هي عليه. فالحاسوب الذي يستطيع قراءة السعات الـ 2ⁿ كلها
+يحلّ كل مسألة بالقوة الغاشمة؛ أمّا الحاسوب الكمومي فلا يستطيع، لأن القياس يعيد عيّنة واحدة. ولذلك ترتّب الخوارزمية
+الكمومية المفيدة، <strong>قبل</strong> القياس، أن تُلغى سعات الإجابات الخاطئة وتتجمّع سعات الصحيحة. وتتبع كل الخوارزميات تقريبًا
+الخطوات الأربع نفسها:</p>
+<ol>
+<li><strong>تحضير تراكب</strong> من المرشّحين (التراكب).</li>
+<li><strong>كتابة المسألة في أطوار</strong> المرشّحين، عادةً بعرّاف مبنيّ من دالة كلاسيكية (الطور، العكوسية).</li>
+<li><strong>إحداث التداخل</strong>، كي تتحوّل الأطوار إلى سعات كبيرة وصغيرة: تحويل فورييه، أو خطوة انتشار، أو تطوّر زمني
+   (التداخل، التشابك).</li>
+<li><strong>القياس</strong>، والتكرار إن احتاجت الخوارزمية إلى إحصاء (القياس).</li>
+</ol>
+<p>يُظهر بحث غروفر بين 8 أعداد الخطوات الأربع كلها. جولتان من الخطوتين 2 و3 ترفعان احتمال العدد المعلَّم من 1/8 إلى
+<bdi dir="ltr">sin²(5·arcsin(1/√8)) ≈ 0.945</bdi>، وهذا ما يقيسه المحاكي:</p>
+<pre><code class="language-basic">10 QUBITS 3
+20 H 0 TO 2                        ' 1. superposition
+30 BLOCK GROVER
+40   PHASE 0 TO 2 WHERE X = 5      ' 2. phase: mark 5
+50   H 0 TO 2 : PHASE 0 TO 2 WHERE X = 0 : H 0 TO 2   ' 3. interfere
+60 END BLOCK
+70 CALL GROVER 2 TIMES
+80 MEASURE 0 TO 2 INTO N           ' 4. measurement
+90 PRINT &quot;Found: &quot;; N
+100 RUN 1000 TIMES
+</code></pre>
+<pre><code>1000 runs on the simulator:
+   952 x  Found: 5
+     9 x  Found: 6
+     ...
+</code></pre>
+<h3 id="oracles-how-a-classical-problem-enters-a-quantum-computer">العرّافات: كيف تدخل مسألة كلاسيكية إلى حاسوب كمومي</h3>
+<p>تحتاج الخطوة 2 إلى المسألة داخل الحاسوب الكمومي. وفي أغلب الخوارزميات تكون المسألة دالة كلاسيكية f: فحصًا لكون x
+حلًّا، أو كلفةً، أو <bdi dir="ltr">a^x mod N</bdi>. ولا يستطيع الحاسوب الكمومي أن يستدعي f كما يستدعي برنامج دالة،
+لأن بواباته يجب أن تكون عكوسة وأن تعمل على تراكب من كل قيم x دفعة واحدة. والدارة التي تفعل ذلك هي <strong>العرّاف</strong>.
+وهو نوعان:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الفعل</th>
+<th>يستخدمه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>عرّاف بتّي (حسابي)</strong></td>
+<td><bdi dir="ltr">|x⟩|y⟩ → |x⟩|y ⊕ f(x)⟩</bdi>: تُضاف f(x) إلى سجلّ خرج؛ وتبقى x، فالتحويل عكوس</td>
+<td>إيجاد الدور، سايمون، إيجاد القيمة الدنيا، التصادمات، تقدير السعة</td>
+</tr>
+<tr>
+<td><strong>عرّاف طوري</strong></td>
+<td><bdi dir="ltr">|x⟩ → (−1)<sup>f(x)</sup>|x⟩</bdi> حيث <bdi dir="ltr">f(x) ∈ {0, 1}</bdi>؛ وبشكل أعمّ <bdi dir="ltr">|x⟩ → e<sup>iθ·f(x)</sup>|x⟩</bdi></td>
+<td>بحث غروفر، العدّ، دويتش–جوجا، برنشتاين–فازيراني</td>
+</tr>
+</tbody>
+</table></div>
+<p>يرتبط النوعان عبر <strong>ارتداد الطور</strong> (phase kickback): العرّاف البتّي الذي يُحضَّر كيوبت خرجه في
+<bdi dir="ltr">(|0⟩ − |1⟩)/√2</bdi> يعمل عمل العرّاف الطوري. والعرّاف الطوري يكتب الجواب حيث لا يرى القياس، أي في
+الطور؛ ولهذا يحتاج بعده إلى تداخل.</p>
+<p><strong>كلفة العرّاف تحسم كل شيء.</strong> تُعدّ التسريعات في التصنيف أدناه بـ<strong>الاستعلامات</strong>: كم مرة يُطبَّق العرّاف. يحتاج بحث
+غروفر إلى نحو <bdi dir="ltr">√N</bdi> استعلام بدل N. والكلفة الحقيقية هي عدد الاستعلامات مضروبًا في كلفة الاستعلام
+الواحد، وقد يكون الاستعلام الواحد مكلفًا:</p>
+<ul>
+<li>الحساب الكلاسيكي المكوّن من g عملية يصير دارة عكوسة من رتبة g بوابة، مضافًا إليها كيوبتات إضافية للنتائج الوسيطة،
+  ومضافًا إليها الدارة نفسها مشغّلة بالعكس لمحوها («إلغاء الحساب»)، لأن البقايا تُفسد التداخل. وعلى الجهاز تساوي
+  كل بوابة توفولي في مثل هذه الدارة عدة بوابات ثنائية الكيوبت.</li>
+<li>العرّاف المكتوب جدولًا لكل قيم f البالغة 2ⁿ يكلّف عمومًا من رتبة 2ⁿ بوابة. وعندئذ لا يُكسب شيء: فكتابة الجدول
+  هي أصلًا مرور كلاسيكي على المدخلات الـ N كلها. ولا يوجد تسريع كمومي لدالة كلاسيكية إلا إذا كانت لـ f <strong>دارة
+  مدمجة</strong>، أصغر بكثير من جدولها.</li>
+<li>والأمر نفسه ينطبق على البيانات. فالخوارزمية التي تحتاج مجموعة بيانات كبيرة في تراكب تحتاج دارة تحمّلها، وتلك
+  الدارة عادةً بحجم البيانات.</li>
+</ul>
+<p><strong>من أين تأتي العرّافات في المسائل الحقيقية.</strong> العرّاف المفيد دالة رخيصة الحساب لكنها صعبة العكس أو التحسين: قيود
+مسألة جدولة أو إشباع (هل هذا التعيين صالح؟)، أو دالة كلفة مقارنة بعتبة (هل هذا الحل أفضل من أفضل حلّ حتى الآن؟)،
+أو قرائن لغز، أو دالة تشفيرية (هل x صورة عكسية؟)، أو الحساب المعياري في خوارزمية شور. وفي المحاكاة وتقدير الطور يؤدّي
+دورَ العرّاف التطوّرُ الزمني <bdi dir="ltr">e<sup>−iHt</sup></bdi> لهاملتوني؛ وفي تقدير السعة لمسائل مونت كارلو تؤدّيه
+دارة تحمّل توزيعًا احتماليًا وتحسب عائدًا.</p>
+<h3 id="where-a-speedup-can-come-from-and-where-it-cannot">من أين يمكن أن يأتي التسريع، ومن أين لا يمكن</h3>
+<p>لا يفيد التداخل إلا إذا كانت للمسألة بنية تستطيع الأطوار التعبير عنها: عنصر معلَّم، أو دور، أو سلسلة مخفية، أو
+مستويات طاقة لنظام فيزيائي. وفي مسألة بلا بنية كهذه لا يوجد ما يتداخل، ولا يُعرف أي تسريع كمومي. ولهذا تأتي
+الخوارزميات الكمومية في عائلات قليلة، كلٌّ منها مرتبطة بنوع واحد من البنية، ولهذا تختلف تسريعاتها كثيرًا: بعضها
+مُبرهَن، وبعضها أفضل فقط من أفضل خوارزمية كلاسيكية معروفة اليوم، وبعضها استدلالات بلا أي أفضلية مُبرهَنة.</p>
+<h3 id="classification-of-quantum-algorithms">تصنيف الخوارزميات الكمومية</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>العائلة</th>
+<th>الخوارزميات</th>
+<th>البنية التي تستخدمها</th>
+<th>الخصائص التي تعتمد عليها</th>
+<th>التسريع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>تضخيم السعة</strong></td>
+<td>بحث غروفر، إيجاد القيمة الدنيا (دور–هوير)، العدّ، تقدير السعة، متوسط دالة، إيجاد التصادمات (براسار–هوير–تاب)</td>
+<td>مجموعة معلَّمة: f(x) = 1 لبعض قيم x</td>
+<td>التراكب، الطور (العرّاف)، التداخل (الانتشار)</td>
+<td>تربيعي: نحو √N استدعاء للعرّاف بدل N؛ مُبرهَن أنه أمثل للبحث غير المهيكل. التقدير: خطأ ε بنحو 1/ε استدعاء بدل 1/ε² عيّنة. التصادمات: N<sup>1/3</sup> بدل N<sup>1/2</sup></td>
+</tr>
+<tr>
+<td><strong>البنية المخفية (أخذ عيّنات فورييه)</strong></td>
+<td>دويتش–جوجا، برنشتاين–فازيراني، سايمون، إيجاد الدور، تحليل شور والمسألة اللوغاريتمية المتقطّعة، تقدير الطور</td>
+<td>دور، أو سلسلة مخفية، أو زمرة جزئية مخفية لـ f</td>
+<td>التراكب، الطور، التداخل عبر تحويل فورييه، التشابك</td>
+<td>سايمون: أُسّي في عدد استدعاءات العرّاف (مُبرهَن، للعرّافات). شور: زمن متعدد الحدود مقابل زمن دون أُسّي لأفضل طريقة كلاسيكية معروفة. دويتش–جوجا وبرنشتاين–فازيراني: استدعاء واحد بدل كثير، فصل للإجابات الدقيقة أو الحتمية</td>
+</tr>
+<tr>
+<td><strong>محاكاة الأنظمة الكمومية</strong></td>
+<td>التطوّر الزمني لهاملتوني (صيغ الضرب، تروتر)، الأنظمة المفتوحة (معادلة لِندبلاد)، تقدير طور الطاقات</td>
+<td>النظام نفسه كمومي: هاملتوني من حدود محلية</td>
+<td>فضاء الحالات نفسه: 2ⁿ سعة لـ n سبين أو مدار؛ التشابك</td>
+<td>كلفة متعددة الحدود في حجم النظام والزمن، حيث أفضل الطرق الكلاسيكية المعروفة أُسّية عمومًا (المسألة BQP-تامة). العائلة التي قام عليها اقتراح فاينمان الأصلي</td>
+</tr>
+<tr>
+<td><strong>الخوارزميات التغايرية (الهجينة)</strong></td>
+<td>VQE، QAOA، حلّالات خطية تغايرية (VQLS)، نماذج تعلّم الآلة الكمومي</td>
+<td>دالة كلفة تُقاس على دارة ذات معاملات؛ ومُحسِّن كلاسيكي يغيّر المعاملات</td>
+<td>التراكب، التشابك، قياس القيم المتوقّعة</td>
+<td>استدلالي: لا تسريع مُبرهَن. صُمّمت لأجهزة صغيرة ذات ضجيج؛ وتفوّقها على الطرق الكلاسيكية سؤال بحثي مفتوح</td>
+</tr>
+<tr>
+<td><strong>أخذ العيّنات والعشوائية</strong></td>
+<td>أعداد عشوائية من القياس، أخذ عيّنات الدارات العشوائية، أخذ عيّنات البوزونات</td>
+<td>لا شيء: توزيع الخرج نفسه هو الناتج</td>
+<td>القياس (قاعدة بورن)، التشابك</td>
+<td>الأعداد العشوائية: عشوائية فيزيائية، لا تسريع. أخذ العيّنات: دلائل على الصعوبة الكلاسيكية بافتراضات من نظرية التعقيد</td>
+</tr>
+<tr>
+<td><strong>البروتوكولات وتصحيح الأخطاء</strong></td>
+<td>النقل الآني، الترميز الفائق الكثافة، تبادل التشابك، رموز تصحيح الأخطاء الكمومية (التكرار، رمز السطح)</td>
+<td>لا شيء: إنها تنقل المعلومات الكمومية أو تحميها</td>
+<td>التشابك، القياس مع التغذية الراجعة</td>
+<td>ليست تسريعًا: هي اللبنات التي تحتاجها الخوارزميات الأكبر والشبكات الكمومية</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-finer-classification-the-structural-code">تصنيف أدقّ: الرمز البنيوي</h3>
+<p>تجمع العائلات السابقة الخوارزميات بحسب فكرتها الرئيسية. أمّا التصنيف الأدقّ فيصف كل خوارزمية بتسع سمات مستقلة، تُكتب
+رمزًا. وهو تصنيف <a href="https://studio.quantag-it.com/assets/studio/qalgo.html" target="_blank" rel="noopener">Quantum Algorithm Lab</a> في Quantag Studio، الذي يفهرس بهذه الطريقة 75 خوارزمية معروفة.
+تتبع السمات الستّ الأولى حياة الحساب الكمومي؛ وتقول الثلاث الأخيرة لماذا ينجح:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>الرمز</th>
+<th>السمة</th>
+<th>السؤال الذي تجيب عنه</th>
+<th>أمثلة على القيم</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>البنية المخفية</td>
+<td>ما الذي يستطيع التداخل كشفه في المسألة؟</td>
+<td>S1 دور، S2 زمرة جزئية مخفية، S3 إزاحة XOR، S7 طور ذاتي، S10 حالة معلَّمة، S11 هاملتوني، S27 متوسط أو سعة، S28 حلّ نظام خطي، S29 مشهد تحسين</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>التمثيل</td>
+<td>كيف تُكتب المسألة في الكيوبتات؟</td>
+<td>R1 عرّاف، R2 سعات، R3 أطوار نسبية، R4 حالة ذاتية، R6 هاملتوني، R8 ترميز كتلي، R13 عرّاف طوري، R14 صيغة تجريبية تغايرية (ansatz)</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>التطوّر</td>
+<td>أيّ تحويل يعمل على الحالة؟</td>
+<td>U1 تحويل هادامار، U2 تحويل فورييه الكمومي، U3 تقدير الطور، U4 تكرار غروفر، U5 مشي كمومي، U6 تطوّر هاملتوني، U8 دارة تغايرية، U9 تحويل القيم المنفردة، U17 صيغة ضرب تروتر–سوزوكي</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>التداخل</td>
+<td>كيف تُلغى الإجابات الخاطئة؟</td>
+<td>I1 دوري (فورييه)، I2 تضخيم السعة، I3 طوري، I5 مساري، I7 ديناميكا هاملتونية، I11 إلغاء هدّام لغير الحلول، I12 تحويل طيفي متعدد الحدود</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>القياس</td>
+<td>ما الذي يُقرأ؟</td>
+<td>M0 الأساس الحسابي، M1 طور، M2 قيمة ذاتية، M3 طاقة أو قيمة متوقّعة، M6 تكافؤ، M7 عيّنات من توزيع، M9 عدّ أو سعة</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>إعادة البناء الكلاسيكية</td>
+<td>ماذا يفعل الحاسوب الكلاسيكي بالعيّنات؟</td>
+<td>C0 لا شيء، C1 الكسور المستمرة، C2 حذف غاوس على GF(2)، C4 حلقة تحسين، C5 تقدير إحصائي، C10 تحقّق</td>
+</tr>
+<tr>
+<td><strong>V</strong></td>
+<td>مصدر الأفضلية</td>
+<td>من أين يأتي التسريع، إن وُجد؟</td>
+<td>V0 لا شيء مُبرهَن، V4 تضخيم السعة، V5 تحليل فورييه، V7 محاكاة هاملتونية، V9 فصل في تعقيد الاستعلامات، V10 استدلال تغايري</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>الأساس الرياضي</td>
+<td>أيّ رياضيات تفسّرها؟</td>
+<td>T0 الجبر الخطي، T1 نظرية الزمر، T5 النظرية الطيفية، T12 نظرية الأعداد، T13 الاحتمالات، T14 التحسين، T15 فيزياء الأجسام الكثيرة</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>البدائية</td>
+<td>على أيّ حيلة كمومية أوّلية تقوم؟</td>
+<td>P0 انعكاس، P1 ارتداد الطور، P2 ثنائية فورييه، P3 تطوّر متحكَّم به، P7 محاكاة هاملتونية، P9 عرّاف طوري، P10 قياس إسقاطي، P11 صيغة تجريبية تغايرية</td>
+</tr>
+</tbody>
+</table></div>
+<p>رموز بعض الخوارزميات:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>الخوارزمية</th>
+<th>الرمز</th>
+<th>القراءة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>دويتش–جوجا</td>
+<td><code>S25.R1.U1.I11.M0.C0.V9.T0.P1</code></td>
+<td>خاصية بوليانية، عرّاف، بوابات هادامار؛ غير الحلول تُلغى؛ فصل في الاستعلامات عبر ارتداد الطور</td>
+</tr>
+<tr>
+<td>برنشتاين–فازيراني</td>
+<td><code>S6.R1.U1.I11.M0.C0.V9.T0.P1</code></td>
+<td>دالة خطية مخفية تُستعاد باستعلام واحد</td>
+</tr>
+<tr>
+<td>سايمون</td>
+<td><code>S3.R1.U1.I1.M0.C2.V1.T1.P2</code></td>
+<td>إزاحة XOR مخفية؛ عيّنات تُحلّ بحذف غاوس على GF(2)</td>
+</tr>
+<tr>
+<td>شور، إيجاد الرتبة</td>
+<td><code>S1.R1.U2.I1.M0.C1.V5.T12.P2</code></td>
+<td>دور، تحويل فورييه، الكسور المستمرة</td>
+</tr>
+<tr>
+<td>بحث غروفر</td>
+<td><code>S10.R1.U4.I2.M0.C0.V4.T0.P0</code></td>
+<td>حالة معلَّمة، تكرار غروفر، تضخيم السعة، انعكاسات</td>
+</tr>
+<tr>
+<td>تقدير السعة</td>
+<td><code>S27.R1.U19.I2.M9.C5.V4.T13.P0</code></td>
+<td>سعة تُقرأ بالعدّ، ثم إحصاء</td>
+</tr>
+<tr>
+<td>تقدير الطور</td>
+<td><code>S7.R4.U3.I3.M1.C5.V1.T5.P3</code></td>
+<td>طور ذاتي، تطوّر متحكَّم به، قراءة الطور</td>
+</tr>
+<tr>
+<td>محاكاة تروتر–سوزوكي</td>
+<td><code>S11.R6.U17.I7.M4.C5.V7.T15.P7</code></td>
+<td>هاملتوني، صيغة ضرب، مقادير قابلة للرصد</td>
+</tr>
+<tr>
+<td>VQE للكيمياء</td>
+<td><code>S8.R14.U8.I7.M3.C4.V10.T15.P11</code></td>
+<td>طاقة ذاتية، صيغة تجريبية، قياس الطاقة، مُحسِّن كلاسيكي؛ استدلال</td>
+</tr>
+<tr>
+<td>QAOA</td>
+<td><code>S29.R14.U8.I7.M4.C4.V10.T14.P11</code></td>
+<td>مشهد تحسين، دارات كلفة وخلط متناوبة؛ استدلال</td>
+</tr>
+</tbody>
+</table></div>
+<p>يجعل الرمز نمط الأقسام السابقة صريحًا: <strong>R</strong> هو الخطوة 2 (كتابة المسألة في الأطوار أو السعات)، و<strong>U</strong> و<strong>I</strong> هما
+الخطوة 3 (إحداث التداخل)، و<strong>M</strong> هو الخطوة 4، و<strong>S</strong> يقول أيّ بنية يجب أن توجد كي يفيد أيّ من ذلك.</p>
+<h2 id="3-qnatives-answer-qisa-a-language-of-quantum-algorithms">3. جواب QNative: QISA، لغة للخوارزميات الكمومية</h2>
+<p><strong>QISA مجموعة تعليمات كمومية موجّهة نحو الخوارزميات، تقدّم بدائيات حسابية كمومية قابلة لإعادة الاستخدام، وتحافظ على دلالتها المحدَّدة في المواصفة عبر بيئات تنفيذ غير متجانسة.</strong> يشرح باقي هذا القسم كلمات هذه الجملة: <em>موجّهة نحو الخوارزميات</em> و<em>بدائيات</em> (مستوى
+الأوامر)، و<em>قابلة لإعادة الاستخدام</em> (كل أمر يخدم خوارزميات كثيرة)، و<em>الدلالة المحدَّدة</em> (ما يعِد به الأمر على كل بيئة
+تنفيذ).</p>
+<h3 id="the-level-is-the-problem">المستوى هو المشكلة</h3>
+<p>تُكتب الخوارزميات الكمومية عادةً على مستوى <strong>البوابات</strong>: H وCNOT ودورانات بزاوية. والبوابة بالنسبة إلى الخوارزمية
+الكمومية كالبوابة المنطقية المفردة بالنسبة إلى البرنامج الكلاسيكي. ويمكن بناء أي خوارزمية من أنواع قليلة من
+البوابات، لأن مجموعة صغيرة منها شاملة، لكن الخطوات الأربع من القسم 2 لا تعود مرئية في البرنامج على هذا المستوى.
+تساعد مجموعات تطوير البرمجيات الكمومية (SDK) بمكتبات تبني الأجزاء الشائعة، كعرّاف من تعبير بولياني أو مؤثّر غروفر؛
+لكن الناتج يبقى كائن دارة في SDK واحدة، مترجمًا لآلة واحدة، ومنفصلًا عن البرنامج الذي يحتاج إلى الجواب. وقد حلّت
+الحوسبة الكلاسيكية المشكلة نفسها قبل عقود بـ<strong>مجموعة تعليمات</strong>: لا أحد يكتب الضرب دارةً من البوابات المنطقية؛ للمعالج
+تعليمة <code>MUL</code>، ويحوّلها مترجم أو العتاد إلى بوابات.</p>
+<p>وQISA، مجموعة تعليمات QNative، تفعل الشيء نفسه للحواسيب الكمومية. اختيرت أوامرها بحيث يعبّر كل منها عن إحدى خصائص
+القسم 1 أو عن خوارزمية كاملة من القسم 2. وبهذا المعنى تؤدّي الأوامر دور الأبجدية أو التدوين الموسيقي: مجموعة صغيرة
+ثابتة من الرموز تسمّي بالضبط ما يتكوّن منه الميدان، ومنها يُكتب أي نص أو أي مقطوعة. ثم تترجم بيئة التشغيل كل أمر
+إلى بوابات محاكٍ أو حاسوب كمومي بعينه.</p>
+<h3 id="three-levels">ثلاثة مستويات</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>المستوى</th>
+<th>ما يسمّيه</th>
+<th>أوامر QISA</th>
+<th>يشبه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>البوابات</strong></td>
+<td>عمليات مفردة على الكيوبتات</td>
+<td><code>H</code>, <code>X</code>, <code>Y</code>, <code>Z</code>, <code>S</code>, <code>T</code>, <code>RX</code>, <code>RY</code>, <code>RZ</code>, <code>CX</code>, <code>CZ</code>, <code>SWAP</code>, <code>RZZ</code>, <code>CP</code>, <code>CRZ</code>, <code>MCX</code>, <code>MCZ</code> في جداول <a href="../qarm/circuits.html"><code>QCIRC</code></a> و<a href="../qarm/dynamic-circuits.html"><code>QDCIRC</code></a></td>
+<td>الحروف</td>
+</tr>
+<tr>
+<td><strong>اللبنات</strong></td>
+<td>الخطوات الأربع من القسم 2</td>
+<td><code>PHASE</code> و<code>ORACLE</code> من جدول أو دالة، <code>QPHASE</code>، كتل مع تكرارات <code>CALL</code>، <code>QCONTROL</code>، <code>QADJOINT</code>، معاملات، قياس في منتصف الدارة وتغذية راجعة، <code>PARITY</code>؛ <code>QPE</code>، <code>QLCU</code>، <code>QWALK</code> (ISA 1.8)</td>
+<td>الكلمات</td>
+</tr>
+<tr>
+<td><strong>الخوارزميات</strong></td>
+<td>عضو كامل من عائلة، مع تحقّقه الكلاسيكي</td>
+<td><code>QSEARCH</code>, <code>QMIN</code>, <code>QCOUNT</code>, <code>QAMPEST</code>, <code>QCOLLISION</code>, <code>QPERIOD</code>, <code>QSIMON</code>, <code>QBV</code>, <code>QEVOLVE</code>, <code>QLINDBLAD</code>, <code>QEXPECT</code>, <code>QGRAD</code>, <code>QVSAMPLE</code>, <code>QRAND</code></td>
+<td>الجمل</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="each-quantum-property-has-its-commands">لكل خاصية كمومية أوامرها</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>أوامر QISA</th>
+<th>ماذا تفعل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التراكب</td>
+<td><code>H</code> على مدى من الكيوبتات؛ دورانات <code>RY</code>، <code>RX</code></td>
+<td>تحضير كل المرشّحين، أو تراكب موزون</td>
+</tr>
+<tr>
+<td>الطور</td>
+<td><code>PHASE</code> (قلب الإشارة حيث f(x) = 1)، <code>QPHASE</code> (طور e<sup>iθ·f(x)</sup> من جدول لـ f)، <code>RZ</code>، <code>CP</code>، <code>CRZ</code>، <code>RZZ</code>، معاملات</td>
+<td>كتابة المسألة في الأطوار</td>
+</tr>
+<tr>
+<td>التداخل</td>
+<td>كتل تُكرَّر بـ <code>CALL</code>، <code>QADJOINT</code> (معكوس كتلة، مثل تحويل فورييه العكسي)، <code>qft</code> و<code>iqft</code> في <a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">لغة الدارات</a></td>
+<td>تحويل الأطوار إلى احتمالات</td>
+</tr>
+<tr>
+<td>التشابك</td>
+<td><code>CX</code>، <code>CZ</code>، <code>MCX</code>، <code>MCZ</code>، <code>QCONTROL</code> (أي كتلة، يتحكّم بها كيوبتات أخرى)</td>
+<td>ربط أجزاء السجلّ وجعل بعضها مشروطًا ببعض</td>
+</tr>
+<tr>
+<td>القياس</td>
+<td><code>MEASURE</code> داخل اللقطة، شروط على البتات المقيسة (<code>IF</code>، else)، <code>PARITY</code>، <a href="../qarm/dynamic-circuits.html"><code>QDCIRC</code></a></td>
+<td>القراءة، وتوجيه بقية اللقطة</td>
+</tr>
+<tr>
+<td>العكوسية</td>
+<td><code>ORACLE</code> (عرّاف عكوس من جدول لـ f)، عرّافات مبنية من شيفرة الآلة لدالة C، <code>QADJOINT</code></td>
+<td>استخدام الدوال الكلاسيكية داخل التداخل، والتراجع عن الحسابات الوسيطة</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="each-family-of-algorithms-has-its-commands">لكل عائلة خوارزميات أوامرها</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>العائلة</th>
+<th>من اللبنات</th>
+<th>تعليمةً واحدة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تضخيم السعة</td>
+<td><code>H</code>، <code>PHASE</code>، كتلة انتشار تُكرَّر بـ <code>CALL</code></td>
+<td><a href="../qarm/oracles.html"><code>QSEARCH</code>, <code>QMIN</code>, <code>QCOUNT</code>, <code>QAMPEST</code>, <code>QCOLLISION</code></a></td>
+</tr>
+<tr>
+<td>البنية المخفية</td>
+<td><code>H</code>، <code>ORACLE</code>، <code>QADJOINT</code> لكتلة فورييه (أو <code>iqft</code>)، <code>MEASURE</code>؛ <a href="../qarm/dynamic-circuits.html#algorithms-isa-18"><code>QPE</code></a>، تقدير الطور لأي كتلة</td>
+<td><a href="../qarm/oracles.html"><code>QPERIOD</code>, <code>QSIMON</code>, <code>QBV</code></a></td>
+</tr>
+<tr>
+<td>محاكاة الأنظمة الكمومية</td>
+<td><code>RZZ</code> ودورانات في كتلة تُكرَّر لكل خطوة زمنية؛ <a href="../qarm/dynamic-circuits.html#algorithms-isa-18"><code>QLCU</code></a>، الترميز الكتلي لهاملتوني؛ <code>QPE</code> لكتلة تطوّر من أجل الطاقات؛ <a href="../functions/qlattice.html"><code>QLATTICE</code></a> لنماذج الشبكات</td>
+<td><a href="../qarm/evolution.html"><code>QEVOLVE</code>, <code>QLINDBLAD</code></a></td>
+</tr>
+<tr>
+<td>الخوارزميات التغايرية</td>
+<td>معاملات في دارة، وكتل للطبقات</td>
+<td><a href="../qarm/vqe.html"><code>QEXPECT</code>, <code>QGRAD</code>, <code>QVSAMPLE</code></a>، و<a href="../functions/qvqe.html"><code>QVQE</code></a>، <a href="../functions/qaoa.html"><code>QAOA</code></a></td>
+</tr>
+<tr>
+<td>المشي الكمومي</td>
+<td><code>RZZ</code> ودورانات لكل خطوة</td>
+<td><a href="../qarm/dynamic-circuits.html#algorithms-isa-18"><code>QWALK</code></a>: المشي المستمر الزمن على مخطّط موزون</td>
+</tr>
+<tr>
+<td>أخذ العيّنات والعشوائية</td>
+<td><code>H</code>، <code>MEASURE</code></td>
+<td><a href="../qarm/circuits.html#qrand-random-bytes"><code>QRAND</code></a></td>
+</tr>
+<tr>
+<td>البروتوكولات وتصحيح الأخطاء</td>
+<td><code>MEASURE</code> مع تغذية راجعة، <code>PARITY</code></td>
+<td><a href="../qarm/dynamic-circuits.html#example-teleportation">النقل الآني</a>، <a href="../functions/qec.html"><code>QEC</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="oracles-in-qisa">العرّافات في QISA</h3>
+<p>لدى QISA أربع طرق لوضع دالة كلاسيكية في برنامج كمومي. وتختلف في مصدر f وفي المكان الذي يمكن أن تعمل فيه النتيجة:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>الطريقة</th>
+<th>مصدر f</th>
+<th>الأوامر</th>
+<th>أين تعمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>عرّاف الجدول</strong></td>
+<td>قيم f، قيمة لكل مدخل، حتى 24 بت مدخل</td>
+<td><code>ORACLE</code> (عرّاف بتّي)، <code>PHASE</code> (عرّاف طوري) في <a href="../qarm/circuits.html#table-oracles-oracle-and-phase"><code>QCIRC</code> و<code>QDCIRC</code></a>؛ وفي Excel وSQL عمود من القيم لـ <code>oracle</code> و<code>phase</code> في <a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">لغة الدارات</a></td>
+<td>المحاكيات. على الجهاز يجب أولًا أن يصير الجدول دارة عكوسة، وهذا لم يُنجَز بعد</td>
+</tr>
+<tr>
+<td><strong>الشرط</strong></td>
+<td>تعبير في X، مثل <code>X * X MOD 15 = 4</code></td>
+<td><a href="../runtimes/basiq.html"><code>PHASE ... WHERE</code></a> في BASIQ</td>
+<td>المحاكيات، وعلى الأجهزة بوابات عادية، حتى 12 كيوبتًا</td>
+</tr>
+<tr>
+<td><strong>جدول الأطوار</strong></td>
+<td>جدول لـ f وزاوية θ: <bdi dir="ltr">|x⟩ → e<sup>iθ·f(x)</sup>|x⟩</bdi></td>
+<td><code>QPHASE</code> (<a href="../qarm/dynamic-circuits.html#programs-isa-16">البرامج</a>)</td>
+<td>المحاكيات، وعلى الأجهزة بوابات دقيقة (مصفوفة أحادية قطرية)، حتى 16 كيوبتًا</td>
+</tr>
+<tr>
+<td><strong>العرّاف المترجَم</strong></td>
+<td>شيفرة الآلة لدالة C عادية <code>int f(int x)</code></td>
+<td><a href="../qarm/oracles.html"><code>QSEARCH</code>, <code>QMIN</code>, <code>QCOUNT</code>, <code>QAMPEST</code>, <code>QCOLLISION</code>, <code>QPERIOD</code>, <code>QSIMON</code>, <code>QBV</code></a></td>
+<td>المحاكيات، والأجهزة الكبيرة بما يكفي للدارة</td>
+</tr>
+</tbody>
+</table></div>
+<p>الطرق الثلاث الأولى تعدّد قيم f، فحجمها ينمو مثل 2ⁿ: هي دقيقة وبسيطة، وتناسب المسائل الصغيرة والتعلّم والدوال
+المعروفة بقيمها فقط. أمّا <strong>العرّاف المترجَم</strong> فهو الذي يمكن أن يتوسّع. تترجم بيئة التشغيل شيفرة الآلة للدالة إلى
+دارة عكوسة (qoracle)، مع إلغاء الحساب، من دون كتابة جدول لـ f؛ ويُبنى عرّاف بتّي أو طوري بحسب حاجة التعليمة. وتبقى
+كلفتان، ويجب حساب كلتيهما:</p>
+<ul>
+<li><strong>حجم الدارة</strong> يتبع الحساب كما يجري، لا طول الشيفرة: كل حلقة تُفرَد حتى أكبر عدد من تكراراتها، وكل قراءة من جدول
+  تصير دارة بحث في ذلك الجدول. فالدالة القصيرة ذات الحلقة الطويلة أو الجدول الكبير تعطي دارة كبيرة. وهي كبيرة على
+  أي حال بمقاييس اليوم: فالمسند ذو 8 بتات في <a href="../qarm/overview.html">مثال كسر الشيفرة</a> يصير عرّافًا من 1066 كيوبتًا
+  و4349 بوابة، والجهاز الذي لديه كيوبتات أقل مما يحتاجه العرّاف يرفض المهمة قبل إرسال أي شيء.</li>
+<li><strong>التحضير.</strong> افتراضيًا تتحقّق بيئة التشغيل من الدارة مقابل الدالة على كل مدخل قبل استخدامها: 2ⁿ تشغيلة لـ f،
+  بقدر بحث كلاسيكي في كل المدخلات، بينما لا يحتاج بحث غروفر بعدها إلا إلى نحو <bdi dir="ltr">√(2ⁿ)</bdi> استعلام.
+  وعند العروض التي تقبلها بيئات التشغيل اليوم (حتى 16 بت مدخل) تكون الحلقة الكلاسيكية على كل المدخلات إذن أرخص من
+  تحضير العرّاف: فالعرّاف المترجَم يعطي راحة ودارة متحقَّقًا منها، لا تسريعًا. ويمكن تقليص التحقّق إلى عيّنة أو
+  إيقافه، ويُخزَّن العرّاف المبني مؤقتًا لكل الاستدعاءات اللاحقة؛ انظر
+  <a href="../qarm/oracles.html#what-a-compiled-oracle-costs">كم يكلّف العرّاف المترجَم</a>.</li>
+</ul>
+<p>وفي كل الحالات يتحقّق البرنامج من كل جواب كمومي باستدعاء f نفسها، فلا يُعاد أبدًا جواب خاطئ سببه الضجيج على أنه
+نتيجة.</p>
+<h3 id="the-structural-code-in-qisa">الرمز البنيوي في QISA</h3>
+<p>يُظهر الرمز نفسه ذو الأجزاء التسعة أيّ أوامر QISA تحمل كل سمة من سمات الخوارزمية:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>السمة</th>
+<th>القيمة</th>
+<th>QISA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R، التمثيل</td>
+<td>R1 عرّاف</td>
+<td><code>ORACLE</code> من جدول، أو عرّاف مبنيّ من شيفرة الآلة لدالة C (<code>QSEARCH</code>، <code>QPERIOD</code> ...)</td>
+</tr>
+<tr>
+<td></td>
+<td>R13 عرّاف طوري، R3 أطوار نسبية</td>
+<td><code>PHASE</code>، <code>QPHASE</code>، <code>RZ</code>، <code>CP</code></td>
+</tr>
+<tr>
+<td></td>
+<td>R6 هاملتوني</td>
+<td>جداول حدود باولي لـ <code>QEVOLVE</code>، <code>QEXPECT</code>، <code>QLINDBLAD</code>، <code>QLCU</code></td>
+</tr>
+<tr>
+<td></td>
+<td>R8 ترميز كتلي</td>
+<td><code>QLCU</code></td>
+</tr>
+<tr>
+<td></td>
+<td>R14 صيغة تجريبية تغايرية</td>
+<td>معاملات في دارة، وجداول الصيغة التجريبية لـ <code>QEXPECT</code> و<code>QGRAD</code></td>
+</tr>
+<tr>
+<td>U، التطوّر</td>
+<td>U1 تحويل هادامار</td>
+<td><code>H</code> على مدى</td>
+</tr>
+<tr>
+<td></td>
+<td>U2 تحويل فورييه</td>
+<td><code>qft</code>، <code>iqft</code>؛ <code>QADJOINT</code> لكتلة فورييه</td>
+</tr>
+<tr>
+<td></td>
+<td>U3 تقدير الطور</td>
+<td><code>QPE</code> لأي كتلة</td>
+</tr>
+<tr>
+<td></td>
+<td>U4 تكرار غروفر</td>
+<td>كتلة فيها <code>PHASE</code> وانعكاس، تُكرَّر بـ <code>CALL</code>؛ أو <code>QSEARCH</code>، <code>QMIN</code>، <code>QCOLLISION</code></td>
+</tr>
+<tr>
+<td></td>
+<td>U5 مشي كمومي</td>
+<td><code>QWALK</code></td>
+</tr>
+<tr>
+<td></td>
+<td>U10 تركيب خطي من مؤثّرات أحادية</td>
+<td><code>QLCU</code></td>
+</tr>
+<tr>
+<td></td>
+<td>U14 العدّ، U19 تقدير السعة</td>
+<td><code>QCOUNT</code>، <code>QAMPEST</code></td>
+</tr>
+<tr>
+<td></td>
+<td>U6 تطوّر هاملتوني، U17 صيغ الضرب</td>
+<td><code>QEVOLVE</code>، <code>QLINDBLAD</code>؛ كتل <code>RZZ</code> لكل خطوة زمنية</td>
+</tr>
+<tr>
+<td></td>
+<td>U8 دارة تغايرية</td>
+<td><code>QEXPECT</code>، <code>QGRAD</code>، <code>QVSAMPLE</code></td>
+</tr>
+<tr>
+<td>M، القياس</td>
+<td>M0 الأساس الحسابي، M7 أخذ العيّنات</td>
+<td><code>MEASURE</code>، تعدادات <code>QCIRC</code></td>
+</tr>
+<tr>
+<td></td>
+<td>M3، M4 الطاقة والمقادير القابلة للرصد</td>
+<td><code>QEXPECT</code></td>
+</tr>
+<tr>
+<td></td>
+<td>M6 التكافؤ</td>
+<td><code>PARITY</code></td>
+</tr>
+<tr>
+<td>C، إعادة البناء</td>
+<td>C1 الكسور المستمرة، C2 حذف غاوس على GF(2)، C10 التحقّق</td>
+<td>تتولّاها المكتبة بعد <code>QPERIOD</code>، <code>QSIMON</code>، والتحقّق من كل جواب للعرّاف</td>
+</tr>
+<tr>
+<td>P، البدائية</td>
+<td>P0 انعكاس</td>
+<td><code>PHASE ... WHERE X = 0</code> بين بوابات هادامار</td>
+</tr>
+<tr>
+<td></td>
+<td>P1 ارتداد الطور، P9 عرّاف طوري</td>
+<td><code>PHASE</code>، <code>ORACLE</code></td>
+</tr>
+<tr>
+<td></td>
+<td>P3 تطوّر متحكَّم به</td>
+<td><code>QCONTROL</code> لأي كتلة</td>
+</tr>
+<tr>
+<td></td>
+<td>P10 قياس إسقاطي</td>
+<td><code>MEASURE</code>، شروط على البتات المقيسة</td>
+</tr>
+<tr>
+<td></td>
+<td>P11 صيغة تجريبية تغايرية</td>
+<td>معاملات</td>
+</tr>
+</tbody>
+</table></div>
+<p>أعطت ISA 1.8 (الإصدار v1.20.0) تقديرَ الطور (U3) والمشيَ الكمومي (U5) والتراكيبَ الخطية من المؤثّرات الأحادية (U10)
+والترميزاتِ الكتلية (R8) أوامرَ خاصة بها: <code>QPE</code> و<code>QWALK</code> و<code>QLCU</code>، وكلٌّ منها دارة تحدّدها المواصفة بوابةً بوابة
+وتعمل على الأجهزة أيضًا. <code>QPE</code> و<code>QLCU</code> دقيقان؛ و<code>QWALK</code> دقيق بالنسبة إلى صيغة الضرب التي يسمّيها، وهي تقارب المشي
+(انظر <a href="#what-the-commands-promise-specified-semantics">الدلالة المحدَّدة</a>).</p>
+<p>أمّا تحويل القيم المنفردة الكمومي (QSVT، U9، U11) فلا يحتاج إلى أمر خاص: إنه أصلًا برنامج قصير في QISA 1.8. فقد
+بيّن مارتن وروسي وتان وتشوانغ أن البحث وتقدير الطور والمحاكاة الهاملتونية وعكس المصفوفات كلها بناء واحد، أي ترميز
+كتلي وسلسلة من زوايا الطور
+(<a href="https://arxiv.org/abs/2105.02859" target="_blank" rel="noopener">A Grand Unification of Quantum Algorithms</a>، 2021). في QISA يكون الترميز الكتلي
+<code>QLCU</code> داخل كتلة، وU وU† هما <code>CALL</code> و<code>QADJOINT</code> لها، وكل طور على المُسقِط هو <code>MCX</code> و<code>RZ</code> ذو معامل؛ والزوايا هي معاملات
+البرنامج، تُحسب كلاسيكيًا مسبقًا. وQSVT من الدرجة d هي d استدعاء لـ <code>QLCU</code> و9 بوابات لكل طور، وهي كلفة الخوارزمية
+الأصلية. يحاكي <code>examples/qarm/qsvt.c</code> بهذه الطريقة <bdi dir="ltr">e^(−iHt)</bdi>، ويتحقّق
+<code>tests/test_qsvt_qisa.py</code> من QSVT مقابل حسابات عددية دقيقة لأي زوايا، للبحث وللمحاكاة الهاملتونية. ولن يفعل أمر
+<code>QSVT</code> سوى تقصير الجدول؛ و«الكَيبتة» (qubitization، U18) هي البناء نفسه.</p>
+<h3 id="one-algorithm-at-two-levels">خوارزمية واحدة على مستويين</h3>
+<p>بحث غروفر عن العدد 5، مكتوبًا باللبنات، هو برنامج BASIQ في القسم 2: التراكب والطور والتداخل والقياس كلٌّ منها سطر
+واحد. ومكتوبًا تعليمةً واحدة، هو استدعاء واحد، والمسند دالة C عادية:</p>
+<pre><code class="language-c">static int marked(int x) { return x == 5; }
+
+int x;
+if (qarm_search(marked, 3, &amp;x))     /* QSEARCH: Grover's search, the oracle built from marked() */
+    printf(&quot;found %d\n&quot;, x);
+</code></pre>
+<p>تبني بيئة التشغيل العرّاف من شيفرة الآلة لـ <code>marked</code>، وتختار عدد الجولات، وتشغّل البحث على محاكٍ أو حاسوب كمومي،
+وتتحقّق من الجواب باستدعاء <code>marked</code>. وعلى معالج بلا بيئة تشغيل كمومية يبحث البرنامج نفسه كلاسيكيًا ويطبع الجواب
+نفسه. والأمر نفسه موجود على كل منصة، والمسند مكتوب صيغةً في x:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>بحث غروفر عن 5 بين 0 و7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BASIQ</td>
+<td><code>SEARCH 0 TO 2 WHERE X = 5 INTO N</code></td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>=QSEARCH("x = 5", 3)</code></td>
+</tr>
+<tr>
+<td>SQL</td>
+<td><code>SELECT qsearch('x = 5', 3);</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>qnative.search("x = 5", 3)</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QSEARCH("x = 5", 3)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>وكذلك خوارزمية شور: يجد <a href="../functions/qperiod.html">QPERIOD</a> دور صيغة في x، وتأتي العوامل من قاسم مشترك أكبر واحد.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>شور: دور 7^x mod 15، إذن 15 = 3 × 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BASIQ</td>
+<td><code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code></td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>=QPERIOD("7^x mod 15", 8)</code></td>
+</tr>
+<tr>
+<td>SQL</td>
+<td><code>SELECT qperiod('7^x mod 15', 8);</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>qnative.period("7^x mod 15", 8)</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QPERIOD("7^x mod 15", 8)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>ويقبل <a href="../functions/qmin.html">QMIN</a> و<a href="../functions/qcount.html">QCOUNT</a> الصيغ نفسها.</p>
+<h3 id="what-the-commands-promise-specified-semantics">ما تعِد به الأوامر: الدلالة المحدَّدة</h3>
+<p>لكل أمر من أوامر QISA معنى مكتوب في المواصفة، هو نفسه لكل بيئة تنفيذ تشغّله: محاكٍ، أو معالج كمومي (QPU)، أو
+متحكّم دقيق، أو جدول بيانات، أو المسار الكلاسيكي لمعالج عادي. و«يحافظ على دلالته المحدَّدة» يعني أن كل بيئة تنفيذ
+تقدّم ذلك المعنى، ضمن حدود تنصّ عليها المواصفة أيضًا:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ما تعرّفه المواصفة</th>
+<th>ما تعيده بيئة التنفيذ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>عملية دقيقة: بوابة، كتلة، <code>QPE</code>، <code>QLCU</code>، عرّاف</td>
+<td>محاكٍ دقيق: العملية نفسها بدقة مضاعفة. حاسوب كمومي: العملية نفسها، في حدود ضجيج الجهاز</td>
+</tr>
+<tr>
+<td>نتيجة مقيسة: تعدادات، عيّنات، جواب بحث</td>
+<td>التوزيع الذي تعرّفه المواصفة، مأخوذةً منه عيّنات؛ وعلى الجهاز في حدود ضجيجه. والإجابات القابلة للتحقّق (بحث، دور، تصادم) يتحقّق منها البرنامج بدالته قبل إعادتها</td>
+</tr>
+<tr>
+<td>تقدير بخطأ مُعلَن: <code>QCOUNT</code>، <code>QAMPEST</code>، الطاقات</td>
+<td>قيمة ضمن الخطأ المعلَن، بالاحتمال المعلَن؛ وعلى الجهاز يُضاف ضجيجه</td>
+</tr>
+<tr>
+<td>تطوّر بصيغة ضرب: <code>QWALK</code>، و<code>QEVOLVE</code> حين يستخدم واحدة</td>
+<td>دارة تلك الصيغة بالضبط، وهي تقارب e<sup>−iHt</sup> بخطأ الصيغة نفسها (خطأ تروتر). عدد أكبر من الخطوات، أو رتبة أعلى، يقرّبها؛ و<code>QEVOLVE</code> يختار الخطوات بحسب الدقة التي تطلبها</td>
+</tr>
+</tbody>
+</table></div>
+<p>إذن لا يُدّعى «النتيجة نفسها في كل مكان» بصيغة أقوى: الضجيج وخطأ تروتر جزء من العقد، والمواصفة تقول كم يمكن أن
+يكبرا. ومثال على خطأ تروتر: مشي إثارة واحدة على مسار من ثلاث رؤوس (أوزان 1، <bdi dir="ltr">t = π/2</bdi>)، من
+الرأس الأول إلى الأخير:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>الطريقة</th>
+<th>الاحتمال</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e<sup>−iHt</sup> الدقيق</td>
+<td>64.46%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>، خطوة واحدة، رتبة 1</td>
+<td>100.00%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>، خطوة واحدة، رتبة 2</td>
+<td>50.00%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>، 10 خطوات، رتبة 1</td>
+<td>71.26%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>، 10 خطوات، رتبة 2</td>
+<td>64.38%</td>
+</tr>
+<tr>
+<td><code>QWALK</code>، 100 خطوة، رتبة 2</td>
+<td>64.46%</td>
+</tr>
+</tbody>
+</table></div>
+<p>كل صفّ من صفوف <code>QWALK</code> هو النتيجة الدقيقة لدارته. والصفوف الأخيرة وحدها قريبة من المشي الفيزيائي.</p>
+<p>وتأخذ المحاكيات أيضًا اختصارات تسمح بها المواصفة، لأن النتيجة وحدها هي المحدَّدة. فمثلًا تحسب المحاكيات المرجعية
+أولًا تعداد <code>QCOUNT</code> ومتوسط <code>QAMPEST</code> بدقة، ثم تسحب حوله ناتج الخوارزمية الكمومية، فتُظهر إجاباتها خطأ الخوارزمية
+وعدد استعلاماتها، لا تسريعًا. انظر <a href="../qarm/oracles.html#how-the-runtimes-simulate-them">كيف تحاكيها بيئات التشغيل</a>.</p>
+<h3 id="five-kinds-of-result">خمسة أنواع من النتائج</h3>
+<p>القيمة التي يعيدها أمر كمومي من أحد خمسة أنواع، والمواصفة
+(<a href="../reference/isa.html#kinds-of-result">القسم 3.1</a>) تُلزم كل مكتبة ومضيف ولغة بأن تقول أيّ نوع هي، وألّا تقدّم نوعًا على
+أنه نوع آخر:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>ما هو</th>
+<th>ما يعِد به</th>
+<th>أمثلة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>قياس</strong></td>
+<td>ما أظهرته الكيوبتات في لقطة واحدة</td>
+<td>لا شيء عن لقطة واحدة؛ اللقطات عيّنات من توزيع الدارة</td>
+<td><code>QCOUNTS</code>، <code>QCIRC</code>، <code>MEASURE</code> في BASIQ، <code>QRAND</code></td>
+</tr>
+<tr>
+<td><strong>متحقَّق منه</strong></td>
+<td>جواب خوارزمية اجتاز التحقّق بدالتك</td>
+<td>ما يغطّيه التحقّق: الجواب كله في البحث والتصادم والدور والإزاحة</td>
+<td><code>QSEARCH</code>، <code>QPERIOD</code>، <code>QCOLLISION</code>، <code>QSIMON</code>، <code>QBV</code>؛ كلفة <code>QMIN</code></td>
+</tr>
+<tr>
+<td><strong>تقدير</strong></td>
+<td>قيمة بحدّ خطأ لا يستطيع أي تحقّق رخيص تأكيده</td>
+<td>ضمن الحدّ، بالاحتمال المعلَن</td>
+<td><code>QCOUNT</code>، <code>QAMPEST</code>، طاقات من اللقطات، <code>QEVOLVE</code></td>
+</tr>
+<tr>
+<td><strong>لم يُعثر عليه</strong></td>
+<td>نفدت ميزانية الخوارزمية بلا جواب</td>
+<td>لا شيء: ليس برهانًا على عدم الوجود</td>
+<td>بحث أو إيجاد دور أخفق</td>
+</tr>
+<tr>
+<td><strong>كلاسيكي</strong></td>
+<td>محسوب على المعالج: لا بيئة تشغيل كمومية، أو أخفق الجواب الكمومي في تحقّقه</td>
+<td>الجواب الدقيق، لكنه ليس نتيجة كمومية</td>
+<td>المسار الكلاسيكي لكل أمر في C</td>
+</tr>
+</tbody>
+</table></div>
+<p>و<strong>احتمال النجاح</strong> يخصّ كل نوع. لقطة واحدة من بحث غروفر على 8 أعداد فيها عدد معلَّم واحد تجده باحتمال
+<bdi dir="ltr">sin²(5θ) = 0.945</bdi> (<bdi dir="ltr">sin²θ = 1/8</bdi>)، فنحو 945 لقطة من 1000 تقيس 5. وهذه اللقطات
+بوصفها قياسات ليست إلا عيّنات؛ وبوصفها إجابات يُتحقَّق من كل واحدة منها: <code>SEARCH ... INTO N</code> في BASIQ يعطي 5 أو −1
+(«لم يُعثر عليه في هذه اللقطة»)، ولا يعطي عددًا آخر أبدًا، بينما يُظهر <code>MEASURE</code> بعد البحث ما أظهرته الكيوبتات. والدوال
+في Excel وSQL وPython وJavaScript لا تعيد إلا إجابات متحقَّقًا منها أو تقديرات، وتفشل برسالة «not found» أو «none
+exists» (والثانية تُقرَّر كلاسيكيًا من جدول f) بدل أن تعيد شيئًا آخر. ويسأل برنامج C صيغة <code>_how</code> لكل دالة عن نوع ما
+حصل عليه (<a href="../qarm/oracles.html">العرّافات</a>).</p>
+<h3 id="what-the-commands-change-and-what-they-do-not">ما الذي تغيّره الأوامر، وما الذي لا تغيّره</h3>
+<p>الأوامر لا تغيّر الفيزياء: الخوارزمية المكتوبة بـ QISA لها تسريع عائلتها في جدول القسم 2، لا أكثر. ما تغيّره هو المستوى
+الذي تُكتب عليه الخوارزميات وتُقرأ. يقول البرنامج <em>ركِّب، علِّم، داخِل، قِس</em>، أو ببساطة <em>ابحث</em>، بدل أن يعدّد البوابات،
+وتحوّل بيئة التشغيل ذلك إلى بوابات كل جهاز. ولأن الأوامر تسمّي خصائص الأنظمة الكمومية لا بوابات آلة واحدة، يعمل
+البرنامج نفسه على كل محاكٍ وحاسوب كمومي له بيئة تشغيل QISA.</p>
+<h2 id="further-reading">للاستزادة</h2>
+<ul>
+<li><a href="../qarm/overview.html">نظرة عامة على QISA</a> و<a href="../reference/isa.html">مواصفة QISA</a></li>
+<li><a href="../runtimes/basiq.html">BASIQ</a>، BASIC الكمومية، لتجربة برامج هذه الصفحة</li>
+<li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">QNative Edu</a>، مقرّر مجاني: الجبر الخطي، الفيزياء الكمومية، البوابات والدارات،
+  الخوارزميات، الكيمياء</li>
+<li><a href="faq.html">الأسئلة الشائعة</a>: إجابات قصيرة عن الأسئلة المتكرّرة</li>
+<li><a href="concepts.html">المفاهيم</a>: كيف تعمل تعليمات QISA داخل البرامج العادية</li>
+</ul></article>
+    <nav class="pager"><a class="prev" href="index.html"><span class="lbl">السابق</span>QNative: برامج عادية على الحواسيب الكمومية</a><a class="next" href="faq.html"><span class="lbl">التالي</span>الأسئلة الشائعة</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/ar/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="reference/privacy.html">الخصوصية</a> ·
+      <button type="button" data-consent-open>إعدادات ملفات تعريف الارتباط</button></footer>
+  </main>
+  <nav class="toc" aria-label="في هذه الصفحة"><div class="toc-title">في هذه الصفحة</div><ul><li><a href="#1-what-a-quantum-system-is">1. ما النظام الكمومي</a></li><li class="h3"><a href="#the-state-a-vector-of-amplitudes">الحالة: متّجه من السعات</a></li><li class="h3"><a href="#superposition">التراكب</a></li><li class="h3"><a href="#phase">الطور</a></li><li class="h3"><a href="#interference">التداخل</a></li><li class="h3"><a href="#entanglement">التشابك</a></li><li class="h3"><a href="#measurement">القياس</a></li><li class="h3"><a href="#reversibility-and-no-cloning">العكوسية وامتناع الاستنساخ</a></li><li class="h3"><a href="#summary">الخلاصة</a></li><li><a href="#2-why-quantum-algorithms-exist">2. لماذا توجد الخوارزميات الكمومية</a></li><li class="h3"><a href="#one-pattern">نمط واحد</a></li><li class="h3"><a href="#oracles-how-a-classical-problem-enters-a-quantum-computer">العرّافات: كيف تدخل مسألة كلاسيكية إلى حاسوب كمومي</a></li><li class="h3"><a href="#where-a-speedup-can-come-from-and-where-it-cannot">من أين يمكن أن يأتي التسريع، ومن أين لا يمكن</a></li><li class="h3"><a href="#classification-of-quantum-algorithms">تصنيف الخوارزميات الكمومية</a></li><li class="h3"><a href="#a-finer-classification-the-structural-code">تصنيف أدقّ: الرمز البنيوي</a></li><li><a href="#3-qnatives-answer-qisa-a-language-of-quantum-algorithms">3. جواب QNative: QISA، لغة للخوارزميات الكمومية</a></li><li class="h3"><a href="#the-level-is-the-problem">المستوى هو المشكلة</a></li><li class="h3"><a href="#three-levels">ثلاثة مستويات</a></li><li class="h3"><a href="#each-quantum-property-has-its-commands">لكل خاصية كمومية أوامرها</a></li><li class="h3"><a href="#each-family-of-algorithms-has-its-commands">لكل عائلة خوارزميات أوامرها</a></li><li class="h3"><a href="#oracles-in-qisa">العرّافات في QISA</a></li><li class="h3"><a href="#the-structural-code-in-qisa">الرمز البنيوي في QISA</a></li><li class="h3"><a href="#one-algorithm-at-two-levels">خوارزمية واحدة على مستويين</a></li><li class="h3"><a href="#what-the-commands-promise-specified-semantics">ما تعِد به الأوامر: الدلالة المحدَّدة</a></li><li class="h3"><a href="#five-kinds-of-result">خمسة أنواع من النتائج</a></li><li class="h3"><a href="#what-the-commands-change-and-what-they-do-not">ما الذي تغيّره الأوامر، وما الذي لا تغيّره</a></li><li><a href="#further-reading">للاستزادة</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

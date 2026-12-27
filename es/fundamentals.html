@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos: de la física cuántica a un lenguaje de algoritmos cuánticos · QNative docs</title>
+<meta name="description" content="Esta página explica la idea de QNative en tres pasos. Primero, qué es un sistema cuántico y qué propiedades suyas puede aprovechar un ordenador. Segundo, por…">
+<link rel="canonical" href="https://docs.qnative.site/es/fundamentals.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="Fundamentos: de la física cuántica a un lenguaje de algoritmos cuánticos · QNative docs">
+<meta property="og:description" content="Esta página explica la idea de QNative en tres pasos. Primero, qué es un sistema cuántico y qué propiedades suyas puede aprovechar un ordenador. Segundo, por…">
+<meta property="og:url" content="https://docs.qnative.site/es/fundamentals.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://docs.qnative.site/fundamentals.html">
+<link rel="alternate" hreflang="uk" href="https://docs.qnative.site/uk/fundamentals.html">
+<link rel="alternate" hreflang="de" href="https://docs.qnative.site/de/fundamentals.html">
+<link rel="alternate" hreflang="fr" href="https://docs.qnative.site/fr/fundamentals.html">
+<link rel="alternate" hreflang="es" href="https://docs.qnative.site/es/fundamentals.html">
+<link rel="alternate" hreflang="ar" href="https://docs.qnative.site/ar/fundamentals.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.qnative.site/fundamentals.html">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menú" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Descargar</a>
+  <details class="langmenu"><summary title="Idioma: Español" aria-label="Idioma: Español"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span class="langmenu__arrow" aria-hidden="true">▾</span></summary><div class="langmenu__list"><a href="../fundamentals.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 19 13" width="22" height="15" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><rect y="0" width="19" height="1" fill="#B22234"/><rect y="2" width="19" height="1" fill="#B22234"/><rect y="4" width="19" height="1" fill="#B22234"/><rect y="6" width="19" height="1" fill="#B22234"/><rect y="8" width="19" height="1" fill="#B22234"/><rect y="10" width="19" height="1" fill="#B22234"/><rect y="12" width="19" height="1" fill="#B22234"/><rect width="8" height="7" fill="#3C3B6E"/><circle cx="1.3" cy="1.4" r=".45" fill="#fff"/><circle cx="3.1" cy="1.4" r=".45" fill="#fff"/><circle cx="4.9" cy="1.4" r=".45" fill="#fff"/><circle cx="6.7" cy="1.4" r=".45" fill="#fff"/><circle cx="1.3" cy="3.5" r=".45" fill="#fff"/><circle cx="3.1" cy="3.5" r=".45" fill="#fff"/><circle cx="4.9" cy="3.5" r=".45" fill="#fff"/><circle cx="6.7" cy="3.5" r=".45" fill="#fff"/><circle cx="1.3" cy="5.6" r=".45" fill="#fff"/><circle cx="3.1" cy="5.6" r=".45" fill="#fff"/><circle cx="4.9" cy="5.6" r=".45" fill="#fff"/><circle cx="6.7" cy="5.6" r=".45" fill="#fff"/></svg><span>English</span></a><a href="../uk/fundamentals.html" hreflang="uk" lang="uk"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="1" fill="#0057B7"/><rect y="1" width="3" height="1" fill="#FFD700"/></svg><span>Українська</span></a><a href="../de/fundamentals.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 5 3" width="22" height="15" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="../fr/fundamentals.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg><span>Français</span></a><a class="on" aria-current="true" href="fundamentals.html" hreflang="es" lang="es"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span>Español</span></a><a href="../ar/fundamentals.html" hreflang="ar" lang="ar"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#007A3D"/><text x="1.5" y="1.55" font-size="1.5" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic, Tahoma, sans-serif">ع</text></svg><span>العربية</span></a></div></details>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Empezar</div><ul><li><a href="index.html">Inicio</a></li><li><a href="fundamentals.html" class="active" aria-current="page">Fundamentos</a></li><li><a href="faq.html">Preguntas frecuentes</a></li><li><a href="getting-started.html">Primeros pasos</a></li><li><a href="concepts.html">Conceptos</a></li><li><a href="../chemistry.html" hreflang="en" title="en inglés">Chemistry <span class="en">EN</span></a></li><li><a href="playground.html">Zona de pruebas</a></li></ul></div><div class="nav-section"><div class="nav-title">Sitios propios</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/es/" target="_blank" rel="noopener">Curso: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">CPU cuántica</div><ul><li><a href="../quantum-cpu/running-binaries.html" hreflang="en" title="en inglés">Running binaries on the quantum CPU <span class="en">EN</span></a></li><li><a href="../quantum-cpu/machine.html" hreflang="en" title="en inglés">The machine <span class="en">EN</span></a></li><li><a href="../quantum-cpu/grover-shor.html" hreflang="en" title="en inglés">Grover and Shor with compiled C <span class="en">EN</span></a></li><li><a href="../quantum-cpu/qcpucc.html" hreflang="en" title="en inglés">__qcpu__ functions and qcpucc <span class="en">EN</span></a></li><li><a href="../quantum-cpu/export-and-search.html" hreflang="en" title="en inglés">Oracles for quantum programs <span class="en">EN</span></a></li><li><a href="../quantum-cpu/qcpu-run.html" hreflang="en" title="en inglés">On a real quantum computer <span class="en">EN</span></a></li><li><a href="../quantum-cpu/dll.html" hreflang="en" title="en inglés">QPU libraries <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html" hreflang="en" title="en inglés">QISA overview <span class="en">EN</span></a></li><li><a href="../qarm/qisa2-draft.html" hreflang="en" title="en inglés">QISA 2.0, the draft <span class="en">EN</span></a></li><li><a href="../qarm/intrinsics.html" hreflang="en" title="en inglés">QISA intrinsics for C <span class="en">EN</span></a></li><li><a href="../qarm/oracles.html" hreflang="en" title="en inglés">Oracle instructions <span class="en">EN</span></a></li><li><a href="../qarm/circuits.html" hreflang="en" title="en inglés">Circuits, random bytes and capabilities <span class="en">EN</span></a></li><li><a href="../qarm/dynamic-circuits.html" hreflang="en" title="en inglés">Dynamic circuits <span class="en">EN</span></a></li><li><a href="../qarm/vqe.html" hreflang="en" title="en inglés">VQE, QAOA and molecules <span class="en">EN</span></a></li><li><a href="../qarm/evolution.html" hreflang="en" title="en inglés">Time evolution <span class="en">EN</span></a></li><li><a href="../qarm/async.html" hreflang="en" title="en inglés">Asynchronous execution <span class="en">EN</span></a></li><li><a href="../qarm/auto.html" hreflang="en" title="en inglés">QArmAuto <span class="en">EN</span></a></li><li><a href="../qarm/patch.html" hreflang="en" title="en inglés">Patching built binaries <span class="en">EN</span></a></li><li><a href="../qarm/x86-64.html" hreflang="en" title="en inglés">QISA on x86-64 <span class="en">EN</span></a></li><li><a href="../qarm/riscv.html" hreflang="en" title="en inglés">QISA on RISC-V <span class="en">EN</span></a></li><li><a href="../qarm/v1.html" hreflang="en" title="en inglés">QISA v1 <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Funciones</div><ul><li><a href="../functions/overview.html" hreflang="en" title="en inglés">QNative functions <span class="en">EN</span></a></li><li><a href="../functions/language.html" hreflang="en" title="en inglés">Circuits and Hamiltonians <span class="en">EN</span></a></li><li><a href="../functions/qsearch.html" hreflang="en" title="en inglés">QSEARCH <span class="en">EN</span></a></li><li><a href="../functions/qmin.html" hreflang="en" title="en inglés">QMIN <span class="en">EN</span></a></li><li><a href="../functions/qcount.html" hreflang="en" title="en inglés">QCOUNT <span class="en">EN</span></a></li><li><a href="../functions/qperiod.html" hreflang="en" title="en inglés">QPERIOD <span class="en">EN</span></a></li><li><a href="../functions/qampest.html" hreflang="en" title="en inglés">QAMPEST <span class="en">EN</span></a></li><li><a href="../functions/qcollision.html" hreflang="en" title="en inglés">QCOLLISION <span class="en">EN</span></a></li><li><a href="../functions/qsimon.html" hreflang="en" title="en inglés">QSIMON <span class="en">EN</span></a></li><li><a href="../functions/qbv.html" hreflang="en" title="en inglés">QBV: Bernstein-Vazirani <span class="en">EN</span></a></li><li><a href="../functions/qrand.html" hreflang="en" title="en inglés">QRAND <span class="en">EN</span></a></li><li><a href="../functions/qcounts.html" hreflang="en" title="en inglés">QCOUNTS <span class="en">EN</span></a></li><li><a href="../functions/qenergy.html" hreflang="en" title="en inglés">QENERGY <span class="en">EN</span></a></li><li><a href="../functions/qvqe.html" hreflang="en" title="en inglés">QVQE <span class="en">EN</span></a></li><li><a href="../functions/qevolve.html" hreflang="en" title="en inglés">QEVOLVE <span class="en">EN</span></a></li><li><a href="../functions/qaoa.html" hreflang="en" title="en inglés">QAOA <span class="en">EN</span></a></li><li><a href="../functions/qmolecule.html" hreflang="en" title="en inglés">QMOLECULE <span class="en">EN</span></a></li><li><a href="../functions/quccsd.html" hreflang="en" title="en inglés">QUCCSD <span class="en">EN</span></a></li><li><a href="../functions/qec.html" hreflang="en" title="en inglés">QEC: a logical qubit and its errors <span class="en">EN</span></a></li><li><a href="../functions/qanneal.html" hreflang="en" title="en inglés">QANNEAL <span class="en">EN</span></a></li><li><a href="../functions/qresult.html" hreflang="en" title="en inglés">QRESULT <span class="en">EN</span></a></li><li><a href="../functions/qlattice.html" hreflang="en" title="en inglés">QLATTICE <span class="en">EN</span></a></li><li><a href="../functions/qnative.html" hreflang="en" title="en inglés">QNATIVE <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Entornos de ejecución</div><ul><li class="nav-group">Básicos</li><li><a href="../runtimes/overview.html" hreflang="en" title="en inglés">Runtimes <span class="en">EN</span></a></li><li><a href="../runtimes/qarm-run.html" hreflang="en" title="en inglés">qarm-run and qarm-cc <span class="en">EN</span></a></li><li><a href="../runtimes/apt.html" hreflang="en" title="en inglés">Debian and Ubuntu (apt) <span class="en">EN</span></a></li><li><a href="../runtimes/qarm-exec.html" hreflang="en" title="en inglés">qarm_exec.py <span class="en">EN</span></a></li><li><a href="../runtimes/qemu.html" hreflang="en" title="en inglés">The QEMU plugin <span class="en">EN</span></a></li><li><a href="../runtimes/libqarm.html" hreflang="en" title="en inglés">libqarm <span class="en">EN</span></a></li><li><a href="../qarm/debugger.html" hreflang="en" title="en inglés">Debugging with gdb and lldb <span class="en">EN</span></a></li><li><a href="../runtimes/macos.html" hreflang="en" title="en inglés">macOS <span class="en">EN</span></a></li><li><a href="../runtimes/freebsd.html" hreflang="en" title="en inglés">FreeBSD <span class="en">EN</span></a></li><li><a href="../runtimes/hpc.html" hreflang="en" title="en inglés">HPC clusters <span class="en">EN</span></a></li><li class="nav-group">Ofimática y datos</li><li><a href="../runtimes/excel.html" hreflang="en" title="en inglés">Excel add-in <span class="en">EN</span></a></li><li><a href="../runtimes/postgres.html" hreflang="en" title="en inglés">PostgreSQL extension <span class="en">EN</span></a></li><li><a href="../runtimes/duckdb.html" hreflang="en" title="en inglés">DuckDB extension <span class="en">EN</span></a></li><li class="nav-group">Lenguajes</li><li><a href="../runtimes/basiq.html" hreflang="en" title="en inglés">BASIQ <span class="en">EN</span></a></li><li><a href="../runtimes/python.html" hreflang="en" title="en inglés">Python <span class="en">EN</span></a></li><li><a href="../runtimes/dotnet.html" hreflang="en" title="en inglés">C# and .NET <span class="en">EN</span></a></li><li><a href="../runtimes/java.html" hreflang="en" title="en inglés">Java <span class="en">EN</span></a></li><li><a href="../runtimes/rust.html" hreflang="en" title="en inglés">Rust <span class="en">EN</span></a></li><li><a href="../runtimes/go.html" hreflang="en" title="en inglés">Go <span class="en">EN</span></a></li><li class="nav-group">Herramientas científicas</li><li><a href="../runtimes/scientific.html" hreflang="en" title="en inglés">Scientific tools <span class="en">EN</span></a></li><li><a href="../runtimes/matlab.html" hreflang="en" title="en inglés">MATLAB <span class="en">EN</span></a></li><li><a href="../runtimes/openfoam.html" hreflang="en" title="en inglés">OpenFOAM <span class="en">EN</span></a></li><li><a href="../runtimes/su2.html" hreflang="en" title="en inglés">SU2 <span class="en">EN</span></a></li><li><a href="../runtimes/code-saturne.html" hreflang="en" title="en inglés">Code_Saturne <span class="en">EN</span></a></li><li><a href="../runtimes/elmer.html" hreflang="en" title="en inglés">Elmer <span class="en">EN</span></a></li><li><a href="../runtimes/openlb.html" hreflang="en" title="en inglés">OpenLB <span class="en">EN</span></a></li><li><a href="../runtimes/nek5000.html" hreflang="en" title="en inglés">Nek5000 <span class="en">EN</span></a></li><li class="nav-group">Web y móvil</li><li><a href="../runtimes/webassembly.html" hreflang="en" title="en inglés">WebAssembly <span class="en">EN</span></a></li><li><a href="../runtimes/android.html" hreflang="en" title="en inglés">Android <span class="en">EN</span></a></li><li><a href="../runtimes/ios.html" hreflang="en" title="en inglés">iOS <span class="en">EN</span></a></li><li class="nav-group">Videojuegos</li><li><a href="../runtimes/unity.html" hreflang="en" title="en inglés">Unity <span class="en">EN</span></a></li><li><a href="../runtimes/godot.html" hreflang="en" title="en inglés">Godot <span class="en">EN</span></a></li><li><a href="../runtimes/roblox.html" hreflang="en" title="en inglés">Roblox <span class="en">EN</span></a></li><li><a href="../runtimes/quantgames.html" hreflang="en" title="en inglés">QuantGames <span class="en">EN</span></a></li><li class="nav-group">IoT y embebidos</li><li><a href="../runtimes/arduino.html" hreflang="en" title="en inglés">Arduino <span class="en">EN</span></a></li><li><a href="../runtimes/esp32.html" hreflang="en" title="en inglés">ESP32 <span class="en">EN</span></a></li><li><a href="../runtimes/stm32.html" hreflang="en" title="en inglés">STM32 <span class="en">EN</span></a></li><li><a href="../runtimes/flipper.html" hreflang="en" title="en inglés">Flipper Zero <span class="en">EN</span></a></li><li class="nav-group">Espacio</li><li><a href="../runtimes/fprime.html" hreflang="en" title="en inglés">F Prime <span class="en">EN</span></a></li><li class="nav-group">IA</li><li><a href="../runtimes/mcp.html" hreflang="en" title="en inglés">AI agents (MCP) <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../runtimes/backends.html" hreflang="en" title="en inglés">Backends <span class="en">EN</span></a></li><li><a href="../runtimes/transpiler.html" hreflang="en" title="en inglés">The device compiler <span class="en">EN</span></a></li><li><a href="../runtimes/qir.html" hreflang="en" title="en inglés">QIR export <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Pruebas de rendimiento</div><ul><li><a href="../benchmarks/simulator.html" hreflang="en" title="en inglés">Simulator <span class="en">EN</span></a></li><li><a href="../benchmarks/compiler.html" hreflang="en" title="en inglés">Device compiler <span class="en">EN</span></a></li><li><a href="../benchmarks/hardware.html" hreflang="en" title="en inglés">Results on quantum hardware <span class="en">EN</span></a></li><li><a href="../reference/benchmarks.html" hreflang="en" title="en inglés">More measurements <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Para fabricantes de hardware</div><ul><li><a href="../runtimes/writing-a-runtime.html" hreflang="en" title="en inglés">Writing a QISA runtime <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Referencia</div><ul><li><a href="../reference/isa.html" hreflang="en" title="en inglés">QISA 1.8.1 reference <span class="en">EN</span></a></li><li><a href="../reference/c-api.html" hreflang="en" title="en inglés">C API <span class="en">EN</span></a></li><li><a href="../reference/cli.html" hreflang="en" title="en inglés">Command-line tools <span class="en">EN</span></a></li><li><a href="../reference/configuration.html" hreflang="en" title="en inglés">Configuration <span class="en">EN</span></a></li><li><a href="../reference/examples.html" hreflang="en" title="en inglés">Examples <span class="en">EN</span></a></li><li><a href="../reference/testing.html" hreflang="en" title="en inglés">Testing <span class="en">EN</span></a></li><li><a href="../reference/status.html" hreflang="en" title="en inglés">Status and limits <span class="en">EN</span></a></li><li><a href="../reference/releases.html" hreflang="en" title="en inglés">Releases <span class="en">EN</span></a></li><li><a href="../reference/prior-work.html" hreflang="en" title="en inglés">Prior work <span class="en">EN</span></a></li><li><a href="../reference/glossary.html" hreflang="en" title="en inglés">Glossary <span class="en">EN</span></a></li><li><a href="../reference/license.html" hreflang="en" title="en inglés">License <span class="en">EN</span></a></li><li><a href="reference/privacy.html">Privacidad</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="fundamentos-de-la-física-cuántica-a-un-lenguaje-de-algoritmos-cuánticos">Fundamentos: de la física cuántica a un lenguaje de algoritmos cuánticos</h1>
+<p>Esta página explica la idea de QNative en tres pasos. Primero, qué es un sistema cuántico y qué propiedades suyas
+puede aprovechar un ordenador. Segundo, por qué existen los algoritmos cuánticos y cómo se agrupan: cada algoritmo es
+una forma de usar esas propiedades. Tercero, la respuesta de QNative: un pequeño conjunto de comandos, QISA, en el que
+cada comando representa una de esas propiedades o un algoritmo completo, de modo que los algoritmos cuánticos se
+escriben en los términos de los que están hechos.</p>
+<p>En una frase: <strong>QISA es un conjunto de instrucciones cuántico orientado a algoritmos que expone primitivas de cómputo cuántico reutilizables y preserva su semántica especificada en backends de ejecución heterogéneos.</strong></p>
+<p>Los programas de esta página están escritos en <a href="../runtimes/basiq.html">BASIQ</a>, el BASIC cuántico de QNative, y en C. Los
+resultados que aparecen debajo son lo que imprimen.</p>
+<h2 id="1-what-a-quantum-system-is">1. Qué es un sistema cuántico</h2>
+<h3 id="the-state-a-vector-of-amplitudes">El estado: un vector de amplitudes</h3>
+<p>Un bit clásico vale 0 o 1. Un <strong>cúbit</strong> se describe con dos números complejos, sus <strong>amplitudes</strong>:</p>
+<p>|ψ⟩ = α|0⟩ + β|1⟩,  con |α|² + |β|² = 1.</p>
+<p>Un registro de n cúbits se describe con 2ⁿ amplitudes, una por cada cadena de n bits:</p>
+<p>|ψ⟩ = Σₓ αₓ |x⟩,  x = 0 … 2ⁿ − 1,  Σₓ |αₓ|² = 1.</p>
+<p>Diez cúbits tienen 1024 amplitudes; cincuenta cúbits, unas 10¹⁵. Por eso simular un ordenador cuántico en uno clásico
+cuesta un tiempo y una memoria que crecen exponencialmente con el número de cúbits, y por eso cabe esperar que un
+ordenador cuántico haga algo que los ordenadores clásicos no pueden.</p>
+<p>El estado cambia solo mediante operaciones <strong>unitarias</strong>, llamadas <strong>puertas</strong>: rotaciones de este vector que
+conservan su longitud. El resto de la sección nombra las propiedades de esta descripción que usan los algoritmos.</p>
+<h3 id="superposition">Superposición</h3>
+<p>Un estado con más de una amplitud distinta de cero es una <strong>superposición</strong>. La puerta de Hadamard H convierte |0⟩ en
+(|0⟩ + |1⟩)/√2; aplicada a cada uno de n cúbits, da los 2ⁿ números con amplitudes iguales. Una puerta actúa entonces
+sobre las 2ⁿ amplitudes a la vez: esa es la fuente del paralelismo cuántico.</p>
+<p>La superposición por sí sola no es una aceleración. Una medición devuelve <strong>uno</strong> de los 2ⁿ números, no todos (véase
+<em>Medición</em> más abajo). Un ordenador cuántico no «prueba todas las respuestas y elige la correcta».</p>
+<h3 id="phase">Fase</h3>
+<p>Una amplitud es un número complejo, α = r·e<sup>iφ</sup>: un módulo r y una <strong>fase</strong> φ. Una medición en la base
+computacional solo ve los módulos, |α|² = r². Por tanto la fase es invisible para esa medición y, aun así, decide lo
+que ocurre después, por la interferencia.</p>
+<p>Hay que distinguir dos tipos de fase. Una <strong>fase global</strong>, el mismo factor en todas las amplitudes, no cambia nada
+observable. Una <strong>fase relativa</strong> entre amplitudes es física: (|0⟩ + |1⟩)/√2 y (|0⟩ − |1⟩)/√2 dan las mismas
+probabilidades, ½ y ½, pero son estados distintos, y una sola puerta H los convierte en |0⟩ y |1⟩.</p>
+<h3 id="interference">Interferencia</h3>
+<p>Las puertas combinan las amplitudes linealmente, así que las amplitudes <strong>se suman</strong>: las de la misma fase se
+refuerzan (interferencia constructiva) y las de fases opuestas se cancelan (interferencia destructiva). La
+interferencia es la forma en que una fase relativa, invisible por sí misma, se convierte en una probabilidad
+medible.</p>
+<p>El programa de abajo crea una superposición, cambia solo una fase e interfiere. Sin la fase (línea 40) imprimiría 0
+cada vez; con ella, imprime 1 cada vez.</p>
+<pre><code class="language-basic">10 REM The same probabilities, a different phase
+20 QUBITS 1
+30 H 0          ' superposition: P(0) = P(1) = 1/2
+40 Z 0          ' phase -1 on the |1&gt; part: P(0), P(1) unchanged
+50 H 0          ' interference turns the phase into an answer
+60 MEASURE 0 INTO C
+70 PRINT C
+80 RUN 100 TIMES
+</code></pre>
+<pre><code>100 runs on the simulator:
+  100 x  1
+</code></pre>
+<h3 id="entanglement">Entrelazamiento</h3>
+<p>Un estado de dos cúbits está <strong>entrelazado</strong> cuando no puede escribirse como un estado del primer cúbit por un estado
+del segundo. El estado de Bell (|00⟩ + |11⟩)/√2 es el ejemplo clásico: cada cúbit por separado da 0 o 1 al azar, pero
+los dos resultados siempre coinciden. Las correlaciones de los estados entrelazados no pueden reproducirse con azar
+clásico local (teorema de Bell). El entrelazamiento permite que una puerta sobre una parte del registro dependa de
+otra parte: toda puerta controlada (CNOT, CZ, una fase controlada) puede crearlo. En cálculos con estados puros, un
+entrelazamiento que crece con el tamaño del problema es necesario para una aceleración exponencial (Jozsa y Linden):
+sin él, un ordenador clásico puede simular el cálculo de forma eficiente.</p>
+<pre><code class="language-basic">10 REM An entangled pair: Alice and Bob always read the same
+20 QUBITS 2
+30 H 0
+40 CNOT 0, 1
+50 MEASURE 0 INTO A
+60 MEASURE 1 INTO B
+70 PRINT &quot;Alice: &quot;; A; &quot;  Bob: &quot;; B
+80 IF A = B THEN PRINT &quot;Twins!&quot;
+90 RUN 1000 TIMES
+</code></pre>
+<pre><code>1000 runs on the simulator:
+   518 x  Alice: 1  Bob: 1 / Twins!
+   482 x  Alice: 0  Bob: 0 / Twins!
+</code></pre>
+<h3 id="measurement">Medición</h3>
+<p>Medir n cúbits devuelve una cadena x de n bits con probabilidad |αₓ|² (la <strong>regla de Born</strong>) y deja el registro en
+|x⟩: la superposición desaparece. Una ejecución, llamada <strong>disparo</strong> (shot), da n bits clásicos, tenga el estado las
+amplitudes que tenga. Las probabilidades se estiman repitiendo la ejecución; una estimación con N disparos tiene un
+error estadístico del orden de 1/√N. Una medición a mitad de un circuito también puede dirigir lo que sigue (un
+<strong>circuito dinámico</strong>), algo necesario para la teletransportación y la corrección de errores.</p>
+<h3 id="reversibility-and-no-cloning">Reversibilidad y no clonación</h3>
+<p>Las puertas unitarias son reversibles: cada puerta tiene una inversa, su <strong>adjunta</strong>. Dos consecuencias dan forma a
+los programas cuánticos. Una función clásica f solo puede usarse dentro de un algoritmo cuántico como circuito
+reversible, un <strong>oráculo</strong>, que lleva |x⟩|y⟩ a |x⟩|y ⊕ f(x)⟩, y sus cálculos intermedios deben deshacerse
+(«descomputarse») para que no destruyan la interferencia. Y un estado cuántico desconocido no puede copiarse (el
+<strong>teorema de no clonación</strong>), de modo que un programa cuántico no puede inspeccionar su estado a mitad de camino como
+un programa clásico imprime una variable.</p>
+<h3 id="summary">Resumen</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Qué aporta a un algoritmo</th>
+<th>Qué cuesta o limita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Superposición</td>
+<td>una puerta actúa sobre 2ⁿ amplitudes</td>
+<td>una medición devuelve solo una de ellas</td>
+</tr>
+<tr>
+<td>Fase</td>
+<td>información guardada donde la medición no mira</td>
+<td>hay que convertirla en probabilidades mediante interferencia</td>
+</tr>
+<tr>
+<td>Interferencia</td>
+<td>las respuestas erróneas se cancelan, las correctas se suman</td>
+<td>necesita una estructura del problema que aprovechar</td>
+</tr>
+<tr>
+<td>Entrelazamiento</td>
+<td>correlaciones entre partes del registro, operaciones controladas</td>
+<td>frágil: el ruido lo destruye primero</td>
+</tr>
+<tr>
+<td>Medición</td>
+<td>la respuesta clásica y la retroalimentación dentro de un disparo</td>
+<td>destruye la superposición; n bits por disparo</td>
+</tr>
+<tr>
+<td>Reversibilidad</td>
+<td>toda operación puede deshacerse exactamente</td>
+<td>las funciones clásicas deben hacerse reversibles; no se puede copiar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-why-quantum-algorithms-exist">2. Por qué existen los algoritmos cuánticos</h2>
+<h3 id="one-pattern">Un único patrón</h3>
+<p>Las propiedades anteriores explican por qué los algoritmos cuánticos tienen el aspecto que tienen. Un ordenador
+capaz de leer las 2ⁿ amplitudes resolvería cualquier problema por fuerza bruta; uno cuántico no puede, porque la
+medición devuelve una sola muestra. Por eso un algoritmo cuántico útil dispone, <strong>antes</strong> de la medición, que las
+amplitudes de las respuestas erróneas se cancelen y las de las correctas se sumen. Casi todos los algoritmos siguen
+los mismos cuatro pasos:</p>
+<ol>
+<li><strong>Preparar una superposición</strong> de los candidatos (superposición).</li>
+<li><strong>Escribir el problema en las fases</strong> de los candidatos, normalmente con un oráculo construido a partir de una
+   función clásica (fase, reversibilidad).</li>
+<li><strong>Interferir</strong>, para que las fases se conviertan en amplitudes grandes y pequeñas: una transformada de Fourier,
+   un paso de difusión, una evolución temporal (interferencia, entrelazamiento).</li>
+<li><strong>Medir</strong>, y repetir si el algoritmo necesita estadística (medición).</li>
+</ol>
+<p>La búsqueda de Grover entre 8 números muestra los cuatro pasos. Dos rondas de los pasos 2 y 3 elevan la
+probabilidad del número marcado de 1/8 a sin²(5·arcsin(1/√8)) ≈ 0,945, que es lo que mide el simulador:</p>
+<pre><code class="language-basic">10 QUBITS 3
+20 H 0 TO 2                        ' 1. superposition
+30 BLOCK GROVER
+40   PHASE 0 TO 2 WHERE X = 5      ' 2. phase: mark 5
+50   H 0 TO 2 : PHASE 0 TO 2 WHERE X = 0 : H 0 TO 2   ' 3. interfere
+60 END BLOCK
+70 CALL GROVER 2 TIMES
+80 MEASURE 0 TO 2 INTO N           ' 4. measurement
+90 PRINT &quot;Found: &quot;; N
+100 RUN 1000 TIMES
+</code></pre>
+<pre><code>1000 runs on the simulator:
+   952 x  Found: 5
+     9 x  Found: 6
+     ...
+</code></pre>
+<h3 id="oracles-how-a-classical-problem-enters-a-quantum-computer">Oráculos: cómo entra un problema clásico en un ordenador cuántico</h3>
+<p>El paso 2 necesita el problema dentro del ordenador cuántico. En la mayoría de los algoritmos el problema es una
+función clásica f: una comprobación de si x es una solución, un coste, a^x mod N. Un ordenador cuántico no puede
+llamar a f como un programa llama a una función, porque sus puertas deben ser reversibles y actuar sobre una
+superposición de todos los x a la vez. El circuito que lo hace es el <strong>oráculo</strong>. Hay dos tipos:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Acción</th>
+<th>Lo usan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Oráculo de bit (de cómputo)</strong></td>
+<td>|x⟩|y⟩ → |x⟩|y ⊕ f(x)⟩: f(x) se suma en un registro de salida; x se conserva, así que la aplicación es reversible</td>
+<td>búsqueda de período, Simon, búsqueda del mínimo, colisiones, estimación de amplitud</td>
+</tr>
+<tr>
+<td><strong>Oráculo de fase</strong></td>
+<td>|x⟩ → (−1)<sup>f(x)</sup>|x⟩ para f(x) ∈ {0, 1}; más en general |x⟩ → e<sup>iθ·f(x)</sup>|x⟩</td>
+<td>búsqueda de Grover, conteo, Deutsch–Jozsa, Bernstein–Vazirani</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ambos se relacionan mediante el <strong>retroceso de fase</strong> (phase kickback): un oráculo de bit cuyo cúbit de salida se
+prepara en (|0⟩ − |1⟩)/√2 actúa como un oráculo de fase. Un oráculo de fase escribe la respuesta donde la medición
+no mira, en la fase; por eso necesita interferencia después.</p>
+<p><strong>El coste del oráculo lo decide todo.</strong> Las aceleraciones de la clasificación de abajo se cuentan en <strong>consultas</strong>:
+cuántas veces se aplica el oráculo. La búsqueda de Grover necesita unas √N consultas en lugar de N. El coste real es el
+número de consultas por el coste de una consulta, y una consulta puede ser cara:</p>
+<ul>
+<li>Un cálculo clásico de g operaciones se convierte en un circuito reversible del orden de g puertas, más cúbits
+  adicionales para los resultados intermedios, más el mismo circuito ejecutado al revés para borrarlos
+  («descómputo»), ya que la basura sobrante destruiría la interferencia. En un dispositivo, cada puerta de Toffoli de
+  ese circuito equivale a varias puertas de dos cúbits.</li>
+<li>Un oráculo escrito como una tabla de los 2ⁿ valores de f cuesta en general del orden de 2ⁿ puertas. Entonces no se
+  gana nada: escribir la tabla ya es una pasada clásica por las N entradas. Solo hay aceleración cuántica para una
+  función clásica cuando f tiene un <strong>circuito compacto</strong>, mucho más pequeño que su tabla.</li>
+<li>Lo mismo vale para los datos. Un algoritmo que necesita un gran conjunto de datos en superposición necesita un
+  circuito que lo cargue, y ese circuito suele ser tan grande como los datos.</li>
+</ul>
+<p><strong>De dónde salen los oráculos en problemas reales.</strong> Un oráculo útil es una función barata de calcular pero difícil
+de invertir u optimizar: las restricciones de un problema de planificación o de satisfacibilidad (¿es válida esta
+asignación?), una función de coste comparada con un umbral (¿es esta solución mejor que la mejor hasta ahora?), las
+pistas de un rompecabezas, una función criptográfica (¿es x una preimagen?), la aritmética modular del algoritmo de
+Shor. En simulación y estimación de fase, el papel del oráculo lo desempeña la evolución temporal e<sup>−iHt</sup> de
+un hamiltoniano; en la estimación de amplitud para problemas de Monte Carlo, un circuito que carga una distribución
+de probabilidad y calcula un pago.</p>
+<h3 id="where-a-speedup-can-come-from-and-where-it-cannot">De dónde puede venir una aceleración y de dónde no</h3>
+<p>La interferencia solo ayuda cuando el problema tiene una estructura que las fases puedan expresar: un elemento
+marcado, un período, una cadena oculta, los niveles de energía de un sistema físico. En un problema sin tal
+estructura no hay nada que hacer interferir, y no se conoce ninguna aceleración cuántica. Por eso los algoritmos
+cuánticos se agrupan en pocas familias, cada una ligada a un tipo de estructura, y por eso sus aceleraciones difieren
+tanto: algunas están demostradas, otras solo son mejores que el mejor algoritmo clásico conocido hoy, y otras son
+heurísticas sin ninguna ventaja demostrada.</p>
+<h3 id="classification-of-quantum-algorithms">Clasificación de los algoritmos cuánticos</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Familia</th>
+<th>Algoritmos</th>
+<th>Estructura que usa</th>
+<th>Propiedades en que se apoya</th>
+<th>Aceleración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amplificación de amplitud</strong></td>
+<td>búsqueda de Grover, búsqueda del mínimo (Dürr–Høyer), conteo, estimación de amplitud, media de una función, búsqueda de colisiones (Brassard–Høyer–Tapp)</td>
+<td>un conjunto marcado: f(x) = 1 para algunos x</td>
+<td>superposición, fase (oráculo), interferencia (difusión)</td>
+<td>cuadrática: unas √N llamadas al oráculo en lugar de N; demostrada óptima para la búsqueda no estructurada. Estimación: error ε con unas 1/ε llamadas en lugar de 1/ε² muestras. Colisiones: N<sup>1/3</sup> en lugar de N<sup>1/2</sup></td>
+</tr>
+<tr>
+<td><strong>Estructura oculta (muestreo de Fourier)</strong></td>
+<td>Deutsch–Jozsa, Bernstein–Vazirani, Simon, búsqueda de período, factorización y logaritmo discreto de Shor, estimación de fase</td>
+<td>un período, una cadena oculta o un subgrupo oculto de f</td>
+<td>superposición, fase, interferencia mediante la transformada de Fourier, entrelazamiento</td>
+<td>Simon: exponencial en el número de llamadas al oráculo (demostrada, para oráculos). Shor: tiempo polinómico frente al subexponencial del mejor método clásico conocido. Deutsch–Jozsa y Bernstein–Vazirani: una llamada en lugar de muchas, una separación para respuestas exactas o deterministas</td>
+</tr>
+<tr>
+<td><strong>Simulación de sistemas cuánticos</strong></td>
+<td>evolución temporal de un hamiltoniano (fórmulas de producto, Trotter), sistemas abiertos (ecuación de Lindblad), estimación de fase de energías</td>
+<td>el propio sistema es cuántico: un hamiltoniano formado por términos locales</td>
+<td>el propio espacio de estados: 2ⁿ amplitudes para n espines u orbitales; entrelazamiento</td>
+<td>coste polinómico en el tamaño del sistema y el tiempo, donde los mejores métodos clásicos conocidos son en general exponenciales (el problema es BQP-completo). La familia detrás de la propuesta original de Feynman</td>
+</tr>
+<tr>
+<td><strong>Algoritmos variacionales (híbridos)</strong></td>
+<td>VQE, QAOA, solucionadores lineales variacionales (VQLS), modelos de aprendizaje automático cuántico</td>
+<td>una función de coste medida sobre un circuito parametrizado; un optimizador clásico cambia los parámetros</td>
+<td>superposición, entrelazamiento, medición de valores esperados</td>
+<td>heurística: sin aceleración demostrada. Pensados para dispositivos pequeños y ruidosos; si superan a los métodos clásicos es una cuestión de investigación abierta</td>
+</tr>
+<tr>
+<td><strong>Muestreo y aleatoriedad</strong></td>
+<td>números aleatorios a partir de la medición, muestreo de circuitos aleatorios, muestreo de bosones</td>
+<td>ninguna: la propia distribución de salida es el producto</td>
+<td>medición (regla de Born), entrelazamiento</td>
+<td>números aleatorios: aleatoriedad física, no una aceleración. Muestreo: indicios de dificultad clásica bajo hipótesis de complejidad</td>
+</tr>
+<tr>
+<td><strong>Protocolos y corrección de errores</strong></td>
+<td>teletransportación, codificación superdensa, intercambio de entrelazamiento, códigos cuánticos de corrección de errores (repetición, código de superficie)</td>
+<td>ninguna: mueven o protegen la información cuántica</td>
+<td>entrelazamiento, medición con retroalimentación</td>
+<td>no es una aceleración: los bloques que necesitan los algoritmos mayores y las redes cuánticas</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-finer-classification-the-structural-code">Una clasificación más fina: el código estructural</h3>
+<p>Las familias anteriores agrupan los algoritmos por su idea principal. Una clasificación más fina describe cada
+algoritmo mediante nueve rasgos independientes, escritos como un código. Es la clasificación del <a href="https://studio.quantag-it.com/assets/studio/qalgo.html" target="_blank" rel="noopener">Quantum Algorithm Lab</a> de Quantag Studio, que cataloga así 75
+algoritmos conocidos. Los seis primeros rasgos siguen la vida de un cálculo cuántico; los tres últimos dicen por qué
+funciona:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Rasgo</th>
+<th>Pregunta que responde</th>
+<th>Ejemplos de valores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>estructura oculta</td>
+<td>¿qué puede revelar la interferencia en el problema?</td>
+<td>S1 período, S2 subgrupo oculto, S3 desplazamiento XOR, S7 fase propia, S10 estado marcado, S11 hamiltoniano, S27 media o amplitud, S28 solución de un sistema lineal, S29 paisaje de optimización</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>representación</td>
+<td>¿cómo se escribe el problema en los cúbits?</td>
+<td>R1 oráculo, R2 amplitudes, R3 fases relativas, R4 estado propio, R6 hamiltoniano, R8 codificación por bloques, R13 oráculo de fase, R14 ansatz variacional</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>evolución</td>
+<td>¿qué transformación actúa sobre el estado?</td>
+<td>U1 transformada de Hadamard, U2 transformada cuántica de Fourier, U3 estimación de fase, U4 iteración de Grover, U5 paseo cuántico, U6 evolución hamiltoniana, U8 circuito variacional, U9 transformación de valores singulares, U17 fórmula de producto de Trotter–Suzuki</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>interferencia</td>
+<td>¿cómo se cancelan las respuestas erróneas?</td>
+<td>I1 periódica (Fourier), I2 amplificación de amplitud, I3 de fase, I5 de caminos, I7 dinámica hamiltoniana, I11 cancelación destructiva de las no soluciones, I12 transformación espectral polinómica</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>medición</td>
+<td>¿qué se lee?</td>
+<td>M0 base computacional, M1 fase, M2 valor propio, M3 energía o valor esperado, M6 paridad, M7 muestreo de una distribución, M9 conteo o amplitud</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>reconstrucción clásica</td>
+<td>¿qué hace el ordenador clásico con las muestras?</td>
+<td>C0 nada, C1 fracciones continuas, C2 eliminación gaussiana sobre GF(2), C4 un bucle de optimización, C5 estimación estadística, C10 verificación</td>
+</tr>
+<tr>
+<td><strong>V</strong></td>
+<td>fuente de ventaja</td>
+<td>¿de dónde viene la aceleración, si la hay?</td>
+<td>V0 ninguna demostrada, V4 amplificación de amplitud, V5 análisis de Fourier, V7 simulación hamiltoniana, V9 separación en complejidad de consultas, V10 heurística variacional</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>fundamento matemático</td>
+<td>¿qué matemáticas lo explican?</td>
+<td>T0 álgebra lineal, T1 teoría de grupos, T5 teoría espectral, T12 teoría de números, T13 probabilidad, T14 optimización, T15 física de muchos cuerpos</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>primitiva</td>
+<td>¿en qué truco cuántico elemental se apoya?</td>
+<td>P0 reflexión, P1 retroceso de fase, P2 dualidad de Fourier, P3 evolución controlada, P7 simulación hamiltoniana, P9 oráculo de fase, P10 medición proyectiva, P11 ansatz variacional</td>
+</tr>
+</tbody>
+</table></div>
+<p>Códigos de algunos algoritmos:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Código</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deutsch–Jozsa</td>
+<td><code>S25.R1.U1.I11.M0.C0.V9.T0.P1</code></td>
+<td>una propiedad booleana, un oráculo, Hadamards; las no soluciones se cancelan; una separación en consultas por retroceso de fase</td>
+</tr>
+<tr>
+<td>Bernstein–Vazirani</td>
+<td><code>S6.R1.U1.I11.M0.C0.V9.T0.P1</code></td>
+<td>una función lineal oculta, recuperada en una consulta</td>
+</tr>
+<tr>
+<td>Simon</td>
+<td><code>S3.R1.U1.I1.M0.C2.V1.T1.P2</code></td>
+<td>un desplazamiento XOR oculto; muestras resueltas por eliminación gaussiana sobre GF(2)</td>
+</tr>
+<tr>
+<td>Shor, búsqueda del orden</td>
+<td><code>S1.R1.U2.I1.M0.C1.V5.T12.P2</code></td>
+<td>un período, la transformada de Fourier, fracciones continuas</td>
+</tr>
+<tr>
+<td>Búsqueda de Grover</td>
+<td><code>S10.R1.U4.I2.M0.C0.V4.T0.P0</code></td>
+<td>un estado marcado, la iteración de Grover, amplificación de amplitud, reflexiones</td>
+</tr>
+<tr>
+<td>Estimación de amplitud</td>
+<td><code>S27.R1.U19.I2.M9.C5.V4.T13.P0</code></td>
+<td>una amplitud leída por conteo, luego estadística</td>
+</tr>
+<tr>
+<td>Estimación de fase</td>
+<td><code>S7.R4.U3.I3.M1.C5.V1.T5.P3</code></td>
+<td>una fase propia, evolución controlada, lectura de la fase</td>
+</tr>
+<tr>
+<td>Simulación de Trotter–Suzuki</td>
+<td><code>S11.R6.U17.I7.M4.C5.V7.T15.P7</code></td>
+<td>un hamiltoniano, una fórmula de producto, observables</td>
+</tr>
+<tr>
+<td>VQE para química</td>
+<td><code>S8.R14.U8.I7.M3.C4.V10.T15.P11</code></td>
+<td>una energía propia, un ansatz, medición de la energía, un optimizador clásico; una heurística</td>
+</tr>
+<tr>
+<td>QAOA</td>
+<td><code>S29.R14.U8.I7.M4.C4.V10.T14.P11</code></td>
+<td>un paisaje de optimización, circuitos de coste y de mezcla alternados; una heurística</td>
+</tr>
+</tbody>
+</table></div>
+<p>El código hace explícito el patrón de las secciones anteriores: <strong>R</strong> es el paso 2 (escribir el problema en fases o
+amplitudes), <strong>U</strong> e <strong>I</strong> son el paso 3 (interferir), <strong>M</strong> es el paso 4, y <strong>S</strong> dice qué estructura debe existir
+para que todo ello sirva.</p>
+<h2 id="3-qnatives-answer-qisa-a-language-of-quantum-algorithms">3. La respuesta de QNative: QISA, un lenguaje de algoritmos cuánticos</h2>
+<p><strong>QISA es un conjunto de instrucciones cuántico orientado a algoritmos que expone primitivas de cómputo cuántico reutilizables y preserva su semántica especificada en backends de ejecución heterogéneos.</strong> El resto de esta sección explica las palabras de esa frase: <em>orientado a algoritmos</em> y
+<em>primitivas</em> (el nivel de los comandos), <em>reutilizables</em> (cada comando sirve a muchos algoritmos) y <em>semántica
+especificada</em> (lo que un comando promete en cada backend).</p>
+<h3 id="the-level-is-the-problem">El nivel es el problema</h3>
+<p>Los algoritmos cuánticos suelen escribirse al nivel de <strong>puertas</strong>: H, CNOT, rotaciones de un ángulo. Una puerta es
+para un algoritmo cuántico lo que una puerta lógica individual para un programa clásico. Cualquier algoritmo puede
+construirse con unos pocos tipos de puertas, porque un conjunto pequeño de puertas es universal, pero a ese nivel los
+cuatro pasos de la sección 2 ya no se ven en el programa. Los SDK cuánticos ayudan con bibliotecas que construyen
+piezas comunes, como un oráculo a partir de una expresión booleana o el operador de Grover; el resultado sigue siendo
+un objeto de circuito de un SDK, compilado para una máquina y separado del programa que necesita la respuesta. La
+informática clásica resolvió el mismo problema hace décadas con un <strong>conjunto de instrucciones</strong>: nadie escribe una
+multiplicación como un circuito de puertas lógicas; el procesador tiene una instrucción <code>MUL</code>, y un compilador o el
+hardware la convierte en puertas.</p>
+<p>QISA, el conjunto de instrucciones de QNative, hace lo mismo para los ordenadores cuánticos. Sus comandos están
+elegidos de modo que cada uno exprese una de las propiedades de la sección 1 o un algoritmo completo de la sección 2.
+En este sentido los comandos desempeñan el papel de un alfabeto o de una notación musical: un conjunto pequeño y fijo
+de símbolos que nombra exactamente aquello de lo que está hecho el dominio, y con el que se escribe cualquier texto o
+cualquier pieza. Después, un runtime traduce cada comando a las puertas de un simulador u ordenador cuántico
+concreto.</p>
+<h3 id="three-levels">Tres niveles</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué nombra</th>
+<th>Comandos QISA</th>
+<th>Comparable a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Puertas</strong></td>
+<td>operaciones individuales sobre cúbits</td>
+<td><code>H</code>, <code>X</code>, <code>Y</code>, <code>Z</code>, <code>S</code>, <code>T</code>, <code>RX</code>, <code>RY</code>, <code>RZ</code>, <code>CX</code>, <code>CZ</code>, <code>SWAP</code>, <code>RZZ</code>, <code>CP</code>, <code>CRZ</code>, <code>MCX</code>, <code>MCZ</code> en tablas <a href="../qarm/circuits.html"><code>QCIRC</code></a> y <a href="../qarm/dynamic-circuits.html"><code>QDCIRC</code></a></td>
+<td>letras</td>
+</tr>
+<tr>
+<td><strong>Bloques de construcción</strong></td>
+<td>los cuatro pasos de la sección 2</td>
+<td><code>PHASE</code> y <code>ORACLE</code> a partir de una tabla o una función, <code>QPHASE</code>, bloques con repeticiones <code>CALL</code>, <code>QCONTROL</code>, <code>QADJOINT</code>, parámetros, medición a mitad de circuito y retroalimentación, <code>PARITY</code>; <code>QPE</code>, <code>QLCU</code>, <code>QWALK</code> (ISA 1.8)</td>
+<td>palabras</td>
+</tr>
+<tr>
+<td><strong>Algoritmos</strong></td>
+<td>un miembro completo de una familia, con su verificación clásica</td>
+<td><code>QSEARCH</code>, <code>QMIN</code>, <code>QCOUNT</code>, <code>QAMPEST</code>, <code>QCOLLISION</code>, <code>QPERIOD</code>, <code>QSIMON</code>, <code>QBV</code>, <code>QEVOLVE</code>, <code>QLINDBLAD</code>, <code>QEXPECT</code>, <code>QGRAD</code>, <code>QVSAMPLE</code>, <code>QRAND</code></td>
+<td>frases</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="each-quantum-property-has-its-commands">Cada propiedad cuántica tiene sus comandos</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Comandos QISA</th>
+<th>Qué hacen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Superposición</td>
+<td><code>H</code> sobre un rango de cúbits; rotaciones <code>RY</code>, <code>RX</code></td>
+<td>preparar todos los candidatos, o una superposición ponderada</td>
+</tr>
+<tr>
+<td>Fase</td>
+<td><code>PHASE</code> (un cambio de signo donde f(x) = 1), <code>QPHASE</code> (una fase e<sup>iθ·f(x)</sup> a partir de una tabla de f), <code>RZ</code>, <code>CP</code>, <code>CRZ</code>, <code>RZZ</code>, parámetros</td>
+<td>escribir el problema en las fases</td>
+</tr>
+<tr>
+<td>Interferencia</td>
+<td>bloques repetidos con <code>CALL</code>, <code>QADJOINT</code> (la inversa de un bloque, p. ej. la transformada de Fourier inversa), <code>qft</code> e <code>iqft</code> en el <a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">lenguaje de circuitos</a></td>
+<td>convertir las fases en probabilidades</td>
+</tr>
+<tr>
+<td>Entrelazamiento</td>
+<td><code>CX</code>, <code>CZ</code>, <code>MCX</code>, <code>MCZ</code>, <code>QCONTROL</code> (cualquier bloque, controlado por otros cúbits)</td>
+<td>correlacionar y condicionar partes del registro</td>
+</tr>
+<tr>
+<td>Medición</td>
+<td><code>MEASURE</code> dentro de un disparo, condiciones sobre bits medidos (<code>IF</code>, else), <code>PARITY</code>, <a href="../qarm/dynamic-circuits.html"><code>QDCIRC</code></a></td>
+<td>leer, y dirigir el resto del disparo</td>
+</tr>
+<tr>
+<td>Reversibilidad</td>
+<td><code>ORACLE</code> (un oráculo reversible a partir de una tabla de f), oráculos construidos a partir del código máquina de una función C, <code>QADJOINT</code></td>
+<td>usar funciones clásicas dentro de la interferencia y deshacer los cálculos intermedios</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="each-family-of-algorithms-has-its-commands">Cada familia de algoritmos tiene sus comandos</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Familia</th>
+<th>Con bloques de construcción</th>
+<th>Como una instrucción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amplificación de amplitud</td>
+<td><code>H</code>, <code>PHASE</code>, un bloque de difusión repetido con <code>CALL</code></td>
+<td><a href="../qarm/oracles.html"><code>QSEARCH</code>, <code>QMIN</code>, <code>QCOUNT</code>, <code>QAMPEST</code>, <code>QCOLLISION</code></a></td>
+</tr>
+<tr>
+<td>Estructura oculta</td>
+<td><code>H</code>, <code>ORACLE</code>, <code>QADJOINT</code> de un bloque de Fourier (o <code>iqft</code>), <code>MEASURE</code>; <a href="../qarm/dynamic-circuits.html#algorithms-isa-18"><code>QPE</code></a>, estimación de fase de cualquier bloque</td>
+<td><a href="../qarm/oracles.html"><code>QPERIOD</code>, <code>QSIMON</code>, <code>QBV</code></a></td>
+</tr>
+<tr>
+<td>Simulación de sistemas cuánticos</td>
+<td><code>RZZ</code> y rotaciones en un bloque repetido en cada paso de tiempo; <a href="../qarm/dynamic-circuits.html#algorithms-isa-18"><code>QLCU</code></a>, la codificación por bloques de un hamiltoniano; <code>QPE</code> de un bloque de evolución para energías; <a href="../functions/qlattice.html"><code>QLATTICE</code></a> para modelos de red</td>
+<td><a href="../qarm/evolution.html"><code>QEVOLVE</code>, <code>QLINDBLAD</code></a></td>
+</tr>
+<tr>
+<td>Algoritmos variacionales</td>
+<td>parámetros en un circuito, bloques para las capas</td>
+<td><a href="../qarm/vqe.html"><code>QEXPECT</code>, <code>QGRAD</code>, <code>QVSAMPLE</code></a>, y <a href="../functions/qvqe.html"><code>QVQE</code></a>, <a href="../functions/qaoa.html"><code>QAOA</code></a></td>
+</tr>
+<tr>
+<td>Paseos cuánticos</td>
+<td><code>RZZ</code> y rotaciones en cada paso</td>
+<td><a href="../qarm/dynamic-circuits.html#algorithms-isa-18"><code>QWALK</code></a>: el paseo en tiempo continuo sobre un grafo ponderado</td>
+</tr>
+<tr>
+<td>Muestreo y aleatoriedad</td>
+<td><code>H</code>, <code>MEASURE</code></td>
+<td><a href="../qarm/circuits.html#qrand-random-bytes"><code>QRAND</code></a></td>
+</tr>
+<tr>
+<td>Protocolos y corrección de errores</td>
+<td><code>MEASURE</code> con retroalimentación, <code>PARITY</code></td>
+<td><a href="../qarm/dynamic-circuits.html#example-teleportation">teletransportación</a>, <a href="../functions/qec.html"><code>QEC</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="oracles-in-qisa">Oráculos en QISA</h3>
+<p>QISA tiene cuatro formas de poner una función clásica en un programa cuántico. Difieren en de dónde viene f y dónde
+puede ejecutarse el resultado:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>De dónde viene f</th>
+<th>Comandos</th>
+<th>Dónde se ejecuta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Oráculo de tabla</strong></td>
+<td>los valores de f, uno por entrada, hasta 24 bits de entrada</td>
+<td><code>ORACLE</code> (oráculo de bit), <code>PHASE</code> (oráculo de fase) en <a href="../qarm/circuits.html#table-oracles-oracle-and-phase"><code>QCIRC</code> y <code>QDCIRC</code></a>; en Excel y SQL, una columna de valores para <code>oracle</code> y <code>phase</code> en el <a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">lenguaje de circuitos</a></td>
+<td>simuladores. En un dispositivo, una tabla tiene que convertirse antes en un circuito reversible, algo que aún no está hecho</td>
+</tr>
+<tr>
+<td><strong>Condición</strong></td>
+<td>una expresión en X, como <code>X * X MOD 15 = 4</code></td>
+<td><a href="../runtimes/basiq.html"><code>PHASE ... WHERE</code></a> de BASIQ</td>
+<td>simuladores, y en dispositivos como puertas ordinarias, hasta 12 cúbits</td>
+</tr>
+<tr>
+<td><strong>Tabla de fases</strong></td>
+<td>una tabla de f y un ángulo θ: |x⟩ → e<sup>iθ·f(x)</sup>|x⟩</td>
+<td><code>QPHASE</code> (<a href="../qarm/dynamic-circuits.html#programs-isa-16">programas</a>)</td>
+<td>simuladores, y en dispositivos como puertas exactas (una unitaria diagonal), hasta 16 cúbits</td>
+</tr>
+<tr>
+<td><strong>Oráculo compilado</strong></td>
+<td>el código máquina de una función C ordinaria <code>int f(int x)</code></td>
+<td><a href="../qarm/oracles.html"><code>QSEARCH</code>, <code>QMIN</code>, <code>QCOUNT</code>, <code>QAMPEST</code>, <code>QCOLLISION</code>, <code>QPERIOD</code>, <code>QSIMON</code>, <code>QBV</code></a></td>
+<td>simuladores, y dispositivos lo bastante grandes para el circuito</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las tres primeras enumeran f, así que su tamaño crece como 2ⁿ: son exactas y sencillas, y sirven para problemas
+pequeños, para aprender y para funciones conocidas solo por sus valores. El <strong>oráculo compilado</strong> es el que puede
+escalar. El runtime traduce el código máquina de la función a un circuito reversible (qoracle), con descómputo, sin
+escribir una tabla de f; se construye un oráculo de bit o de fase según lo necesite la instrucción. Quedan dos costes,
+y hay que contar ambos:</p>
+<ul>
+<li><strong>El tamaño del circuito</strong> sigue al cálculo tal como se ejecuta, no a la longitud del código: cada bucle se
+  desenrolla hasta su mayor número de iteraciones, y cada lectura de una tabla se convierte en un circuito de búsqueda
+  sobre esa tabla. Una función corta con un bucle largo o una tabla grande da un circuito grande. De todos modos es
+  grande para los estándares actuales: el predicado de 8 bits del <a href="../qarm/overview.html">ejemplo de descifrado de códigos</a>
+  se convierte en un oráculo de 1066 cúbits y 4349 puertas, y un dispositivo con menos cúbits de los que necesita un
+  oráculo rechaza el trabajo antes de enviar nada.</li>
+<li><strong>La preparación.</strong> Por defecto, el runtime comprueba el circuito frente a la función en cada entrada antes de
+  usarlo: 2ⁿ ejecuciones de f, lo mismo que una búsqueda clásica por todas las entradas, mientras que la búsqueda de
+  Grover necesita luego solo unas √(2ⁿ) consultas. Con los anchos que los runtimes aceptan hoy (hasta 16 bits de
+  entrada), un bucle clásico por todas las entradas es por tanto más barato que preparar el oráculo: el oráculo
+  compilado aporta comodidad y un circuito verificado, no una aceleración. La comprobación puede reducirse a una
+  muestra o desactivarse, y un oráculo construido se guarda en caché para todas las llamadas posteriores; véase
+  <a href="../qarm/oracles.html#what-a-compiled-oracle-costs">cuánto cuesta un oráculo compilado</a>.</li>
+</ul>
+<p>En todos los casos el programa comprueba cada respuesta cuántica llamando a la propia f, de modo que una respuesta
+errónea por el ruido nunca se devuelve como resultado.</p>
+<h3 id="the-structural-code-in-qisa">El código estructural en QISA</h3>
+<p>El mismo código de nueve partes muestra qué comandos QISA llevan cada rasgo de un algoritmo:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Rasgo</th>
+<th>Valor</th>
+<th>QISA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R, representación</td>
+<td>R1 oráculo</td>
+<td><code>ORACLE</code> a partir de una tabla, o un oráculo construido a partir del código máquina de una función C (<code>QSEARCH</code>, <code>QPERIOD</code> ...)</td>
+</tr>
+<tr>
+<td></td>
+<td>R13 oráculo de fase, R3 fases relativas</td>
+<td><code>PHASE</code>, <code>QPHASE</code>, <code>RZ</code>, <code>CP</code></td>
+</tr>
+<tr>
+<td></td>
+<td>R6 hamiltoniano</td>
+<td>las tablas de términos de Pauli de <code>QEVOLVE</code>, <code>QEXPECT</code>, <code>QLINDBLAD</code>, <code>QLCU</code></td>
+</tr>
+<tr>
+<td></td>
+<td>R8 codificación por bloques</td>
+<td><code>QLCU</code></td>
+</tr>
+<tr>
+<td></td>
+<td>R14 ansatz variacional</td>
+<td>parámetros en un circuito, las tablas de ansatz de <code>QEXPECT</code> y <code>QGRAD</code></td>
+</tr>
+<tr>
+<td>U, evolución</td>
+<td>U1 transformada de Hadamard</td>
+<td><code>H</code> sobre un rango</td>
+</tr>
+<tr>
+<td></td>
+<td>U2 transformada de Fourier</td>
+<td><code>qft</code>, <code>iqft</code>; <code>QADJOINT</code> de un bloque de Fourier</td>
+</tr>
+<tr>
+<td></td>
+<td>U3 estimación de fase</td>
+<td><code>QPE</code> de cualquier bloque</td>
+</tr>
+<tr>
+<td></td>
+<td>U4 iteración de Grover</td>
+<td>un bloque con <code>PHASE</code> y una reflexión, repetido con <code>CALL</code>; o <code>QSEARCH</code>, <code>QMIN</code>, <code>QCOLLISION</code></td>
+</tr>
+<tr>
+<td></td>
+<td>U5 paseo cuántico</td>
+<td><code>QWALK</code></td>
+</tr>
+<tr>
+<td></td>
+<td>U10 combinación lineal de unitarias</td>
+<td><code>QLCU</code></td>
+</tr>
+<tr>
+<td></td>
+<td>U14 conteo, U19 estimación de amplitud</td>
+<td><code>QCOUNT</code>, <code>QAMPEST</code></td>
+</tr>
+<tr>
+<td></td>
+<td>U6 evolución hamiltoniana, U17 fórmulas de producto</td>
+<td><code>QEVOLVE</code>, <code>QLINDBLAD</code>; bloques <code>RZZ</code> en cada paso de tiempo</td>
+</tr>
+<tr>
+<td></td>
+<td>U8 circuito variacional</td>
+<td><code>QEXPECT</code>, <code>QGRAD</code>, <code>QVSAMPLE</code></td>
+</tr>
+<tr>
+<td>M, medición</td>
+<td>M0 base computacional, M7 muestreo</td>
+<td><code>MEASURE</code>, conteos de <code>QCIRC</code></td>
+</tr>
+<tr>
+<td></td>
+<td>M3, M4 energía y observables</td>
+<td><code>QEXPECT</code></td>
+</tr>
+<tr>
+<td></td>
+<td>M6 paridad</td>
+<td><code>PARITY</code></td>
+</tr>
+<tr>
+<td>C, reconstrucción</td>
+<td>C1 fracciones continuas, C2 eliminación gaussiana sobre GF(2), C10 verificación</td>
+<td>las hace la biblioteca después de <code>QPERIOD</code>, <code>QSIMON</code>, y la comprobación de cada respuesta del oráculo</td>
+</tr>
+<tr>
+<td>P, primitiva</td>
+<td>P0 reflexión</td>
+<td><code>PHASE ... WHERE X = 0</code> entre Hadamards</td>
+</tr>
+<tr>
+<td></td>
+<td>P1 retroceso de fase, P9 oráculo de fase</td>
+<td><code>PHASE</code>, <code>ORACLE</code></td>
+</tr>
+<tr>
+<td></td>
+<td>P3 evolución controlada</td>
+<td><code>QCONTROL</code> de cualquier bloque</td>
+</tr>
+<tr>
+<td></td>
+<td>P10 medición proyectiva</td>
+<td><code>MEASURE</code>, condiciones sobre bits medidos</td>
+</tr>
+<tr>
+<td></td>
+<td>P11 ansatz variacional</td>
+<td>parámetros</td>
+</tr>
+</tbody>
+</table></div>
+<p>La ISA 1.8 (versión v1.20.0) dio a la estimación de fase (U3), los paseos cuánticos (U5), las combinaciones lineales
+de unitarias (U10) y las codificaciones por bloques (R8) comandos propios: <code>QPE</code>, <code>QWALK</code> y <code>QLCU</code>, cada uno un
+circuito fijado puerta a puerta por la especificación que también se ejecuta en dispositivos. <code>QPE</code> y <code>QLCU</code> son
+exactos; <code>QWALK</code> es exacto para la fórmula de producto que nombra, que aproxima el paseo (véase
+<a href="#what-the-commands-promise-specified-semantics">semántica especificada</a>).</p>
+<p>La transformación cuántica de valores singulares (QSVT, U9, U11) no necesita un comando propio: ya es un programa
+corto en QISA 1.8. Martyn, Rossi, Tan y Chuang mostraron que la búsqueda, la estimación de fase, la simulación
+hamiltoniana y la inversión de matrices son todas una misma construcción, una codificación por bloques y una
+secuencia de ángulos de fase (<a href="https://arxiv.org/abs/2105.02859" target="_blank" rel="noopener">A Grand Unification of Quantum Algorithms</a>, 2021).
+En QISA la codificación por bloques es <code>QLCU</code> dentro de un bloque, U y U† son <code>CALL</code> y <code>QADJOINT</code> de él, y cada fase
+sobre el proyector es un <code>MCX</code> y un <code>RZ</code> parametrizado; los ángulos son los parámetros del programa, calculados
+clásicamente de antemano. Una QSVT de grado d son d llamadas a <code>QLCU</code> y 9 puertas por fase, el coste del algoritmo
+original. <code>examples/qarm/qsvt.c</code> simula así e^(−iHt), y <code>tests/test_qsvt_qisa.py</code> comprueba la QSVT frente a un
+cálculo numérico exacto para ángulos cualesquiera, para la búsqueda y para la simulación hamiltoniana. Un comando
+<code>QSVT</code> solo acortaría la tabla; la cubitización (U18) es la misma construcción.</p>
+<h3 id="one-algorithm-at-two-levels">Un algoritmo en dos niveles</h3>
+<p>La búsqueda de Grover del número 5, escrita con bloques de construcción, es el programa BASIQ de la sección 2: la
+superposición, la fase, la interferencia y la medición ocupan una línea cada una. Escrita como una instrucción, es
+una sola llamada, y el predicado es una función C ordinaria:</p>
+<pre><code class="language-c">static int marked(int x) { return x == 5; }
+
+int x;
+if (qarm_search(marked, 3, &amp;x))     /* QSEARCH: Grover's search, the oracle built from marked() */
+    printf(&quot;found %d\n&quot;, x);
+</code></pre>
+<p>El runtime construye el oráculo a partir del código máquina de <code>marked</code>, elige el número de rondas, ejecuta la
+búsqueda en un simulador o en un ordenador cuántico y comprueba la respuesta llamando a <code>marked</code>. En una CPU sin
+runtime cuántico, el mismo programa busca de forma clásica e imprime la misma respuesta. El mismo comando existe en
+todas las plataformas, con el predicado escrito como una fórmula en x:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Búsqueda de Grover de 5 entre 0 y 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BASIQ</td>
+<td><code>SEARCH 0 TO 2 WHERE X = 5 INTO N</code></td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>=QSEARCH("x = 5", 3)</code></td>
+</tr>
+<tr>
+<td>SQL</td>
+<td><code>SELECT qsearch('x = 5', 3);</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>qnative.search("x = 5", 3)</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QSEARCH("x = 5", 3)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Con el algoritmo de Shor ocurre lo mismo: <a href="../functions/qperiod.html">QPERIOD</a> encuentra el período de una fórmula en x, y
+los factores se obtienen con un máximo común divisor.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Shor: el período de 7^x mod 15, luego 15 = 3 × 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BASIQ</td>
+<td><code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code></td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>=QPERIOD("7^x mod 15", 8)</code></td>
+</tr>
+<tr>
+<td>SQL</td>
+<td><code>SELECT qperiod('7^x mod 15', 8);</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>qnative.period("7^x mod 15", 8)</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>q.QPERIOD("7^x mod 15", 8)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../functions/qmin.html">QMIN</a> y <a href="../functions/qcount.html">QCOUNT</a> aceptan las mismas fórmulas.</p>
+<h3 id="what-the-commands-promise-specified-semantics">Qué prometen los comandos: semántica especificada</h3>
+<p>Cada comando QISA tiene un significado escrito en la especificación, el mismo para cada backend que lo ejecuta: un
+simulador, una QPU, un microcontrolador, una hoja de cálculo o el camino clásico de una CPU corriente. «Preserva su
+semántica especificada» significa que cada backend entrega ese significado, dentro de límites que la especificación
+también establece:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Qué define la especificación</th>
+<th>Qué devuelve un backend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>una operación exacta: una puerta, un bloque, <code>QPE</code>, <code>QLCU</code>, un oráculo</td>
+<td>un simulador exacto: la propia operación, en doble precisión. Un ordenador cuántico: la misma operación, salvo el ruido del dispositivo</td>
+</tr>
+<tr>
+<td>un resultado medido: conteos, muestras, una respuesta de búsqueda</td>
+<td>la distribución que define la especificación, muestreada; en un dispositivo, salvo su ruido. Las respuestas comprobables (una búsqueda, un período, una colisión) se comprueban con la propia función del programa antes de devolverse</td>
+</tr>
+<tr>
+<td>una estimación con un error declarado: <code>QCOUNT</code>, <code>QAMPEST</code>, energías</td>
+<td>un valor dentro del error declarado, con la probabilidad declarada; en un dispositivo, más su ruido</td>
+</tr>
+<tr>
+<td>una evolución mediante una fórmula de producto: <code>QWALK</code>, y <code>QEVOLVE</code> cuando usa una</td>
+<td>exactamente el circuito de esa fórmula, que aproxima e<sup>−iHt</sup> con el error propio de la fórmula (Trotter). Más pasos, o un orden mayor, lo acercan; <code>QEVOLVE</code> elige los pasos para la precisión que usted pida</td>
+</tr>
+</tbody>
+</table></div>
+<p>Así que «el mismo resultado en todas partes» nunca se afirma en una forma más fuerte: el ruido y el error de Trotter
+forman parte del contrato, y la especificación dice cuán grandes pueden ser. Un ejemplo del error de Trotter: un paseo
+de una excitación por un camino de tres vértices (pesos 1, t = π/2), del primer vértice al último:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Probabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>el e<sup>−iHt</sup> exacto</td>
+<td>64,46 %</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 1 paso, orden 1</td>
+<td>100,00 %</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 1 paso, orden 2</td>
+<td>50,00 %</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 10 pasos, orden 1</td>
+<td>71,26 %</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 10 pasos, orden 2</td>
+<td>64,38 %</td>
+</tr>
+<tr>
+<td><code>QWALK</code>, 100 pasos, orden 2</td>
+<td>64,46 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cada fila de <code>QWALK</code> es el resultado exacto de su circuito. Solo las últimas filas se acercan al paseo físico.</p>
+<p>Los simuladores también toman atajos que la especificación permite, porque solo se especifica el resultado. Por
+ejemplo, los simuladores de referencia calculan primero de forma exacta el conteo de <code>QCOUNT</code> y la media de
+<code>QAMPEST</code>, y luego sortean a su alrededor el resultado del algoritmo cuántico, de modo que sus respuestas muestran el
+error y el número de consultas del algoritmo, no una aceleración. Véase
+<a href="../qarm/oracles.html#how-the-runtimes-simulate-them">cómo los simulan los runtimes</a>.</p>
+<h3 id="five-kinds-of-result">Cinco tipos de resultado</h3>
+<p>Un valor que devuelve un comando cuántico es de uno de cinco tipos, y la especificación
+(<a href="../reference/isa.html#kinds-of-result">sección 3.1</a>) exige que cada biblioteca, anfitrión y lenguaje diga de cuál, y que
+nunca presente uno como otro:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué es</th>
+<th>Qué promete</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>medición</strong></td>
+<td>lo que mostraron los cúbits en un disparo</td>
+<td>nada sobre un disparo; los disparos muestrean la distribución del circuito</td>
+<td><code>QCOUNTS</code>, <code>QCIRC</code>, <code>MEASURE</code> en BASIQ, <code>QRAND</code></td>
+</tr>
+<tr>
+<td><strong>verificado</strong></td>
+<td>la respuesta de un algoritmo que superó la comprobación con su función</td>
+<td>lo que cubre la comprobación: toda la respuesta en una búsqueda, una colisión, un período, un desplazamiento</td>
+<td><code>QSEARCH</code>, <code>QPERIOD</code>, <code>QCOLLISION</code>, <code>QSIMON</code>, <code>QBV</code>; el coste de <code>QMIN</code></td>
+</tr>
+<tr>
+<td><strong>estimación</strong></td>
+<td>un valor con una cota de error que ninguna comprobación barata puede confirmar</td>
+<td>dentro de la cota, con la probabilidad declarada</td>
+<td><code>QCOUNT</code>, <code>QAMPEST</code>, energías a partir de disparos, <code>QEVOLVE</code></td>
+</tr>
+<tr>
+<td><strong>no encontrado</strong></td>
+<td>el presupuesto del algoritmo se agotó sin respuesta</td>
+<td>nada: no es prueba de que no exista</td>
+<td>una búsqueda o una búsqueda de período que falló</td>
+</tr>
+<tr>
+<td><strong>clásico</strong></td>
+<td>calculado en la CPU: no hay runtime cuántico, o la respuesta cuántica no superó su comprobación</td>
+<td>la respuesta exacta, pero no un resultado cuántico</td>
+<td>el camino clásico de cada comando en C</td>
+</tr>
+</tbody>
+</table></div>
+<p>La <strong>probabilidad de éxito</strong> pertenece a cada tipo. Un disparo de la búsqueda de Grover sobre 8 números con uno
+marcado lo encuentra con probabilidad sin²(5θ) = 0,945 (sin²θ = 1/8), así que unos 945 disparos de cada 1000 miden 5.
+Como mediciones, esos disparos son solo muestras; como respuestas, cada uno se comprueba: <code>SEARCH ... INTO N</code> de
+BASIQ da 5 o −1 («no encontrado en este disparo»), nunca otro número, mientras que <code>MEASURE</code> después de una búsqueda
+muestra lo que mostraron los cúbits. Las funciones de Excel, SQL, Python y JavaScript devuelven solo respuestas
+verificadas o estimaciones, y fallan con «not found» o «none exists» (lo segundo decidido de forma clásica a partir de
+la tabla de f) en lugar de devolver otra cosa. Un programa C pregunta a la forma <code>_how</code> de cada función qué tipo ha
+obtenido (<a href="../qarm/oracles.html">oráculos</a>).</p>
+<h3 id="what-the-commands-change-and-what-they-do-not">Qué cambian los comandos y qué no</h3>
+<p>Los comandos no cambian la física: un algoritmo escrito en QISA tiene la aceleración de su familia en la tabla de la
+sección 2, no más. Lo que cambian es el nivel en el que se escriben y se leen los algoritmos. Un programa dice
+<em>superponer, marcar, interferir, medir</em>, o simplemente <em>buscar</em>, en lugar de enumerar puertas, y el runtime lo
+convierte en las puertas de cada dispositivo. Como los comandos nombran propiedades de los sistemas cuánticos y no
+puertas de una máquina, el mismo programa se ejecuta en cada simulador y ordenador cuántico que tenga un runtime
+QISA.</p>
+<h2 id="further-reading">Lecturas adicionales</h2>
+<ul>
+<li><a href="../qarm/overview.html">Visión general de QISA</a> y la <a href="../reference/isa.html">especificación de QISA</a></li>
+<li><a href="../runtimes/basiq.html">BASIQ</a>, el BASIC cuántico, para probar los programas de esta página</li>
+<li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">QNative Edu</a>, un curso gratuito: álgebra lineal, física cuántica, puertas y circuitos,
+  algoritmos, química</li>
+<li><a href="faq.html">Preguntas frecuentes</a>: respuestas breves a preguntas comunes</li>
+<li><a href="concepts.html">Conceptos</a>: cómo se ejecutan las instrucciones QISA dentro de programas corrientes</li>
+</ul></article>
+    <nav class="pager"><a class="prev" href="index.html"><span class="lbl">Anterior</span>QNative: software corriente en ordenadores cuánticos</a><a class="next" href="faq.html"><span class="lbl">Siguiente</span>Preguntas frecuentes</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/es/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="reference/privacy.html">Privacidad</a> ·
+      <button type="button" data-consent-open>Configuración de cookies</button></footer>
+  </main>
+  <nav class="toc" aria-label="En esta página"><div class="toc-title">En esta página</div><ul><li><a href="#1-what-a-quantum-system-is">1. Qué es un sistema cuántico</a></li><li class="h3"><a href="#the-state-a-vector-of-amplitudes">El estado: un vector de amplitudes</a></li><li class="h3"><a href="#superposition">Superposición</a></li><li class="h3"><a href="#phase">Fase</a></li><li class="h3"><a href="#interference">Interferencia</a></li><li class="h3"><a href="#entanglement">Entrelazamiento</a></li><li class="h3"><a href="#measurement">Medición</a></li><li class="h3"><a href="#reversibility-and-no-cloning">Reversibilidad y no clonación</a></li><li class="h3"><a href="#summary">Resumen</a></li><li><a href="#2-why-quantum-algorithms-exist">2. Por qué existen los algoritmos cuánticos</a></li><li class="h3"><a href="#one-pattern">Un único patrón</a></li><li class="h3"><a href="#oracles-how-a-classical-problem-enters-a-quantum-computer">Oráculos: cómo entra un problema clásico en un ordenador cuántico</a></li><li class="h3"><a href="#where-a-speedup-can-come-from-and-where-it-cannot">De dónde puede venir una aceleración y de dónde no</a></li><li class="h3"><a href="#classification-of-quantum-algorithms">Clasificación de los algoritmos cuánticos</a></li><li class="h3"><a href="#a-finer-classification-the-structural-code">Una clasificación más fina: el código estructural</a></li><li><a href="#3-qnatives-answer-qisa-a-language-of-quantum-algorithms">3. La respuesta de QNative: QISA, un lenguaje de algoritmos cuánticos</a></li><li class="h3"><a href="#the-level-is-the-problem">El nivel es el problema</a></li><li class="h3"><a href="#three-levels">Tres niveles</a></li><li class="h3"><a href="#each-quantum-property-has-its-commands">Cada propiedad cuántica tiene sus comandos</a></li><li class="h3"><a href="#each-family-of-algorithms-has-its-commands">Cada familia de algoritmos tiene sus comandos</a></li><li class="h3"><a href="#oracles-in-qisa">Oráculos en QISA</a></li><li class="h3"><a href="#the-structural-code-in-qisa">El código estructural en QISA</a></li><li class="h3"><a href="#one-algorithm-at-two-levels">Un algoritmo en dos niveles</a></li><li class="h3"><a href="#what-the-commands-promise-specified-semantics">Qué prometen los comandos: semántica especificada</a></li><li class="h3"><a href="#five-kinds-of-result">Cinco tipos de resultado</a></li><li class="h3"><a href="#what-the-commands-change-and-what-they-do-not">Qué cambian los comandos y qué no</a></li><li><a href="#further-reading">Lecturas adicionales</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
