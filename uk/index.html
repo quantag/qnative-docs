@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QNative: звичайні програми на квантових комп’ютерах · QNative docs</title>
+<meta name="description" content="QNative — платформа, що вносить квантові обчислення в програми, які люди вже пишуть: програми на C і C++, скомпільовані clang або gcc, для AArch64, x86-64 і…">
+<link rel="canonical" href="https://docs.qnative.site/uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="QNative: звичайні програми на квантових комп’ютерах · QNative docs">
+<meta property="og:description" content="QNative — платформа, що вносить квантові обчислення в програми, які люди вже пишуть: програми на C і C++, скомпільовані clang або gcc, для AArch64, x86-64 і…">
+<meta property="og:url" content="https://docs.qnative.site/uk/">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://docs.qnative.site/">
+<link rel="alternate" hreflang="uk" href="https://docs.qnative.site/uk/">
+<link rel="alternate" hreflang="de" href="https://docs.qnative.site/de/">
+<link rel="alternate" hreflang="fr" href="https://docs.qnative.site/fr/">
+<link rel="alternate" hreflang="es" href="https://docs.qnative.site/es/">
+<link rel="alternate" hreflang="ar" href="https://docs.qnative.site/ar/">
+<link rel="alternate" hreflang="x-default" href="https://docs.qnative.site/">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Меню" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Пошук у документації" aria-label="Пошук у документації" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Завантажити</a>
+  <details class="langmenu"><summary title="Мова: Українська" aria-label="Мова: Українська"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="1" fill="#0057B7"/><rect y="1" width="3" height="1" fill="#FFD700"/></svg><span class="langmenu__arrow" aria-hidden="true">▾</span></summary><div class="langmenu__list"><a href="../index.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 19 13" width="22" height="15" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><rect y="0" width="19" height="1" fill="#B22234"/><rect y="2" width="19" height="1" fill="#B22234"/><rect y="4" width="19" height="1" fill="#B22234"/><rect y="6" width="19" height="1" fill="#B22234"/><rect y="8" width="19" height="1" fill="#B22234"/><rect y="10" width="19" height="1" fill="#B22234"/><rect y="12" width="19" height="1" fill="#B22234"/><rect width="8" height="7" fill="#3C3B6E"/><circle cx="1.3" cy="1.4" r=".45" fill="#fff"/><circle cx="3.1" cy="1.4" r=".45" fill="#fff"/><circle cx="4.9" cy="1.4" r=".45" fill="#fff"/><circle cx="6.7" cy="1.4" r=".45" fill="#fff"/><circle cx="1.3" cy="3.5" r=".45" fill="#fff"/><circle cx="3.1" cy="3.5" r=".45" fill="#fff"/><circle cx="4.9" cy="3.5" r=".45" fill="#fff"/><circle cx="6.7" cy="3.5" r=".45" fill="#fff"/><circle cx="1.3" cy="5.6" r=".45" fill="#fff"/><circle cx="3.1" cy="5.6" r=".45" fill="#fff"/><circle cx="4.9" cy="5.6" r=".45" fill="#fff"/><circle cx="6.7" cy="5.6" r=".45" fill="#fff"/></svg><span>English</span></a><a class="on" aria-current="true" href="index.html" hreflang="uk" lang="uk"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="1" fill="#0057B7"/><rect y="1" width="3" height="1" fill="#FFD700"/></svg><span>Українська</span></a><a href="../de/index.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 5 3" width="22" height="15" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="../fr/index.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg><span>Français</span></a><a href="../es/index.html" hreflang="es" lang="es"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span>Español</span></a><a href="../ar/index.html" hreflang="ar" lang="ar"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#007A3D"/><text x="1.5" y="1.55" font-size="1.5" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic, Tahoma, sans-serif">ع</text></svg><span>العربية</span></a></div></details>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Початок</div><ul><li><a href="index.html" class="active" aria-current="page">Головна</a></li><li><a href="../fundamentals.html" hreflang="en" title="англійською">Fundamentals <span class="en">EN</span></a></li><li><a href="faq.html">Часті запитання</a></li><li><a href="getting-started.html">Перші кроки</a></li><li><a href="concepts.html">Поняття</a></li><li><a href="../chemistry.html" hreflang="en" title="англійською">Chemistry <span class="en">EN</span></a></li><li><a href="playground.html">Пісочниця</a></li></ul></div><div class="nav-section"><div class="nav-title">Окремі сайти</div><ul><li><a href="../excel-web/">Quantum in Excel</a></li><li><a href="../postgres/">Quantum in SQL</a></li><li><a href="../csharp/">Quantum in C#</a></li><li><a href="../java/">Quantum in Java</a></li><li><a href="../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/uk/" target="_blank" rel="noopener">Курс: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">Квантовий CPU</div><ul><li><a href="../quantum-cpu/running-binaries.html" hreflang="en" title="англійською">Running binaries on the quantum CPU <span class="en">EN</span></a></li><li><a href="../quantum-cpu/machine.html" hreflang="en" title="англійською">The machine <span class="en">EN</span></a></li><li><a href="../quantum-cpu/grover-shor.html" hreflang="en" title="англійською">Grover and Shor with compiled C <span class="en">EN</span></a></li><li><a href="../quantum-cpu/qcpucc.html" hreflang="en" title="англійською">__qcpu__ functions and qcpucc <span class="en">EN</span></a></li><li><a href="../quantum-cpu/export-and-search.html" hreflang="en" title="англійською">Oracles for quantum programs <span class="en">EN</span></a></li><li><a href="../quantum-cpu/qcpu-run.html" hreflang="en" title="англійською">On a real quantum computer <span class="en">EN</span></a></li><li><a href="../quantum-cpu/dll.html" hreflang="en" title="англійською">QPU libraries <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../qarm/overview.html" hreflang="en" title="англійською">QISA overview <span class="en">EN</span></a></li><li><a href="../qarm/qisa2-draft.html" hreflang="en" title="англійською">QISA 2.0, the draft <span class="en">EN</span></a></li><li><a href="../qarm/intrinsics.html" hreflang="en" title="англійською">QISA intrinsics for C <span class="en">EN</span></a></li><li><a href="../qarm/oracles.html" hreflang="en" title="англійською">Oracle instructions <span class="en">EN</span></a></li><li><a href="../qarm/circuits.html" hreflang="en" title="англійською">Circuits, random bytes and capabilities <span class="en">EN</span></a></li><li><a href="../qarm/dynamic-circuits.html" hreflang="en" title="англійською">Dynamic circuits <span class="en">EN</span></a></li><li><a href="../qarm/vqe.html" hreflang="en" title="англійською">VQE, QAOA and molecules <span class="en">EN</span></a></li><li><a href="../qarm/evolution.html" hreflang="en" title="англійською">Time evolution <span class="en">EN</span></a></li><li><a href="../qarm/async.html" hreflang="en" title="англійською">Asynchronous execution <span class="en">EN</span></a></li><li><a href="../qarm/auto.html" hreflang="en" title="англійською">QArmAuto <span class="en">EN</span></a></li><li><a href="../qarm/patch.html" hreflang="en" title="англійською">Patching built binaries <span class="en">EN</span></a></li><li><a href="../qarm/x86-64.html" hreflang="en" title="англійською">QISA on x86-64 <span class="en">EN</span></a></li><li><a href="../qarm/riscv.html" hreflang="en" title="англійською">QISA on RISC-V <span class="en">EN</span></a></li><li><a href="../qarm/v1.html" hreflang="en" title="англійською">QISA v1 <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Функції</div><ul><li><a href="../functions/overview.html" hreflang="en" title="англійською">QNative functions <span class="en">EN</span></a></li><li><a href="../functions/language.html" hreflang="en" title="англійською">Circuits and Hamiltonians <span class="en">EN</span></a></li><li><a href="../functions/qsearch.html" hreflang="en" title="англійською">QSEARCH <span class="en">EN</span></a></li><li><a href="../functions/qmin.html" hreflang="en" title="англійською">QMIN <span class="en">EN</span></a></li><li><a href="../functions/qcount.html" hreflang="en" title="англійською">QCOUNT <span class="en">EN</span></a></li><li><a href="../functions/qperiod.html" hreflang="en" title="англійською">QPERIOD <span class="en">EN</span></a></li><li><a href="../functions/qampest.html" hreflang="en" title="англійською">QAMPEST <span class="en">EN</span></a></li><li><a href="../functions/qcollision.html" hreflang="en" title="англійською">QCOLLISION <span class="en">EN</span></a></li><li><a href="../functions/qsimon.html" hreflang="en" title="англійською">QSIMON <span class="en">EN</span></a></li><li><a href="../functions/qbv.html" hreflang="en" title="англійською">QBV: Bernstein-Vazirani <span class="en">EN</span></a></li><li><a href="../functions/qrand.html" hreflang="en" title="англійською">QRAND <span class="en">EN</span></a></li><li><a href="../functions/qcounts.html" hreflang="en" title="англійською">QCOUNTS <span class="en">EN</span></a></li><li><a href="../functions/qenergy.html" hreflang="en" title="англійською">QENERGY <span class="en">EN</span></a></li><li><a href="../functions/qvqe.html" hreflang="en" title="англійською">QVQE <span class="en">EN</span></a></li><li><a href="../functions/qevolve.html" hreflang="en" title="англійською">QEVOLVE <span class="en">EN</span></a></li><li><a href="../functions/qaoa.html" hreflang="en" title="англійською">QAOA <span class="en">EN</span></a></li><li><a href="../functions/qmolecule.html" hreflang="en" title="англійською">QMOLECULE <span class="en">EN</span></a></li><li><a href="../functions/quccsd.html" hreflang="en" title="англійською">QUCCSD <span class="en">EN</span></a></li><li><a href="../functions/qec.html" hreflang="en" title="англійською">QEC: a logical qubit and its errors <span class="en">EN</span></a></li><li><a href="../functions/qanneal.html" hreflang="en" title="англійською">QANNEAL <span class="en">EN</span></a></li><li><a href="../functions/qresult.html" hreflang="en" title="англійською">QRESULT <span class="en">EN</span></a></li><li><a href="../functions/qlattice.html" hreflang="en" title="англійською">QLATTICE <span class="en">EN</span></a></li><li><a href="../functions/qnative.html" hreflang="en" title="англійською">QNATIVE <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Середовища виконання</div><ul><li class="nav-group">Основні</li><li><a href="../runtimes/overview.html" hreflang="en" title="англійською">Runtimes <span class="en">EN</span></a></li><li><a href="../runtimes/qarm-run.html" hreflang="en" title="англійською">qarm-run and qarm-cc <span class="en">EN</span></a></li><li><a href="../runtimes/apt.html" hreflang="en" title="англійською">Debian and Ubuntu (apt) <span class="en">EN</span></a></li><li><a href="../runtimes/qarm-exec.html" hreflang="en" title="англійською">qarm_exec.py <span class="en">EN</span></a></li><li><a href="../runtimes/qemu.html" hreflang="en" title="англійською">The QEMU plugin <span class="en">EN</span></a></li><li><a href="../runtimes/libqarm.html" hreflang="en" title="англійською">libqarm <span class="en">EN</span></a></li><li><a href="../qarm/debugger.html" hreflang="en" title="англійською">Debugging with gdb and lldb <span class="en">EN</span></a></li><li><a href="../runtimes/macos.html" hreflang="en" title="англійською">macOS <span class="en">EN</span></a></li><li><a href="../runtimes/freebsd.html" hreflang="en" title="англійською">FreeBSD <span class="en">EN</span></a></li><li><a href="../runtimes/hpc.html" hreflang="en" title="англійською">HPC clusters <span class="en">EN</span></a></li><li class="nav-group">Офіс і дані</li><li><a href="../runtimes/excel.html" hreflang="en" title="англійською">Excel add-in <span class="en">EN</span></a></li><li><a href="../runtimes/postgres.html" hreflang="en" title="англійською">PostgreSQL extension <span class="en">EN</span></a></li><li><a href="../runtimes/duckdb.html" hreflang="en" title="англійською">DuckDB extension <span class="en">EN</span></a></li><li class="nav-group">Мови програмування</li><li><a href="../runtimes/basiq.html" hreflang="en" title="англійською">BASIQ <span class="en">EN</span></a></li><li><a href="../runtimes/python.html" hreflang="en" title="англійською">Python <span class="en">EN</span></a></li><li><a href="../runtimes/dotnet.html" hreflang="en" title="англійською">C# and .NET <span class="en">EN</span></a></li><li><a href="../runtimes/java.html" hreflang="en" title="англійською">Java <span class="en">EN</span></a></li><li><a href="../runtimes/rust.html" hreflang="en" title="англійською">Rust <span class="en">EN</span></a></li><li><a href="../runtimes/go.html" hreflang="en" title="англійською">Go <span class="en">EN</span></a></li><li class="nav-group">Наукові інструменти</li><li><a href="../runtimes/scientific.html" hreflang="en" title="англійською">Scientific tools <span class="en">EN</span></a></li><li><a href="../runtimes/matlab.html" hreflang="en" title="англійською">MATLAB <span class="en">EN</span></a></li><li><a href="../runtimes/openfoam.html" hreflang="en" title="англійською">OpenFOAM <span class="en">EN</span></a></li><li><a href="../runtimes/su2.html" hreflang="en" title="англійською">SU2 <span class="en">EN</span></a></li><li><a href="../runtimes/code-saturne.html" hreflang="en" title="англійською">Code_Saturne <span class="en">EN</span></a></li><li><a href="../runtimes/elmer.html" hreflang="en" title="англійською">Elmer <span class="en">EN</span></a></li><li><a href="../runtimes/openlb.html" hreflang="en" title="англійською">OpenLB <span class="en">EN</span></a></li><li><a href="../runtimes/nek5000.html" hreflang="en" title="англійською">Nek5000 <span class="en">EN</span></a></li><li class="nav-group">Веб і мобільні</li><li><a href="../runtimes/webassembly.html" hreflang="en" title="англійською">WebAssembly <span class="en">EN</span></a></li><li><a href="../runtimes/android.html" hreflang="en" title="англійською">Android <span class="en">EN</span></a></li><li><a href="../runtimes/ios.html" hreflang="en" title="англійською">iOS <span class="en">EN</span></a></li><li class="nav-group">Ігри</li><li><a href="../runtimes/unity.html" hreflang="en" title="англійською">Unity <span class="en">EN</span></a></li><li><a href="../runtimes/godot.html" hreflang="en" title="англійською">Godot <span class="en">EN</span></a></li><li><a href="../runtimes/roblox.html" hreflang="en" title="англійською">Roblox <span class="en">EN</span></a></li><li><a href="../runtimes/quantgames.html" hreflang="en" title="англійською">QuantGames <span class="en">EN</span></a></li><li class="nav-group">IoT і вбудовані</li><li><a href="../runtimes/arduino.html" hreflang="en" title="англійською">Arduino <span class="en">EN</span></a></li><li><a href="../runtimes/esp32.html" hreflang="en" title="англійською">ESP32 <span class="en">EN</span></a></li><li><a href="../runtimes/stm32.html" hreflang="en" title="англійською">STM32 <span class="en">EN</span></a></li><li><a href="../runtimes/flipper.html" hreflang="en" title="англійською">Flipper Zero <span class="en">EN</span></a></li><li class="nav-group">Космос</li><li><a href="../runtimes/fprime.html" hreflang="en" title="англійською">F Prime <span class="en">EN</span></a></li><li class="nav-group">ШІ</li><li><a href="../runtimes/mcp.html" hreflang="en" title="англійською">AI agents (MCP) <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Бекенди</div><ul><li><a href="../runtimes/backends.html" hreflang="en" title="англійською">Backends <span class="en">EN</span></a></li><li><a href="../runtimes/transpiler.html" hreflang="en" title="англійською">The device compiler <span class="en">EN</span></a></li><li><a href="../runtimes/qir.html" hreflang="en" title="англійською">QIR export <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Порівняння швидкодії</div><ul><li><a href="../benchmarks/simulator.html" hreflang="en" title="англійською">Simulator <span class="en">EN</span></a></li><li><a href="../benchmarks/compiler.html" hreflang="en" title="англійською">Device compiler <span class="en">EN</span></a></li><li><a href="../benchmarks/hardware.html" hreflang="en" title="англійською">Results on quantum hardware <span class="en">EN</span></a></li><li><a href="../reference/benchmarks.html" hreflang="en" title="англійською">More measurements <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Для виробників обладнання</div><ul><li><a href="../runtimes/writing-a-runtime.html" hreflang="en" title="англійською">Writing a QISA runtime <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Довідник</div><ul><li><a href="../reference/isa.html" hreflang="en" title="англійською">QISA 1.8.1 reference <span class="en">EN</span></a></li><li><a href="../reference/c-api.html" hreflang="en" title="англійською">C API <span class="en">EN</span></a></li><li><a href="../reference/cli.html" hreflang="en" title="англійською">Command-line tools <span class="en">EN</span></a></li><li><a href="../reference/configuration.html" hreflang="en" title="англійською">Configuration <span class="en">EN</span></a></li><li><a href="../reference/examples.html" hreflang="en" title="англійською">Examples <span class="en">EN</span></a></li><li><a href="../reference/testing.html" hreflang="en" title="англійською">Testing <span class="en">EN</span></a></li><li><a href="../reference/status.html" hreflang="en" title="англійською">Status and limits <span class="en">EN</span></a></li><li><a href="../reference/releases.html" hreflang="en" title="англійською">Releases <span class="en">EN</span></a></li><li><a href="../reference/prior-work.html" hreflang="en" title="англійською">Prior work <span class="en">EN</span></a></li><li><a href="../reference/glossary.html" hreflang="en" title="англійською">Glossary <span class="en">EN</span></a></li><li><a href="../reference/license.html" hreflang="en" title="англійською">License <span class="en">EN</span></a></li><li><a href="reference/privacy.html">Конфіденційність</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="qnative-звичайні-програми-на-квантових-компютерах">QNative: звичайні програми на квантових комп’ютерах</h1>
+<div class="hero">
+<p class="lead">QNative — платформа, що вносить квантові обчислення в програми, які люди вже пишуть: програми на C і C++,
+скомпільовані clang або gcc, для AArch64, x86-64 і RISC-V (RV64). Програма лишається одним звичайним двійковим файлом. Де є квантове
+середовище виконання, її квантові команди виконуються на симуляторі або квантовому комп’ютері; на будь-якому іншому CPU вона
+обчислює ті самі відповіді класично.</p>
+<p class="cta"><a class="btn" href="getting-started.html">Почати</a>
+<a class="btn alt" href="../fundamentals.html">Основи: ідея</a>
+<a class="btn alt" href="faq.html">Часті запитання</a>
+<a class="btn alt" href="playground.html">Спробувати в браузері</a>
+<a class="btn alt" href="https://github.com/quantag/qnative-releases/releases/latest">Завантажити</a>
+<a class="btn alt" href="https://edu.qnative.site/uk/">Edu: безкоштовний курс</a>
+<span class="ver">Quantag IT Solutions GmbH</span></p>
+</div>
+
+<p><strong>Оракули у формулі.</strong> Схема може містити класичну функцію квантового алгоритму, задану стовпцем її значень,
+тож пошук періоду Шора — це одна формула. Аркуш
+<a href="https://docs.qnative.site/excel-web/#rsa" target="_blank" rel="noopener">Break RSA</a> зламує нею крихітний ключ RSA, <a href="https://docs.qnative.site/csharp/#curious" target="_blank" rel="noopener">Quantum in C#</a>
+робить те саме з C#, а агенти ШІ отримують ті самі функції через <a href="../runtimes/mcp.html">сервер MCP</a>. Див.
+<a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">Оракули</a>
+і <a href="../reference/releases.html">випуски</a>.</p>
+<p><img alt="Платформа QNative: ваші програми, інструменти збирання, один двійковий файл, середовища виконання і квантові бекенди" src="../images/platform.svg" /></p>
+<h2 id="ідея">Ідея</h2>
+<p><img alt="Класичний підхід: кожен алгоритм — окрема схема, побудована в квантовому SDK і скомпільована для процесора. QNative: алгоритми викликають кілька команд QISA, а середовище виконання перетворює кожну команду на гейти машини" src="../images/commands-not-gates.svg" /></p>
+<p><strong>Одним реченням: QISA — орієнтований на алгоритми квантовий набір команд, який надає багаторазові квантові обчислювальні примітиви і зберігає їхню задану семантику на різних бекендах виконання.</strong></p>
+<p>Кожна команда означає одне, записане в специфікації, на кожному бекенді: симулятор повертає цей результат
+точно або зі статистичною похибкою, яку називає специфікація, квантовий комп’ютер — з точністю до свого шуму, а
+команда, визначена формулою добутку, точна для цієї формули. Див.
+<a href="../fundamentals.html#what-the-commands-promise-specified-semantics">що обіцяють команди</a>.</p>
+<p>Сьогодні до квантових комп’ютерів доходять через окремі квантові програми: схему, ядро або квантову мову,
+які пишуть фахівці і вручну під’єднують до решти програми. QNative починає з іншого кінця, з коду,
+який уже існує:</p>
+<ul>
+<li><strong>Квантова частина береться із самої програми.</strong> Оракул для пошуку Гровера, для пошуку мінімуму чи для пошуку
+  періоду будується з машинного коду звичайної функції C і перевіряється за нею перед використанням.
+  Гамільтоніан, анзац або схема — це таблиця C у пам’яті програми. Ніхто не пише схему вручну.</li>
+<li><strong>Один двійковий файл для кожної машини.</strong> Квантова команда — короткий пакет, який звичайний CPU перестрибує. Той самий
+  файл працює на ноутбуці, у CI, в емуляторі із симулятором і в середовищі виконання з QPU.</li>
+<li><strong>Відповіді перевіряє власний код програми.</strong> Відповідь пошуку підтверджують викликом початкової функції;
+  коли перевірка не проходить або квантового середовища немає, відповідає класичний шлях.</li>
+<li><strong>Відкритий стандарт, незалежний від виробників.</strong> QISA, набір команд QNative, — опублікована специфікація з програмою
+  перевірки відповідності. Будь-хто може написати для неї середовище виконання: емулятор, сервіс HPC, гіпервізор чи майбутній CPU
+  з квантовим співпроцесором.</li>
+</ul>
+<h2 id="з-чого-складається-платформа">З чого складається платформа</h2>
+<div class="cards">
+<a class="card" href="../qarm/overview.html"><b>QISA, набір команд</b><span>25 квантових команд у чотирнадцяти профілях: пошук, оптимізація, підрахунок, пошук періоду, схеми, динамічні схеми з параметрами і керованими блоками, оцінювання фази, блочні кодування і квантові блукання, табличні оракули, VQE, еволюція в часі, асинхронні завдання. Для AArch64, x86-64 і RISC-V.</span></a>
+<a class="card" href="../quantum-cpu/running-binaries.html"><b>Квантовий CPU</b><span>Повний процесор фон Неймана з оборотних гейтів. Виконує скомпільовані двійкові файли AArch64, RISC-V і x86-64 у суперпозиції, звірені зі звичайним CPU.</span></a>
+<a class="card" href="../quantum-cpu/qcpucc.html"><b>qcpucc і qoracle</b><span>Позначте функції C як <code>__qcpu__</code>; компілятор перетворює їх на схеми й експортує ядра OpenQASM 3 і CUDA-Q.</span></a>
+<a class="card" href="../qarm/auto.html"><b>QArmAuto</b><span>Прохід LLVM: цикли пошуку, мінімуму, підрахунку і суми у звичайному C стають квантовими командами без жодного квантового коду.</span></a>
+<a class="card" href="../qarm/patch.html"><b>Латання двійкових файлів</b><span>Додає квантовий пошук у двійкові файли ELF і Mach-O, зібрані без платформи, без вихідного коду.</span></a>
+<a class="card" href="../runtimes/overview.html"><b>Середовища виконання</b><span><code>qarm-run</code> і плагін QEMU, <code>qarm_exec.py</code>, нативне середовище libqarm на C, еталонне середовище на 200 рядків.</span></a>
+<a class="card" href="../functions/overview.html"><b>Функції QNative</b><span>Ті самі квантові функції в Excel, PostgreSQL, JavaScript, мобільних застосунках і агентах ШІ (MCP), з тими самими назвами, аргументами і результатами; схеми з оракулами для Гровера і Шора. Одне ядро, адаптер для кожної платформи.</span></a>
+<a class="card" href="../runtimes/backends.html"><b>Бекенди</b><span>Точні й вибіркові симулятори, Qiskit Aer з моделями шуму IBM, обладнання IBM Quantum, будь-який пристрій QDMI, NVIDIA CUDA-Q.</span></a>
+<a class="card" href="../runtimes/transpiler.html"><b>Компілятор для пристроїв на C</b><span>Розміщення, маршрутизація і пересинтез двокубітних блоків для справжніх пристроїв, на рівні найвищого рівня Qiskit на більшості схем.</span></a>
+</div>
+
+<h2 id="як-це-працює">Як це працює</h2>
+<p><strong>1. Пишіть звичайний C.</strong> Викличте квантову команду там, де вона допомагає, або просто позначте цикл:</p>
+<pre><code class="language-c">#include &quot;qarm.h&quot;
+
+static int consistent(int code) { /* ordinary C: does this code fit every clue? */ }
+
+int main(void)
+{
+    int code;
+    if (qarm_search(consistent, 8, &amp;code))           /* Grover's search where a QPU exists */
+        printf(&quot;the secret code: %s\n&quot;, colours(code));
+}
+</code></pre>
+<p><strong>2. Зберіть один раз</strong> звичайними компіляторами: <code>qarm-cc game.c -o game</code>.</p>
+<p><strong>3. Запускайте будь-де.</strong></p>
+<pre><code>$ ./game                     # an ordinary CPU: the classical search
+searching classically on this CPU
+the secret code: BYRG
+$ qarm-run ./game            # a quantum runtime: Grover's search, the oracle built from consistent()
+[qarm: QSEARCH consistent, 8 bits: a 1066-qubit, 4349-gate oracle from the machine code ...]
+the secret code: BYRG
+$ qarm-run -b ibm -c config.json ./game   # the same binary, sent to IBM Quantum
+</code></pre>
+<h2 id="що-з-нею-можна-робити">Що з нею можна робити</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Як</th>
+<th>Сторінка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Пошук, мінімум, підрахунок, середні, пошук періоду, приховані зсуви, колізії над функціями C</td>
+<td><code>qarm_search</code>, <code>qarm_min</code>, <code>qarm_count</code>, <code>qarm_mean</code>, <code>qarm_period</code> ...</td>
+<td><a href="../qarm/oracles.html">Oracle instructions</a></td>
+</tr>
+<tr>
+<td>Хімія та оптимізація: VQE, QAOA, градієнти, молекули з PySCF</td>
+<td><code>qarm_expect_n</code>, <code>qarm_grad</code>, <code>qarm_vsample</code></td>
+<td><a href="../qarm/vqe.html">VQE and QAOA</a></td>
+</tr>
+<tr>
+<td>Динаміка гамільтоніанів і відкритих систем із доведеною межею похибки</td>
+<td><code>qarm_evolve</code>, <code>qarm_evolve_open</code></td>
+<td><a href="../qarm/evolution.html">Time evolution</a></td>
+</tr>
+<tr>
+<td>Будь-яка схема, вимірювання посеред схеми, пряме керування, квантові випадкові числа</td>
+<td><code>qarm_run</code>, <code>qarm_drun</code>, <code>qarm_rand</code></td>
+<td><a href="../qarm/circuits.html">Circuits</a>, <a href="../qarm/dynamic-circuits.html">Dynamic circuits</a></td>
+</tr>
+<tr>
+<td>CPU працює далі, поки завдання QPU в черзі</td>
+<td><code>qarm_expect_n_async</code>, <code>QSUBMIT</code></td>
+<td><a href="../qarm/async.html">Asynchronous execution</a></td>
+</tr>
+<tr>
+<td>Квантове прискорення для вже написаних циклів або для двійкових файлів без вихідного коду</td>
+<td><code>qarm-cc --auto</code>, <code>qarm_patch.py</code></td>
+<td><a href="../qarm/auto.html">QArmAuto</a>, <a href="../qarm/patch.html">Patching</a></td>
+</tr>
+<tr>
+<td>Виконання цілих скомпільованих програм на квантовому процесорі; оцінка ресурсів</td>
+<td><code>cpu_qpu.py</code></td>
+<td><a href="../quantum-cpu/running-binaries.html">Quantum CPU</a></td>
+</tr>
+<tr>
+<td>Перетворення функцій C на оракули для Гровера і Шора, OpenQASM 3 і CUDA-Q</td>
+<td><code>grover.py</code>, <code>shor.py</code>, <code>qcpucc --qcpu-export</code></td>
+<td><a href="../quantum-cpu/grover-shor.html">Grover and Shor</a>, <a href="../quantum-cpu/export-and-search.html">Export</a></td>
+</tr>
+<tr>
+<td>Квантові функції як бібліотека, яку викликають звичайні програми</td>
+<td><code>qpu_dll.py</code></td>
+<td><a href="../quantum-cpu/dll.html">QPU libraries</a></td>
+</tr>
+<tr>
+<td>Квантові алгоритми з електронної таблиці, бази даних або агента ШІ, з оракулом як стовпцем значень</td>
+<td><code>=QCOUNTS("h 0-7; oracle 0-7 8-11; iqft 0-7", ...)</code>, <code>oracle</code>, <code>phase</code>, <code>qft</code></td>
+<td><a href="../functions/language.html#qubit-ranges-the-fourier-transform-and-oracles">Oracles</a>, <a href="../functions/qcounts.html">QCOUNTS</a></td>
+</tr>
+<tr>
+<td>Реалізація QISA у власному емуляторі, сервісі чи обладнанні</td>
+<td>специфікація і програма перевірки відповідності</td>
+<td><a href="../reference/isa.html">ISA</a>, <a href="../runtimes/writing-a-runtime.html">Writing a runtime</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="для-кого-це">Для кого це</h2>
+<ul>
+<li><strong>Команди розробників з наявним кодом на C/C++</strong>, яким потрібні квантові алгоритми там, де вони окупаються, без
+  переписування програми і без другої, квантової кодової бази.</li>
+<li><strong>Розробники квантових алгоритмів</strong>, які хочуть, щоб їхні алгоритми можна було використовувати зі звичайних програм,
+  з вбудованим класичним запасним шляхом і перевірками.</li>
+<li><strong>Центри HPC і постачальники платформ</strong>, що інтегрують квантові пристрої: платформі потрібні лише середовище виконання
+  та інтерфейс пристрою QDMI або IBM.</li>
+<li><strong>Виробники обладнання і систем</strong>, які можуть реалізувати відкриту QISA і довести відповідність.</li>
+<li><strong>Дослідники</strong> оборотних обчислень, синтезу оракулів і оцінювання ресурсів, з перевіреним шляхом від двійкових
+  файлів до схем.</li>
+</ul>
+<h2 id="платформи">Платформи</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Галузь</th>
+<th>Підтримується</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Архітектури програм</td>
+<td>AArch64, x86-64 і RV64 (QISA); AArch64, RISC-V RV64IM/RV32IM і x86-64 (квантовий CPU)</td>
+</tr>
+<tr>
+<td>Системи</td>
+<td>Linux (x86-64, ARM64), macOS на Apple Silicon, Windows</td>
+</tr>
+<tr>
+<td>Компілятори</td>
+<td>clang і gcc; LLVM для QArmAuto</td>
+</tr>
+<tr>
+<td>Квантові цілі</td>
+<td>точні й вибіркові симулятори, Qiskit Aer і моделі шуму IBM, IBM Quantum, пристрої QDMI, CUDA-Q</td>
+</tr>
+<tr>
+<td>Встановлення</td>
+<td>з <a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">останнього випуску</a>: архів для Linux із QEMU, zip для Windows і пакет для кожної платформи (<a href="getting-started.html">Getting started</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="стан">Стан</h2>
+<p>Результати в цій документації отримано симуляцією або на моделі шуму пристрою, крім запусків на справжніх пристроях
+у <a href="../benchmarks/hardware.html">Results on quantum hardware</a>. Бекенд IBM виконує завдання на обладнанні IBM
+Quantum (ibm_fez, з Excel), а його тести, як і тести бекенда QDMI, працюють проти точних локальних замінників. Квантові прискорення, які називають команди, асимптотичні:
+на розмірах, що сьогодні вміщаються в симулятор, класичний цикл швидший. Те, що платформа дає вже зараз, — це шлях:
+звичайні програми, готові до квантового обладнання, працюють правильно без нього і перевіряють те, що воно повертає. Див.
+<a href="../reference/status.html">Status and limits</a>.</p>
+<h2 id="документація">Документація</h2>
+<ul>
+<li><strong>Курс:</strong> <a href="https://edu.qnative.site/uk/" target="_blank" rel="noopener">QNative Edu</a>, безкоштовний курс квантових обчислень для студентів першого
+  курсу: лінійна алгебра, квантова фізика, гейти і схеми, алгоритми, хімія, зі схемами, що працюють просто на сторінці</li>
+<li><strong>Початок:</strong> <a href="../fundamentals.html">Основи</a> · <a href="faq.html">Часті запитання</a> · <a href="getting-started.html">Перші кроки</a> · <a href="concepts.html">Поняття</a> · <a href="https://docs.qnative.site/excel-web/" target="_blank" rel="noopener">Quantum in Excel</a> ·
+  <a href="https://docs.qnative.site/postgres/" target="_blank" rel="noopener">Quantum in SQL</a> · <a href="https://docs.qnative.site/csharp/" target="_blank" rel="noopener">Quantum in C#</a> · <a href="https://docs.qnative.site/java/" target="_blank" rel="noopener">Quantum in Java</a> · <a href="https://docs.qnative.site/rust/" target="_blank" rel="noopener">Quantum in Rust</a></li>
+<li><strong>QISA:</strong> <a href="../qarm/overview.html">Overview</a> · <a href="../qarm/oracles.html">Oracles</a> · <a href="../qarm/circuits.html">Circuits</a> ·
+  <a href="../qarm/dynamic-circuits.html">Dynamic circuits</a> · <a href="../qarm/vqe.html">VQE and QAOA</a> · <a href="../qarm/evolution.html">Time evolution</a> ·
+  <a href="../qarm/async.html">Async</a> · <a href="../qarm/auto.html">QArmAuto</a> · <a href="../qarm/patch.html">Patching</a> · <a href="../qarm/x86-64.html">x86-64</a> · <a href="../qarm/riscv.html">RISC-V</a> ·
+  <a href="../qarm/v1.html">v1</a></li>
+<li><strong>Квантовий CPU:</strong> <a href="../quantum-cpu/running-binaries.html">Running binaries</a> · <a href="../quantum-cpu/machine.html">The machine</a> ·
+  <a href="../quantum-cpu/grover-shor.html">Grover and Shor</a> · <a href="../quantum-cpu/qcpucc.html">qcpucc</a> ·
+  <a href="../quantum-cpu/export-and-search.html">Export and search</a> · <a href="../quantum-cpu/qcpu-run.html">qcpu_run.py</a> ·
+  <a href="../quantum-cpu/dll.html">QPU libraries</a></li>
+<li><strong>Функції:</strong> <a href="../functions/overview.html">Overview</a> · <a href="../functions/language.html">Circuits and Hamiltonians</a> ·
+  <a href="../functions/qrand.html">QRAND</a> · <a href="../functions/qcounts.html">QCOUNTS</a> · <a href="../functions/qenergy.html">QENERGY</a> ·
+  <a href="../functions/qvqe.html">QVQE</a> · <a href="../functions/qevolve.html">QEVOLVE</a> · <a href="../functions/qaoa.html">QAOA</a> ·
+  <a href="../functions/qmolecule.html">QMOLECULE</a> · <a href="../functions/quccsd.html">QUCCSD</a> · <a href="../functions/qec.html">QEC</a> · <a href="../functions/qnative.html">QNATIVE</a></li>
+<li><strong>Середовища виконання:</strong> <a href="../runtimes/overview.html">Overview</a> · <a href="../runtimes/qarm-run.html">qarm-run</a> ·
+  <a href="../runtimes/qarm-exec.html">qarm_exec.py</a> · <a href="../runtimes/qemu.html">QEMU</a> · <a href="../runtimes/libqarm.html">libqarm</a><ul>
+<li>Офіс і дані: <a href="../runtimes/excel.html">Excel add-in</a> · <a href="../runtimes/postgres.html">PostgreSQL extension</a> · <a href="../runtimes/duckdb.html">DuckDB extension</a></li>
+<li>Мови: <a href="../runtimes/python.html">Python</a> · <a href="../runtimes/dotnet.html">C# and .NET</a> · <a href="../runtimes/java.html">Java</a> · <a href="../runtimes/rust.html">Rust</a> · <a href="../runtimes/go.html">Go</a> · <a href="../runtimes/matlab.html">MATLAB</a></li>
+<li>Веб і мобільні: <a href="../runtimes/webassembly.html">WebAssembly</a> · <a href="../runtimes/android.html">Android</a> · <a href="../runtimes/ios.html">iOS</a></li>
+<li>Ігри: <a href="../runtimes/unity.html">Unity</a> · <a href="../runtimes/godot.html">Godot</a> · <a href="../runtimes/roblox.html">Roblox</a> · <a href="../runtimes/quantgames.html">QuantGames</a></li>
+<li>IoT і вбудовані: <a href="../runtimes/arduino.html">Arduino</a> · <a href="../runtimes/esp32.html">ESP32</a> · <a href="../runtimes/stm32.html">STM32</a> · <a href="../runtimes/flipper.html">Flipper Zero</a></li>
+<li>Космос: <a href="../runtimes/fprime.html">F Prime</a></li>
+<li>ШІ: <a href="../runtimes/mcp.html">AI agents (MCP)</a></li>
+</ul>
+</li>
+<li><strong>Бекенди:</strong> <a href="../runtimes/backends.html">Simulators, IBM Quantum, QDMI, QRMI, CUDA-Q</a> ·
+  <a href="../runtimes/transpiler.html">Device compiler</a></li>
+<li><strong>Порівняння швидкодії:</strong> <a href="../benchmarks/simulator.html">Simulator: QNative and Qiskit Aer</a> ·
+  <a href="../benchmarks/compiler.html">Device compiler: QNative and Qiskit</a> ·
+  <a href="../benchmarks/hardware.html">Results on quantum hardware</a> · <a href="../reference/benchmarks.html">CUDA-Q, oracles, the quantum CPU</a></li>
+<li><strong>Для виробників обладнання:</strong> <a href="../runtimes/writing-a-runtime.html">Writing a runtime</a> · <a href="../reference/isa.html">QISA specification</a></li>
+<li><strong>Довідник:</strong> <a href="../reference/isa.html">QISA specification</a> · <a href="../reference/c-api.html">C API</a> · <a href="../reference/cli.html">CLI</a> ·
+  <a href="../reference/configuration.html">Configuration</a> · <a href="../reference/examples.html">Examples</a> · <a href="../reference/testing.html">Testing</a> ·
+  <a href="../reference/status.html">Status</a> · <a href="../reference/releases.html">Releases</a> · <a href="../reference/prior-work.html">Prior work</a> ·
+  <a href="../reference/glossary.html">Glossary</a></li>
+</ul></article>
+    <nav class="pager"><span></span><a class="next" href="faq.html"><span class="lbl">Далі</span>Часті запитання</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/uk/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="reference/privacy.html">Конфіденційність</a> ·
+      <button type="button" data-consent-open>Налаштування cookies</button></footer>
+  </main>
+  <nav class="toc" aria-label="На цій сторінці"><div class="toc-title">На цій сторінці</div><ul><li><a href="#ідея">Ідея</a></li><li><a href="#з-чого-складається-платформа">З чого складається платформа</a></li><li><a href="#як-це-працює">Як це працює</a></li><li><a href="#що-з-нею-можна-робити">Що з нею можна робити</a></li><li><a href="#для-кого-це">Для кого це</a></li><li><a href="#платформи">Платформи</a></li><li><a href="#стан">Стан</a></li><li><a href="#документація">Документація</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

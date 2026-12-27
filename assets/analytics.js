@@ -32,6 +32,13 @@
                               ad_personalization: "denied"});
   if (saved() === "granted") load();
 
+  var T = {
+    uk: ["Чи можемо ми рахувати ваш візит через Google Analytics? Він встановлює cookies. ", "Конфіденційність", "Прийняти", "Відхилити"],
+    de: ["Dürfen wir deinen Besuch mit Google Analytics zählen? Es setzt Cookies. ", "Datenschutz", "Akzeptieren", "Ablehnen"],
+    fr: ["Pouvons-nous compter votre visite avec Google Analytics ? Il dépose des cookies. ", "Confidentialité", "Accepter", "Refuser"],
+    es: ["¿Podemos contar su visita con Google Analytics? Instala cookies. ", "Privacidad", "Aceptar", "Rechazar"],
+    ar: ["هل يمكننا احتساب زيارتك باستخدام Google Analytics؟ يضع ملفات تعريف الارتباط. ", "الخصوصية", "قبول", "رفض"]
+  }[document.documentElement.lang] || ["May we count your visit with Google Analytics? It sets cookies. ", "Privacy", "Accept", "Decline"];
   var box = null;
   function banner() {
     if (box) return box;
@@ -52,12 +59,12 @@
     box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookies");
     box.style.background = bg; box.style.color = fg;
     var p = document.createElement("p");
-    p.appendChild(document.createTextNode("May we count your visit with Google Analytics? It sets cookies. "));
+    p.appendChild(document.createTextNode(T[0]));
     var a = document.createElement("a");
-    a.href = root + "reference/privacy.html"; a.textContent = "Privacy";
+    a.href = root + "reference/privacy.html"; a.textContent = T[1];
     p.appendChild(a);
     var yes = document.createElement("button"), no = document.createElement("button");
-    yes.type = no.type = "button"; yes.textContent = "Accept"; no.textContent = "Decline";
+    yes.type = no.type = "button"; yes.textContent = T[2]; no.textContent = T[3];
     yes.style.background = fg; yes.style.color = bg; yes.style.borderColor = fg;
     yes.onclick = function () { save("granted"); box.hidden = true; load(); };
     no.onclick = function () {

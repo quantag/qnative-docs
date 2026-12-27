@@ -52,7 +52,11 @@
     });
     hits.sort(function (a, b) { return b[0] - a[0]; });
     sel = -1;
-    if (!hits.length) { box.innerHTML = '<div class="none">No results</div>'; box.hidden = false; return; }
+    if (!hits.length) {
+      box.innerHTML = '<div class="none">' + ({uk: "Нічого не знайдено", de: "Keine Treffer", fr: "Aucun résultat",
+        es: "Sin resultados", ar: "لا نتائج"}[document.documentElement.lang] || "No results") + '</div>';
+      box.hidden = false; return;
+    }
     box.innerHTML = hits.slice(0, 12).map(function (h) {
       var r = h[1], x = r.x, i = x.toLowerCase().indexOf(words[0]);
       var start = Math.max(0, i - 50);
@@ -63,6 +67,10 @@
     }).join("");
     box.hidden = false;
   }
+  // the language menu closes on a click elsewhere
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll("details.langmenu[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
+  });
   input.addEventListener("input", run);
   input.addEventListener("focus", run);
   input.addEventListener("keydown", function (e) {

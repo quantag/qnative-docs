@@ -97,3 +97,28 @@ footer button{font:inherit;color:var(--accent);background:none;border:0;padding:
 box-shadow:4px 0 16px rgba(0,0,0,.15)}
 body.nav-open .sidebar{transform:none}main{padding:20px 18px 32px}.gh{display:none}
 article h1{font-size:1.6rem}}
+.langmenu{position:relative;flex:none}
+.langmenu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:4px 6px;
+border:1px solid var(--line);border-radius:6px;line-height:0}
+.langmenu summary::-webkit-details-marker{display:none}
+.langmenu .flag{display:block;width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px var(--line);flex:none}
+.langmenu__arrow{font-size:11px;line-height:1;color:var(--muted)}
+.langmenu__list{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:170px;padding:6px;background:var(--bg);
+border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.langmenu__list a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;color:var(--fg);font-size:14px;
+line-height:1.2;white-space:nowrap}
+.langmenu__list a:hover{background:var(--soft);text-decoration:none}.langmenu__list a.on{font-weight:600;background:var(--accent-soft)}
+.sidebar .en{font-size:10.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 3px;
+margin-inline-start:4px;vertical-align:1px}
+html[dir=rtl] .search{margin-left:0;margin-right:auto}
+html[dir=rtl] .sidebar{border-right:0;border-left:1px solid var(--line);padding:20px 20px 40px 12px}
+html[dir=rtl] .nav-title,html[dir=rtl] .nav-group{margin:0 8px 6px 0}
+html[dir=rtl] th,html[dir=rtl] td{text-align:right}
+html[dir=rtl] blockquote{border-left:0;border-right:4px solid var(--accent)}
+html[dir=rtl] .toc{padding:28px 8px 40px 16px}
+html[dir=rtl] .toc a{border-left:0;border-right:2px solid var(--line);padding:3px 10px 3px 0}
+html[dir=rtl] .toc li.h3 a{padding-right:22px}html[dir=rtl] .toc a.on{border-right-color:var(--accent)}
+html[dir=rtl] .pager .next{text-align:left}html[dir=rtl] .langmenu__list{right:auto;left:0}
+html[dir=rtl] pre,html[dir=rtl] code,html[dir=rtl] .pg,html[dir=rtl] svg{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] pre{text-align:left}
+html[dir=rtl] .sidebar a,html[dir=rtl] .toc a,html[dir=rtl] .pager a{unicode-bidi:plaintext;text-align:right}
