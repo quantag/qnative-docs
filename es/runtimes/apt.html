@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debian y Ubuntu (apt) · QNative docs</title>
+<meta name="description" content="QNative se instala con apt desde su propio repositorio de paquetes, apt.qnative.site, y se actualiza con el resto del sistema mediante apt upgrade. Para…">
+<link rel="canonical" href="https://docs.qnative.site/es/runtimes/apt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="Debian y Ubuntu (apt) · QNative docs">
+<meta property="og:description" content="QNative se instala con apt desde su propio repositorio de paquetes, apt.qnative.site, y se actualiza con el resto del sistema mediante apt upgrade. Para…">
+<meta property="og:url" content="https://docs.qnative.site/es/runtimes/apt.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://docs.qnative.site/runtimes/apt.html">
+<link rel="alternate" hreflang="uk" href="https://docs.qnative.site/uk/runtimes/apt.html">
+<link rel="alternate" hreflang="de" href="https://docs.qnative.site/de/runtimes/apt.html">
+<link rel="alternate" hreflang="fr" href="https://docs.qnative.site/fr/runtimes/apt.html">
+<link rel="alternate" hreflang="es" href="https://docs.qnative.site/es/runtimes/apt.html">
+<link rel="alternate" hreflang="ar" href="https://docs.qnative.site/ar/runtimes/apt.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.qnative.site/runtimes/apt.html">
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menú" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Descargar</a>
+  <details class="langmenu"><summary title="Idioma: Español" aria-label="Idioma: Español"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span class="langmenu__arrow" aria-hidden="true">▾</span></summary><div class="langmenu__list"><a href="../../runtimes/apt.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 19 13" width="22" height="15" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><rect y="0" width="19" height="1" fill="#B22234"/><rect y="2" width="19" height="1" fill="#B22234"/><rect y="4" width="19" height="1" fill="#B22234"/><rect y="6" width="19" height="1" fill="#B22234"/><rect y="8" width="19" height="1" fill="#B22234"/><rect y="10" width="19" height="1" fill="#B22234"/><rect y="12" width="19" height="1" fill="#B22234"/><rect width="8" height="7" fill="#3C3B6E"/><circle cx="1.3" cy="1.4" r=".45" fill="#fff"/><circle cx="3.1" cy="1.4" r=".45" fill="#fff"/><circle cx="4.9" cy="1.4" r=".45" fill="#fff"/><circle cx="6.7" cy="1.4" r=".45" fill="#fff"/><circle cx="1.3" cy="3.5" r=".45" fill="#fff"/><circle cx="3.1" cy="3.5" r=".45" fill="#fff"/><circle cx="4.9" cy="3.5" r=".45" fill="#fff"/><circle cx="6.7" cy="3.5" r=".45" fill="#fff"/><circle cx="1.3" cy="5.6" r=".45" fill="#fff"/><circle cx="3.1" cy="5.6" r=".45" fill="#fff"/><circle cx="4.9" cy="5.6" r=".45" fill="#fff"/><circle cx="6.7" cy="5.6" r=".45" fill="#fff"/></svg><span>English</span></a><a href="../../uk/runtimes/apt.html" hreflang="uk" lang="uk"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="1" fill="#0057B7"/><rect y="1" width="3" height="1" fill="#FFD700"/></svg><span>Українська</span></a><a href="../../de/runtimes/apt.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 5 3" width="22" height="15" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="../../fr/runtimes/apt.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg><span>Français</span></a><a class="on" aria-current="true" href="apt.html" hreflang="es" lang="es"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span>Español</span></a><a href="../../ar/runtimes/apt.html" hreflang="ar" lang="ar"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#007A3D"/><text x="1.5" y="1.55" font-size="1.5" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic, Tahoma, sans-serif">ع</text></svg><span>العربية</span></a></div></details>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Empezar</div><ul><li><a href="../index.html">Inicio</a></li><li><a href="../fundamentals.html">Fundamentos</a></li><li><a href="../faq.html">Preguntas frecuentes</a></li><li><a href="../getting-started.html">Primeros pasos</a></li><li><a href="../concepts.html">Conceptos</a></li><li><a href="../../chemistry.html" hreflang="en" title="en inglés">Chemistry <span class="en">EN</span></a></li><li><a href="../playground.html">Zona de pruebas</a></li></ul></div><div class="nav-section"><div class="nav-title">Sitios propios</div><ul><li><a href="../../excel-web/">Quantum in Excel</a></li><li><a href="../../postgres/">Quantum in SQL</a></li><li><a href="../../csharp/">Quantum in C#</a></li><li><a href="../../java/">Quantum in Java</a></li><li><a href="../../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/es/" target="_blank" rel="noopener">Curso: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">CPU cuántica</div><ul><li><a href="../../quantum-cpu/running-binaries.html" hreflang="en" title="en inglés">Running binaries on the quantum CPU <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/machine.html" hreflang="en" title="en inglés">The machine <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/grover-shor.html" hreflang="en" title="en inglés">Grover and Shor with compiled C <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/qcpucc.html" hreflang="en" title="en inglés">__qcpu__ functions and qcpucc <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/export-and-search.html" hreflang="en" title="en inglés">Oracles for quantum programs <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/qcpu-run.html" hreflang="en" title="en inglés">On a real quantum computer <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/dll.html" hreflang="en" title="en inglés">QPU libraries <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../../qarm/overview.html" hreflang="en" title="en inglés">QISA overview <span class="en">EN</span></a></li><li><a href="../../qarm/qisa2-draft.html" hreflang="en" title="en inglés">QISA 2.0, the draft <span class="en">EN</span></a></li><li><a href="../../qarm/intrinsics.html" hreflang="en" title="en inglés">QISA intrinsics for C <span class="en">EN</span></a></li><li><a href="../../qarm/oracles.html" hreflang="en" title="en inglés">Oracle instructions <span class="en">EN</span></a></li><li><a href="../../qarm/circuits.html" hreflang="en" title="en inglés">Circuits, random bytes and capabilities <span class="en">EN</span></a></li><li><a href="../../qarm/dynamic-circuits.html" hreflang="en" title="en inglés">Dynamic circuits <span class="en">EN</span></a></li><li><a href="../../qarm/vqe.html" hreflang="en" title="en inglés">VQE, QAOA and molecules <span class="en">EN</span></a></li><li><a href="../../qarm/evolution.html" hreflang="en" title="en inglés">Time evolution <span class="en">EN</span></a></li><li><a href="../../qarm/async.html" hreflang="en" title="en inglés">Asynchronous execution <span class="en">EN</span></a></li><li><a href="../../qarm/auto.html" hreflang="en" title="en inglés">QArmAuto <span class="en">EN</span></a></li><li><a href="../../qarm/patch.html" hreflang="en" title="en inglés">Patching built binaries <span class="en">EN</span></a></li><li><a href="../../qarm/x86-64.html" hreflang="en" title="en inglés">QISA on x86-64 <span class="en">EN</span></a></li><li><a href="../../qarm/riscv.html" hreflang="en" title="en inglés">QISA on RISC-V <span class="en">EN</span></a></li><li><a href="../../qarm/v1.html" hreflang="en" title="en inglés">QISA v1 <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Funciones</div><ul><li><a href="../../functions/overview.html" hreflang="en" title="en inglés">QNative functions <span class="en">EN</span></a></li><li><a href="../../functions/language.html" hreflang="en" title="en inglés">Circuits and Hamiltonians <span class="en">EN</span></a></li><li><a href="../../functions/qsearch.html" hreflang="en" title="en inglés">QSEARCH <span class="en">EN</span></a></li><li><a href="../../functions/qmin.html" hreflang="en" title="en inglés">QMIN <span class="en">EN</span></a></li><li><a href="../../functions/qcount.html" hreflang="en" title="en inglés">QCOUNT <span class="en">EN</span></a></li><li><a href="../../functions/qperiod.html" hreflang="en" title="en inglés">QPERIOD <span class="en">EN</span></a></li><li><a href="../../functions/qampest.html" hreflang="en" title="en inglés">QAMPEST <span class="en">EN</span></a></li><li><a href="../../functions/qcollision.html" hreflang="en" title="en inglés">QCOLLISION <span class="en">EN</span></a></li><li><a href="../../functions/qsimon.html" hreflang="en" title="en inglés">QSIMON <span class="en">EN</span></a></li><li><a href="../../functions/qbv.html" hreflang="en" title="en inglés">QBV: Bernstein-Vazirani <span class="en">EN</span></a></li><li><a href="../../functions/qrand.html" hreflang="en" title="en inglés">QRAND <span class="en">EN</span></a></li><li><a href="../../functions/qcounts.html" hreflang="en" title="en inglés">QCOUNTS <span class="en">EN</span></a></li><li><a href="../../functions/qenergy.html" hreflang="en" title="en inglés">QENERGY <span class="en">EN</span></a></li><li><a href="../../functions/qvqe.html" hreflang="en" title="en inglés">QVQE <span class="en">EN</span></a></li><li><a href="../../functions/qevolve.html" hreflang="en" title="en inglés">QEVOLVE <span class="en">EN</span></a></li><li><a href="../../functions/qaoa.html" hreflang="en" title="en inglés">QAOA <span class="en">EN</span></a></li><li><a href="../../functions/qmolecule.html" hreflang="en" title="en inglés">QMOLECULE <span class="en">EN</span></a></li><li><a href="../../functions/quccsd.html" hreflang="en" title="en inglés">QUCCSD <span class="en">EN</span></a></li><li><a href="../../functions/qec.html" hreflang="en" title="en inglés">QEC: a logical qubit and its errors <span class="en">EN</span></a></li><li><a href="../../functions/qanneal.html" hreflang="en" title="en inglés">QANNEAL <span class="en">EN</span></a></li><li><a href="../../functions/qresult.html" hreflang="en" title="en inglés">QRESULT <span class="en">EN</span></a></li><li><a href="../../functions/qlattice.html" hreflang="en" title="en inglés">QLATTICE <span class="en">EN</span></a></li><li><a href="../../functions/qnative.html" hreflang="en" title="en inglés">QNATIVE <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Entornos de ejecución</div><ul><li class="nav-group">Básicos</li><li><a href="overview.html">Runtimes</a></li><li><a href="qarm-run.html">qarm-run y qarm-cc</a></li><li><a href="apt.html" class="active" aria-current="page">Debian y Ubuntu (apt)</a></li><li><a href="../../runtimes/qarm-exec.html" hreflang="en" title="en inglés">qarm_exec.py <span class="en">EN</span></a></li><li><a href="../../runtimes/qemu.html" hreflang="en" title="en inglés">The QEMU plugin <span class="en">EN</span></a></li><li><a href="../../runtimes/libqarm.html" hreflang="en" title="en inglés">libqarm <span class="en">EN</span></a></li><li><a href="../../qarm/debugger.html" hreflang="en" title="en inglés">Debugging with gdb and lldb <span class="en">EN</span></a></li><li><a href="../../runtimes/macos.html" hreflang="en" title="en inglés">macOS <span class="en">EN</span></a></li><li><a href="../../runtimes/freebsd.html" hreflang="en" title="en inglés">FreeBSD <span class="en">EN</span></a></li><li><a href="../../runtimes/hpc.html" hreflang="en" title="en inglés">HPC clusters <span class="en">EN</span></a></li><li class="nav-group">Ofimática y datos</li><li><a href="../../runtimes/excel.html" hreflang="en" title="en inglés">Excel add-in <span class="en">EN</span></a></li><li><a href="../../runtimes/postgres.html" hreflang="en" title="en inglés">PostgreSQL extension <span class="en">EN</span></a></li><li><a href="../../runtimes/duckdb.html" hreflang="en" title="en inglés">DuckDB extension <span class="en">EN</span></a></li><li class="nav-group">Lenguajes</li><li><a href="../../runtimes/basiq.html" hreflang="en" title="en inglés">BASIQ <span class="en">EN</span></a></li><li><a href="../../runtimes/python.html" hreflang="en" title="en inglés">Python <span class="en">EN</span></a></li><li><a href="../../runtimes/dotnet.html" hreflang="en" title="en inglés">C# and .NET <span class="en">EN</span></a></li><li><a href="../../runtimes/java.html" hreflang="en" title="en inglés">Java <span class="en">EN</span></a></li><li><a href="../../runtimes/rust.html" hreflang="en" title="en inglés">Rust <span class="en">EN</span></a></li><li><a href="../../runtimes/go.html" hreflang="en" title="en inglés">Go <span class="en">EN</span></a></li><li class="nav-group">Herramientas científicas</li><li><a href="../../runtimes/scientific.html" hreflang="en" title="en inglés">Scientific tools <span class="en">EN</span></a></li><li><a href="../../runtimes/matlab.html" hreflang="en" title="en inglés">MATLAB <span class="en">EN</span></a></li><li><a href="../../runtimes/openfoam.html" hreflang="en" title="en inglés">OpenFOAM <span class="en">EN</span></a></li><li><a href="../../runtimes/su2.html" hreflang="en" title="en inglés">SU2 <span class="en">EN</span></a></li><li><a href="../../runtimes/code-saturne.html" hreflang="en" title="en inglés">Code_Saturne <span class="en">EN</span></a></li><li><a href="../../runtimes/elmer.html" hreflang="en" title="en inglés">Elmer <span class="en">EN</span></a></li><li><a href="../../runtimes/openlb.html" hreflang="en" title="en inglés">OpenLB <span class="en">EN</span></a></li><li><a href="../../runtimes/nek5000.html" hreflang="en" title="en inglés">Nek5000 <span class="en">EN</span></a></li><li class="nav-group">Web y móvil</li><li><a href="../../runtimes/webassembly.html" hreflang="en" title="en inglés">WebAssembly <span class="en">EN</span></a></li><li><a href="../../runtimes/android.html" hreflang="en" title="en inglés">Android <span class="en">EN</span></a></li><li><a href="../../runtimes/ios.html" hreflang="en" title="en inglés">iOS <span class="en">EN</span></a></li><li class="nav-group">Videojuegos</li><li><a href="../../runtimes/unity.html" hreflang="en" title="en inglés">Unity <span class="en">EN</span></a></li><li><a href="../../runtimes/godot.html" hreflang="en" title="en inglés">Godot <span class="en">EN</span></a></li><li><a href="../../runtimes/roblox.html" hreflang="en" title="en inglés">Roblox <span class="en">EN</span></a></li><li><a href="../../runtimes/quantgames.html" hreflang="en" title="en inglés">QuantGames <span class="en">EN</span></a></li><li class="nav-group">IoT y embebidos</li><li><a href="../../runtimes/arduino.html" hreflang="en" title="en inglés">Arduino <span class="en">EN</span></a></li><li><a href="../../runtimes/esp32.html" hreflang="en" title="en inglés">ESP32 <span class="en">EN</span></a></li><li><a href="../../runtimes/stm32.html" hreflang="en" title="en inglés">STM32 <span class="en">EN</span></a></li><li><a href="../../runtimes/flipper.html" hreflang="en" title="en inglés">Flipper Zero <span class="en">EN</span></a></li><li class="nav-group">Espacio</li><li><a href="../../runtimes/fprime.html" hreflang="en" title="en inglés">F Prime <span class="en">EN</span></a></li><li class="nav-group">IA</li><li><a href="../../runtimes/mcp.html" hreflang="en" title="en inglés">AI agents (MCP) <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../../runtimes/backends.html" hreflang="en" title="en inglés">Backends <span class="en">EN</span></a></li><li><a href="../../runtimes/transpiler.html" hreflang="en" title="en inglés">The device compiler <span class="en">EN</span></a></li><li><a href="../../runtimes/qir.html" hreflang="en" title="en inglés">QIR export <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Pruebas de rendimiento</div><ul><li><a href="../../benchmarks/simulator.html" hreflang="en" title="en inglés">Simulator <span class="en">EN</span></a></li><li><a href="../../benchmarks/compiler.html" hreflang="en" title="en inglés">Device compiler <span class="en">EN</span></a></li><li><a href="../../benchmarks/hardware.html" hreflang="en" title="en inglés">Results on quantum hardware <span class="en">EN</span></a></li><li><a href="../../reference/benchmarks.html" hreflang="en" title="en inglés">More measurements <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Para fabricantes de hardware</div><ul><li><a href="../../runtimes/writing-a-runtime.html" hreflang="en" title="en inglés">Writing a QISA runtime <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Referencia</div><ul><li><a href="../../reference/isa.html" hreflang="en" title="en inglés">QISA 1.8.1 reference <span class="en">EN</span></a></li><li><a href="../../reference/c-api.html" hreflang="en" title="en inglés">C API <span class="en">EN</span></a></li><li><a href="../../reference/cli.html" hreflang="en" title="en inglés">Command-line tools <span class="en">EN</span></a></li><li><a href="../../reference/configuration.html" hreflang="en" title="en inglés">Configuration <span class="en">EN</span></a></li><li><a href="../../reference/examples.html" hreflang="en" title="en inglés">Examples <span class="en">EN</span></a></li><li><a href="../../reference/testing.html" hreflang="en" title="en inglés">Testing <span class="en">EN</span></a></li><li><a href="../../reference/status.html" hreflang="en" title="en inglés">Status and limits <span class="en">EN</span></a></li><li><a href="../../reference/releases.html" hreflang="en" title="en inglés">Releases <span class="en">EN</span></a></li><li><a href="../../reference/prior-work.html" hreflang="en" title="en inglés">Prior work <span class="en">EN</span></a></li><li><a href="../../reference/glossary.html" hreflang="en" title="en inglés">Glossary <span class="en">EN</span></a></li><li><a href="../../reference/license.html" hreflang="en" title="en inglés">License <span class="en">EN</span></a></li><li><a href="../reference/privacy.html">Privacidad</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="debian-y-ubuntu-apt">Debian y Ubuntu (apt)</h1>
+<p>QNative se instala con <code>apt</code> desde su propio repositorio de paquetes, <a href="https://apt.qnative.site" target="_blank" rel="noopener">apt.qnative.site</a>, y
+se actualiza con el resto del sistema mediante <code>apt upgrade</code>. Para Ubuntu 22.04 y posteriores y Debian 12 y
+posteriores, en x86-64 y ARM64. Los paquetes contienen los mismos archivos que los archivos tar de la
+<a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">versión publicada</a>.</p>
+<h2 id="install">Instalación</h2>
+<pre><code>$ sudo install -d /etc/apt/keyrings
+$ sudo curl -fsSL -o /etc/apt/keyrings/qnative.gpg https://apt.qnative.site/qnative.gpg
+$ echo &quot;deb [signed-by=/etc/apt/keyrings/qnative.gpg] https://apt.qnative.site stable main&quot; | sudo tee /etc/apt/sources.list.d/qnative.list
+$ sudo apt update
+$ sudo apt install qnative
+$ qarm-run --info
+</code></pre>
+<p>Las tres primeras líneas indican a apt dónde está el repositorio y qué clave lo firma; solo hacen falta una vez.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>paquete</th>
+<th>qué instala</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qnative</code></td>
+<td><code>qarm-cc</code> y <code>libqarm</code>: todo lo de abajo salvo PostgreSQL</td>
+</tr>
+<tr>
+<td><code>qarm-cc</code></td>
+<td><a href="qarm-run.html"><code>qarm-cc</code> y <code>qarm-run</code></a>, con los emuladores de QEMU y los ejemplos en <code>/usr/share/qarm/examples</code></td>
+</tr>
+<tr>
+<td><code>libqarm</code></td>
+<td><a href="../../runtimes/libqarm.html">libqarm</a> como biblioteca compartida, sus cabeceras en <code>/usr/include/qarm</code> y <code>qarm.pc</code> para pkg-config</td>
+</tr>
+<tr>
+<td><code>postgresql-15-qnative</code> ... <code>postgresql-19-qnative</code></td>
+<td>la extensión de <a href="../../runtimes/postgres.html">PostgreSQL</a> para esa versión principal de PostgreSQL</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-first-program">Un primer programa</h2>
+<pre><code>$ qarm-cc /usr/share/qarm/examples/ghz.c -o ghz
+$ qarm-run ./ghz
+GHZ(5): 00000 1016, 11111 984, other 0 of 2000 shots (on the coprocessor)
+</code></pre>
+<p><code>qarm-cc</code> construye por defecto un programa de Linux para AArch64, y <code>qarm-run</code> lo ejecuta en el emulador, donde sus
+instrucciones cuánticas van al runtime cuántico. En una máquina x86-64 esto necesita el compilador de AArch64, que
+trae <code>apt install qnative</code> (<code>gcc-aarch64-linux-gnu</code>). El resto está en la página
+<a href="qarm-run.html">qarm-run y qarm-cc</a>.</p>
+<h2 id="a-program-of-this-system-with-libqarm">Un programa de este sistema, con libqarm</h2>
+<p>Basta con <code>libqarm</code> para un programa que se ejecuta directamente, sin emulador:</p>
+<pre><code>$ sudo apt install libqarm gcc pkg-config
+$ cc prog.c -o prog $(pkg-config --cflags --libs qarm) -lm
+$ ./prog
+</code></pre>
+<p>o <code>qarm-cc --native prog.c -o prog</code>. Las funciones de la biblioteca están en la página <a href="../../runtimes/libqarm.html">libqarm</a>.</p>
+<h2 id="postgresql">PostgreSQL</h2>
+<p>Instale el paquete de la versión principal de su servidor y luego cree la extensión, como superusuario, en cada base
+de datos que deba tener las funciones:</p>
+<pre><code>$ sudo apt install postgresql-17-qnative
+$ sudo -u postgres psql -c &quot;CREATE EXTENSION qnative&quot; -c &quot;SELECT * FROM qcounts('h 0; cx 0 1', 1000)&quot;
+</code></pre>
+<p>Se instala en el PostgreSQL de Debian, Ubuntu o <a href="https://apt.postgresql.org" target="_blank" rel="noopener">apt.postgresql.org</a>, y en la imagen
+oficial de Docker <code>postgres</code>. Tras actualizar el paquete, una base de datos obtiene las funciones nuevas con
+<code>ALTER EXTENSION qnative UPDATE</code>. Las funciones están en la página <a href="../../runtimes/postgres.html">PostgreSQL</a>.</p>
+<h2 id="updating-and-removing">Actualizar y desinstalar</h2>
+<pre><code>$ sudo apt update &amp;&amp; sudo apt upgrade         # the latest release
+$ sudo apt remove qnative qarm-cc libqarm     # remove it
+$ sudo rm /etc/apt/sources.list.d/qnative.list /etc/apt/keyrings/qnative.gpg
+</code></pre>
+<p>El repositorio conserva las cinco últimas versiones: <code>apt list -a qarm-cc</code> las muestra, y
+<code>sudo apt install qarm-cc=&lt;version&gt; libqarm=&lt;version&gt;</code> instala una concreta.</p>
+<h2 id="what-to-know">Qué conviene saber</h2>
+<ul>
+<li>Los paquetes se distribuyen bajo la <a href="../../reference/license.html">QNative License</a>, como cada versión, no bajo una
+  licencia de software libre; por eso están en el repositorio de QNative y no en los de Debian o Ubuntu.</li>
+<li>Los emuladores de QEMU de <code>qarm-cc</code> no están modificados y se distribuyen bajo la GPL-2.0; dónde se publica su
+  código fuente se indica en <code>/usr/share/doc/qarm/QEMU-LICENSE.md</code>.</li>
+<li>Las instrucciones de oráculo (QSEARCH, QMIN, ...) necesitan paquetes de Python que apt no instala:
+  <code>python3 -m pip install qoracle lief capstone numpy</code>. <code>qarm-run --info</code> indica si se encuentran.</li>
+<li>En este repositorio no hay paquete para otro sistema o lenguaje (Windows, macOS, Excel, C#, Java, ...): véase
+  <a href="overview.html">Runtimes</a>.</li>
+</ul></article>
+    <nav class="pager"><a class="prev" href="qarm-run.html"><span class="lbl">Anterior</span>qarm-run y qarm-cc</a><a class="next" href="../reference/privacy.html"><span class="lbl">Siguiente</span>Privacidad</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/es/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacidad</a> ·
+      <button type="button" data-consent-open>Configuración de cookies</button></footer>
+  </main>
+  <nav class="toc" aria-label="En esta página"><div class="toc-title">En esta página</div><ul><li><a href="#install">Instalación</a></li><li><a href="#a-first-program">Un primer programa</a></li><li><a href="#a-program-of-this-system-with-libqarm">Un programa de este sistema, con libqarm</a></li><li><a href="#postgresql">PostgreSQL</a></li><li><a href="#updating-and-removing">Actualizar y desinstalar</a></li><li><a href="#what-to-know">Qué conviene saber</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../../";</script>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

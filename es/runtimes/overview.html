@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtimes: dónde se ejecutan las instrucciones QISA · QNative docs</title>
+<meta name="description" content="Un programa QISA es un binario corriente. Lo que ocurre en sus paquetes depende de qué lo ejecute. En una CPU corriente cada paquete se salta y se ejecutan…">
+<link rel="canonical" href="https://docs.qnative.site/es/runtimes/overview.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QNative">
+<meta property="og:title" content="Runtimes: dónde se ejecutan las instrucciones QISA · QNative docs">
+<meta property="og:description" content="Un programa QISA es un binario corriente. Lo que ocurre en sus paquetes depende de qué lo ejecute. En una CPU corriente cada paquete se salta y se ejecutan…">
+<meta property="og:url" content="https://docs.qnative.site/es/runtimes/overview.html">
+<meta property="og:image" content="https://docs.qnative.site/excel-web/shot-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://docs.qnative.site/runtimes/overview.html">
+<link rel="alternate" hreflang="uk" href="https://docs.qnative.site/uk/runtimes/overview.html">
+<link rel="alternate" hreflang="de" href="https://docs.qnative.site/de/runtimes/overview.html">
+<link rel="alternate" hreflang="fr" href="https://docs.qnative.site/fr/runtimes/overview.html">
+<link rel="alternate" hreflang="es" href="https://docs.qnative.site/es/runtimes/overview.html">
+<link rel="alternate" hreflang="ar" href="https://docs.qnative.site/ar/runtimes/overview.html">
+<link rel="alternate" hreflang="x-default" href="https://docs.qnative.site/runtimes/overview.html">
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menú" aria-expanded="false">&#9776;</button>
+  <a class="brand" href="../index.html">QNative <span>docs</span></a>
+  <div class="search"><input type="search" placeholder="Buscar en la documentación" aria-label="Buscar en la documentación" autocomplete="off">
+    <div class="results" hidden></div></div>
+  <a class="gh" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Descargar</a>
+  <details class="langmenu"><summary title="Idioma: Español" aria-label="Idioma: Español"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span class="langmenu__arrow" aria-hidden="true">▾</span></summary><div class="langmenu__list"><a href="../../runtimes/overview.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 19 13" width="22" height="15" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><rect y="0" width="19" height="1" fill="#B22234"/><rect y="2" width="19" height="1" fill="#B22234"/><rect y="4" width="19" height="1" fill="#B22234"/><rect y="6" width="19" height="1" fill="#B22234"/><rect y="8" width="19" height="1" fill="#B22234"/><rect y="10" width="19" height="1" fill="#B22234"/><rect y="12" width="19" height="1" fill="#B22234"/><rect width="8" height="7" fill="#3C3B6E"/><circle cx="1.3" cy="1.4" r=".45" fill="#fff"/><circle cx="3.1" cy="1.4" r=".45" fill="#fff"/><circle cx="4.9" cy="1.4" r=".45" fill="#fff"/><circle cx="6.7" cy="1.4" r=".45" fill="#fff"/><circle cx="1.3" cy="3.5" r=".45" fill="#fff"/><circle cx="3.1" cy="3.5" r=".45" fill="#fff"/><circle cx="4.9" cy="3.5" r=".45" fill="#fff"/><circle cx="6.7" cy="3.5" r=".45" fill="#fff"/><circle cx="1.3" cy="5.6" r=".45" fill="#fff"/><circle cx="3.1" cy="5.6" r=".45" fill="#fff"/><circle cx="4.9" cy="5.6" r=".45" fill="#fff"/><circle cx="6.7" cy="5.6" r=".45" fill="#fff"/></svg><span>English</span></a><a href="../../uk/runtimes/overview.html" hreflang="uk" lang="uk"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="1" fill="#0057B7"/><rect y="1" width="3" height="1" fill="#FFD700"/></svg><span>Українська</span></a><a href="../../de/runtimes/overview.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 5 3" width="22" height="15" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="../../fr/runtimes/overview.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg><span>Français</span></a><a class="on" aria-current="true" href="overview.html" hreflang="es" lang="es"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span>Español</span></a><a href="../../ar/runtimes/overview.html" hreflang="ar" lang="ar"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#007A3D"/><text x="1.5" y="1.55" font-size="1.5" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic, Tahoma, sans-serif">ع</text></svg><span>العربية</span></a></div></details>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="nav-section"><div class="nav-title">Empezar</div><ul><li><a href="../index.html">Inicio</a></li><li><a href="../fundamentals.html">Fundamentos</a></li><li><a href="../faq.html">Preguntas frecuentes</a></li><li><a href="../getting-started.html">Primeros pasos</a></li><li><a href="../concepts.html">Conceptos</a></li><li><a href="../../chemistry.html" hreflang="en" title="en inglés">Chemistry <span class="en">EN</span></a></li><li><a href="../playground.html">Zona de pruebas</a></li></ul></div><div class="nav-section"><div class="nav-title">Sitios propios</div><ul><li><a href="../../excel-web/">Quantum in Excel</a></li><li><a href="../../postgres/">Quantum in SQL</a></li><li><a href="../../csharp/">Quantum in C#</a></li><li><a href="../../java/">Quantum in Java</a></li><li><a href="../../rust/">Quantum in Rust</a></li><li><a href="https://edu.qnative.site/es/" target="_blank" rel="noopener">Curso: QNative Learn</a></li></ul></div><div class="nav-section"><div class="nav-title">CPU cuántica</div><ul><li><a href="../../quantum-cpu/running-binaries.html" hreflang="en" title="en inglés">Running binaries on the quantum CPU <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/machine.html" hreflang="en" title="en inglés">The machine <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/grover-shor.html" hreflang="en" title="en inglés">Grover and Shor with compiled C <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/qcpucc.html" hreflang="en" title="en inglés">__qcpu__ functions and qcpucc <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/export-and-search.html" hreflang="en" title="en inglés">Oracles for quantum programs <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/qcpu-run.html" hreflang="en" title="en inglés">On a real quantum computer <span class="en">EN</span></a></li><li><a href="../../quantum-cpu/dll.html" hreflang="en" title="en inglés">QPU libraries <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">QISA</div><ul><li><a href="../../qarm/overview.html" hreflang="en" title="en inglés">QISA overview <span class="en">EN</span></a></li><li><a href="../../qarm/qisa2-draft.html" hreflang="en" title="en inglés">QISA 2.0, the draft <span class="en">EN</span></a></li><li><a href="../../qarm/intrinsics.html" hreflang="en" title="en inglés">QISA intrinsics for C <span class="en">EN</span></a></li><li><a href="../../qarm/oracles.html" hreflang="en" title="en inglés">Oracle instructions <span class="en">EN</span></a></li><li><a href="../../qarm/circuits.html" hreflang="en" title="en inglés">Circuits, random bytes and capabilities <span class="en">EN</span></a></li><li><a href="../../qarm/dynamic-circuits.html" hreflang="en" title="en inglés">Dynamic circuits <span class="en">EN</span></a></li><li><a href="../../qarm/vqe.html" hreflang="en" title="en inglés">VQE, QAOA and molecules <span class="en">EN</span></a></li><li><a href="../../qarm/evolution.html" hreflang="en" title="en inglés">Time evolution <span class="en">EN</span></a></li><li><a href="../../qarm/async.html" hreflang="en" title="en inglés">Asynchronous execution <span class="en">EN</span></a></li><li><a href="../../qarm/auto.html" hreflang="en" title="en inglés">QArmAuto <span class="en">EN</span></a></li><li><a href="../../qarm/patch.html" hreflang="en" title="en inglés">Patching built binaries <span class="en">EN</span></a></li><li><a href="../../qarm/x86-64.html" hreflang="en" title="en inglés">QISA on x86-64 <span class="en">EN</span></a></li><li><a href="../../qarm/riscv.html" hreflang="en" title="en inglés">QISA on RISC-V <span class="en">EN</span></a></li><li><a href="../../qarm/v1.html" hreflang="en" title="en inglés">QISA v1 <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Funciones</div><ul><li><a href="../../functions/overview.html" hreflang="en" title="en inglés">QNative functions <span class="en">EN</span></a></li><li><a href="../../functions/language.html" hreflang="en" title="en inglés">Circuits and Hamiltonians <span class="en">EN</span></a></li><li><a href="../../functions/qsearch.html" hreflang="en" title="en inglés">QSEARCH <span class="en">EN</span></a></li><li><a href="../../functions/qmin.html" hreflang="en" title="en inglés">QMIN <span class="en">EN</span></a></li><li><a href="../../functions/qcount.html" hreflang="en" title="en inglés">QCOUNT <span class="en">EN</span></a></li><li><a href="../../functions/qperiod.html" hreflang="en" title="en inglés">QPERIOD <span class="en">EN</span></a></li><li><a href="../../functions/qampest.html" hreflang="en" title="en inglés">QAMPEST <span class="en">EN</span></a></li><li><a href="../../functions/qcollision.html" hreflang="en" title="en inglés">QCOLLISION <span class="en">EN</span></a></li><li><a href="../../functions/qsimon.html" hreflang="en" title="en inglés">QSIMON <span class="en">EN</span></a></li><li><a href="../../functions/qbv.html" hreflang="en" title="en inglés">QBV: Bernstein-Vazirani <span class="en">EN</span></a></li><li><a href="../../functions/qrand.html" hreflang="en" title="en inglés">QRAND <span class="en">EN</span></a></li><li><a href="../../functions/qcounts.html" hreflang="en" title="en inglés">QCOUNTS <span class="en">EN</span></a></li><li><a href="../../functions/qenergy.html" hreflang="en" title="en inglés">QENERGY <span class="en">EN</span></a></li><li><a href="../../functions/qvqe.html" hreflang="en" title="en inglés">QVQE <span class="en">EN</span></a></li><li><a href="../../functions/qevolve.html" hreflang="en" title="en inglés">QEVOLVE <span class="en">EN</span></a></li><li><a href="../../functions/qaoa.html" hreflang="en" title="en inglés">QAOA <span class="en">EN</span></a></li><li><a href="../../functions/qmolecule.html" hreflang="en" title="en inglés">QMOLECULE <span class="en">EN</span></a></li><li><a href="../../functions/quccsd.html" hreflang="en" title="en inglés">QUCCSD <span class="en">EN</span></a></li><li><a href="../../functions/qec.html" hreflang="en" title="en inglés">QEC: a logical qubit and its errors <span class="en">EN</span></a></li><li><a href="../../functions/qanneal.html" hreflang="en" title="en inglés">QANNEAL <span class="en">EN</span></a></li><li><a href="../../functions/qresult.html" hreflang="en" title="en inglés">QRESULT <span class="en">EN</span></a></li><li><a href="../../functions/qlattice.html" hreflang="en" title="en inglés">QLATTICE <span class="en">EN</span></a></li><li><a href="../../functions/qnative.html" hreflang="en" title="en inglés">QNATIVE <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Entornos de ejecución</div><ul><li class="nav-group">Básicos</li><li><a href="overview.html" class="active" aria-current="page">Runtimes</a></li><li><a href="qarm-run.html">qarm-run y qarm-cc</a></li><li><a href="apt.html">Debian y Ubuntu (apt)</a></li><li><a href="../../runtimes/qarm-exec.html" hreflang="en" title="en inglés">qarm_exec.py <span class="en">EN</span></a></li><li><a href="../../runtimes/qemu.html" hreflang="en" title="en inglés">The QEMU plugin <span class="en">EN</span></a></li><li><a href="../../runtimes/libqarm.html" hreflang="en" title="en inglés">libqarm <span class="en">EN</span></a></li><li><a href="../../qarm/debugger.html" hreflang="en" title="en inglés">Debugging with gdb and lldb <span class="en">EN</span></a></li><li><a href="../../runtimes/macos.html" hreflang="en" title="en inglés">macOS <span class="en">EN</span></a></li><li><a href="../../runtimes/freebsd.html" hreflang="en" title="en inglés">FreeBSD <span class="en">EN</span></a></li><li><a href="../../runtimes/hpc.html" hreflang="en" title="en inglés">HPC clusters <span class="en">EN</span></a></li><li class="nav-group">Ofimática y datos</li><li><a href="../../runtimes/excel.html" hreflang="en" title="en inglés">Excel add-in <span class="en">EN</span></a></li><li><a href="../../runtimes/postgres.html" hreflang="en" title="en inglés">PostgreSQL extension <span class="en">EN</span></a></li><li><a href="../../runtimes/duckdb.html" hreflang="en" title="en inglés">DuckDB extension <span class="en">EN</span></a></li><li class="nav-group">Lenguajes</li><li><a href="../../runtimes/basiq.html" hreflang="en" title="en inglés">BASIQ <span class="en">EN</span></a></li><li><a href="../../runtimes/python.html" hreflang="en" title="en inglés">Python <span class="en">EN</span></a></li><li><a href="../../runtimes/dotnet.html" hreflang="en" title="en inglés">C# and .NET <span class="en">EN</span></a></li><li><a href="../../runtimes/java.html" hreflang="en" title="en inglés">Java <span class="en">EN</span></a></li><li><a href="../../runtimes/rust.html" hreflang="en" title="en inglés">Rust <span class="en">EN</span></a></li><li><a href="../../runtimes/go.html" hreflang="en" title="en inglés">Go <span class="en">EN</span></a></li><li class="nav-group">Herramientas científicas</li><li><a href="../../runtimes/scientific.html" hreflang="en" title="en inglés">Scientific tools <span class="en">EN</span></a></li><li><a href="../../runtimes/matlab.html" hreflang="en" title="en inglés">MATLAB <span class="en">EN</span></a></li><li><a href="../../runtimes/openfoam.html" hreflang="en" title="en inglés">OpenFOAM <span class="en">EN</span></a></li><li><a href="../../runtimes/su2.html" hreflang="en" title="en inglés">SU2 <span class="en">EN</span></a></li><li><a href="../../runtimes/code-saturne.html" hreflang="en" title="en inglés">Code_Saturne <span class="en">EN</span></a></li><li><a href="../../runtimes/elmer.html" hreflang="en" title="en inglés">Elmer <span class="en">EN</span></a></li><li><a href="../../runtimes/openlb.html" hreflang="en" title="en inglés">OpenLB <span class="en">EN</span></a></li><li><a href="../../runtimes/nek5000.html" hreflang="en" title="en inglés">Nek5000 <span class="en">EN</span></a></li><li class="nav-group">Web y móvil</li><li><a href="../../runtimes/webassembly.html" hreflang="en" title="en inglés">WebAssembly <span class="en">EN</span></a></li><li><a href="../../runtimes/android.html" hreflang="en" title="en inglés">Android <span class="en">EN</span></a></li><li><a href="../../runtimes/ios.html" hreflang="en" title="en inglés">iOS <span class="en">EN</span></a></li><li class="nav-group">Videojuegos</li><li><a href="../../runtimes/unity.html" hreflang="en" title="en inglés">Unity <span class="en">EN</span></a></li><li><a href="../../runtimes/godot.html" hreflang="en" title="en inglés">Godot <span class="en">EN</span></a></li><li><a href="../../runtimes/roblox.html" hreflang="en" title="en inglés">Roblox <span class="en">EN</span></a></li><li><a href="../../runtimes/quantgames.html" hreflang="en" title="en inglés">QuantGames <span class="en">EN</span></a></li><li class="nav-group">IoT y embebidos</li><li><a href="../../runtimes/arduino.html" hreflang="en" title="en inglés">Arduino <span class="en">EN</span></a></li><li><a href="../../runtimes/esp32.html" hreflang="en" title="en inglés">ESP32 <span class="en">EN</span></a></li><li><a href="../../runtimes/stm32.html" hreflang="en" title="en inglés">STM32 <span class="en">EN</span></a></li><li><a href="../../runtimes/flipper.html" hreflang="en" title="en inglés">Flipper Zero <span class="en">EN</span></a></li><li class="nav-group">Espacio</li><li><a href="../../runtimes/fprime.html" hreflang="en" title="en inglés">F Prime <span class="en">EN</span></a></li><li class="nav-group">IA</li><li><a href="../../runtimes/mcp.html" hreflang="en" title="en inglés">AI agents (MCP) <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Backends</div><ul><li><a href="../../runtimes/backends.html" hreflang="en" title="en inglés">Backends <span class="en">EN</span></a></li><li><a href="../../runtimes/transpiler.html" hreflang="en" title="en inglés">The device compiler <span class="en">EN</span></a></li><li><a href="../../runtimes/qir.html" hreflang="en" title="en inglés">QIR export <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Pruebas de rendimiento</div><ul><li><a href="../../benchmarks/simulator.html" hreflang="en" title="en inglés">Simulator <span class="en">EN</span></a></li><li><a href="../../benchmarks/compiler.html" hreflang="en" title="en inglés">Device compiler <span class="en">EN</span></a></li><li><a href="../../benchmarks/hardware.html" hreflang="en" title="en inglés">Results on quantum hardware <span class="en">EN</span></a></li><li><a href="../../reference/benchmarks.html" hreflang="en" title="en inglés">More measurements <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Para fabricantes de hardware</div><ul><li><a href="../../runtimes/writing-a-runtime.html" hreflang="en" title="en inglés">Writing a QISA runtime <span class="en">EN</span></a></li></ul></div><div class="nav-section"><div class="nav-title">Referencia</div><ul><li><a href="../../reference/isa.html" hreflang="en" title="en inglés">QISA 1.8.1 reference <span class="en">EN</span></a></li><li><a href="../../reference/c-api.html" hreflang="en" title="en inglés">C API <span class="en">EN</span></a></li><li><a href="../../reference/cli.html" hreflang="en" title="en inglés">Command-line tools <span class="en">EN</span></a></li><li><a href="../../reference/configuration.html" hreflang="en" title="en inglés">Configuration <span class="en">EN</span></a></li><li><a href="../../reference/examples.html" hreflang="en" title="en inglés">Examples <span class="en">EN</span></a></li><li><a href="../../reference/testing.html" hreflang="en" title="en inglés">Testing <span class="en">EN</span></a></li><li><a href="../../reference/status.html" hreflang="en" title="en inglés">Status and limits <span class="en">EN</span></a></li><li><a href="../../reference/releases.html" hreflang="en" title="en inglés">Releases <span class="en">EN</span></a></li><li><a href="../../reference/prior-work.html" hreflang="en" title="en inglés">Prior work <span class="en">EN</span></a></li><li><a href="../../reference/glossary.html" hreflang="en" title="en inglés">Glossary <span class="en">EN</span></a></li><li><a href="../../reference/license.html" hreflang="en" title="en inglés">License <span class="en">EN</span></a></li><li><a href="../reference/privacy.html">Privacidad</a></li></ul></div></aside>
+  <main>
+    <article><h1 id="runtimes-dónde-se-ejecutan-las-instrucciones-qisa">Runtimes: dónde se ejecutan las instrucciones QISA</h1>
+<p>Un programa QISA es un binario corriente. Lo que ocurre en sus paquetes depende de qué lo ejecute. En una CPU
+corriente cada paquete se salta y se ejecutan los caminos clásicos del programa. Un <strong>runtime</strong> se detiene en cada
+paquete, hace el trabajo de la instrucción en un backend cuántico y deja que el programa continúe.</p>
+<h2 id="the-runtimes">Los runtimes</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Runtime</th>
+<th>Qué es</th>
+<th>Ejecuta</th>
+<th>Perfiles</th>
+<th>Página</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>una CPU corriente</td>
+<td>ningún runtime</td>
+<td>cualquier compilación, de forma nativa</td>
+<td>ninguno: cada paquete se salta</td>
+<td></td>
+</tr>
+<tr>
+<td><code>qarm-run</code></td>
+<td>un comando sobre el plugin de QEMU, con alternativas</td>
+<td>ELF de Linux para AArch64, x86-64 y RV64; en macOS, AArch64 mediante <code>qarm_exec.py</code></td>
+<td>todos (Oracle necesita qoracle)</td>
+<td><a href="qarm-run.html">qarm-run y qarm-cc</a></td>
+</tr>
+<tr>
+<td>plugin de QEMU</td>
+<td><code>libqarm-qemu.so</code> para <code>qemu-aarch64</code> / <code>qemu-x86_64</code> 10.1+</td>
+<td>la compilación corriente, con la biblioteca C real de Linux</td>
+<td>todos</td>
+<td><a href="../../runtimes/qemu.html">QEMU plugin</a></td>
+</tr>
+<tr>
+<td><code>qarm_exec.py</code></td>
+<td>un runtime de Python sobre Unicorn</td>
+<td>Mach-O y ELF de AArch64</td>
+<td>todos</td>
+<td><a href="../../runtimes/qarm-exec.html">qarm_exec.py</a></td>
+</tr>
+<tr>
+<td>libqarm, nativo</td>
+<td>una biblioteca C enlazada con <code>-DQARM_RUNTIME</code></td>
+<td>cualquier CPU, de forma nativa, a toda velocidad</td>
+<td>todos salvo un <code>QSEARCH</code> nativo</td>
+<td><a href="../../runtimes/libqarm.html">libqarm</a></td>
+</tr>
+<tr>
+<td><code>runtime/minimal</code></td>
+<td>un plugin de QEMU de 200 líneas</td>
+<td>Linux en AArch64, x86-64 y RV64</td>
+<td>Core, Circuit</td>
+<td><a href="../../runtimes/writing-a-runtime.html">Writing a runtime</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="runtimes-by-platform">Runtimes por plataforma</h2>
+<p>Las mismas funciones y el mismo runtime llegan a otras plataformas mediante un adaptador cada una. Las páginas se
+agrupan como en el menú:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Páginas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runtimes principales</td>
+<td><a href="qarm-run.html">qarm-run y qarm-cc</a>, <a href="apt.html">Debian y Ubuntu (apt)</a>, <a href="../../runtimes/qarm-exec.html">qarm_exec.py</a>, <a href="../../runtimes/qemu.html">QEMU plugin</a>, <a href="../../runtimes/libqarm.html">libqarm</a>, <a href="../../runtimes/macos.html">macOS</a>, <a href="../../runtimes/freebsd.html">FreeBSD</a></td>
+</tr>
+<tr>
+<td>Ofimática y datos</td>
+<td><a href="../../runtimes/excel.html">Excel add-in</a>, <a href="../../runtimes/postgres.html">PostgreSQL extension</a>, <a href="../../runtimes/duckdb.html">DuckDB extension</a></td>
+</tr>
+<tr>
+<td>Lenguajes</td>
+<td><a href="../../runtimes/basiq.html">BASIQ</a>, un BASIC cuántico para aprender; <a href="../../runtimes/python.html">Python</a>, <a href="../../runtimes/dotnet.html">C# and .NET</a>, <a href="../../runtimes/java.html">Java</a>, <a href="../../runtimes/rust.html">Rust</a>, <a href="../../runtimes/go.html">Go</a></td>
+</tr>
+<tr>
+<td>Herramientas científicas</td>
+<td><a href="../../runtimes/scientific.html">Overview</a>, <a href="../../runtimes/matlab.html">MATLAB</a>, <a href="../../runtimes/openfoam.html">OpenFOAM</a>, <a href="../../runtimes/su2.html">SU2</a>, <a href="../../runtimes/code-saturne.html">Code_Saturne</a>, <a href="../../runtimes/elmer.html">Elmer</a>, <a href="../../runtimes/openlb.html">OpenLB</a>, <a href="../../runtimes/nek5000.html">Nek5000</a></td>
+</tr>
+<tr>
+<td>Web y móvil</td>
+<td><a href="../../runtimes/webassembly.html">WebAssembly: browsers and Node.js</a>, <a href="../../runtimes/android.html">Android</a>, <a href="../../runtimes/ios.html">iOS</a></td>
+</tr>
+<tr>
+<td>Desarrollo de juegos</td>
+<td><a href="../../runtimes/unity.html">Unity</a>, <a href="../../runtimes/godot.html">Godot</a>; <a href="../../runtimes/roblox.html">Roblox</a>, una lección para niños con su propio simulador; <a href="../../runtimes/quantgames.html">QuantGames</a>, un dado cuántico teletransportado entre dos Flipper Zero o dos ventanas del navegador</td>
+</tr>
+<tr>
+<td>IoT y sistemas embebidos</td>
+<td><a href="../../runtimes/arduino.html">Arduino</a>, <a href="../../runtimes/esp32.html">ESP32</a>, <a href="../../runtimes/stm32.html">STM32</a>, <a href="../../runtimes/flipper.html">Flipper Zero</a></td>
+</tr>
+<tr>
+<td>Espacio</td>
+<td><a href="../../runtimes/fprime.html">F Prime</a>, un componente para el framework de software de vuelo de la NASA</td>
+</tr>
+<tr>
+<td>IA</td>
+<td><a href="../../runtimes/mcp.html">AI agents (MCP)</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="three-builds-of-one-source">Tres compilaciones de un mismo código</h2>
+<p><code>include/qarm.h</code> compila el mismo código de tres maneras:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Compilación</th>
+<th>Las llamadas cuánticas</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>simple, cualquier compilador</td>
+<td>los caminos clásicos: vector de estado exacto, bucles clásicos, todo en la cabecera</td>
+<td>cualquier CPU</td>
+</tr>
+<tr>
+<td>AArch64, x86-64 o RV64, GCC o clang</td>
+<td>paquetes QISA: clásicos en una CPU, cuánticos bajo un runtime</td>
+<td>ARM o x86-64, de forma nativa o emulada</td>
+</tr>
+<tr>
+<td><code>-DQARM_RUNTIME</code> + libqarm</td>
+<td>llamadas directas a libqarm</td>
+<td>cualquier CPU, de forma nativa</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="backends">Backends</h2>
+<p>Cada runtime envía el trabajo a un backend (<a href="../../runtimes/backends.html">Backends</a>):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Backend</th>
+<th>Qué es</th>
+<th>Disponible en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exact</code></td>
+<td>un vector de estado exacto, error estándar 0 (el predeterminado en todas partes)</td>
+<td>todos los runtimes</td>
+</tr>
+<tr>
+<td><code>simulator</code></td>
+<td>el mismo vector de estado, con disparos muestreados</td>
+<td>libqarm, plugin de QEMU, <code>qarm-run</code>, <code>qarm_exec.py</code></td>
+</tr>
+<tr>
+<td><code>aer</code></td>
+<td>Qiskit Aer</td>
+<td><code>qarm_exec.py</code></td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td>el modelo de ruido de un dispositivo IBM, sin cuenta</td>
+<td><code>qarm_exec.py</code></td>
+</tr>
+<tr>
+<td><code>ibm</code></td>
+<td>el hardware de IBM Quantum</td>
+<td>libqarm (REST, en C) y <code>qarm_exec.py</code> (Qiskit)</td>
+</tr>
+<tr>
+<td><code>qdmi</code></td>
+<td>cualquier dispositivo detrás de QDMI (Munich Quantum Software Stack)</td>
+<td>libqarm</td>
+</tr>
+<tr>
+<td><code>qrmi</code></td>
+<td>una QPU que un centro HPC planifica con QRMI y Slurm</td>
+<td>libqarm</td>
+</tr>
+<tr>
+<td><code>cudaq</code></td>
+<td>NVIDIA CUDA-Q</td>
+<td><code>qarm_exec.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ninguna ejecución gasta tiempo de QPU si no se pide: un archivo de configuración solo se lee cuando se indica
+(<code>-c</code>, <code>--qpu</code>, <code>config=</code>, <code>QARM_CONFIG</code>).</p>
+<h2 id="which-one-to-use">Cuál usar</h2>
+<ul>
+<li><strong>Para probar un programa:</strong> <code>qarm-run ./program</code> (o la imagen de contenedor).</li>
+<li><strong>Para una biblioteca C real, velocidad o x86-64:</strong> el plugin de QEMU (el que usa <code>qarm-run</code> en Linux).</li>
+<li><strong>En un Mac sin Linux, o con los backends de Qiskit (<code>aer</code>, <code>preview</code>, <code>cudaq</code>):</strong> <code>qarm_exec.py</code>.</li>
+<li><strong>Para velocidad de producción, cualquier sistema, sin emulación:</strong> una compilación con libqarm.</li>
+<li><strong>Para crear su propio runtime:</strong> empiece por <code>runtime/minimal</code> y el <a href="../../runtimes/writing-a-runtime.html">programa de conformidad</a>.</li>
+</ul>
+<h2 id="what-every-runtime-guarantees">Qué garantiza cada runtime</h2>
+<ul>
+<li>Un paquete que no implementa deja <code>W0 = 0</code>, de modo que el programa toma su camino clásico.</li>
+<li>Una tabla que no puede aceptar se rechaza con <code>W0 = 2</code>; el programa continúa.</li>
+<li>Un oráculo que no puede construir exactamente se rechaza (<code>W0 = 0</code>), nunca se aproxima.</li>
+<li>No cambia ningún registro fuera de las salidas de la instrucción ni ninguna memoria fuera de sus búferes de salida.</li>
+</ul>
+<p>El programa de conformidad comprueba esto en cada runtime (<a href="../../reference/testing.html">Testing</a>).</p></article>
+    <nav class="pager"><a class="prev" href="../playground.html"><span class="lbl">Anterior</span>Zona de pruebas</a><a class="next" href="qarm-run.html"><span class="lbl">Siguiente</span>qarm-run y qarm-cc</a></nav>
+    <footer>Copyright 2026 Quantag IT Solutions GmbH ·
+      <a href="https://qnative.site/es/" target="_blank" rel="noopener">qnative.site</a> ·
+      <a href="../reference/privacy.html">Privacidad</a> ·
+      <button type="button" data-consent-open>Configuración de cookies</button></footer>
+  </main>
+  <nav class="toc" aria-label="En esta página"><div class="toc-title">En esta página</div><ul><li><a href="#the-runtimes">Los runtimes</a></li><li><a href="#runtimes-by-platform">Runtimes por plataforma</a></li><li><a href="#three-builds-of-one-source">Tres compilaciones de un mismo código</a></li><li><a href="#backends">Backends</a></li><li><a href="#which-one-to-use">Cuál usar</a></li><li><a href="#what-every-runtime-guarantees">Qué garantiza cada runtime</a></li></ul></nav>
+</div>
+<script>window.QDOCS_ROOT = "../../";</script>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
